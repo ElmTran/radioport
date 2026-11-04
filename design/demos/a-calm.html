@@ -773,7 +773,7 @@ function coverGradient(seed) {
 }
 const coverUrl = (seed, size = 600) => `https://picsum.photos/seed/${encodeURIComponent(seed)}/${size}/${size}`;
 function cover(seed, cls = '', size = 600) {
-  return `<img class="cover ${cls}" alt="" draggable="false" src="${coverUrl(seed, size)}" style="background-image:${coverGradient(seed)}" onerror="this.classList.add('is-fallback');this.removeAttribute('src')">`;
+  return `<img class="cover ${cls}" alt="" draggable="false" src="${coverUrl(seed, size)}" style="background-image:${coverGradient(seed)}" onerror="this.onerror=null;this.classList.add('is-fallback');this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'">`;
 }
 
 /* ---------- 事件 ---------- */
