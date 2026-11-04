@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# generated native projects (expo prebuild)
+android/
+ios/
+
+# build outputs
+*.apk
+*.aab
+*.jks
+*.keystore
+!debug.keystore
+
+# local / private: user source scripts, screenshots, exported lists
+.local/
+
+# env
+.env
+.env.*
+
+# misc
+.DS_Store
+*.log
