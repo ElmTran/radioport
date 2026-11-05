@@ -1,0 +1,78 @@
+{
+  "aes": [
+    {
+      "name": "ECB 128 kw 密钥",
+      "data": "eyJhIjoxLCLkuK3mlociOiLlgLwifQ==",
+      "key": "cFcnPcf6Kb85RC1y3V6M5A==",
+      "iv": "",
+      "mode": "AES",
+      "expected": "r7Lzt6t9aBA4rP7EDtY89GXzk/QCh3fmX/dcd/Zs5wg="
+    },
+    {
+      "name": "ECB 128 eapi key",
+      "data": "bm9ib2R5L2FwaS94eHVzZXt9bWQ1Zm9yZW5jcnlwdA==",
+      "key": "ZTgyY2tlbmg4ZGljaGVuOA==",
+      "iv": "",
+      "mode": "AES",
+      "expected": "DltLWIFFdV9sF2V0otRTf/1Z9jzWox644QXsXzcwu3w="
+    },
+    {
+      "name": "CBC 128 wy presetKey",
+      "data": "eyJzIjoi5ZGo5p2w5LymIiwibGltaXQiOiIzMCJ9",
+      "key": "MENvSlVtNlF5dzhXOGp1ZA==",
+      "iv": "MDEwMjAzMDQwNTA2MDcwOA==",
+      "mode": "AES/CBC/PKCS7Padding",
+      "expected": "V9Vu+x+fuurEfbP2qyBZjDSH60bTd5ROVIShZ3Lhk84="
+    },
+    {
+      "name": "CBC 短 iv 补零",
+      "data": "aGVsbG8=",
+      "key": "MDEyMzQ1Njc4OWFiY2RlZg==",
+      "iv": "c2hvcnQ=",
+      "mode": "AES/CBC/PKCS7Padding",
+      "expected": "WwzAccpXUArBexHVn6IKUg=="
+    },
+    {
+      "name": "ECB 256",
+      "data": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA==",
+      "key": "a2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2s=",
+      "iv": "",
+      "mode": "AES",
+      "expected": "OMrorScOTHAkITtFgVYwezjK6K0nDkxwJCE7RYFWMHvdhwSmj1kgUcmNRPTdvmQF"
+    }
+  ],
+  "rsa": [
+    {
+      "name": "16 字节密钥（weapi）",
+      "data": "YWJjZGVmZ2hpamtsbW5vcA==",
+      "key": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDgtQn2JZ34ZC28NWYpAUd98iZ37BUrX/aKzmFbt7clFSs6sXqHauqKWqdtLkF2KexO40H1YTX8z2lSgBBOAxLsvaklV8k4cBFK9snQXE9/DDaFt6Rr7iVZMldczhC0JNgTz+SHXT6CBHuX3e9SdB1Ua44oncaTWz7OBGLbCiK45wIDAQAB",
+      "padding": "RSA/ECB/NoPadding",
+      "expected": "nfSzHByKkza657EtF77yquv/QPhnuHWTXUpcQyRZPIfmPuJIni9GNDLOceVmenPKPia61V7/hSyGGCz0BHkzslfGeFJUk2zyt1GKcGfPTVWqHkjNEZ2wydvS063sQclKcR6ulFeM6hej0y4ABbQ3K10J1XAPI8Vyempv6JoDyGk="
+    },
+    {
+      "name": "短输入",
+      "data": "aGk=",
+      "key": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDgtQn2JZ34ZC28NWYpAUd98iZ37BUrX/aKzmFbt7clFSs6sXqHauqKWqdtLkF2KexO40H1YTX8z2lSgBBOAxLsvaklV8k4cBFK9snQXE9/DDaFt6Rr7iVZMldczhC0JNgTz+SHXT6CBHuX3e9SdB1Ua44oncaTWz7OBGLbCiK45wIDAQAB",
+      "padding": "RSA/ECB/NoPadding",
+      "expected": "PZcJJxc4MzlrFs8rcaHbqYHU6zUC4GzW4HdwsIjNujU4oJBfz4HDzJ3/VtaMb9eqnoDrhDpIu5qReo7muUum4WM8Op96fB4wqoMF3b2H2Qqpe+lXt2Jqq2sYp0pRSWG4c0iRw9iprImKiB5K8DYMQ0ghpfxK6nxvmKNxPkyijDE="
+    }
+  ],
+  "md5": [
+    {
+      "text": "",
+      "expected": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "text": "abc",
+      "expected": "900150983cd24fb0d6963f7d28e17f72"
+    },
+    {
+      "text": "周杰伦晴天",
+      "expected": "e70ad07446371f17794bcf88464b4ef9"
+    },
+    {
+      "text": "a+b c&d=e/f?",
+      "expected": "7b40111e77310c3a0d4e89d7fd4da26c"
+    }
+  ]
+}

@@ -84,7 +84,6 @@ export function toOldMusicInfo(m: MusicInfo): OldMusicInfo {
 }
 
 /** 旧格式 → 新格式。顺带把 flac32bit 改名为 flac24bit */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function toNewMusicInfo(old: any): MusicInfo {
   const meta: Record<string, unknown> = {
     songId: old.songmid,
