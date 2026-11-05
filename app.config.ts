@@ -23,6 +23,8 @@ const config: ExpoConfig = {
     predictiveBackGestureEnabled: false,
   },
   plugins: [
+    // 曲库接口（比如酷我搜索）和音源返回的播放链接有不少是 http，release 包默认禁止明文流量
+    ['expo-build-properties', { android: { usesCleartextTraffic: true } }],
     'expo-router',
     'expo-image',
     'expo-sqlite',
