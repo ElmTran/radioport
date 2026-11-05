@@ -3,6 +3,7 @@
  * 入口：radioport://dev-sdk。正式的搜索页接入真实数据后可以删掉。
  * "加密自检"用 tests/fixtures/crypto.json 核对 lx-native 的 Kotlin 实现。
  * "音源自检"（M2）：下载一个音源脚本，在 lx-native 的 QuickJS 沙箱里启动，五个平台各搜一首歌取 320k 链接。
+ * "后台定时器"：对比 platform.timer（原生）和 RN 的 setTimeout 在 App 退到后台时是否按时触发。
  */
 import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -116,6 +117,7 @@ export default function DevSdk() {
       )}
 
       <SourceCheck />
+      <TimerCheck />
 
       <View style={styles.tabs}>
         {ONLINE_SOURCES.map((s) => (
@@ -373,6 +375,45 @@ function SourceCheck() {
           ))}
         </View>
       )}
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------- 后台定时器
+
+const TIMER_TEST_MS = 10_000;
+
+/** 点开始后按 Home 回到桌面（不要锁屏，锁屏后 CPU 可能休眠），等 15 秒再回来：原生应约 10000ms，RN 的要等回到前台才触发 */
+function TimerCheck() {
+  const [text, setText] = useState('');
+  const run = () => {
+    ensurePlatform();
+    const t = Date.now();
+    const fired: { native?: number; js?: number } = {};
+    const ms = (v?: number) => (v === undefined ? '未触发' : `${v}ms`);
+    const show = () => setText(`原生定时器 ${ms(fired.native)} · RN 定时器 ${ms(fired.js)}`);
+    getPlatform().timer.setTimeout(() => {
+      fired.native = Date.now() - t;
+      show();
+    }, TIMER_TEST_MS);
+    setTimeout(() => {
+      fired.js = Date.now() - t;
+      show();
+    }, TIMER_TEST_MS);
+    setText('已开始：按 Home 回到桌面，15 秒后再回来');
+  };
+  return (
+    <View style={styles.section}>
+      <Pressable onPress={run} style={styles.tab}>
+        <Text variant="ui" ink="inkMuted">
+          后台定时器测试（10 秒）
+        </Text>
+      </Pressable>
+      {text ? (
+        <Text variant="meta" ink="inkMuted">
+          {text}
+        </Text>
+      ) : null}
     </View>
   );
 }
