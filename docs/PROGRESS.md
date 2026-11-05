@@ -2,7 +2,7 @@
 
 给接手的 agent 看：现在做到哪了、哪些验证过、下一步做什么。每完成一项就更新这份文件。
 
-更新于 2026-11-05（第三次）。分支 `claude/stoic-poincare-00d4bf`。
+更新于 2026-11-05（第四次）。分支 `claude/stoic-poincare-00d4bf`。
 
 ## 1. 已完成
 
@@ -25,8 +25,17 @@
 | preload 原样复制 | `modules/lx-native/android/src/main/assets/script/user-api-preload.js` | sha256 和 lx 一致 |
 | 音源宿主：协议、代发 HTTP、20 秒超时、销毁 | `src/core/source/host.ts`、`sandbox.ts`、`script-request.ts` | `tests/source/protocol.test.ts`（真实 preload + QuickJS） |
 | 真实音源脚本测试 | `tests/source/real-scripts.test.ts` | 见下 |
+| 曲库 SDK 公共层：`MusicProvider` 接口、网络封装、工具函数 | `src/core/sdk/{types,http,util,registry}.ts` | `tests/sdk/util.test.ts`（工具函数对照 lx 算的值） |
+| **曲库 SDK 五个平台**（kw/kg/tx/wy/mg）：搜索、歌词（逐字、翻译、罗马音）、封面、榜单、歌单（标签、列表、详情、链接解析）、热搜、联想 | `src/core/sdk/<平台>/` | 回放差分 `tests/sdk/replay.test.ts`（175 个场景，见 §5.1）；联网冒烟 20/20 |
+| 换源匹配 `findMusic` | `src/core/sdk/find-music.ts` | `tests/sdk/find-music.test.ts`（164 个场景，对照 lx 的 findMusic） |
+| 取链、歌词、封面和换源（PRD §5） | `src/core/music/online.ts` | `tests/core/online.test.ts`；联网 `tests/e2e/online.test.ts` |
+| lx-native 的加密、压缩（Kotlin） | `modules/lx-native/` | **没编译过**；Expo autolinking 能找到这个模块 |
+| RN 版 platform | `src/platform/index.ts` | tsc、Metro 打包；**没上真机** |
+| 开发页：加密自检、切平台搜歌、看歌词（M1 真机验收用） | `app/dev-sdk.tsx`（`radioport://dev-sdk`） | Metro 打包；**没上真机** |
 
 **真实音源实测**（2026-11-05，用户提供的"全豆要聚合音源 v9.3"，放在 `.local/sources/qdy-latest.js`，不进 git）：初始化成功，支持 kw/kg/tx/wy/mg 的 128k/320k/flac；`RADIOPORT_E2E=1` 时五个平台 320k 全部取链成功，每个 0.6–2 秒。也就是说音源兼容这条链路在 Node 里已经通了。
+
+**取链全流程实测**（`RADIOPORT_E2E=1 npx jest tests/e2e/online.test.ts --forceExit`）：五个平台都是"曲库 SDK 搜到歌 → 真实音源取到 320k 链接 → 拿到歌词"，除了这次 wy 搜到的那首，其余都有逐字。模拟原平台取链失败时，会自动换到其他平台的同一首歌，取链成功。
 
 
 界面现在由 `src/store/player.ts` 的模拟播放器和 `design/sample-data.json` 驱动。接入真实 SDK、音源和播放器以后，只替换 store 的实现。
@@ -43,6 +52,9 @@
 - Grain 噪点层：Skia `FractalNoise` 的频率（0.9）是照着示例的 SVG 噪点估的，颗粒粗细需要截图对照 `design/demos/b-physical.html`，不对就调。
 - Pressable 按压反馈的手感。
 - 深浅色切换后的状态栏颜色。
+- `modules/lx-native` 的 Kotlin 代码：没编译过。开发页的"加密自检"能在手机上核对结果。
+- `src/platform/index.ts`：RN 的 fetch 取二进制（`arrayBuffer()`）、自定义 `User-Agent` 头、MMKV，都没在真机上跑过。
+- 定时器用的是 JS 的 `setTimeout`，App 在后台时能不能按时触发还不知道（取链超时、换源超时要用它）。
 
 ## 3. 接手后先做这些
 
@@ -79,6 +91,19 @@ ROADMAP M0 还差这一项：播放一个固定的 mp3，验证锁屏继续播�
 
 先试 react-native-track-player，不行就自己写 Media3 模块（TECH.md §2）。决定之前先看 §4 第 1 条。
 
+### 3.4 M1 的真机验收
+
+装好 release 包后：
+
+```bash
+adb shell am start -a android.intent.action.VIEW -d radioport://dev-sdk
+```
+
+1. 点"加密自检"，应该显示"通过 N / N"。有失败项就是 `LxNativeModule.kt` 和 openssl 的结果对不上，失败项会列出来。
+2. 五个平台各搜一次"晴天 周杰伦"，点第一首看歌词，截图存为 `.local/shots/m1-<平台>.png`。要看的：列表有歌名、歌手、专辑、时长、音质；歌词有时间顺序，"逐字 N 行"不是 0（wy 部分歌没有逐字）。
+3. `adb logcat -s ReactNativeJS:V AndroidRuntime:E` 里没有报错。
+4. 如果搜索全部失败，先看网络请求（`src/platform/index.ts` 的 fetch），再看加密自检。
+
 ## 4. 已知问题和待决定
 
 1. **播放器打算自己写 Media3 模块。** react-native-track-player 最新稳定版 4.1.2 发布于 2025-08，之后只有 nightly。expo-audio（SDK 58）也看过：单个播放器不支持通知栏和蓝牙的上一首/下一首（`LockScreenPlayable.supportsNextTrack` 固定为 false），播放列表模式又要求预先给出所有链接，和"切到哪首才取链"的流程不合。所以按 TECH.md 的备选方案，在 `modules/` 下写 Media3 本地模块。
@@ -86,37 +111,37 @@ ROADMAP M0 还差这一项：播放一个固定的 mp3，验证锁屏继续播�
 3. **App 图标和启动图还是 Expo 模板自带的。** 可以等 M5 再换，比如用博客的光圈标志。
 4. **主题设置没有持久化。** 深浅色和减少动效现在只存在内存里，F8 设置做到时接 MMKV。
 5. **字体文件 26MB**，基本都是文楷。体积如果成问题，可以按 GB2312 加常用字做子集，但要先确认生僻字歌名会怎样回落。
+6. **tx 搜索偶尔失败**：联网测试里出现过两次（连续 6 次重试都失败），单独测 20 多次都复现不了。错误信息里已经带上了平台返回的错误码，下次出现时看 `code=…`。
+7. **联网测试结束时 Jest 提示有句柄没关**：启动了音源宿主（QuickJS）的测试都有这个提示，`--detectOpenHandles` 也报不出来。不影响结果，跑联网测试时加 `--forceExit`。
+8. **咪咕联想接口已经下线**（v3 suggest 跳到 v5 首页），lx 也一样失败。冒烟测试把它当作"预期失败"；界面要能接受联想失败，不要弹错误。
+9. **咪咕 v3 网页歌单链接**（`music.migu.cn/v3/music/playlist/123`）在 lx 里解析不了，我们照 lx 的行为。咪咕已经全站切到 v5，这种链接很少见。
+10. **和 lx 有意不同的地方**都是修 lx 自己的 bug，逐条写在各平台的提交信息里（搜提交信息里的 "Deliberate differences" 和 "Fixes lx"）。影响最大的是咪咕的 `getMusicInfos`：lx 里它每次都抛错，导致咪咕封面和搜索结果的歌词永远取不到。
+11. **回放里有 3 个场景依赖前一个场景留下的状态**（tx 的 `board-list-cached`、`lyric-no-songid-cached`，wy 的 `detail-cookie-kept`），和 lx 的行为一致。按平台整体跑没问题，用 `-t` 单独跑这几个会失败。
+12. **播放链接缓存不过期**（和 lx 一样）：链接过期后播放会失败，由失败策略的"刷新链接重试"重新取。
 
 ## 5. 待办
 
 标了"真机"的需要手机，其他的在 Node 里就能做完和验证。
 
 - [x] M2 音源运行时 Node 部分
-- [ ] **M1 曲库 SDK（下一个）**：TS 重写五个平台，见下面的做法
-- [ ] 换源匹配 `findMusic`、取链流程（PRD §5），串起 SDK + 音源宿主 + 播放逻辑
-- [ ] `modules/lx-native`：QuickJS 沙箱实现 `SourceSandbox`、加密、gzip（Kotlin，没法编译验证；加密要对照 `tests/fixtures/crypto.json`）
-- [ ] `modules/` Media3 播放模块（Kotlin，没法编译验证）
-- [ ] `src/platform/`：RN 版 platform
-- [ ] 界面接真实数据，替换假数据 store（`src/store/player.ts`、`src/store/sample.ts`）
-- [ ] 真机：M0–M4 的验收项，界面手感调整（见 §2、§3）
+- [x] M1 曲库 SDK 的 Node 部分：五个平台、换源匹配
+- [x] 取链流程（PRD §5）：`src/core/music/online.ts`
+- [x] `src/platform/`：RN 版 platform（没上真机）
+- [ ] `modules/lx-native`：加密、压缩已写（没编译）；**QuickJS 沙箱还没写**，要实现 `src/core/source/sandbox.ts` 的 `SourceSandbox`，协议对照 `tests/source/protocol.test.ts`
+- [ ] `modules/` Media3 播放模块（§4 第 1 条）
+- [ ] 界面接真实数据，替换假数据 store（`src/store/player.ts`、`src/store/sample.ts`）：搜索页、发现页接 SDK，播放器接 `OnlineMusic` 和 `pickQuality`、失败策略
+- [ ] 真机：M0、M1 的验收（§3.2、§3.4），界面手感调整（§2）
 
-**可以并行的划分**（每个 agent 各开 worktree，互不碰对方目录）：
-- A：`src/core/sdk/kw`、`kg`
-- B：`src/core/sdk/tx`、`wy`、`mg`
-- C：`modules/lx-native` + Media3 模块（Kotlin）
-- 主会话：先写好 `src/core/sdk/types.ts`、`http.ts`、`util.ts`、`registry.ts` 这几个公共文件再派出 A、B；之后做 `findMusic`、取链流程和界面接线。
-- 内存：每个 worktree 要 `npm ci`（约 1.8GB 磁盘），同时跑多个 jest/tsc 会吃内存；WSL 已设 `autoMemoryReclaim=gradual`。
+**下一步建议**：Kotlin 的两块（QuickJS 沙箱、Media3）最好在能编译、能连手机的那台电脑上做，边写边验证。在这台机器上能继续推进的是"界面接真实数据"，但改界面要真机截图才能算完成（AGENTS.md）。
 
-### M1 曲库 SDK 的做法（已定，还没开始写代码）
+### 5.1 曲库 SDK 的维护
 
-- 每个平台一个目录 `src/core/sdk/<平台>/`，TS strict，实现统一的 `MusicProvider` 接口：`search(keyword, page, limit)`、`getLyric(musicInfo)`、`getPic(musicInfo)`、`leaderboard.{getBoards, getList(boardId, page)}`、`songlist.{getTags, getList(sortId, tagId, page), getDetail(id, page)}`、`hotSearch()`、`tipSearch(keyword)`，可选 `parseSonglistLink`。registry 按 source 取。
-- 输出：各平台先拼出 lx 旧格式（和 lx 的 handleResult 一样的字段），再走 `toNewMusicInfo` 转成新格式。这样 id 规则和 meta 字段自动和 lx 一致（kg 的 id 是 `songmid_hash`）。
-- 网络只走 `getPlatform().http`，在 `src/core/sdk/http.ts` 写薄封装（json/text/binary、form、超时、统一错误）。不需要 lx 的 request.js 和 bHh 头。
-- 工具：`decodeName`（lx 用 `he` 解 HTML 实体，这里自写一个小的：命名实体 amp/lt/gt/quot/apos/nbsp + 数字实体）、`formatPlayTime`（0 秒时返回 `--/--`）、`sizeFormate`、`formatPlayCount`（亿/万）。实现见 lx `src/utils/common.ts`、`index.ts`。
-- 加解密、签名：用 `platform.crypto`、`platform.zip`；每个都要有差分测试。生成 fixture 的做法参考 `tests/fixtures/gen-convert.mjs`：从 lx 源码截出纯函数，用 Node 的 TS 类型剥离直接跑；依赖 RN 的部分（`aesEncryptSync` 等）在生成脚本里用 Node crypto 替身。
-- 逐字歌词统一转成 lxlyric（`[mm:ss.mmm]<开始,时长>字`，见 `src/core/lyric/parse.ts`）。kw 的歌词：`mlyric.kuwo.cn/mobi.s?...lrcx=1`，binary 返回，`tp=content` 头之后 inflate，lrcx 时再 base64 + 与 `yeelion` 异或；逐字时间要按 `[kuwo:八进制]` 标签里的 offset 换算（lx `kw/util.js` 的 lrcTools）。
-- 优先级：五个平台的 search、lyric、leaderboard 先做通，然后 songlist、hotSearch/tipSearch、pic。不做：评论、bd/xm、api-source。
-- 测试：单测默认跑；`tests/e2e/sdk.test.ts` 在 `RADIOPORT_E2E=1` 时跑五个平台的搜索、歌单、榜单、歌词、热搜，记录每一项结果。真实歌曲 id 可参考 `tests/source/sample-music.ts`。
+- **回放差分**：`node tests/fixtures/sdk/gen.mjs <平台>` 在 Node 里直接运行 lx 的 musicSdk 源码（RN 依赖由 `harness.mjs` 打桩，时钟和 `Math.random` 固定），访问真实网络，把请求、响应和 lx 的结果录进 `tests/fixtures/sdk/<平台>.json`。`tests/sdk/replay.test.ts` 把同样的响应喂给我们的实现，要求发出的请求（URL、请求体、请求头、签名）和结果都和 lx 完全一样。
+- **场景**写在 `tests/fixtures/sdk/scenarios/<平台>.mjs`，格式见 `gen.mjs` 顶部注释。lx 的输出和我们接口之间的字段映射只在 `normalize.mjs` 一处。
+- **不进 git 的内容**：真实歌词。歌词场景用 `mock` 返回自编的文字，按平台的格式加密、压缩（例子见 `scenarios/kw.mjs`）。真实歌词只在联网冒烟里验证。
+- **平台接口变了**：先跑 `RADIOPORT_E2E=1 npx jest tests/e2e/sdk.test.ts -t <平台>` 定位；再看 lx 上游有没有修；照着改场景和实现，重新录 fixture。
+- 每次重录都要做一次变异自查：故意改坏签名、URL 参数、解析字段等几处，确认都有场景失败。
+- 逐字歌词统一转成 lxlyric（`[mm:ss.mmm]<开始,时长>字`，见 `src/core/lyric/parse.ts`）。不做的：评论、bd/xm、lx 的 api-source。
 
 ## 6. 约定
 
@@ -124,6 +149,6 @@ ROADMAP M0 还差这一项：播放一个固定的 mp3，验证锁屏继续播�
 - 动效参数里的速度单位是 px/ms，和示例一致；RNGH 给的是 px/s，用之前除以 1000。
 - `src/core/` 的 import 限制由 ESLint 强制（`eslint.config.js`），违反会直接报错。
 - 测试：`npm test` 只跑 Node 环境的测试，在 `tests/` 下；`npm run typecheck` 同时检查 App 和 tests（tests 有自己的 tsconfig，带 Node 类型）。
-- golden fixture：`tests/fixtures/gen-*.mjs` 生成，结果进 git，不要手改 json。
+- golden fixture：`tests/fixtures/gen-*.mjs` 和 `tests/fixtures/sdk/gen.mjs` 生成，结果进 git，不要手改 json。生成时需要 lx 仓库（默认 `~/code/lx-music-mobile`，用环境变量 `LX_REPO` 指定），跑回放测试不需要。
 - Jest 里加载 QuickJS 要用 `tests/support/quickjs-sandbox.ts` 里的 require 方式（quickjs-emscripten 默认的动态 import 在 Jest 里不能用）。
 - 方针（2026-11-05 用户决定）：只有 preload 原样复制，其余都用 TS 重写，lx 只作参考。
