@@ -3,7 +3,7 @@
  * 每个入口都先确保 RN 版 platform 已注入，调用方不用操心启动顺序。
  */
 import type { Library } from '@/core/data/library';
-import { OnlineMusic, type UrlSource } from '@/core/music/online';
+import { OnlineMusic, type OnlineSettings, type UrlSource } from '@/core/music/online';
 import { getProvider } from '@/core/sdk/registry';
 import type { MusicProvider } from '@/core/sdk/types';
 import type { OnlineSource } from '@/core/types/music';
@@ -13,7 +13,7 @@ import { ensurePlatform } from '@/platform';
 import { playbackSettings } from './settings';
 
 /** 首选音质、自动换源，读设置页的值 */
-export const PLAYBACK_SETTINGS = playbackSettings;
+export const PLAYBACK_SETTINGS: OnlineSettings = playbackSettings;
 
 export function sdk(source: OnlineSource): MusicProvider {
   ensurePlatform();
