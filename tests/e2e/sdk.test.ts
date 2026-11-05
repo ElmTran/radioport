@@ -17,6 +17,9 @@ const E2E = process.env.RADIOPORT_E2E === '1';
 const d = E2E ? describe : describe.skip;
 const TIMEOUT = 60000;
 
+/** 平台已经下线的联想接口（2026-11-05：咪咕的 v3 suggest 跳到 v5 首页，lx 也失败） */
+const TIP_SEARCH_GONE: OnlineSource[] = ['mg'];
+
 /** 每个平台有把握能搜到、且带歌词的关键词 */
 const KEYWORDS: Record<OnlineSource, string> = {
   kw: '富士山下 陈奕迅',
@@ -88,6 +91,11 @@ d('曲库 SDK 冒烟', () => {
       async () => {
         const hot = await p.hotSearch();
         expect(hot.length).toBeGreaterThan(0);
+        if (TIP_SEARCH_GONE.includes(source)) {
+          // 接口已下线：确认它确实还是失败的，哪天恢复了这里会提醒
+          await expect(p.tipSearch('周杰伦')).rejects.toThrow();
+          return;
+        }
         const tips = await p.tipSearch('周杰伦');
         expect(tips.length).toBeGreaterThan(0);
       },
