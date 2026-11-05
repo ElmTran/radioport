@@ -12,11 +12,12 @@
 | [docs/DESIGN.md](docs/DESIGN.md) | 视觉基调、UI 与动效候选方案、设计示例的产出规范 |
 | [docs/TECH.md](docs/TECH.md) | 技术栈、目录结构、LX 代码复用清单、性能规则、开发与验证流程 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | 里程碑与验收标准 |
+| [docs/PROGRESS.md](docs/PROGRESS.md) | 当前进度、未验证项、待办 |
 | [AGENTS.md](AGENTS.md) | 给 AI agent 的工作规则 |
 
 ## 状态
 
-文档阶段。UI 与动效方向待选，见 [DESIGN.md §6](docs/DESIGN.md#6-设计示例产出规范)。
+M0 进行中：工程骨架、字体和设计 token 已完成，还没在真机上验证。界面方向已选定 B 片 + M2 跟手。进度见 [docs/PROGRESS.md](docs/PROGRESS.md)。
 
 ## 致谢
 

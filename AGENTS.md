@@ -8,8 +8,9 @@ Radioport 是一个个人自用的 Android 音乐播放器，只出 APK，用 Ex
 
 1. `docs/PRD.md`：做什么。功能、音源兼容契约、取链流程。和其他文档冲突时，以它为准。
 2. `docs/TECH.md`：怎么做。技术栈、目录结构、LX 代码复用清单、性能规则、开发和验证流程。
-3. `docs/DESIGN.md`：长什么样。§2 的视觉基调已定。§7 选定之前，只用 §2 的基础 token，不要自己决定界面布局。
+3. `docs/DESIGN.md`：长什么样。已选定 B 片 + M2 跟手，见 §7；代码里的值以 `src/ui/tokens/` 为准。
 4. `docs/ROADMAP.md`：先后顺序，以及每个里程碑的验收项。
+5. `docs/PROGRESS.md`：现在做到哪了、哪些没验证、下一步做什么。接手时先看它，做完一项就更新它。
 
 参考实现在 `~/code/lx-music-mobile`，只读，不要修改那个仓库。
 
