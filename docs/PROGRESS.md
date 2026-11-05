@@ -2,7 +2,7 @@
 
 给接手的 agent 看：现在做到哪了、哪些验证过、下一步做什么。每完成一项就更新这份文件。
 
-更新于 2026-11-05（第四次）。分支 `claude/stoic-poincare-00d4bf`。
+更新于 2026-11-05（第五次）。分支 `claude/stoic-poincare-00d4bf`。
 
 ## 1. 已完成
 
@@ -32,15 +32,22 @@
 | lx-native 的加密、压缩（Kotlin） | `modules/lx-native/` | **没编译过**；Expo autolinking 能找到这个模块 |
 | RN 版 platform | `src/platform/index.ts` | tsc、Metro 打包；**没上真机** |
 | 开发页：加密自检、切平台搜歌、看歌词（M1 真机验收用） | `app/dev-sdk.tsx`（`radioport://dev-sdk`） | Metro 打包；**没上真机** |
+| 界面接真实数据：搜索、发现、歌单和榜单详情、我的音乐、歌曲操作、播放页、歌词 | `src/features/`、`src/store/` | tsc、lint、Metro 打包；分页规则 `tests/ui/paging.test.ts`；**没上真机** |
 
 **真实音源实测**（2026-11-05，用户提供的"全豆要聚合音源 v9.3"，放在 `.local/sources/qdy-latest.js`，不进 git）：初始化成功，支持 kw/kg/tx/wy/mg 的 128k/320k/flac；`RADIOPORT_E2E=1` 时五个平台 320k 全部取链成功，每个 0.6–2 秒。也就是说音源兼容这条链路在 Node 里已经通了。
 
 **取链全流程实测**（`RADIOPORT_E2E=1 npx jest tests/e2e/online.test.ts --forceExit`）：五个平台都是"曲库 SDK 搜到歌 → 真实音源取到 320k 链接 → 拿到歌词"，除了这次 wy 搜到的那首，其余都有逐字。模拟原平台取链失败时，会自动换到其他平台的同一首歌，取链成功。
 
 
-界面现在由 `src/store/player.ts` 的模拟播放器和 `design/sample-data.json` 驱动。接入真实 SDK、音源和播放器以后，只替换 store 的实现。
+**界面的数据来源**（2026-11-05 接上真实数据）：
 
-**还没有播放器。** 原因见 §4 第 1 条。
+- 搜索页、发现页、在线歌单和榜单详情：曲库 SDK（`src/store/services.ts` 的 `sdk()`），分页用 `src/store/async.ts` 的 `usePaged`。发现页和搜索页第一次打开时才请求网络。
+- 我的音乐、歌单详情、最近播放、歌曲操作：SQLite（`src/store/library.ts`）。在线歌单"收藏"存成本地歌单，再收藏一次就是重新拉取。
+- 搜索历史：MMKV（`src/store/search-history.ts`）。
+- 播放：`src/store/player.ts` 走真实流程（记最近播放 → 取链和换源 → 歌词 → 封面）。歌曲按 id 存在 `src/store/songs.ts` 里，队列和面板只存 id。
+- `design/sample-data.json` 只给 HTML 示例用了，App 里不再读它。
+
+**还没有播放器，手机上也跑不了音源**（§4 第 1 条，§5 的 QuickJS 沙箱）。所以现在点播放是"模拟播放"：歌曲、封面、歌词都是真的，进度按时长走，没有声音，播放页的读数行会写"模拟播放"。播放器接好后只改 `player.ts` 里的 `startEngine`，音源运行时接好后只改 `services.ts` 里的 `currentUrlSource`。
 
 ## 2. 没有验证过的（都需要真机）
 
@@ -49,6 +56,7 @@
 - `./gradlew assembleRelease`：没打过 APK。prebuild 是在临时目录里跑的，只检查了生成的配置。
 - 字体样张（`/fonts`，从 playground 或 `radioport://fonts` 进入）：三款字体在手机上是否真的生效。
 - 所有界面和手势：松手阈值、弹簧、共享元素展开、切歌视差、歌词滚动，都按 DESIGN.md §7.5 写的，没调过手感。
+- 真实数据下的界面：长歌名、没有封面的歌（渐变兜底）、榜单卡片（平台不给榜单图，全是渐变）、几百首的歌单滚动、逐字歌词的性能，都只在代码层面检查过。
 - Grain 噪点层：Skia `FractalNoise` 的频率（0.9）是照着示例的 SVG 噪点估的，颗粒粗细需要截图对照 `design/demos/b-physical.html`，不对就调。
 - Pressable 按压反馈的手感。
 - 深浅色切换后的状态栏颜色。
@@ -104,6 +112,16 @@ adb shell am start -a android.intent.action.VIEW -d radioport://dev-sdk
 3. `adb logcat -s ReactNativeJS:V AndroidRuntime:E` 里没有报错。
 4. 如果搜索全部失败，先看网络请求（`src/platform/index.ts` 的 fetch），再看加密自检。
 
+### 3.5 界面接上真实数据后的真机检查
+
+深浅色各截一张，存为 `.local/shots/ui-<页面>-<dark|light>.png`：
+
+1. **搜索**：热搜能出来；输入时有联想（咪咕没有，只显示输入的原文）；提交后有结果，往下滑会继续加载；历史在重启 App 后还在。
+2. **发现**：五个平台切换，榜单和歌单广场都有内容；点"最新/最热"能切排序；滑到底继续加载。点进歌单和榜单，列表能加载，"收藏"后在"我的音乐"里出现。
+3. **我的音乐**：收藏的歌单出现在歌单墙；歌曲"更多"里能加到我喜欢和其他歌单；在本地歌单里能"从这个歌单移除"。
+4. **播放**：点一首歌，mini 条和播放页显示正确的歌名、歌手、专辑；封面一会儿后出现（多数平台列表不带封面，播放时才取）；读数行写着"模拟播放"；上拉歌词有逐字高亮，点歌词能跳进度；最近播放里多了这首。
+5. 留意：长歌名和长歌词行的截断、没有封面时的渐变是否难看、几百首的歌单滑动是否掉帧。
+
 ## 4. 已知问题和待决定
 
 1. **播放器打算自己写 Media3 模块。** react-native-track-player 最新稳定版 4.1.2 发布于 2025-08，之后只有 nightly。expo-audio（SDK 58）也看过：单个播放器不支持通知栏和蓝牙的上一首/下一首（`LockScreenPlayable.supportsNextTrack` 固定为 false），播放列表模式又要求预先给出所有链接，和"切到哪首才取链"的流程不合。所以按 TECH.md 的备选方案，在 `modules/` 下写 Media3 本地模块。
@@ -118,6 +136,8 @@ adb shell am start -a android.intent.action.VIEW -d radioport://dev-sdk
 10. **和 lx 有意不同的地方**都是修 lx 自己的 bug，逐条写在各平台的提交信息里（搜提交信息里的 "Deliberate differences" 和 "Fixes lx"）。影响最大的是咪咕的 `getMusicInfos`：lx 里它每次都抛错，导致咪咕封面和搜索结果的歌词永远取不到。
 11. **回放里有 3 个场景依赖前一个场景留下的状态**（tx 的 `board-list-cached`、`lyric-no-songid-cached`，wy 的 `detail-cookie-kept`），和 lx 的行为一致。按平台整体跑没问题，用 `-t` 单独跑这几个会失败。
 12. **播放链接缓存不过期**（和 lx 一样）：链接过期后播放会失败，由失败策略的"刷新链接重试"重新取。
+13. **界面还没做的部分**：歌单广场的分类标签选择（现在只能切排序，固定"全部分类"）；粘贴歌单链接打开（SDK 已支持，缺入口）；新建、重命名、删除歌单的界面（数据层已有）；列表里的歌逐个补封面（现在只在播放时补，列表行多数是渐变兜底）；最近播放的完整列表页（首页只显示 10 首）。
+14. **歌词行高固定 68**：滚动位置在 UI 线程直接按行号算。太长的行会被截断，要真机看效果再决定是缩小字号还是改成可变行高。
 
 ## 5. 待办
 
@@ -129,10 +149,10 @@ adb shell am start -a android.intent.action.VIEW -d radioport://dev-sdk
 - [x] `src/platform/`：RN 版 platform（没上真机）
 - [ ] `modules/lx-native`：加密、压缩已写（没编译）；**QuickJS 沙箱还没写**，要实现 `src/core/source/sandbox.ts` 的 `SourceSandbox`，协议对照 `tests/source/protocol.test.ts`
 - [ ] `modules/` Media3 播放模块（§4 第 1 条）
-- [ ] 界面接真实数据，替换假数据 store（`src/store/player.ts`、`src/store/sample.ts`）：搜索页、发现页接 SDK，播放器接 `OnlineMusic` 和 `pickQuality`、失败策略
+- [x] 界面接真实数据（没上真机；还缺的部分见 §4 第 13 条）
 - [ ] 真机：M0、M1 的验收（§3.2、§3.4），界面手感调整（§2）
 
-**下一步建议**：Kotlin 的两块（QuickJS 沙箱、Media3）最好在能编译、能连手机的那台电脑上做，边写边验证。在这台机器上能继续推进的是"界面接真实数据"，但改界面要真机截图才能算完成（AGENTS.md）。
+**下一步建议**：Kotlin 的两块（QuickJS 沙箱、Media3）最好在能编译、能连手机的那台电脑上做，边写边验证。写好后分别替换 `services.ts` 的 `currentUrlSource` 和 `player.ts` 的 `startEngine`，就能真正"搜歌 → 取链 → 播放"。
 
 ### 5.1 曲库 SDK 的维护
 
