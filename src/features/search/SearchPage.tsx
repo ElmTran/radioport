@@ -26,7 +26,8 @@ export function SearchPage({ bottomInset }: { bottomInset: number }) {
   const { colors } = useTheme();
   const [q, setQ] = useState('');
   const [submitted, setSubmitted] = useState<string | null>(null);
-  const [plat, setPlat] = useState<OnlineSource>('kw');
+  // 默认网易云：用户实测它的音质和曲库最好
+  const [plat, setPlat] = useState<OnlineSource>('wy');
   const history = useSearchHistory((s) => s.list);
   const addHistory = useSearchHistory((s) => s.add);
   const clearHistory = useSearchHistory((s) => s.clear);
