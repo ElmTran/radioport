@@ -1,0 +1,40 @@
+/**
+ * 界面层用到的 core 服务的统一入口：曲库 SDK、歌单库、取链/歌词/封面。
+ * 每个入口都先确保 RN 版 platform 已注入，调用方不用操心启动顺序。
+ */
+import type { Library } from '@/core/data/library';
+import { OnlineMusic, type OnlineSettings, type UrlSource } from '@/core/music/online';
+import { getProvider } from '@/core/sdk/registry';
+import type { MusicProvider } from '@/core/sdk/types';
+import type { OnlineSource } from '@/core/types/music';
+import { getLibrary } from '@/data/driver';
+import { ensurePlatform } from '@/platform';
+
+/** 首选音质、自动换源。F8 设置页做好之前先用固定值 */
+export const PLAYBACK_SETTINGS: OnlineSettings = { quality: '320k', allowFallback: true };
+
+export function sdk(source: OnlineSource): MusicProvider {
+  ensurePlatform();
+  return getProvider(source);
+}
+
+export function library(): Library {
+  ensurePlatform();
+  return getLibrary();
+}
+
+/**
+ * 当前生效的音源。音源运行时在手机上还跑不起来（QuickJS 沙箱的 Kotlin 还没写），
+ * 所以现在总是 null；写好以后换成 hostUrlSource(当前的 SourceHost)。
+ */
+export function currentUrlSource(): UrlSource | null {
+  return null;
+}
+
+let online: OnlineMusic | null = null;
+
+export function onlineMusic(): OnlineMusic {
+  ensurePlatform();
+  online ??= new OnlineMusic({ source: currentUrlSource, cache: getLibrary(), settings: () => PLAYBACK_SETTINGS });
+  return online;
+}
