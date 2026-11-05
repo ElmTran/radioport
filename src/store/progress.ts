@@ -1,8 +1,8 @@
 /**
  * 播放进度：shared value，不进 React 状态（TECH.md §5）。
  *
- * 现在由模拟时钟推进；接入真实播放器后，改成每 250ms 左右从原生同步一次位置，
- * UI 线程在两次同步之间按时间插值。
+ * 现在由模拟时钟推进（还没有播放器，见 store/player.ts）；接入真实播放器后，
+ * 改成每 250ms 左右从原生同步一次位置，UI 线程在两次同步之间按时间插值。
  */
 import { useEffect } from 'react';
 import { makeMutable, useFrameCallback } from 'react-native-reanimated';
@@ -22,6 +22,9 @@ export function parseInterval(interval: string | null | undefined): number {
   return parts.reduce((t, n) => t * 60 + (Number.isFinite(n) ? n : 0), 0) * 1000;
 }
 
+/** 平台没给时长（--/--、空）时，模拟播放按 4 分钟算，免得一开始就"播完"跳到下一首 */
+const UNKNOWN_DURATION = 240_000;
+
 export function seekTo(ms: number) {
   positionMs.value = Math.max(0, Math.min(ms, durationMs.value));
 }
@@ -36,7 +39,7 @@ export function useProgressClock() {
 
   useEffect(() => {
     positionMs.value = 0;
-    durationMs.value = Math.max(1, parseInterval(interval));
+    durationMs.value = parseInterval(interval) || UNKNOWN_DURATION;
   }, [songId, interval]);
 
   useEffect(() => {

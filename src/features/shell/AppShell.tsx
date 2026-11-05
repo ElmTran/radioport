@@ -17,7 +17,7 @@ import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { choreography, layout } from '@/ui/tokens';
 
-import { detailFor, PlaylistDetail } from './PlaylistDetail';
+import { PlaylistDetail } from './PlaylistDetail';
 import { PushPage, UnderDim } from './PushPage';
 import { Sheets } from './Sheets';
 import { lyricsOpen, playerOpen, useShell, type StackEntry } from './state';
@@ -108,17 +108,12 @@ function StackLayer({ entry, bottomInset }: { entry: StackEntry; bottomInset: nu
   const remove = useShell((s) => s.remove);
   const onClosed = useCallback(() => remove(entry.key), [remove, entry.key]);
   const { page } = entry;
-  const model = page.kind === 'sources' ? null : detailFor(page);
 
   return (
     <>
       <UnderDim progress={progress} />
       <PushPage progress={progress} closing={entry.closing} onClosed={onClosed}>
-        {page.kind === 'sources' ? (
-          <SourcesPage bottomInset={bottomInset} />
-        ) : model ? (
-          <PlaylistDetail model={model} bottomInset={bottomInset} />
-        ) : null}
+        {page.kind === 'sources' ? <SourcesPage bottomInset={bottomInset} /> : <PlaylistDetail page={page} bottomInset={bottomInset} />}
       </PushPage>
     </>
   );

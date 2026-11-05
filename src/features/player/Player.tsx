@@ -29,9 +29,10 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { Image } from 'expo-image';
 
 import { lyricsOpen, miniThumbRect, playerOpen, useShell } from '@/features/shell/state';
+import type { MusicInfo } from '@/core/types/music';
 import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong } from '@/store/player';
 import { durationMs, formatTime, positionMs, seekTo } from '@/store/progress';
-import { coverUrl, songById, type SampleSong } from '@/store/sample';
+import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Aperture, Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Text } from '@/ui/components';
 import { clamp, lateFade, perMs, progressVelocity, settleOpen, settleSwipe } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
@@ -293,6 +294,7 @@ export function Player() {
 
   const prevSong = useNeighbor(-1);
   const nextSong = useNeighbor(1);
+  const cover = useCoverUrl(song);
 
   if (!song) return null;
 
@@ -335,7 +337,7 @@ export function Player() {
             </Pressable>
           </Animated.View>
           <Animated.View style={[styles.compact, { top: insets.top + 6 }, compact]} pointerEvents="none">
-            <Cover uri={coverUrl(song.coverSeed, 120)} seed={song.coverSeed} style={styles.compactCover} rounded />
+            <Cover uri={cover} seed={song.name} style={styles.compactCover} rounded />
             <View style={styles.flex}>
               <Text variant="miniSong" ink="inkStrong" numberOfLines={1}>
                 {song.name}
@@ -404,7 +406,7 @@ export function Player() {
               miniThumbRect.set({ x: MINI.inset + 1 + x, y: H - miniBottom - MINI.height + 1 + y, width, height });
             }}
           >
-            <Cover uri={coverUrl(song.coverSeed, 132)} seed={song.coverSeed} style={StyleSheet.absoluteFill} />
+            <Cover uri={cover} seed={song.name} style={StyleSheet.absoluteFill} />
           </Animated.View>
           <View style={styles.miniTextWrap}>
             <Animated.View style={miniText}>
@@ -427,12 +429,11 @@ export function Player() {
 
 // -------------------------------------------------------------------- 子组件
 
-function useNeighbor(k: -1 | 1): SampleSong | null {
+function useNeighbor(k: -1 | 1): MusicInfo | null {
   return usePlayer((s) => {
     const n = s.queue.length;
     if (n < 2) return null;
-    const id = s.queue[(s.index + k + n) % n];
-    return id ? songById(id) : null;
+    return getSong(s.queue[(s.index + k + n) % n]) ?? null;
   });
 }
 
@@ -443,29 +444,31 @@ function Neighbor({
   W,
   H,
 }: {
-  song: SampleSong | null;
+  song: MusicInfo | null;
   style: object;
   inner: object;
   W: number;
   H: number;
 }) {
   const { colors } = useTheme();
+  const cover = useCoverUrl(song);
   if (!song) return null;
   return (
     <Animated.View style={[styles.side, { width: W, height: H, backgroundColor: colors.surface }, style]}>
       <Animated.View style={[styles.par, { left: (W - H) / 2, width: H, height: H }, inner]}>
-        <Cover uri={coverUrl(song.coverSeed)} seed={song.coverSeed} glyph={song.name} style={StyleSheet.absoluteFill} />
+        <Cover uri={cover} seed={song.name} glyph={song.name} style={StyleSheet.absoluteFill} />
       </Animated.View>
     </Animated.View>
   );
 }
 
 /** Ken Burns：scale 1 → 1.1 并平移 ±2.4%，26s 往返，暂停时停住；方向由封面 seed 决定 */
-function KenBurns({ song }: { song: SampleSong }) {
+function KenBurns({ song }: { song: MusicInfo }) {
   const { reducedMotion } = useTheme();
   const playing = usePlayer((s) => s.state === 'playing');
+  const cover = useCoverUrl(song);
   const t = useSharedValue(0);
-  const { dx, dy } = kbDirection(song.coverSeed);
+  const { dx, dy } = kbDirection(song.id);
 
   useEffect(() => {
     t.set(0);
@@ -487,7 +490,7 @@ function KenBurns({ song }: { song: SampleSong }) {
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, style]}>
-      <Cover uri={coverUrl(song.coverSeed)} seed={song.coverSeed} glyph={song.name} glyphSize={340} style={StyleSheet.absoluteFill} />
+      <Cover uri={cover} seed={song.name} glyph={song.name} glyphSize={340} style={StyleSheet.absoluteFill} />
     </Animated.View>
   );
 }
@@ -515,22 +518,18 @@ function PauseDim() {
 }
 
 /** 上拉歌词后的背景：封面缩到很小再放大并模糊（TECH.md §5：一次性模糊，不对滚动内容做实时毛玻璃） */
-function BlurBackdrop({ song, style }: { song: SampleSong; style: object }) {
+function BlurBackdrop({ song, style }: { song: MusicInfo; style: object }) {
   const { colors } = useTheme();
+  const cover = useCoverUrl(song);
   return (
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }, style]}>
-      <Image
-        source={{ uri: coverUrl(song.coverSeed, 64) }}
-        style={[StyleSheet.absoluteFill, styles.blurImg]}
-        blurRadius={34}
-        contentFit="cover"
-      />
+      {cover ? <Image source={{ uri: cover }} style={[StyleSheet.absoluteFill, styles.blurImg]} blurRadius={34} contentFit="cover" /> : null}
       <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg, opacity: 0.5 }]} />
     </Animated.View>
   );
 }
 
-function SongInfo({ song }: { song: SampleSong }) {
+function SongInfo({ song }: { song: MusicInfo }) {
   const index = usePlayer((s) => s.index);
   const total = usePlayer((s) => s.queue.length);
   return (
@@ -544,23 +543,27 @@ function SongInfo({ song }: { song: SampleSong }) {
       <Text variant="body" ink="inkBody">
         {song.singer}
       </Text>
-      <Text variant="album" ink="inkMuted">
-        {song.album}
+      <Text variant="album" ink="inkMuted" numberOfLines={1}>
+        {albumOf(song)}
       </Text>
       <Meta song={song} />
     </View>
   );
 }
 
-function Meta({ song }: { song: SampleSong }) {
+function Meta({ song }: { song: MusicInfo }) {
   const { colors } = useTheme();
   const state = usePlayer((s) => s.state);
   const phase = usePlayer((s) => s.phase);
   const quality = usePlayer((s) => s.quality);
+  const simulated = usePlayer((s) => s.simulated);
   if (state === 'loading' && phase) {
+    const from = SOURCE_NAME[phase.kind === 'fallback' ? phase.from : ''] ?? '';
     const text =
       phase.kind === 'fallback'
-        ? `${SOURCE_NAME[phase.from] ?? phase.from}取链失败 · 正在换源到${SOURCE_NAME[phase.to] ?? phase.to}`
+        ? phase.to
+          ? `${from}取链失败 · 正在换源到${SOURCE_NAME[phase.to] ?? phase.to}`
+          : `${from}取链失败 · 正在其他平台找这首歌`
         : '正在取链';
     return (
       <View style={styles.metaRow}>
@@ -573,12 +576,12 @@ function Meta({ song }: { song: SampleSong }) {
   }
   return (
     <Text variant="meta" ink="inkFaint" style={styles.meta}>
-      {QUALITY_LABEL[quality] ?? quality} · {SOURCE_NAME[song.source] ?? song.source} · 示例音源 A
+      {[quality ? (QUALITY_LABEL[quality] ?? quality) : null, SOURCE_NAME[song.source] ?? song.source, simulated ? '模拟播放' : null].filter(Boolean).join(' · ')}
     </Text>
   );
 }
 
-function MiniSub({ song }: { song: SampleSong }) {
+function MiniSub({ song }: { song: MusicInfo }) {
   const loading = usePlayer((s) => s.state === 'loading');
   const fallback = usePlayer((s) => s.phase?.kind === 'fallback');
   return (

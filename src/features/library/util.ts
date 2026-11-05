@@ -1,14 +1,19 @@
-import { parseInterval } from '@/store/progress';
-import { songById, type SamplePlaylist } from '@/store/sample';
+import type { MusicInfo } from '@/core/types/music';
+import { coverOf, useCovers } from '@/store/songs';
 import { seedHash } from '@/ui/components';
 
-/** 歌单封面取第一首歌的封面；示例里按 id 固定挑一首，保证每次一样 */
-export function playlistCoverSeed(p: SamplePlaylist): string {
-  const ids = p.songIds;
-  const id = ids[seedHash(p.id) % ids.length] ?? ids[0] ?? '';
-  return id ? songById(id).coverSeed : p.id;
-}
-
-export function totalMinutes(ids: string[]): number {
-  return Math.round(ids.reduce((t, id) => t + parseInterval(songById(id).interval), 0) / 60000);
+/**
+ * 歌单封面：在前几首里挑一首有封面的。按歌单 id 固定起点，同一个歌单每次挑到的一样；
+ * 都没有封面时返回 null，由 Cover 用歌单名生成渐变。
+ */
+export function usePlaylistCover(playlistId: string, songs: MusicInfo[]): string | null {
+  const fetched = useCovers((s) => s.urls);
+  if (!songs.length) return null;
+  const start = seedHash(playlistId) % songs.length;
+  for (let i = 0; i < songs.length; i++) {
+    const s = songs[(start + i) % songs.length] as MusicInfo;
+    const uri = coverOf(s, fetched[s.id]);
+    if (uri) return uri;
+  }
+  return null;
 }

@@ -8,8 +8,10 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import type { MusicInfo } from '@/core/types/music';
+import { addToPlaylist, isLove, removeFromPlaylist, usePlaylists } from '@/store/library';
 import { MODE_LABEL, usePlayer } from '@/store/player';
-import { coverUrl, sample, songById } from '@/store/sample';
+import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, Hairline, Icon, Pressable, Text, type IconName } from '@/ui/components';
 import { clamp, perMs, progressVelocity, settleOpen } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
@@ -27,13 +29,13 @@ export function Sheets() {
   if (!sheet) return null;
   return (
     <SheetFrame
-      key={sheet.kind === 'song' ? `song-${sheet.songId}` : 'queue'}
+      key={sheet.kind === 'song' ? `song-${sheet.songId}-${sheet.playlistId ?? ''}` : 'queue'}
       closing={closing}
       tall={sheet.kind === 'queue'}
       onRequestClose={() => openSheet(null)}
       onClosed={clearSheet}
     >
-      {sheet.kind === 'queue' ? <Queue /> : <SongActions songId={sheet.songId} />}
+      {sheet.kind === 'queue' ? <Queue /> : <SongActions songId={sheet.songId} playlistId={sheet.playlistId} />}
     </SheetFrame>
   );
 }
@@ -140,7 +142,8 @@ function Queue() {
       </View>
       <ScrollView contentContainerStyle={styles.qList}>
         {queue.map((id, i) => {
-          const s = songById(id);
+          const s = getSong(id);
+          if (!s) return null;
           const current = i === index;
           return (
             <View key={`${id}-${i}`}>
@@ -155,7 +158,7 @@ function Queue() {
                       </Text>
                     )}
                   </View>
-                  <Cover uri={coverUrl(s.coverSeed, 120)} seed={s.coverSeed} style={styles.qCover} rounded />
+                  <SongCover song={s} />
                   <View style={styles.flex}>
                     <Text variant="song" ink={current ? 'inkStrong' : 'ink'} numberOfLines={1}>
                       {s.name}
@@ -183,42 +186,61 @@ function Queue() {
   );
 }
 
-function SongActions({ songId }: { songId: string }) {
-  const s = songById(songId);
+function SongCover({ song }: { song: MusicInfo }) {
+  const uri = useCoverUrl(song);
+  return <Cover uri={uri} seed={song.name} style={styles.qCover} rounded />;
+}
+
+function SongActions({ songId, playlistId }: { songId: string; playlistId?: string }) {
+  const s = getSong(songId);
   const playNext = usePlayer((st) => st.playNext);
   const showToast = usePlayer((st) => st.showToast);
   const openSheet = useShell((st) => st.openSheet);
+  const playlists = usePlaylists();
   const { colors } = useTheme();
+  if (!s) return null;
   const done = (fn: () => void) => () => {
     fn();
     openSheet(null);
   };
+  const addTo = (id: string, name: string) => () => {
+    const added = addToPlaylist(id, [s]);
+    showToast(added ? `已添加到「${name}」` : `「${name}」里已经有这首歌了`);
+  };
+  const love = playlists.find((p) => isLove(p.id));
+  const others = playlists.filter((p) => !isLove(p.id) && p.id !== playlistId);
+  const album = albumOf(s);
 
   return (
     <View style={styles.act}>
       <View style={[styles.actTitle, { borderBottomColor: colors.hair }]}>
-        <Cover uri={coverUrl(s.coverSeed, 120)} seed={s.coverSeed} style={styles.qCover} rounded />
+        <SongCover song={s} />
         <View style={styles.flex}>
           <Text variant="song" ink="inkStrong" numberOfLines={1}>
             {s.name}
           </Text>
           <Text variant="uiSmall" ink="inkMuted" numberOfLines={1}>
-            {s.singer} · {s.album}
+            {album ? `${s.singer} · ${album}` : s.singer}
           </Text>
         </View>
       </View>
-      <ActionRow icon="plus" label="下一首播放" onPress={done(() => playNext(s.id))} />
-      <ActionRow icon="heart" label="添加到我喜欢" onPress={done(() => showToast('已添加到我喜欢'))} />
-      {sample.playlists.slice(1).map((p) => (
-        <ActionRow
-          key={p.id}
-          icon="queue"
-          label={p.name}
-          zh
-          hint={`${p.songIds.length} 首`}
-          onPress={done(() => showToast(`已添加到「${p.name}」`))}
-        />
-      ))}
+      <ScrollView style={styles.actList}>
+        <ActionRow icon="plus" label="下一首播放" onPress={done(() => playNext(s))} />
+        {love && playlistId !== love.id ? <ActionRow icon="heart" label="添加到我喜欢" onPress={done(addTo(love.id, love.name))} /> : null}
+        {playlistId ? (
+          <ActionRow
+            icon="x"
+            label="从这个歌单移除"
+            onPress={done(() => {
+              removeFromPlaylist(playlistId, [s.id]);
+              showToast('已从歌单移除');
+            })}
+          />
+        ) : null}
+        {others.map((p) => (
+          <ActionRow key={p.id} icon="queue" label={p.name} zh hint={`${p.count} 首`} onPress={done(addTo(p.id, p.name))} />
+        ))}
+      </ScrollView>
     </View>
   );
 }
@@ -265,6 +287,7 @@ const styles = StyleSheet.create({
   qLine: { marginLeft: layout.pagePad + 86, marginRight: layout.pagePad },
   qTip: { marginTop: space.l, marginHorizontal: layout.pagePad },
   act: { paddingTop: 26, paddingBottom: 30 },
+  actList: { maxHeight: 360 },
   actTitle: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad, paddingBottom: 14, borderBottomWidth: 1 },
   actRow: { height: 54, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad },
 });

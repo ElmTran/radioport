@@ -1,35 +1,50 @@
 /**
  * S8 音源管理：西文大标题、已导入列表（状态、支持的平台和音质）、导入入口。
- * 现在用示例数据；接入音源运行时后改为真实状态。
+ *
+ * 手机上的音源运行时（QuickJS 沙箱）还没写，所以列表现在总是空的，导入入口也还不能用。
+ * 运行时接好后，useSources 改为读真实的音源列表和状态。
  */
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { PLATFORMS } from '@/features/discover/DiscoverPage';
+import { PLATFORMS } from '@/features/common/PlatformTabs';
 import { usePlayer } from '@/store/player';
-import { sample } from '@/store/sample';
 import { Aperture, Hairline, Icon, Kicker, Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { layout, radius, space } from '@/ui/tokens';
 
 import { useShell } from '../shell/state';
 
+type SourceView = {
+  id: string;
+  name: string;
+  version: string;
+  author: string;
+  status: 'ready' | 'failed';
+  error?: string;
+  /** 平台 → 支持的音质 */
+  platforms: Partial<Record<string, string[]>>;
+};
+
+const NOT_READY = '音源运行时还没接上，暂时不能导入和初始化';
+
+/** 已导入的音源。运行时接好之前没有 */
+function useSources(): SourceView[] {
+  return [];
+}
+
 export function SourcesPage({ bottomInset }: { bottomInset: number }) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const pop = useShell((s) => s.pop);
   const showToast = usePlayer((s) => s.showToast);
-  const [active, setActive] = useState(sample.sources[0]?.id ?? '');
-  const [busy, setBusy] = useState<string | null>(null);
+  const sources = useSources();
+  const [active, setActive] = useState<string | null>(null);
+  const activeId = active ?? sources[0]?.id;
+  const busy: string | null = null;
 
-  const retry = (id: string, name: string) => {
-    setBusy(id);
-    setTimeout(() => {
-      setBusy(null);
-      showToast('初始化超时', name);
-    }, 1800);
-  };
+  const retry = (_id: string, name: string) => showToast(NOT_READY, name);
 
   return (
     <View style={styles.fill}>
@@ -50,8 +65,13 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
         </View>
 
         <View style={[styles.list, { borderTopColor: colors.hairStrong }]}>
-          {sample.sources.map((s) => {
-            const isActive = s.id === active;
+          {sources.length ? null : (
+            <Text variant="ui" ink="inkFaint" style={styles.empty}>
+              还没有导入音源。没有音源时可以搜索、看歌词，但取不到播放链接。
+            </Text>
+          )}
+          {sources.map((s) => {
+            const isActive = s.id === activeId;
             const failed = s.status === 'failed';
             return (
               <Pressable key={s.id} onPress={() => !failed && setActive(s.id)} accessibilityState={{ selected: isActive }}>
@@ -76,7 +96,7 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
                         <View style={styles.err}>
                           <Icon name="alert" size={15} ink="inkMuted" />
                           <Text variant="uiSmall" ink="inkBody">
-                            {'error' in s ? String(s.error) : '未知错误'}
+                            {s.error ?? '未知错误'}
                           </Text>
                         </View>
                         <Pressable onPress={() => retry(s.id, s.name)} style={[styles.pill, { borderColor: colors.hairStrong }]}>
@@ -89,7 +109,7 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
                     ) : (
                       <View style={styles.plats}>
                         {PLATFORMS.map(([k, name]) => {
-                          const qs = (s.platforms as Record<string, string[]>)[k];
+                          const qs = s.platforms[k];
                           if (!qs?.length) return null;
                           return (
                             <View key={k} style={styles.platRow}>
@@ -134,7 +154,7 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
 function ImportRow({ icon, label, hint }: { icon: 'file' | 'link'; label: string; hint: string }) {
   const showToast = usePlayer((s) => s.showToast);
   return (
-    <Pressable onPress={() => showToast('导入功能会在接入音源运行时后开放')}>
+    <Pressable onPress={() => showToast(NOT_READY)}>
       <View style={styles.importRow}>
         <Icon name={icon} size={19} ink="inkMuted" />
         <Text variant="body" ink="ink" style={styles.flex}>
@@ -156,6 +176,7 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginVertical: 10 },
   lede: { lineHeight: 23 },
   list: { marginTop: 26, marginHorizontal: layout.pagePad, borderTopWidth: 1 },
+  empty: { paddingVertical: 18, lineHeight: 21 },
   src: { flexDirection: 'row', gap: space.l, paddingVertical: 18 },
   radio: { width: 14, height: 14, marginTop: 5, borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 6, height: 6, borderRadius: radius.pill },

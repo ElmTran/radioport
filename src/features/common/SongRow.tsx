@@ -3,14 +3,15 @@
  */
 import { StyleSheet, View } from 'react-native';
 
-import { coverUrl, type SampleSong } from '@/store/sample';
+import type { MusicInfo } from '@/core/types/music';
 import { usePlayer, QUALITY_LABEL } from '@/store/player';
+import { bestQuality, useCoverUrl } from '@/store/songs';
 import { Cover, Hairline, Icon, NowPlayingBars, Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { layout, radius, space } from '@/ui/tokens';
 
 type Props = {
-  song: SampleSong;
+  song: MusicInfo;
   sub?: string;
   /** 行左右是否带页边距（在已有边距的容器里用 false） */
   padded?: boolean;
@@ -24,11 +25,14 @@ export function SongRow({ song, sub, padded = true, showQuality, last, onPress, 
   const { colors } = useTheme();
   const isCurrent = usePlayer((s) => s.state !== 'idle' && s.queue[s.index] === song.id);
   const playing = usePlayer((s) => s.state === 'playing');
+  const cover = useCoverUrl(song);
+  const quality = showQuality ? bestQuality(song) : null;
+  const interval = song.interval && song.interval !== '--/--' ? song.interval : '--:--';
 
   return (
     <Pressable onPress={onPress} onLongPress={onMore} accessibilityLabel={`${song.name}，${song.singer}`}>
       <View style={[styles.row, padded && styles.padded]}>
-        <Cover uri={coverUrl(song.coverSeed, 132)} seed={song.coverSeed} style={[styles.cover, { backgroundColor: colors.surface }]} rounded />
+        <Cover uri={cover} seed={song.name} style={[styles.cover, { backgroundColor: colors.surface }]} rounded />
         <View style={styles.text}>
           <Text variant="song" ink={isCurrent ? 'inkStrong' : 'ink'} numberOfLines={1}>
             {song.name}
@@ -40,20 +44,20 @@ export function SongRow({ song, sub, padded = true, showQuality, last, onPress, 
         <View style={styles.end}>
           {isCurrent ? (
             <NowPlayingBars active={playing} />
-          ) : showQuality ? (
+          ) : quality ? (
             <View style={styles.stack}>
               <View style={[styles.q, { borderColor: colors.hairStrong }]}>
                 <Text variant="number" ink="inkMuted">
-                  {QUALITY_LABEL[song.quality] ?? song.quality}
+                  {QUALITY_LABEL[quality] ?? quality}
                 </Text>
               </View>
               <Text variant="duration" ink="inkFaint">
-                {song.interval}
+                {interval}
               </Text>
             </View>
           ) : (
             <Text variant="duration" ink="inkFaint">
-              {song.interval}
+              {interval}
             </Text>
           )}
           {onMore ? (

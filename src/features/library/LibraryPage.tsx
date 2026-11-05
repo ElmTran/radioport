@@ -1,21 +1,24 @@
 /**
  * S1 我的音乐：主歌单 4:3 大图 + 两列方图歌单墙，下面是最近播放。
- * 说明文字学博客相册：编号、名称、数量。
+ * 说明文字学博客相册：编号、名称、数量。数据来自 SQLite 歌单库。
  */
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedScrollHandler, useSharedValue, type SharedValue } from 'react-native-reanimated';
 
+import type { Playlist } from '@/core/data/library';
 import { SongRow } from '@/features/common/SongRow';
 import { useShell } from '@/features/shell/state';
+import { useHistory, usePlaylists, usePlaylistSummary } from '@/store/library';
 import { usePlayer } from '@/store/player';
-import { coverUrl, sample, songById, type SamplePlaylist } from '@/store/sample';
+import { albumOf } from '@/store/songs';
 import { Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
 import { layout, space } from '@/ui/tokens';
 
-import { playlistCoverSeed, totalMinutes } from './util';
+import { usePlaylistCover } from './util';
 
-const RECENT = ['kw_1009', 'wy_1008', 'tx_1005', 'kg_1012'];
+/** 首页只列最近播放的前几首，完整的 500 首以后做成单独的页面 */
+const RECENT_SHOWN = 10;
 
 export function LibraryPage({ bottomInset }: { bottomInset: number }) {
   const { height } = useWindowDimensions();
@@ -29,17 +32,19 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
     setYs((m) => (m[key] === y ? m : { ...m, [key]: y }));
   };
   const push = useShell((s) => s.push);
+  const openSheet = useShell((s) => s.openSheet);
   const playList = usePlayer((s) => s.playList);
+  const playlists = usePlaylists();
+  const recent = useHistory(RECENT_SHOWN);
 
-  const [love, ...rest] = sample.playlists;
-  const count = sample.playlists.reduce((t, p) => t + p.songIds.length, 0);
-  const recent = RECENT.map(songById);
+  const [love, ...rest] = playlists;
+  const count = playlists.reduce((t, p) => t + p.count, 0);
 
   return (
     <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: bottomInset }}>
       <View style={styles.inner}>
         <View style={styles.top}>
-          <Kicker>歌单 · {sample.playlists.length}</Kicker>
+          <Kicker>歌单 · {playlists.length}</Kicker>
           <Text variant="meta" ink="inkFaint">
             {count} 首
           </Text>
@@ -59,20 +64,26 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
           </View>
         ) : null}
 
-        <View style={styles.grid} onLayout={at('grid')}>
-          {rest.map((p, i) => (
-            <View key={p.id} style={styles.cell} onLayout={at(p.id)}>
-              <Tile
-                playlist={p}
-                no={i + 2}
-                scrollY={scrollY}
-                viewportHeight={height}
-                contentY={(ys.grid ?? 0) + (ys[p.id] ?? 0)}
-                onPress={() => push({ kind: 'playlist', id: p.id })}
-              />
-            </View>
-          ))}
-        </View>
+        {rest.length ? (
+          <View style={styles.grid} onLayout={at('grid')}>
+            {rest.map((p, i) => (
+              <View key={p.id} style={styles.cell} onLayout={at(p.id)}>
+                <Tile
+                  playlist={p}
+                  no={i + 2}
+                  scrollY={scrollY}
+                  viewportHeight={height}
+                  contentY={(ys.grid ?? 0) + (ys[p.id] ?? 0)}
+                  onPress={() => push({ kind: 'playlist', id: p.id })}
+                />
+              </View>
+            ))}
+          </View>
+        ) : (
+          <Text variant="ui" ink="inkFaint" style={styles.hint}>
+            在发现页打开一个歌单，点「收藏」就会出现在这里。
+          </Text>
+        )}
 
         <View style={styles.section}>
           <View style={styles.secHead}>
@@ -81,16 +92,26 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
               500 首以内
             </Text>
           </View>
-          {recent.map((s, i) => (
-            <SongRow
-              key={s.id}
-              song={s}
-              sub={`${s.singer} · ${s.album}`}
-              padded={false}
-              last={i === recent.length - 1}
-              onPress={() => playList(RECENT, i, '最近播放')}
-            />
-          ))}
+          {recent.length ? (
+            recent.map((s, i) => {
+              const album = albumOf(s);
+              return (
+                <SongRow
+                  key={s.id}
+                  song={s}
+                  sub={album ? `${s.singer} · ${album}` : s.singer}
+                  padded={false}
+                  last={i === recent.length - 1}
+                  onPress={() => playList(recent, i, '最近播放')}
+                  onMore={() => openSheet({ kind: 'song', songId: s.id })}
+                />
+              );
+            })
+          ) : (
+            <Text variant="ui" ink="inkFaint">
+              还没有播放记录
+            </Text>
+          )}
         </View>
       </View>
     </Animated.ScrollView>
@@ -104,20 +125,21 @@ function Tile({
   onPress,
   ...parallax
 }: {
-  playlist: SamplePlaylist;
+  playlist: Playlist;
   no: number;
   hero?: boolean;
   onPress: () => void;
-  scrollY: import('react-native-reanimated').SharedValue<number>;
+  scrollY: SharedValue<number>;
   viewportHeight: number;
   contentY: number;
 }) {
-  const seed = playlistCoverSeed(playlist);
+  const { cover, minutes } = usePlaylistSummary(playlist.id);
+  const uri = usePlaylistCover(playlist.id, cover);
   return (
     <Pressable onPress={onPress} accessibilityLabel={playlist.name}>
       <ParallaxCover
-        uri={coverUrl(seed)}
-        seed={seed}
+        uri={uri}
+        seed={playlist.name}
         glyph={playlist.name}
         glyphSize={hero ? 180 : 120}
         style={{ aspectRatio: hero ? layout.wall.heroAspect : 1 }}
@@ -131,7 +153,7 @@ function Tile({
           {playlist.name}
         </Text>
         <Text variant="meta" ink="inkFaint" numberOfLines={1}>
-          {playlist.songIds.length} 首 · {totalMinutes(playlist.songIds)} 分钟
+          {playlist.count} 首{minutes ? ` · ${minutes} 分钟` : ''}
         </Text>
       </View>
     </Pressable>
@@ -150,6 +172,7 @@ const styles = StyleSheet.create({
   },
   cell: { width: '48%', flexGrow: 1 },
   cap: { gap: 3, paddingTop: 10, paddingHorizontal: 1 },
+  hint: { marginTop: space.xl },
   section: { marginTop: space.xxxl },
   secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.s },
 });

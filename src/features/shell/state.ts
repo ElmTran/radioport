@@ -5,6 +5,9 @@
 import { create } from 'zustand';
 import { makeMutable } from 'react-native-reanimated';
 
+import type { Board, SonglistItem } from '@/core/sdk/types';
+import type { OnlineSource } from '@/core/types/music';
+
 /** 顶部 tab 的页位置：0 我的 · 1 发现 · 2 搜索，拖动时是小数 */
 export const pagerValue = makeMutable(0);
 
@@ -16,17 +19,23 @@ export const lyricsOpen = makeMutable(0);
 /** mini 缩略图在屏幕上的位置，共享元素展开的起点 */
 export const miniThumbRect = makeMutable({ x: 22, y: 764, width: 44, height: 44 });
 
-export type Sheet = { kind: 'queue' } | { kind: 'song'; songId: string } | null;
+/** playlistId：从本地歌单里打开时给出，面板里多一个"从歌单移除" */
+export type Sheet = { kind: 'queue' } | { kind: 'song'; songId: string; playlistId?: string } | null;
 export type Pushed =
   | { kind: 'playlist'; id: string }
-  | { kind: 'songlist'; index: number }
-  | { kind: 'board'; index: number }
+  | { kind: 'songlist'; item: SonglistItem }
+  | { kind: 'board'; source: OnlineSource; board: Board }
   | { kind: 'sources' };
 
 export type StackEntry = { key: number; page: Pushed; closing: boolean };
 
+export const TAB_DISCOVER = 1;
+export const TAB_SEARCH = 2;
+
 type ShellStore = {
   tab: number;
+  /** 打开过的 tab。发现页和搜索页第一次打开时才请求网络（TECH.md §5 第 7 条：首屏只加载我的音乐） */
+  visited: number[];
   setTab(i: number): void;
   /** 推入页栈。pop() 只标记 closing，退出动画结束后由 remove() 真正移除 */
   stack: StackEntry[];
@@ -48,7 +57,8 @@ let stackSeq = 0;
 
 export const useShell = create<ShellStore>((set) => ({
   tab: 0,
-  setTab: (tab) => set({ tab }),
+  visited: [0],
+  setTab: (tab) => set((s) => (s.visited.includes(tab) ? { tab } : { tab, visited: [...s.visited, tab] })),
   stack: [],
   push: (page) => set((s) => ({ stack: [...s.stack, { key: ++stackSeq, page, closing: false }] })),
   pop: () =>
