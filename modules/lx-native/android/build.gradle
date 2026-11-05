@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.elmtran.radioport'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.lxnative"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
