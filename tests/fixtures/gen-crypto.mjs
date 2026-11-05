@@ -47,5 +47,11 @@ const md5 = ['', 'abc', '周杰伦晴天', 'a+b c&d=e/f?'].map((text) => ({
   expected: ossl(['dgst', '-md5', '-r'], Buffer.from(text)).toString().split(' ')[0],
 }));
 
-writeFileSync(new URL('./crypto.json', import.meta.url), JSON.stringify({ aes, rsa, md5 }, null, 2) + '\n');
-console.log(`wrote aes=${aes.length} rsa=${rsa.length} md5=${md5.length}`);
+// SHA-1（tx 的 zzc 签名）
+const sha1 = ['', 'abc', '周杰伦晴天', '{"comm":{"ct":"11"}}'].map((text) => ({
+  text,
+  expected: ossl(['dgst', '-sha1', '-r'], Buffer.from(text)).toString().split(' ')[0],
+}));
+
+writeFileSync(new URL('./crypto.json', import.meta.url), JSON.stringify({ aes, rsa, md5, sha1 }, null, 2) + '\n');
+console.log(`wrote aes=${aes.length} rsa=${rsa.length} md5=${md5.length} sha1=${sha1.length}`);

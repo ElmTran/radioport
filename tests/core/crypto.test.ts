@@ -57,6 +57,12 @@ describe('platform.crypto（Node 实现）对照 openssl', () => {
       expect(nodeCryptoImpl.md5(c.text)).toBe(c.expected);
     });
   }
+
+  for (const c of fixtures.sha1) {
+    it(`SHA-1 ${JSON.stringify(c.text)}`, () => {
+      expect(nodeCryptoImpl.sha1(c.text)).toBe(c.expected);
+    });
+  }
 });
 
 describe('沙箱原生函数（QuickJS.java 的语义）', () => {

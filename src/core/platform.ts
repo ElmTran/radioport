@@ -70,6 +70,8 @@ export type Crypto = {
   rsaEncrypt(dataB64: string, publicKey: string, padding: RsaPadding): string;
   /** 返回小写 hex。输入按 UTF-8 编码 */
   md5(text: string): string;
+  /** 返回小写 hex。输入按 UTF-8 编码。tx 的请求签名要用 */
+  sha1(text: string): string;
 };
 
 // ---------------------------------------------------------------- 压缩

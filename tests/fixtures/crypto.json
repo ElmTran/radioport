@@ -74,5 +74,23 @@
       "text": "a+b c&d=e/f?",
       "expected": "7b40111e77310c3a0d4e89d7fd4da26c"
     }
+  ],
+  "sha1": [
+    {
+      "text": "",
+      "expected": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    {
+      "text": "abc",
+      "expected": "a9993e364706816aba3e25717850c26c9cd0d89d"
+    },
+    {
+      "text": "周杰伦晴天",
+      "expected": "d5234bb4cb412354556fb9873ecfa4a4f3fbdcb9"
+    },
+    {
+      "text": "{\"comm\":{\"ct\":\"11\"}}",
+      "expected": "757415702b3995a91a67bc32967de71f8138584d"
+    }
   ]
 }

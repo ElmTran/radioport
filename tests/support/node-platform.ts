@@ -47,6 +47,7 @@ export const nodeCryptoImpl: Crypto = {
     return nodeCrypto.publicEncrypt({ key, padding: nodeCrypto.constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha1' }, data).toString('base64');
   },
   md5: (text) => nodeCrypto.createHash('md5').update(text, 'utf8').digest('hex'),
+  sha1: (text) => nodeCrypto.createHash('sha1').update(text, 'utf8').digest('hex'),
 };
 
 async function request(req: HttpRequest): Promise<HttpResponse> {
