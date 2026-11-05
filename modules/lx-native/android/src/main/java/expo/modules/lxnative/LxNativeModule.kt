@@ -1,18 +1,41 @@
 package expo.modules.lxnative
 
+import expo.modules.kotlin.Promise
+import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * lx-native 本地模块（TECH.md §2）：
  * - 加密、压缩：曲库 SDK 用的同步函数，实现在 LxCrypto（语义见 src/core/platform.ts，期望值在 tests/fixtures/crypto.json）
+ * - 音源沙箱：QuickJS，每个沙箱一条独立线程，见 SourceSandbox
  *
- * 加密函数出错时抛异常而不是返回空字符串（沙箱那边由 native-utils.ts 包一层吞掉）。
+ * 加密函数出错时抛异常而不是返回空字符串（沙箱的 utils 由 SourceSandbox 自己吞掉错误）。
  * CBC 不给 iv 时用全零 iv，而不是让 Java 随机生成。
  */
 class LxNativeModule : Module() {
+  private val sandboxes = ConcurrentHashMap<String, SourceSandbox>()
+
+  private val sandboxEvents = object : SourceSandbox.Events {
+    override fun onCall(sandboxId: String, action: String, data: String) {
+      sendEvent(EVENT_SANDBOX_CALL, mapOf("sandboxId" to sandboxId, "action" to action, "data" to data))
+    }
+
+    override fun onLog(sandboxId: String, level: String, message: String) {
+      sendEvent(EVENT_SANDBOX_LOG, mapOf("sandboxId" to sandboxId, "level" to level, "message" to message))
+    }
+  }
+
   override fun definition() = ModuleDefinition {
     Name("LxNative")
+
+    Events(EVENT_SANDBOX_CALL, EVENT_SANDBOX_LOG)
+
+    OnDestroy {
+      sandboxes.values.forEach { it.destroy() }
+      sandboxes.clear()
+    }
 
     // ------------------------------------------------------------ 加密
 
@@ -41,5 +64,33 @@ class LxNativeModule : Module() {
     Function("deflateRaw") { dataB64: String -> LxCrypto.b64(LxCrypto.deflateRaw(LxCrypto.unb64(dataB64))) }
 
     Function("gunzip") { dataB64: String -> LxCrypto.b64(LxCrypto.gunzip(LxCrypto.unb64(dataB64))) }
+
+    // ------------------------------------------------------------ 音源沙箱
+
+    /** 新建沙箱并启动。resolve 为脚本的错误信息，成功时为空字符串。同一个 id 已经存在时先销毁旧的 */
+    AsyncFunction("sandboxStart") { sandboxId: String, params: Map<String, Any?>, promise: Promise ->
+      val assets = appContext.reactContext?.assets ?: throw Exceptions.ReactContextLost()
+      sandboxes.remove(sandboxId)?.destroy()
+      val sandbox = SourceSandbox(sandboxId, assets, sandboxEvents)
+      sandboxes[sandboxId] = sandbox
+      val p = { name: String -> params[name] as? String ?: "" }
+      sandbox.start(
+        SourceSandbox.Params(p("key"), p("id"), p("name"), p("description"), p("version"), p("author"), p("homepage"), p("script")),
+      ) { error -> promise.resolve(error) }
+    }
+
+    /** 投递给脚本，立即返回。沙箱不存在（已销毁）时忽略 */
+    Function("sandboxSend") { sandboxId: String, action: String, data: String? ->
+      sandboxes[sandboxId]?.send(action, data)
+    }
+
+    Function("sandboxDestroy") { sandboxId: String ->
+      sandboxes.remove(sandboxId)?.destroy()
+    }
+  }
+
+  companion object {
+    private const val EVENT_SANDBOX_CALL = "onSandboxCall"
+    private const val EVENT_SANDBOX_LOG = "onSandboxLog"
   }
 }

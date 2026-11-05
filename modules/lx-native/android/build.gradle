@@ -11,5 +11,12 @@ android {
   defaultConfig {
     versionCode 1
     versionName '0.1.0'
+    // release 包开了 R8（android.enableMinifyInReleaseBuilds），QuickJS 的 JNI 类不能被裁掉或改名
+    consumerProguardFiles 'consumer-rules.pro'
   }
+}
+
+dependencies {
+  // 音源沙箱（PRD §4.2）。和 lx 是同一个库；lx 用 2.4.0，3.x 起支持 16KB 页大小，接口没变
+  implementation 'wang.harlon.quickjs:wrapper-android:3.2.3'
 }
