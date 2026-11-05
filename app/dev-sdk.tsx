@@ -1,6 +1,7 @@
 /**
  * 开发页：曲库 SDK 的真机验收（ROADMAP M1："在手机上能搜到歌，并显示歌词，简陋界面即可"）。
  * 入口：radioport://dev-sdk。正式的搜索页接入真实数据后可以删掉。
+ * "加密自检"用 tests/fixtures/crypto.json 核对 lx-native 的 Kotlin 实现。
  */
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -10,6 +11,7 @@ import { buildLyric, type LyricLine } from '@/core/lyric/parse';
 import { getProvider } from '@/core/sdk/registry';
 import { ONLINE_SOURCES, type MusicInfoOnline, type OnlineSource } from '@/core/types/music';
 import { ensurePlatform } from '@/platform';
+import { runSelfCheck, type CheckResult } from '@/platform/self-check';
 import { Hairline, Kicker, Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { fontFamily, fontSize, hairline, layout, space } from '@/ui/tokens';
@@ -32,6 +34,7 @@ export default function DevSdk() {
   const [songs, setSongs] = useState<MusicInfoOnline[]>([]);
   const [lyric, setLyric] = useState<{ music: MusicInfoOnline; lines: LyricLine[]; words: number } | null>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [checks, setChecks] = useState<CheckResult[] | null>(null);
 
   useEffect(() => {
     ensurePlatform();
@@ -78,6 +81,32 @@ export default function DevSdk() {
       contentContainerStyle={{ paddingTop: insets.top + space.xxl, paddingBottom: insets.bottom + space.xxxl, paddingHorizontal: layout.pagePad }}
     >
       <Kicker>开发 · 曲库 SDK</Kicker>
+
+      <Pressable
+        onPress={() => {
+          ensurePlatform();
+          setChecks(checks ? null : runSelfCheck());
+        }}
+        style={styles.tab}
+      >
+        <Text variant="ui" ink="inkMuted">
+          {checks ? '收起自检' : '加密自检'}
+        </Text>
+      </Pressable>
+      {checks && (
+        <View>
+          <Text variant="meta" ink={checks.every((c) => c.ok) ? 'inkMuted' : 'accent'}>
+            通过 {checks.filter((c) => c.ok).length} / {checks.length}
+          </Text>
+          {checks
+            .filter((c) => !c.ok)
+            .map((c) => (
+              <Text key={c.name} variant="meta" ink="accent">
+                ✕ {c.name}：{c.detail}
+              </Text>
+            ))}
+        </View>
+      )}
 
       <View style={styles.tabs}>
         {ONLINE_SOURCES.map((s) => (
