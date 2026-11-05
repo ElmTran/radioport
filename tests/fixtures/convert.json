@@ -1,0 +1,543 @@
+[
+  {
+    "input": {
+      "name": "富士山下",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "songmid": "228908",
+      "interval": "04:19",
+      "albumName": "What's Going On…?",
+      "albumId": "1",
+      "img": "http://img/kw.jpg",
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        },
+        {
+          "type": "320k",
+          "size": "3.2M"
+        },
+        {
+          "type": "flac",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        },
+        "320k": {
+          "size": "3.2M"
+        },
+        "flac": {
+          "size": "3.2M"
+        }
+      }
+    },
+    "newInfo": {
+      "id": "kw_228908",
+      "name": "富士山下",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": "04:19",
+      "meta": {
+        "songId": "228908",
+        "albumName": "What's Going On…?",
+        "picUrl": "http://img/kw.jpg",
+        "qualitys": [
+          {
+            "type": "128k",
+            "size": "3.2M"
+          },
+          {
+            "type": "320k",
+            "size": "3.2M"
+          },
+          {
+            "type": "flac",
+            "size": "3.2M"
+          }
+        ],
+        "_qualitys": {
+          "128k": {
+            "size": "3.2M"
+          },
+          "320k": {
+            "size": "3.2M"
+          },
+          "flac": {
+            "size": "3.2M"
+          }
+        },
+        "albumId": "1"
+      }
+    },
+    "back": {
+      "name": "富士山下",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "songmid": "228908",
+      "interval": "04:19",
+      "albumName": "What's Going On…?",
+      "img": "http://img/kw.jpg",
+      "typeUrl": {},
+      "albumId": "1",
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        },
+        {
+          "type": "320k",
+          "size": "3.2M"
+        },
+        {
+          "type": "flac",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        },
+        "320k": {
+          "size": "3.2M"
+        },
+        "flac": {
+          "size": "3.2M"
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "name": "山丘",
+      "singer": "李宗盛",
+      "source": "kg",
+      "songmid": "65",
+      "hash": "ABCDEF0123",
+      "interval": "06:13",
+      "albumName": "山丘",
+      "albumId": "9",
+      "img": "",
+      "types": [
+        {
+          "type": "128k",
+          "size": "5M",
+          "hash": "h1"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "5M",
+          "hash": "h1"
+        }
+      }
+    },
+    "newInfo": {
+      "id": "65_ABCDEF0123",
+      "name": "山丘",
+      "singer": "李宗盛",
+      "source": "kg",
+      "interval": "06:13",
+      "meta": {
+        "songId": "65",
+        "albumName": "山丘",
+        "picUrl": "",
+        "qualitys": [
+          {
+            "type": "128k",
+            "size": "5M",
+            "hash": "h1"
+          }
+        ],
+        "_qualitys": {
+          "128k": {
+            "size": "5M",
+            "hash": "h1"
+          }
+        },
+        "albumId": "9",
+        "hash": "ABCDEF0123"
+      }
+    },
+    "back": {
+      "name": "山丘",
+      "singer": "李宗盛",
+      "source": "kg",
+      "songmid": "65",
+      "interval": "06:13",
+      "albumName": "山丘",
+      "img": "",
+      "typeUrl": {},
+      "albumId": "9",
+      "types": [
+        {
+          "type": "128k",
+          "size": "5M",
+          "hash": "h1"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "5M",
+          "hash": "h1"
+        }
+      },
+      "hash": "ABCDEF0123"
+    }
+  },
+  {
+    "input": {
+      "name": "夜曲",
+      "singer": "周杰伦",
+      "source": "tx",
+      "songmid": "001zMQr71F1Qo8",
+      "songId": 97773,
+      "strMediaMid": "001zMQr71F1Qo8",
+      "albumMid": "002",
+      "interval": "03:46",
+      "albumName": "十一月的萧邦",
+      "albumId": 3,
+      "img": null,
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        },
+        {
+          "type": "320k",
+          "size": "3.2M"
+        },
+        {
+          "type": "flac",
+          "size": "3.2M"
+        },
+        {
+          "type": "flac32bit",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        },
+        "320k": {
+          "size": "3.2M"
+        },
+        "flac": {
+          "size": "3.2M"
+        },
+        "flac32bit": {
+          "size": "3.2M"
+        }
+      }
+    },
+    "newInfo": {
+      "id": "tx_001zMQr71F1Qo8",
+      "name": "夜曲",
+      "singer": "周杰伦",
+      "source": "tx",
+      "interval": "03:46",
+      "meta": {
+        "songId": "001zMQr71F1Qo8",
+        "albumName": "十一月的萧邦",
+        "picUrl": null,
+        "qualitys": [
+          {
+            "type": "128k",
+            "size": "3.2M"
+          },
+          {
+            "type": "320k",
+            "size": "3.2M"
+          },
+          {
+            "type": "flac",
+            "size": "3.2M"
+          },
+          {
+            "type": "flac24bit",
+            "size": "3.2M"
+          }
+        ],
+        "_qualitys": {
+          "128k": {
+            "size": "3.2M"
+          },
+          "320k": {
+            "size": "3.2M"
+          },
+          "flac": {
+            "size": "3.2M"
+          },
+          "flac24bit": {
+            "size": "3.2M"
+          }
+        },
+        "albumId": 3,
+        "strMediaMid": "001zMQr71F1Qo8",
+        "albumMid": "002",
+        "id": 97773
+      }
+    },
+    "back": {
+      "name": "夜曲",
+      "singer": "周杰伦",
+      "source": "tx",
+      "songmid": "001zMQr71F1Qo8",
+      "interval": "03:46",
+      "albumName": "十一月的萧邦",
+      "img": "",
+      "typeUrl": {},
+      "albumId": 3,
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        },
+        {
+          "type": "320k",
+          "size": "3.2M"
+        },
+        {
+          "type": "flac",
+          "size": "3.2M"
+        },
+        {
+          "type": "flac24bit",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        },
+        "320k": {
+          "size": "3.2M"
+        },
+        "flac": {
+          "size": "3.2M"
+        },
+        "flac24bit": {
+          "size": "3.2M"
+        }
+      },
+      "strMediaMid": "001zMQr71F1Qo8",
+      "albumMid": "002",
+      "songId": 97773
+    }
+  },
+  {
+    "input": {
+      "name": "夜空中最亮的星",
+      "singer": "逃跑计划",
+      "source": "mg",
+      "songmid": "600907000002",
+      "copyrightId": "600907000002",
+      "lrcUrl": "http://lrc",
+      "mrcUrl": "http://mrc",
+      "trcUrl": "",
+      "interval": "04:12",
+      "albumName": "世界",
+      "albumId": "7",
+      "img": "http://img/mg.jpg",
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        }
+      }
+    },
+    "newInfo": {
+      "id": "mg_600907000002",
+      "name": "夜空中最亮的星",
+      "singer": "逃跑计划",
+      "source": "mg",
+      "interval": "04:12",
+      "meta": {
+        "songId": "600907000002",
+        "albumName": "世界",
+        "picUrl": "http://img/mg.jpg",
+        "qualitys": [
+          {
+            "type": "128k",
+            "size": "3.2M"
+          }
+        ],
+        "_qualitys": {
+          "128k": {
+            "size": "3.2M"
+          }
+        },
+        "albumId": "7",
+        "copyrightId": "600907000002",
+        "lrcUrl": "http://lrc",
+        "mrcUrl": "http://mrc",
+        "trcUrl": ""
+      }
+    },
+    "back": {
+      "name": "夜空中最亮的星",
+      "singer": "逃跑计划",
+      "source": "mg",
+      "songmid": "600907000002",
+      "interval": "04:12",
+      "albumName": "世界",
+      "img": "http://img/mg.jpg",
+      "typeUrl": {},
+      "albumId": "7",
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        }
+      },
+      "copyrightId": "600907000002",
+      "lrcUrl": "http://lrc",
+      "mrcUrl": "http://mrc",
+      "trcUrl": ""
+    }
+  },
+  {
+    "input": {
+      "name": "杀死那个石家庄人",
+      "singer": "万能青年旅店",
+      "source": "wy",
+      "songmid": 5257138,
+      "interval": "04:27",
+      "albumName": "万能青年旅店",
+      "albumId": 503,
+      "img": "http://img/wy.jpg",
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        },
+        {
+          "type": "320k",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        },
+        "320k": {
+          "size": "3.2M"
+        }
+      }
+    },
+    "newInfo": {
+      "id": "wy_5257138",
+      "name": "杀死那个石家庄人",
+      "singer": "万能青年旅店",
+      "source": "wy",
+      "interval": "04:27",
+      "meta": {
+        "songId": 5257138,
+        "albumName": "万能青年旅店",
+        "picUrl": "http://img/wy.jpg",
+        "qualitys": [
+          {
+            "type": "128k",
+            "size": "3.2M"
+          },
+          {
+            "type": "320k",
+            "size": "3.2M"
+          }
+        ],
+        "_qualitys": {
+          "128k": {
+            "size": "3.2M"
+          },
+          "320k": {
+            "size": "3.2M"
+          }
+        },
+        "albumId": 503
+      }
+    },
+    "back": {
+      "name": "杀死那个石家庄人",
+      "singer": "万能青年旅店",
+      "source": "wy",
+      "songmid": 5257138,
+      "interval": "04:27",
+      "albumName": "万能青年旅店",
+      "img": "http://img/wy.jpg",
+      "typeUrl": {},
+      "albumId": 503,
+      "types": [
+        {
+          "type": "128k",
+          "size": "3.2M"
+        },
+        {
+          "type": "320k",
+          "size": "3.2M"
+        }
+      ],
+      "_types": {
+        "128k": {
+          "size": "3.2M"
+        },
+        "320k": {
+          "size": "3.2M"
+        }
+      }
+    }
+  },
+  {
+    "input": {
+      "name": "本地",
+      "singer": "",
+      "source": "local",
+      "songmid": "/sdcard/Music/a.flac",
+      "interval": "01:00",
+      "albumName": "",
+      "img": ""
+    },
+    "newInfo": {
+      "id": "local_/sdcard/Music/a.flac",
+      "name": "本地",
+      "singer": "",
+      "source": "local",
+      "interval": "01:00",
+      "meta": {
+        "songId": "/sdcard/Music/a.flac",
+        "albumName": "",
+        "picUrl": "",
+        "filePath": "/sdcard/Music/a.flac",
+        "ext": "flac"
+      }
+    },
+    "back": {
+      "name": "本地",
+      "singer": "",
+      "source": "local",
+      "songmid": "/sdcard/Music/a.flac",
+      "interval": "01:00",
+      "albumName": "",
+      "img": "",
+      "typeUrl": {},
+      "filePath": "/sdcard/Music/a.flac",
+      "ext": "flac",
+      "albumId": "",
+      "types": [],
+      "_types": {}
+    }
+  }
+]
