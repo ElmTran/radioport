@@ -82,8 +82,8 @@ ROADMAP M0 还差这一项：播放一个固定的 mp3，验证锁屏继续播�
 - [ ] 真机：播放固定 mp3，锁屏、通知栏、蓝牙按键（§3.3）
 
 **M1 曲库 SDK**
-- [ ] `src/core/platform.ts`：定义 http、crypto（AES、RSA、MD5、base64）、gzip（inflate、deflateRaw）、storage、timer 接口
-- [ ] 按 TECH.md §4 从 lx 复制 `musicSdk` 到 `src/core/sdk/`。要换成注入的地方：`@/utils/nativeModules/crypto`、`react-native-quick-md5`（`utils.js`）、`react-native-quick-base64`（`wy/utils/crypto.js`）、`react-native-background-timer`（`request.js`）、`@/store/setting/state` 和 `global.lx`（`api-source.js`、`utils.js`）。`pako` 和 `buffer` 是纯 JS，可以直接依赖
+- [x] `src/core/platform.ts`：http、crypto、zip、storage、timer 接口
+- [ ] 按 TECH.md §4 用 TS 重写五个平台的 SDK，统一实现 `MusicProvider` 接口，签名和加解密写差分测试
 - [ ] Node 版 platform，以及五个平台的冒烟测试（`RADIOPORT_E2E=1`）
 - [ ] RN 版 platform（`src/platform/`）
 - [ ] 真机：搜歌、显示歌词

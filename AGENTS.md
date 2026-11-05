@@ -16,7 +16,7 @@ Radioport 是一个个人自用的 Android 音乐播放器，只出 APK，用 Ex
 
 ## 硬性规则
 
-1. **曲库 SDK 和 preload 脚本只复制，不重写。** 从 lx 复制来的 `musicSdk` 和 `user-api-preload.js`，只允许改 import 路径和平台注入，不改各平台的签名、加解密和解析逻辑。每处改动用 `// radioport:` 注释说明原因。平台接口失效时，先去 lx 上游看有没有修复。
+1. **preload 脚本原样复制，其余用 TS 重写。** `user-api-preload.js` 是音源兼容的基准，一个字节都不改。曲库 SDK、音源宿主、数据转换都用 TS 重新实现，lx 只作算法和行为参考。凡是签名、加解密、数据格式转换，都要有用 lx 实现算出的 golden fixture 做差分测试。平台接口失效时，先去 lx 上游看有没有修复，再照着改。
 2. **`src/core/` 不准 import `react-native` 或任何 `expo-*` 包。** 网络、加密、存储、定时器都通过 `src/core/platform.ts` 注入，这样 core 能在 Node 里测试。
 3. **私人数据不进 git。** 音源脚本、Cookie、导出的歌单、截图都放 `.local/`，这个目录已 gitignore。
 4. **不引入 UI 组件库**（React Native Paper、NativeBase、Tamagui 等）。颜色、字体、间距、时长只从 `src/ui/tokens` 取，不写魔法数。

@@ -18,7 +18,7 @@
 
 ## M1 曲库 SDK
 
-- 按 TECH.md §4 把 musicSdk 移植到 `src/core/sdk/`，平台能力全部通过 `platform.ts` 注入。
+- 按 TECH.md §4 用 TS 重写五个平台的曲库 SDK（`src/core/sdk/`），平台能力全部通过 `platform.ts` 注入；签名和加解密用 lx 算的 golden fixture 做差分测试。
 - 实现 Node 版和 RN 版的 platform。
 
 验收：

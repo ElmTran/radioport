@@ -2,8 +2,8 @@
 
 ## 1. 为什么用 React Native
 
-- **复用**：曲库 SDK 是 lx 里大约 1 万行的 JS，大部分是各平台的签名和加解密逻辑。用 RN 可以原样复制；换 Flutter 或 Kotlin 就得移植，这是整个项目最容易出 bug、也最难查清的部分。
-- **音源**：音源沙箱本来就要用 QuickJS，lx 已有 Java 实现，可以直接搬过来。
+- **参考**：lx 的曲库 SDK 和音源宿主都是 JS/TS，用 TS 重写时可以逐个函数对照，并直接拿 lx 的实现算 golden fixture 做差分测试。
+- **音源**：音源沙箱用 QuickJS，preload 脚本原样复用，lx 的 Java 宿主实现可以作为行为参考。
 - **动效**：Reanimated 的动画跑在 UI 线程，Skia 能做着色器、模糊和噪点，上限够用。
 - **其他**：AI 写 TS 最熟练，用户也能读懂。
 
@@ -62,37 +62,28 @@ radioport/
 
 `android/` 由 `npx expo prebuild` 生成，已 gitignore，不手改。原生配置通过 `app.config.ts` 和 config plugin 完成。
 
-## 4. LX 代码复用清单
+## 4. LX 代码参考清单
 
-lx 在 `~/code/lx-music-mobile`。"复制"指只改 import 路径和平台注入，改动处用 `// radioport:` 注释标出。
+lx 在 `~/code/lx-music-mobile`，只读。**只有 preload 脚本原样复制**，其他都用 TS 重写，lx 只作算法和行为参考（2026-11-05 改为这个方针）。
 
 | lx 路径 | 新位置 | 方式 |
 |---|---|---|
-| `src/utils/musicSdk/{kw,kg,tx,wy,mg}/` | `src/core/sdk/` | 复制，各平台逻辑不改 |
-| `src/utils/musicSdk/index.js`、`utils.js`、`options.js` | `src/core/sdk/` | 复制，删掉 bd 和 xm |
-| `src/utils/musicSdk/api-source.js` | `src/core/source/` | 参考改写：`getMusicUrl` 接到音源运行时 |
-| `src/utils/request.js` | `src/core/sdk/request.ts` | 改写成基于注入的 http，对外接口不变 |
-| `android/app/src/main/assets/script/user-api-preload.js` | `modules/lx-native/android/src/main/assets/` | **原样复制** |
-| `android/.../userApi/*.java` | `modules/lx-native/android/` | 移植成 Expo Module，Kotlin 或保留 Java 都行 |
-| `android/.../crypto/{AES,RSA}.java` | `modules/lx-native/android/` | 复制 |
-| `src/core/init/userApi/index.ts`、`request.js` | `src/core/source/` | 参考改写：请求分发、20 秒超时、代发 HTTP |
-| `src/utils/data.ts` 的 `matchInfo`、`addUserApi` | `src/core/source/script-info.ts` | 复制 |
-| `src/utils/index.ts` 的 `toOldMusicInfo`、`toNewMusicInfo`、`fixNewMusicInfoQuality` | `src/core/music/` | 复制 |
-| `src/core/music/utils.ts`、`online.ts` | `src/core/music/` | 参考改写：音质选择、换源、缓存 |
-| `src/utils/lrcTools.ts`，npm 包 `lrc-file-parser` | `src/core/lyric/` | 复用 |
-| `src/types/music.d.ts`、`list.d.ts` | `src/core/types/` | 复制，改成模块导出 |
+| `android/app/src/main/assets/script/user-api-preload.js` | `modules/lx-native/android/src/main/assets/script/` | **原样复制**，Node 测试读同一份 |
+| `src/utils/musicSdk/{kw,kg,tx,wy,mg}/` | `src/core/sdk/<平台>/` | TS 重写，统一实现 `MusicProvider` 接口；签名和加解密用 golden fixture 做差分测试 |
+| `src/utils/musicSdk/index.js` 的 `findMusic` | `src/core/sdk/find-music.ts` | 重写匹配打分 |
+| `src/utils/request.js` | `src/core/sdk/http.ts` | 不照搬；只走 `platform.http` 的薄封装 |
+| `src/types/music.d.ts` | `src/core/types/music.ts` | 保持 lx 新版 `MusicInfo` 的数据形状（导入和音源都依赖它），写成 TS 模块 |
+| `src/utils/index.ts` 的 `toOldMusicInfo` 等 | `src/core/music/convert.ts` | 重写，字段映射以 PRD §4.3 为准，差分测试 |
+| `src/utils/data.ts` 的 `matchInfo` | `src/core/source/script-info.ts` | 重写，规则见 PRD §4.1 |
+| `src/core/init/userApi/`、`android/.../userApi/*.java` | `src/core/source/host.ts` + `modules/lx-native` | 协议逻辑在 TS，原生只提供 QuickJS 原语 |
+| `android/.../crypto/{AES,RSA}.java` | `modules/lx-native` | Kotlin 重写，语义一致 |
+| `src/core/music/utils.ts`、`online.ts` | `src/core/music/` | 参考：音质选择、换源、缓存 |
+| `lrc-file-parser` | `src/core/lyric/` | 重写，支持 lxlyric 逐字格式 |
 | `src/screens/Home/Views/Setting/settings/Backup/actions.ts` | `src/core/import/` | 参考：导入逻辑 |
 
-不复用的：所有 UI（`components`、`screens`、`navigation`、`theme`）、同步（`sync`）、wix navigation、lx 的 store 和事件系统。
+不参考的：所有 UI、同步、wix navigation、lx 的 store 和事件系统、评论、bd 和 xm。
 
-SDK 里有几处直接依赖 RN 或 lx 全局变量，要换成注入：
-- `@/utils/nativeModules/crypto`
-- `react-native-quick-md5`、`react-native-quick-base64`
-- `react-native-background-timer`
-- `@/store/setting/state`
-- `global.lx`
-
-**许可**：复制自 lx 的文件保留原有版权声明，并在根目录 `NOTICE` 里注明来源（Apache-2.0）。
+**许可**：根目录 `NOTICE` 注明部分平台接口的算法参考自 lx-music-mobile（Apache-2.0）；preload 脚本保留原有版权声明。
 
 ## 5. 性能规则
 
