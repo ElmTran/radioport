@@ -13,7 +13,8 @@ import java.util.concurrent.ConcurrentHashMap
  * - 加密、压缩：曲库 SDK 用的同步函数，实现在 LxCrypto（语义见 src/core/platform.ts，期望值在 tests/fixtures/crypto.json）
  * - 音源沙箱：QuickJS，每个沙箱一条独立线程，见 SourceSandbox
  * - 后台可靠的定时器：RN 的 setTimeout 在 App 退到后台后不再触发（JavaTimerManager 在 onHostPause 时停掉了帧回调），
- *   这里用主线程 Looper 的 Handler 计时，到期发 onTimer 事件
+ *   这里用主线程 Looper 的 Handler 计时，到期发 onTimer 事件。Handler 按 uptime 计时，CPU 深度休眠时不走
+ *   （lx 的 set_timeout 也是这样）。息屏时要按时触发，得有人持有唤醒锁；这一点还没有验证过
  *
  * 加密函数出错时抛异常而不是返回空字符串（沙箱的 utils 由 SourceSandbox 自己吞掉错误）。
  * CBC 不给 iv 时用全零 iv，而不是让 Java 随机生成。

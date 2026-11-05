@@ -17,6 +17,7 @@ import { base64ToBytes, bytesToBase64 } from '@/core/util/bytes';
  * 后台也能按时触发的定时器。RN 的 setTimeout 由 JavaTimerManager 在每帧的 Choreographer 回调里检查，
  * App 退到后台（onHostPause）后帧回调就停了，定时器要等回到前台才触发：
  * 锁屏播放时音源的 20 秒超时、请求超时都会失效。这里改用原生主线程 Handler 计时，到期发 onTimer 事件。
+ * Handler 按 uptime 计时，CPU 深度休眠时也不走：息屏时要按时触发，得有人持有唤醒锁，这一点还没有验证过。
  */
 const bgCallbacks = new Map<number, () => void>();
 let bgNextId = 1;
