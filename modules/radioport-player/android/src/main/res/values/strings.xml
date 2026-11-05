@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- 系统设置里看到的通知渠道名 -->
+  <string name="radioport_player_channel_name">正在播放</string>
+</resources>
