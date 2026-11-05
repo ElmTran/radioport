@@ -9,12 +9,12 @@ import { join } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 
-import { hostUrlSource, OnlineMusic } from '@/core/music/online';
+import { hostUrlSource, OnlineMusic, type UrlSource } from '@/core/music/online';
 import { setPlatform } from '@/core/platform';
 import { getProvider } from '@/core/sdk/registry';
 import { SourceHost } from '@/core/source/host';
 import { newSourceInfo } from '@/core/source/script-info';
-import type { MusicInfoOnline, OnlineSource } from '@/core/types/music';
+import type { OnlineSource } from '@/core/types/music';
 
 import { createNodePlatform } from '../support/node-platform';
 import { QuickJSSandbox } from '../support/quickjs-sandbox';
@@ -36,8 +36,8 @@ async function workingSources(): Promise<OnlineSource[]> {
     try {
       await getProvider(s).search('晴天 周杰伦', 1, 1);
       out.push(s);
-    } catch {
-      // 没实现或接口失效
+    } catch (e) {
+      console.log(`${s} 不可用：${(e as Error).message}`);
     }
   }
   return out;
@@ -92,13 +92,18 @@ d('取链全流程（联网）', () => {
         return;
       }
       const page = await getProvider(sources[0]!).search('晴天 周杰伦', 1, 5);
-      // 改成一个不存在的歌曲 id，原平台必然取链失败
-      const real = page.list[0]!;
-      const broken = { ...real, id: `${real.id}_broken`, meta: { ...real.meta, songId: '0', hash: '0' } } as MusicInfoOnline;
+      const music = page.list[0]!;
+      // 聚合类音源会按歌名歌手取链，改坏 id 也能取到；所以直接让原平台的取链失败
+      const real = hostUrlSource(host);
+      const failing: UrlSource = {
+        qualities: (s) => real.qualities(s),
+        getMusicUrl: (s, m, q) => (s === music.source ? Promise.reject(new Error('模拟原平台取链失败')) : real.getMusicUrl(s, m, q)),
+      };
       const switched: string[] = [];
-      const r = await online().getMusicUrl(broken, { onFallback: (c) => c && switched.push(c.source) });
-      console.log('换源顺序：', switched.join(' → '), '成功：', r.music.source, r.url.slice(0, 60));
-      expect(r.music.source).not.toBe(broken.source);
+      const o = new OnlineMusic({ source: () => failing, cache: cache(), settings: () => ({ quality: '320k', allowFallback: true }) });
+      const r = await o.getMusicUrl(music, { onFallback: (c) => c && switched.push(c.source) });
+      console.log('换源顺序：', switched.join(' → '), '成功：', r.music.source, r.music.name, r.music.singer, r.url.slice(0, 60));
+      expect(r.music.source).not.toBe(music.source);
     },
     TIMEOUT,
   );
