@@ -13,7 +13,7 @@ import com.whl.quickjs.wrapper.QuickJSContext
 import org.json.JSONObject
 import java.net.URLDecoder
 import java.util.concurrent.CountDownLatch
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * 一个音源脚本的 QuickJS 沙箱（PRD §4.2）。行为对照 lx 的 userApi/QuickJS.java 和 JavaScriptThread.java，
@@ -54,8 +54,7 @@ internal class SourceSandbox(
   private val handler: Handler
 
   @Volatile private var destroyed = false
-  private val startSettled = AtomicBoolean(false)
-  @Volatile private var startCallback: ((String) -> Unit)? = null
+  private val startCallback = AtomicReference<((String) -> Unit)?>(null)
 
   // 以下只在沙箱线程上访问
   private var ctx: QuickJSContext? = null
@@ -80,9 +79,9 @@ internal class SourceSandbox(
 
   /** 按 PRD §4.2 的顺序启动。done 只会被调用一次：错误信息，或成功时的空字符串 */
   fun start(params: Params, done: (String) -> Unit) {
-    if (destroyed) return done("音源已停止")
-    startCallback = done
-    post { settleStart(runStart(params)) }
+    // 先存回调再看 destroyed：destroy() 先设 destroyed 再结算，两边不管怎么交错，回调都恰好被取走一次
+    startCallback.set(done)
+    if (destroyed) settleStart(STOPPED) else post { settleStart(runStart(params)) }
   }
 
   /** 调用 __lx_native__(key, action, data)。销毁后静默忽略 */
@@ -95,7 +94,7 @@ internal class SourceSandbox(
     if (destroyed) return
     destroyed = true
     handler.removeCallbacksAndMessages(null)
-    settleStart("音源已停止")
+    settleStart(STOPPED)
     handler.post {
       try {
         nativeEntry?.release()
@@ -158,10 +157,7 @@ internal class SourceSandbox(
   }
 
   private fun settleStart(result: String) {
-    if (!startSettled.compareAndSet(false, true)) return
-    val cb = startCallback
-    startCallback = null
-    cb?.invoke(result)
+    startCallback.getAndSet(null)?.invoke(result)
   }
 
   // ------------------------------------------------------------------ 调用脚本
@@ -313,6 +309,7 @@ internal class SourceSandbox(
   companion object {
     private const val TAG = "LxSandbox"
     private const val PRELOAD_ASSET = "script/user-api-preload.js"
+    const val STOPPED = "音源已停止"
 
     /** 和 Node 测试版一致：内存 64MB，JS 栈 1MB。线程栈要比 JS 栈大，留出 JNI 和 C 函数的余量 */
     private const val MEMORY_LIMIT = 64 * 1024 * 1024

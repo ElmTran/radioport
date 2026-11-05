@@ -21,6 +21,13 @@ import java.util.concurrent.ConcurrentHashMap
  */
 class LxNativeModule : Module() {
   private val sandboxes = ConcurrentHashMap<String, SourceSandbox>()
+  private val sandboxLock = Any()
+
+  /**
+   * sandboxStart 在模块队列上跑，sandboxDestroy 在 JS 线程上跑，后者可能先到。
+   * 记下这些 id，免得之后才到的 start 建出一个再也没人销毁的沙箱。由 sandboxLock 保护
+   */
+  private val cancelledStarts = HashSet<String>()
   private val mainHandler = Handler(Looper.getMainLooper())
   private val timers = ConcurrentHashMap<Int, Runnable>()
 
@@ -42,6 +49,7 @@ class LxNativeModule : Module() {
     OnDestroy {
       sandboxes.values.forEach { it.destroy() }
       sandboxes.clear()
+      synchronized(sandboxLock) { cancelledStarts.clear() }
       timers.values.forEach { mainHandler.removeCallbacks(it) }
       timers.clear()
     }
@@ -79,13 +87,21 @@ class LxNativeModule : Module() {
     /** 新建沙箱并启动。resolve 为脚本的错误信息，成功时为空字符串。同一个 id 已经存在时先销毁旧的 */
     AsyncFunction("sandboxStart") { sandboxId: String, params: Map<String, Any?>, promise: Promise ->
       val assets = appContext.reactContext?.assets ?: throw Exceptions.ReactContextLost()
-      sandboxes.remove(sandboxId)?.destroy()
-      val sandbox = SourceSandbox(sandboxId, assets, sandboxEvents)
-      sandboxes[sandboxId] = sandbox
-      val p = { name: String -> params[name] as? String ?: "" }
-      sandbox.start(
-        SourceSandbox.Params(p("key"), p("id"), p("name"), p("description"), p("version"), p("author"), p("homepage"), p("script")),
-      ) { error -> promise.resolve(error) }
+      val sandbox = synchronized(sandboxLock) {
+        if (cancelledStarts.remove(sandboxId)) {
+          null
+        } else {
+          SourceSandbox(sandboxId, assets, sandboxEvents).also { sandboxes.put(sandboxId, it)?.destroy() }
+        }
+      }
+      if (sandbox == null) {
+        promise.resolve(SourceSandbox.STOPPED)
+      } else {
+        val p = { name: String -> params[name] as? String ?: "" }
+        sandbox.start(
+          SourceSandbox.Params(p("key"), p("id"), p("name"), p("description"), p("version"), p("author"), p("homepage"), p("script")),
+        ) { error -> promise.resolve(error) }
+      }
     }
 
     /** 投递给脚本，立即返回。沙箱不存在（已销毁）时忽略 */
@@ -94,7 +110,10 @@ class LxNativeModule : Module() {
     }
 
     Function("sandboxDestroy") { sandboxId: String ->
-      sandboxes.remove(sandboxId)?.destroy()
+      val sandbox = synchronized(sandboxLock) {
+        sandboxes.remove(sandboxId).also { if (it == null) cancelledStarts.add(sandboxId) }
+      }
+      sandbox?.destroy()
     }
 
     // ------------------------------------------------------------ 定时器
