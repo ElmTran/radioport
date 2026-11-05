@@ -24,8 +24,10 @@ export function perMs(velocityPxPerSecond: number): number {
 }
 
 /** 超出 [min, max] 的部分按系数衰减，用于拖过头时的阻尼 */
-export function rubber(v: number, min: number, max: number, k: number = rubberBand): number {
+// 默认值都写在函数体里：worklet 插件不捕获默认参数里引用的外部变量，UI 线程上会是 undefined
+export function rubber(v: number, min: number, max: number, kArg?: number): number {
   'worklet';
+  const k = kArg ?? rubberBand;
   if (v < min) return min + (v - min) * k;
   if (v > max) return max + (v - max) * k;
   return v;
@@ -65,9 +67,10 @@ export function settleOpen(towardOpen: number, progress: number, velocity: numbe
 export function settleSwipe(
   dx: number,
   vx: number,
-  cfg: { velocity: number; distance: number; reverse?: number } = release.swipeTrack,
+  cfgArg?: { velocity: number; distance: number; reverse?: number },
 ): -1 | 0 | 1 {
   'worklet';
+  const cfg = cfgArg ?? release.swipeTrack;
   const reverse = cfg.reverse ?? Infinity;
   if ((dx < -cfg.distance || vx < -cfg.velocity) && vx <= reverse) return 1;
   if ((dx > cfg.distance || vx > cfg.velocity) && vx >= -reverse) return -1;
