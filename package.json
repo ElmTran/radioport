@@ -24,7 +24,6 @@
     "expo-sqlite": "~58.0.15",
     "expo-status-bar": "~58.0.4",
     "expo-system-ui": "~58.0.7",
-    "pako": "^2.2.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -47,8 +46,10 @@
     "babel-preset-expo": "~58.0.0",
     "eslint": "^9",
     "eslint-config-expo": "~58.0.4",
+    "he": "^1.2.0",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.14",
+    "pako": "^2.2.0",
     "quickjs-emscripten": "^0.32.0",
     "typescript": "~6.0.3"
   }

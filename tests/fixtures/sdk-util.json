@@ -1,0 +1,350 @@
+{
+ "decodeName": [
+  {
+   "input": null,
+   "expected": ""
+  },
+  {
+   "input": "",
+   "expected": ""
+  },
+  {
+   "input": "普通歌名",
+   "expected": "普通歌名"
+  },
+  {
+   "input": "R&B",
+   "expected": "R&B"
+  },
+  {
+   "input": "AT&T",
+   "expected": "AT&T"
+  },
+  {
+   "input": "Rock & Roll",
+   "expected": "Rock & Roll"
+  },
+  {
+   "input": "A&amp;B",
+   "expected": "A&B"
+  },
+  {
+   "input": "&lt;Live&gt;",
+   "expected": "<Live>"
+  },
+  {
+   "input": "&quot;引号&quot;",
+   "expected": "\"引号\""
+  },
+  {
+   "input": "It&apos;s",
+   "expected": "It's"
+  },
+  {
+   "input": "It&#39;s",
+   "expected": "It's"
+  },
+  {
+   "input": "It&#x27;s",
+   "expected": "It's"
+  },
+  {
+   "input": "It&#X27;s",
+   "expected": "It's"
+  },
+  {
+   "input": "&#20013;&#25991;",
+   "expected": "中文"
+  },
+  {
+   "input": "&#x4e2d;&#x6587;",
+   "expected": "中文"
+  },
+  {
+   "input": "&#128512;",
+   "expected": "😀"
+  },
+  {
+   "input": "&#146;",
+   "expected": "’"
+  },
+  {
+   "input": "&#0;",
+   "expected": "�"
+  },
+  {
+   "input": "&#xD800;",
+   "expected": "�"
+  },
+  {
+   "input": "&#1114112;",
+   "expected": "�"
+  },
+  {
+   "input": "a&nbsp;b",
+   "expected": "a b"
+  },
+  {
+   "input": "Beyonc&eacute;",
+   "expected": "Beyoncé"
+  },
+  {
+   "input": "Caf&Eacute;",
+   "expected": "CafÉ"
+  },
+  {
+   "input": "M&uuml;ller",
+   "expected": "Müller"
+  },
+  {
+   "input": "Se&ntilde;or",
+   "expected": "Señor"
+  },
+  {
+   "input": "&copy;2020",
+   "expected": "©2020"
+  },
+  {
+   "input": "&hellip;",
+   "expected": "…"
+  },
+  {
+   "input": "&mdash;",
+   "expected": "—"
+  },
+  {
+   "input": "&ldquo;你好&rdquo;",
+   "expected": "“你好”"
+  },
+  {
+   "input": "&yuml;&Yuml;",
+   "expected": "ÿŸ"
+  },
+  {
+   "input": "&amp;amp;",
+   "expected": "&amp;"
+  },
+  {
+   "input": "&#38;amp;",
+   "expected": "&amp;"
+  },
+  {
+   "input": "&unknownentity;",
+   "expected": "&unknownentity;"
+  }
+ ],
+ "formatPlayTime": [
+  {
+   "input": 0,
+   "expected": "--/--"
+  },
+  {
+   "input": 0.5,
+   "expected": "--/--"
+  },
+  {
+   "input": 1,
+   "expected": "00:01"
+  },
+  {
+   "input": 59,
+   "expected": "00:59"
+  },
+  {
+   "input": 60,
+   "expected": "01:00"
+  },
+  {
+   "input": 61,
+   "expected": "01:01"
+  },
+  {
+   "input": 259,
+   "expected": "04:19"
+  },
+  {
+   "input": 3600,
+   "expected": "60:00"
+  },
+  {
+   "input": 6000,
+   "expected": "100:00"
+  },
+  {
+   "input": 119.9,
+   "expected": "01:59"
+  }
+ ],
+ "sizeFormate": [
+  {
+   "input": 0,
+   "expected": "0 B"
+  },
+  {
+   "input": 1,
+   "expected": "1.00 B"
+  },
+  {
+   "input": 1023,
+   "expected": "1023.00 B"
+  },
+  {
+   "input": 1024,
+   "expected": "1.00 KiB"
+  },
+  {
+   "input": 3200000,
+   "expected": "3.05 MiB"
+  },
+  {
+   "input": 26620000,
+   "expected": "25.39 MiB"
+  },
+  {
+   "input": 1073741824,
+   "expected": "1.00 GiB"
+  },
+  {
+   "input": 1500000000000,
+   "expected": "1.36 TiB"
+  }
+ ],
+ "formatPlayCount": [
+  {
+   "input": 0,
+   "expected": "0"
+  },
+  {
+   "input": 10000,
+   "expected": "10000"
+  },
+  {
+   "input": 10001,
+   "expected": "1万"
+  },
+  {
+   "input": 123456,
+   "expected": "12.3万"
+  },
+  {
+   "input": 100000000,
+   "expected": "10000万"
+  },
+  {
+   "input": 100000001,
+   "expected": "1亿"
+  },
+  {
+   "input": 1234567890,
+   "expected": "12.3亿"
+  }
+ ],
+ "dateFormat": [
+  {
+   "input": 1600000000000,
+   "format": "Y-M-D",
+   "expected": "2020-09-13"
+  },
+  {
+   "input": 1600000000000,
+   "expected": "2020-09-13 20:26:40"
+  },
+  {
+   "input": "2020-09-13",
+   "format": "Y-M-D",
+   "expected": "2020-09-13"
+  },
+  {
+   "input": "2020-09-13 20:26:40",
+   "expected": "2020-09-13 20:26:40"
+  },
+  {
+   "input": "2020-09-13 20:26:40.123",
+   "format": "Y-M-D h:m:s",
+   "expected": "2020-09-13 20:26:40"
+  },
+  {
+   "input": "2020-09-13T12:26:40.000Z",
+   "format": "Y-M-D",
+   "expected": "2020-09-13"
+  },
+  {
+   "input": 0,
+   "format": "Y-M-D",
+   "expected": ""
+  },
+  {
+   "input": "",
+   "format": "Y-M-D",
+   "expected": ""
+  }
+ ],
+ "formatSingerName": [
+  {
+   "input": [
+    {
+     "name": "陈奕迅"
+    }
+   ],
+   "isUndefined": false,
+   "expected": "陈奕迅"
+  },
+  {
+   "input": [
+    {
+     "name": "陈奕迅"
+    },
+    {
+     "name": "A&amp;B"
+    }
+   ],
+   "isUndefined": false,
+   "expected": "陈奕迅、A&B"
+  },
+  {
+   "input": [
+    {
+     "name": ""
+    },
+    {
+     "name": "x"
+    }
+   ],
+   "isUndefined": false,
+   "expected": "x"
+  },
+  {
+   "input": [
+    {
+     "title": "y"
+    },
+    {
+     "title": "z"
+    }
+   ],
+   "isUndefined": false,
+   "key": "title",
+   "expected": "y、z"
+  },
+  {
+   "input": "一个&amp;字符串",
+   "isUndefined": false,
+   "expected": "一个&字符串"
+  },
+  {
+   "input": null,
+   "isUndefined": false,
+   "expected": ""
+  },
+  {
+   "input": null,
+   "isUndefined": true,
+   "expected": ""
+  },
+  {
+   "input": 123,
+   "isUndefined": false,
+   "expected": "123"
+  }
+ ]
+}
