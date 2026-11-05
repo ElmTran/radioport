@@ -1,0 +1,3041 @@
+{
+ "source": "mg",
+ "lx": "0669d1b",
+ "now": 1793872188463,
+ "random": 0.1234567890123456,
+ "scenarios": [
+  {
+   "name": "search",
+   "op": "search",
+   "args": [
+    "夜空中最亮的星 逃跑计划",
+    1,
+    3
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=3&text=%E5%A4%9C%E7%A9%BA%E4%B8%AD%E6%9C%80%E4%BA%AE%E7%9A%84%E6%98%9F%20%E9%80%83%E8%B7%91%E8%AE%A1%E5%88%92&pageNo=1&sort=0&sid=USS",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; U; Android 11.0.0; zh-cn; MI 11 Build/OPR1.170623.032) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+      "accept": "application/json",
+      "uiversion": "A_music_3.6.1",
+      "deviceid": "963B7AA0D21511ED807EE5846EC87D20",
+      "timestamp": "1793872188463",
+      "sign": "7d4a073dfe5bacceba9092f7d0924b76",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json;charset=UTF-8"
+      },
+      "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=3&text=%E5%A4%9C%E7%A9%BA%E4%B8%AD%E6%9C%80%E4%BA%AE%E7%9A%84%E6%98%9F%20%E9%80%83%E8%B7%91%E8%AE%A1%E5%88%92&pageNo=1&sort=0&sid=USS",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"resultNum\":79,\"dynamicEffect\":0,\"mod\":0,\"end\":false,\"songResultData\":{\"totalCount\":\"79\",\"correct\":[],\"resultType\":\"2\",\"isFromCache\":\"0\",\"resultList\":[[{\"songId\":\"1000022239\",\"copyrightId\":\"6005861N9ND\",\"songName\":\"夜空中最亮的星 \",\"name\":\"夜空中最亮的星 \",\"album\":\"世界\",\"albumId\":\"1000022226\",\"duration\":252,\"img1\":\"/data/oss/resource/00/48/n1/eaf8ff87d2d14701984b7d8d3f5c55ef.webp\",\"img2\":\"/data/oss/resource/00/48/n1/a83ba0c26fc640599efc06c05730643c.webp\",\"img3\":\"/data/oss/resource/00/48/n1/b924f8c36c7e43c390ca652c2815a2b2.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/4g/zw/98d1314005024ff8baf79ac83ea26453\",\"singerList\":[{\"name\":\"逃跑计划\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"4037278\",\"isize\":\"4037278\"},{\"formatType\":\"HQ\",\"asize\":\"10092880\",\"isize\":\"10092880\"},{\"formatType\":\"SQ\",\"asize\":\"32196972\",\"isize\":\"32449500\"}]},{\"songId\":\"1002219944\",\"copyrightId\":\"63268606534\",\"songName\":\"夜空中最亮的星(央视2015全球中文音乐榜上榜)\",\"name\":\"夜空中最亮的星(央视2015全球中文音乐榜上榜)\",\"album\":\"2015全球中文音乐榜上榜第四期\",\"albumId\":\"1002220428\",\"duration\":201,\"img1\":\"/data/oss/resource/00/2u/ih/e2fbc19db2f447c19ce6cad16fdd1cc2.webp\",\"img2\":\"/data/oss/resource/00/2u/ih/3497651150bb449cbf59b5643c63aadb.webp\",\"img3\":\"/data/oss/resource/00/2u/ih/2667607bd0c943e8b38a0e1448da3ac0.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3o/un/e28936c61b6d4bd3b7e0c98544605ddc\",\"singerList\":[{\"name\":\"逃跑计划\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3228778\",\"isize\":\"3228778\"},{\"formatType\":\"HQ\",\"asize\":\"8065610\",\"isize\":\"8065610\"}]},{\"songId\":\"1002224732\",\"copyrightId\":\"63268606636\",\"songName\":\"夜空中最亮的星(央视2014全球中文音乐榜上榜)\",\"name\":\"夜空中最亮的星(央视2014全球中文音乐榜上榜)\",\"album\":\"2014全球中文音乐榜上榜第三期\",\"albumId\":\"1002204293\",\"duration\":269,\"img1\":\"/data/oss/resource/00/2t/lc/b9ed5d581d7a418f8538cb55eaab0650.webp\",\"img2\":\"/data/oss/resource/00/2t/lc/bcfa2474bcf2486991532d92858f1cb4.webp\",\"img3\":\"/data/oss/resource/00/2t/lc/927ce8adfa594747aeebe89fddd9fd1e.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/1v/w4/y4\",\"singerList\":[{\"name\":\"逃跑计划\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"4310038\",\"isize\":\"4310038\"},{\"formatType\":\"HQ\",\"asize\":\"10768761\",\"isize\":\"10768761\"}]}],[{\"songId\":\"1144923646\",\"copyrightId\":\"14127100064\",\"songName\":\"逃跑计划  夜空中最亮的星  DJ版-（DJ畅听）\",\"name\":\"逃跑计划  夜空中最亮的星  DJ版-（DJ畅听）\",\"album\":\"单曲发行\",\"albumId\":\"2\",\"duration\":341,\"img1\":\"/data/oss/service213/00/5d/z9/b276c24b177e43e38af4b5a47a5a9565.jpg\",\"img2\":\"/data/oss/service213/00/5d/z9/d283c14b15704c66a787f4f6c57ac21d.jpg\",\"img3\":\"/data/oss/service213/00/5d/z9/8f41a28fe6c441c08e59df1ea188bb2b.jpg\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/5y/5a46526ceda449719a5e48b1da131520\",\"singerList\":[{\"name\":\"腹黑的定音鼓\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"5468371\",\"isize\":\"5468371\"},{\"formatType\":\"HQ\",\"asize\":\"13670611\",\"isize\":\"13670611\"}]}],[{\"songId\":\"1108192745\",\"copyrightId\":\"6404689Z0M1\",\"songName\":\"夜空中最亮的星\",\"name\":\"夜空中最亮的星\",\"album\":\"蒙面唱将猜猜猜第二季第十一期\",\"albumId\":\"1108175135\",\"duration\":249,\"img1\":\"/data/oss/resource/00/46/c6/9c99285f2b7244c384db648e69869921.webp\",\"img2\":\"/data/oss/resource/00/46/c6/7a80357b3ae2430a90cd14f477f5773d.webp\",\"img3\":\"/data/oss/resource/00/46/c6/ad09fe48f89a4ff99f7719e6d207dbee.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5d/v8/36b679f257754ce29e38f8904624c90e\",\"singerList\":[{\"name\":\"蒋瑶佳\"},{\"name\":\"谭维维\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3987960\",\"isize\":\"3987960\"},{\"formatType\":\"HQ\",\"asize\":\"9969583\",\"isize\":\"9969583\"},{\"formatType\":\"SQ\",\"asize\":\"31285076\",\"isize\":\"31747398\"}]}]],\"tipStatus\":\"0\",\"trackId\":\"search\"},\"bestShowResultData\":{\"totalCount\":\"1\",\"result\":[{\"mod\":\"video_tone\",\"resourceType\":\"M\",\"videoToneShow\":{\"mod\":\"video_tone\",\"resourceType\":\"M\",\"id\":\"600926000022637464\",\"singer\":\"\",\"name\":\"夜空中最亮的星-逃跑计划\",\"imgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/ae56c4c4a2ec453ea30d1c2558325cc6.webp\",\"imgSizeType\":\"02\",\"fileId\":\"6a4729193237780832fb0d46\"}],\"aspectRatio\":\"9:16\",\"libraryType\":\"4\",\"mapImg\":{\"1:1\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/85af3e5142b74cdcb40808e811adc778.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/85af3e5142b74cdcb40808e811adc778.jpg\",\"fileId\":\"6a4729193237780832fb0d4a\",\"imgRatio\":\"1:1\",\"webpImg\":\"\"}],\"9:16\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/ae56c4c4a2ec453ea30d1c2558325cc6.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/ae56c4c4a2ec453ea30d1c2558325cc6.jpg\",\"fileId\":\"6a4729193237780832fb0d46\",\"imgRatio\":\"9:16\",\"webpImg\":\"\"}],\"3:4\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/13b38ccf50334082b0138d3dd2c43244.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/13b38ccf50334082b0138d3dd2c43244.jpg\",\"fileId\":\"6a4729193237780832fb0d48\",\"imgRatio\":\"3:4\",\"webpImg\":\"\"}],\"4:3\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/8d2a48ff77014dcfb13f06a6000ddabb.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5x/3x/8d2a48ff77014dcfb13f06a6000ddabb.jpg\",\"fileId\":\"6a4729193237780832fb0d47\",\"imgRatio\":\"4:3\",\"webpImg\":\"\"}]}}}]},\"concertResultData\":{\"result\":[],\"totalCount\":\"0\"}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "mg_1000022239",
+      "name": "夜空中最亮的星 ",
+      "singer": "逃跑计划",
+      "source": "mg",
+      "interval": "04:12",
+      "meta": {
+       "songId": "1000022239",
+       "albumName": "世界",
+       "picUrl": "http://d.musicapp.migu.cn/data/oss/resource/00/48/n1/b924f8c36c7e43c390ca652c2815a2b2.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.85 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "9.63 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "30.71 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "3.85 MiB"
+        },
+        "320k": {
+         "size": "9.63 MiB"
+        },
+        "flac": {
+         "size": "30.71 MiB"
+        }
+       },
+       "albumId": "1000022226",
+       "copyrightId": "6005861N9ND",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/4g/zw/98d1314005024ff8baf79ac83ea26453"
+      }
+     },
+     {
+      "id": "mg_1002219944",
+      "name": "夜空中最亮的星(央视2015全球中文音乐榜上榜)",
+      "singer": "逃跑计划",
+      "source": "mg",
+      "interval": "03:21",
+      "meta": {
+       "songId": "1002219944",
+       "albumName": "2015全球中文音乐榜上榜第四期",
+       "picUrl": "http://d.musicapp.migu.cn/data/oss/resource/00/2u/ih/2667607bd0c943e8b38a0e1448da3ac0.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.08 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "7.69 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "3.08 MiB"
+        },
+        "320k": {
+         "size": "7.69 MiB"
+        }
+       },
+       "albumId": "1002220428",
+       "copyrightId": "63268606534",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/3o/un/e28936c61b6d4bd3b7e0c98544605ddc"
+      }
+     },
+     {
+      "id": "mg_1002224732",
+      "name": "夜空中最亮的星(央视2014全球中文音乐榜上榜)",
+      "singer": "逃跑计划",
+      "source": "mg",
+      "interval": "04:29",
+      "meta": {
+       "songId": "1002224732",
+       "albumName": "2014全球中文音乐榜上榜第三期",
+       "picUrl": "http://d.musicapp.migu.cn/data/oss/resource/00/2t/lc/927ce8adfa594747aeebe89fddd9fd1e.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "4.11 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "10.27 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "4.11 MiB"
+        },
+        "320k": {
+         "size": "10.27 MiB"
+        }
+       },
+       "albumId": "1002204293",
+       "copyrightId": "63268606636",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/1v/w4/y4"
+      }
+     },
+     {
+      "id": "mg_1144923646",
+      "name": "逃跑计划  夜空中最亮的星  DJ版-（DJ畅听）",
+      "singer": "腹黑的定音鼓",
+      "source": "mg",
+      "interval": "05:41",
+      "meta": {
+       "songId": "1144923646",
+       "albumName": "单曲发行",
+       "picUrl": "http://d.musicapp.migu.cn/data/oss/service213/00/5d/z9/8f41a28fe6c441c08e59df1ea188bb2b.jpg",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "5.22 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "13.04 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "5.22 MiB"
+        },
+        "320k": {
+         "size": "13.04 MiB"
+        }
+       },
+       "albumId": "2",
+       "copyrightId": "14127100064",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/5y/5a46526ceda449719a5e48b1da131520"
+      }
+     },
+     {
+      "id": "mg_1108192745",
+      "name": "夜空中最亮的星",
+      "singer": "蒋瑶佳、谭维维",
+      "source": "mg",
+      "interval": "04:09",
+      "meta": {
+       "songId": "1108192745",
+       "albumName": "蒙面唱将猜猜猜第二季第十一期",
+       "picUrl": "http://d.musicapp.migu.cn/data/oss/resource/00/46/c6/ad09fe48f89a4ff99f7719e6d207dbee.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.80 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "9.51 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "29.84 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "3.80 MiB"
+        },
+        "320k": {
+         "size": "9.51 MiB"
+        },
+        "flac": {
+         "size": "29.84 MiB"
+        }
+       },
+       "albumId": "1108175135",
+       "copyrightId": "6404689Z0M1",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/5d/v8/36b679f257754ce29e38f8904624c90e"
+      }
+     }
+    ],
+    "total": 79,
+    "page": 1,
+    "limit": 3,
+    "source": "mg"
+   }
+  },
+  {
+   "name": "search-mock",
+   "op": "search",
+   "args": [
+    "造的",
+    2,
+    5
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=5&text=%E9%80%A0%E7%9A%84&pageNo=2&sort=0&sid=USS",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; U; Android 11.0.0; zh-cn; MI 11 Build/OPR1.170623.032) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+      "accept": "application/json",
+      "uiversion": "A_music_3.6.1",
+      "deviceid": "963B7AA0D21511ED807EE5846EC87D20",
+      "timestamp": "1793872188463",
+      "sign": "8d3a5e3895a60a6936031cea59000cc7",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=5&text=%E9%80%A0%E7%9A%84&pageNo=2&sort=0&sid=USS",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"songResultData\":{\"totalCount\":\"15\",\"resultList\":[[{\"songId\":\"11\",\"copyrightId\":\"C11\",\"name\":\"歌名 &amp; 不解码\",\"album\":\"专辑\",\"albumId\":\"21\",\"duration\":245,\"singerList\":[{\"name\":\"甲\"},{\"name\":\"乙 &amp; 丙\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3000000\",\"isize\":\"3100000\"},{\"formatType\":\"HQ\",\"isize\":\"7000000\"},{\"formatType\":\"SQ\",\"asize\":\"20000000\"},{\"formatType\":\"ZQ24\",\"asize\":\"50000000\"},{\"formatType\":\"ZQ\",\"asize\":\"1\"}],\"img3\":\"https://img.example/3.jpg\",\"lrcUrl\":\"https://lrc.example/1\",\"mrcurl\":\"https://mrc.example/1\",\"trcUrl\":\"\"},{\"songId\":\"99\",\"copyrightId\":\"C11\",\"name\":\"重复的版权 id\",\"album\":\"专辑\",\"albumId\":\"21\",\"duration\":245,\"singerList\":[{\"name\":\"甲\"},{\"name\":\"乙 &amp; 丙\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3000000\",\"isize\":\"3100000\"},{\"formatType\":\"HQ\",\"isize\":\"7000000\"},{\"formatType\":\"SQ\",\"asize\":\"20000000\"},{\"formatType\":\"ZQ24\",\"asize\":\"50000000\"},{\"formatType\":\"ZQ\",\"asize\":\"1\"}],\"img3\":\"https://img.example/3.jpg\",\"lrcUrl\":\"https://lrc.example/1\",\"mrcurl\":\"https://mrc.example/1\",\"trcUrl\":\"\"},{\"songId\":\"11\",\"copyrightId\":\"C11B\",\"name\":\"同 songId 不同版权\",\"album\":\"专辑\",\"albumId\":\"21\",\"duration\":245,\"singerList\":[{\"name\":\"甲\"},{\"name\":\"乙 &amp; 丙\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3000000\",\"isize\":\"3100000\"},{\"formatType\":\"HQ\",\"isize\":\"7000000\"},{\"formatType\":\"SQ\",\"asize\":\"20000000\"},{\"formatType\":\"ZQ24\",\"asize\":\"50000000\"},{\"formatType\":\"ZQ\",\"asize\":\"1\"}],\"img3\":\"https://img.example/3.jpg\",\"lrcUrl\":\"https://lrc.example/1\",\"mrcurl\":\"https://mrc.example/1\",\"trcUrl\":\"\"}],[{\"songId\":\"\",\"copyrightId\":\"C12\",\"name\":\"歌名 &amp; 不解码\",\"album\":\"专辑\",\"albumId\":\"21\",\"duration\":245,\"singerList\":[{\"name\":\"甲\"},{\"name\":\"乙 &amp; 丙\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3000000\",\"isize\":\"3100000\"},{\"formatType\":\"HQ\",\"isize\":\"7000000\"},{\"formatType\":\"SQ\",\"asize\":\"20000000\"},{\"formatType\":\"ZQ24\",\"asize\":\"50000000\"},{\"formatType\":\"ZQ\",\"asize\":\"1\"}],\"img3\":\"https://img.example/3.jpg\",\"lrcUrl\":\"https://lrc.example/1\",\"mrcurl\":\"https://mrc.example/1\",\"trcUrl\":\"\"},{\"songId\":\"13\",\"copyrightId\":\"C13\",\"name\":\"歌名 &amp; 不解码\",\"album\":\"专辑\",\"albumId\":\"21\",\"duration\":245,\"singerList\":[{\"name\":\"甲\"},{\"name\":\"乙 &amp; 丙\"}],\"lrcUrl\":\"https://lrc.example/1\",\"mrcurl\":\"https://mrc.example/1\",\"trcUrl\":\"\",\"img2\":\"/data/oss/2.jpg\"},{\"songId\":\"14\",\"copyrightId\":\"C14\",\"name\":\"歌名 &amp; 不解码\",\"album\":\"专辑\",\"albumId\":\"21\",\"duration\":0,\"singerList\":[{\"name\":\"甲\"},{\"name\":\"乙 &amp; 丙\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3000000\",\"isize\":\"3100000\"},{\"formatType\":\"HQ\",\"isize\":\"7000000\"},{\"formatType\":\"SQ\",\"asize\":\"20000000\"},{\"formatType\":\"ZQ24\",\"asize\":\"50000000\"},{\"formatType\":\"ZQ\",\"asize\":\"1\"}],\"lrcUrl\":\"https://lrc.example/1\",\"mrcurl\":\"https://mrc.example/1\",\"trcUrl\":\"\",\"img1\":\"http://img.example/1.jpg\"}]]}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "mg_11",
+      "name": "歌名 &amp; 不解码",
+      "singer": "甲、乙 & 丙",
+      "source": "mg",
+      "interval": "04:05",
+      "meta": {
+       "songId": "11",
+       "albumName": "专辑",
+       "picUrl": "https://img.example/3.jpg",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "2.86 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "6.68 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "19.07 MiB"
+        },
+        {
+         "type": "flac24bit",
+         "size": "47.68 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "2.86 MiB"
+        },
+        "320k": {
+         "size": "6.68 MiB"
+        },
+        "flac": {
+         "size": "19.07 MiB"
+        },
+        "flac24bit": {
+         "size": "47.68 MiB"
+        }
+       },
+       "albumId": "21",
+       "copyrightId": "C11",
+       "lrcUrl": "https://lrc.example/1",
+       "mrcUrl": "https://mrc.example/1",
+       "trcUrl": ""
+      }
+     },
+     {
+      "id": "mg_11",
+      "name": "同 songId 不同版权",
+      "singer": "甲、乙 & 丙",
+      "source": "mg",
+      "interval": "04:05",
+      "meta": {
+       "songId": "11",
+       "albumName": "专辑",
+       "picUrl": "https://img.example/3.jpg",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "2.86 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "6.68 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "19.07 MiB"
+        },
+        {
+         "type": "flac24bit",
+         "size": "47.68 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "2.86 MiB"
+        },
+        "320k": {
+         "size": "6.68 MiB"
+        },
+        "flac": {
+         "size": "19.07 MiB"
+        },
+        "flac24bit": {
+         "size": "47.68 MiB"
+        }
+       },
+       "albumId": "21",
+       "copyrightId": "C11B",
+       "lrcUrl": "https://lrc.example/1",
+       "mrcUrl": "https://mrc.example/1",
+       "trcUrl": ""
+      }
+     },
+     {
+      "id": "mg_13",
+      "name": "歌名 &amp; 不解码",
+      "singer": "甲、乙 & 丙",
+      "source": "mg",
+      "interval": "04:05",
+      "meta": {
+       "songId": "13",
+       "albumName": "专辑",
+       "picUrl": "http://d.musicapp.migu.cn/data/oss/2.jpg",
+       "qualitys": [],
+       "_qualitys": {},
+       "albumId": "21",
+       "copyrightId": "C13",
+       "lrcUrl": "https://lrc.example/1",
+       "mrcUrl": "https://mrc.example/1",
+       "trcUrl": ""
+      }
+     },
+     {
+      "id": "mg_14",
+      "name": "歌名 &amp; 不解码",
+      "singer": "甲、乙 & 丙",
+      "source": "mg",
+      "interval": "--/--",
+      "meta": {
+       "songId": "14",
+       "albumName": "专辑",
+       "picUrl": "http://d.musicapp.migu.cnhttp://img.example/1.jpg",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "2.86 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "6.68 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "19.07 MiB"
+        },
+        {
+         "type": "flac24bit",
+         "size": "47.68 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "2.86 MiB"
+        },
+        "320k": {
+         "size": "6.68 MiB"
+        },
+        "flac": {
+         "size": "19.07 MiB"
+        },
+        "flac24bit": {
+         "size": "47.68 MiB"
+        }
+       },
+       "albumId": "21",
+       "copyrightId": "C14",
+       "lrcUrl": "https://lrc.example/1",
+       "mrcUrl": "https://mrc.example/1",
+       "trcUrl": ""
+      }
+     }
+    ],
+    "total": 15,
+    "page": 2,
+    "limit": 5,
+    "source": "mg"
+   }
+  },
+  {
+   "name": "search-empty",
+   "op": "search",
+   "args": [
+    "造的",
+    1,
+    5
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=5&text=%E9%80%A0%E7%9A%84&pageNo=1&sort=0&sid=USS",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; U; Android 11.0.0; zh-cn; MI 11 Build/OPR1.170623.032) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+      "accept": "application/json",
+      "uiversion": "A_music_3.6.1",
+      "deviceid": "963B7AA0D21511ED807EE5846EC87D20",
+      "timestamp": "1793872188463",
+      "sign": "8d3a5e3895a60a6936031cea59000cc7",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=5&text=%E9%80%A0%E7%9A%84&pageNo=1&sort=0&sid=USS",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\"}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [],
+    "total": 0,
+    "page": 1,
+    "limit": 5,
+    "source": "mg"
+   }
+  },
+  {
+   "name": "search-fail",
+   "op": "search",
+   "args": [
+    "测试",
+    1,
+    3
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=3&text=%E6%B5%8B%E8%AF%95&pageNo=1&sort=0&sid=USS",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; U; Android 11.0.0; zh-cn; MI 11 Build/OPR1.170623.032) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+      "accept": "application/json",
+      "uiversion": "A_music_3.6.1",
+      "deviceid": "963B7AA0D21511ED807EE5846EC87D20",
+      "timestamp": "1793872188463",
+      "sign": "8e865aadeeb5bc7595b9fb4038ec6398",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://jadeite.migu.cn/music_search/v3/search/searchAll?isCorrect=0&isCopyright=1&searchSwitch=%7B%22song%22%3A1%2C%22album%22%3A0%2C%22singer%22%3A0%2C%22tagSong%22%3A1%2C%22mvSong%22%3A0%2C%22bestShow%22%3A1%2C%22songlist%22%3A0%2C%22lyricSong%22%3A0%7D&pageSize=3&text=%E6%B5%8B%E8%AF%95&pageNo=1&sort=0&sid=USS",
+      "encoding": "utf8",
+      "body": "{\"code\":\"100001\",\"info\":\"参数错误\"}"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "pic",
+   "op": "getPic",
+   "args": [
+    {
+     "id": "mg_1000022239",
+     "name": "夜空中最亮的星 ",
+     "singer": "逃跑计划",
+     "source": "mg",
+     "interval": "04:12",
+     "meta": {
+      "songId": "1000022239",
+      "albumName": "世界",
+      "picUrl": "http://d.musicapp.migu.cn/data/oss/resource/00/48/n1/b924f8c36c7e43c390ca652c2815a2b2.webp",
+      "qualitys": [
+       {
+        "type": "128k",
+        "size": "3.85 MiB"
+       },
+       {
+        "type": "320k",
+        "size": "9.63 MiB"
+       },
+       {
+        "type": "flac",
+        "size": "30.71 MiB"
+       }
+      ],
+      "_qualitys": {
+       "128k": {
+        "size": "3.85 MiB"
+       },
+       "320k": {
+        "size": "9.63 MiB"
+       },
+       "flac": {
+        "size": "30.71 MiB"
+       }
+      },
+      "albumId": "1000022226",
+      "copyrightId": "6005861N9ND",
+      "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/4g/zw/98d1314005024ff8baf79ac83ea26453"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "post",
+     "url": "https://c.musicapp.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceType=2",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json",
+      "content-type": "application/x-www-form-urlencoded"
+     },
+     "body": "resourceId=1000022239",
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://c.musicapp.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceType=2",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"\",\"resource\":[{\"songId\":\"1000022239\",\"copyrightId\":\"6005861N9ND\",\"songName\":\"夜空中最亮的星 (网络电影《摘星的你》主题曲)\",\"album\":\"世界\",\"albumId\":\"1000022226\",\"length\":\"00:04:12\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/4g/zw/98d1314005024ff8baf79ac83ea26453\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/4g/zi/d4cc1674019b4483ba856bdd6fbe15e2\",\"trcUrl\":\"\",\"artists\":[{\"name\":\"逃跑计划\"}],\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/48/n1/eaf8ff87d2d14701984b7d8d3f5c55ef.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/48/n1/a83ba0c26fc640599efc06c05730643c.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/48/n1/b924f8c36c7e43c390ca652c2815a2b2.webp\"}],\"newRateFormats\":[{\"formatType\":\"PQ\",\"size\":\"4037278\"},{\"formatType\":\"HQ\",\"size\":\"10092880\"},{\"formatType\":\"SQ\",\"size\":\"32196972\",\"androidSize\":\"32196972\"}]}]}"
+     }
+    }
+   ],
+   "expected": "https://d.musicapp.migu.cn/data/oss/resource/00/48/n1/eaf8ff87d2d14701984b7d8d3f5c55ef.webp"
+  },
+  {
+   "name": "lyric-mrc",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1",
+      "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc",
+      "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "trcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "encoding": "utf8",
+      "body": "5191ABC4445482952EA47606D4569A9DD9DE90EA54058D4CD6A48E43CF0767B79E8950B1C85D321708249BA54DDCF63B1B10C6F61A66F6675AC5D35C018A0AFC601D557EFCCBC544007C9339475209A2973AED8CBB8141B081AAF227100955B93EAF84F7FFA8977C0662BBCD7292C9B52F81929B55D262A6040232FFAE35D1D57A760390685F6D704AE2FD2FE4348DDA2402F9CD1A0471334AEAFB0B2990EBB240C9E5EBF7DF0F8E4E25376A244D46CF44C3E5552D2645FF26FB0337E23C69C780C3CB0F6A10836E2CAE2D1E0564D8A8E38238005C4655B95CE35FDA1D68F83417EE02A2877E4390285B3143DAA3C7D255963857DEFF6F825FB563124262F9112D970206DB6A2300B95FEA0814B8167224660F8FEECD138A24A56CF62E8C6C71DBFE4331B72B19FC4D07793423944FC5A22309CD243027CE12BB44476119CBAB762BE32AC6484C760A9301BE150470B0EF463095C62BC646C216239A5E1BE43B93FA792EB254DDFE8AF9D49A0FD81788B8517046B08AD97CFDE7E0075438613B5CF0876CD6BC46B6A088996A3AC2D185F0995599A48C24E101097D23FF676B6E3AE263513899EF0A5519C63538698EB93496937EAD6A04243F0DD5D69BA47BEEF625C02F7CB9B0EBB712EFE8DF7051A7"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": "[00:01.00]第一句的翻译\n[00:03.50]第二句的翻译"
+     }
+    }
+   ],
+   "expected": {
+    "lyric": "[00:01.000]第一句\n[00:03.500]第二句 &amp;\n[01:05.432]有缩进的行\n[01:10.000]没有逐字的一行\n[62:03.004]原文",
+    "tlyric": "[00:01.00]第一句的翻译\n[00:03.50]第二句的翻译",
+    "lxlyric": "[00:01.000]<0,300>第<300,400>一<700,300>句\n[00:03.500]<0,500>第<500,500>二<1000,500>句 &amp;\n[01:05.432]<0,1000>有缩进<1000,1000>的行\n[62:03.004]<0,400>原<400,400>文"
+   }
+  },
+  {
+   "name": "lyric-mrc-no-trc",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1",
+      "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc",
+      "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "trcUrl": ""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "encoding": "utf8",
+      "body": "5191ABC4445482952EA47606D4569A9DD9DE90EA54058D4CD6A48E43CF0767B79E8950B1C85D321708249BA54DDCF63B1B10C6F61A66F6675AC5D35C018A0AFC601D557EFCCBC544007C9339475209A2973AED8CBB8141B081AAF227100955B93EAF84F7FFA8977C0662BBCD7292C9B52F81929B55D262A6040232FFAE35D1D57A760390685F6D704AE2FD2FE4348DDA2402F9CD1A0471334AEAFB0B2990EBB240C9E5EBF7DF0F8E4E25376A244D46CF44C3E5552D2645FF26FB0337E23C69C780C3CB0F6A10836E2CAE2D1E0564D8A8E38238005C4655B95CE35FDA1D68F83417EE02A2877E4390285B3143DAA3C7D255963857DEFF6F825FB563124262F9112D970206DB6A2300B95FEA0814B8167224660F8FEECD138A24A56CF62E8C6C71DBFE4331B72B19FC4D07793423944FC5A22309CD243027CE12BB44476119CBAB762BE32AC6484C760A9301BE150470B0EF463095C62BC646C216239A5E1BE43B93FA792EB254DDFE8AF9D49A0FD81788B8517046B08AD97CFDE7E0075438613B5CF0876CD6BC46B6A088996A3AC2D185F0995599A48C24E101097D23FF676B6E3AE263513899EF0A5519C63538698EB93496937EAD6A04243F0DD5D69BA47BEEF625C02F7CB9B0EBB712EFE8DF7051A7"
+     }
+    }
+   ],
+   "expected": {
+    "lyric": "[00:01.000]第一句\n[00:03.500]第二句 &amp;\n[01:05.432]有缩进的行\n[01:10.000]没有逐字的一行\n[62:03.004]原文",
+    "tlyric": "",
+    "lxlyric": "[00:01.000]<0,300>第<300,400>一<700,300>句\n[00:03.500]<0,500>第<500,500>二<1000,500>句 &amp;\n[01:05.432]<0,1000>有缩进<1000,1000>的行\n[62:03.004]<0,400>原<400,400>文"
+   }
+  },
+  {
+   "name": "lyric-mrc-short",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1",
+      "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/short"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/short",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/short",
+      "encoding": "utf8",
+      "body": "[1000,500]短(1000,500)"
+     }
+    }
+   ],
+   "expected": {
+    "lyric": "[00:01.000]短",
+    "tlyric": "",
+    "lxlyric": "[00:01.000]<0,500>短"
+   }
+  },
+  {
+   "name": "lyric-lrc",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1",
+      "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc",
+      "mrcUrl": "",
+      "trcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc",
+      "encoding": "utf8",
+      "body": "[ti:普通歌词]\n[00:01.00]普通一行\n[00:02.50]第二行"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": "[00:01.00]第一句的翻译\n[00:03.50]第二句的翻译"
+     }
+    }
+   ],
+   "expected": {
+    "lyric": "[ti:普通歌词]\n[00:01.00]普通一行\n[00:02.50]第二行",
+    "tlyric": "[00:01.00]第一句的翻译\n[00:03.50]第二句的翻译",
+    "lxlyric": ""
+   }
+  },
+  {
+   "name": "lyric-none",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1",
+      "lrcUrl": "",
+      "mrcUrl": ""
+     }
+    }
+   ],
+   "requests": [],
+   "rejects": true
+  },
+  {
+   "name": "lyric-lookup",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "post",
+     "url": "https://c.musicapp.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceType=2",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json",
+      "content-type": "application/x-www-form-urlencoded"
+     },
+     "body": "resourceId=1",
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://c.musicapp.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceType=2",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"resource\":[{\"songId\":\"1\",\"copyrightId\":\"C1\",\"songName\":\"查到的歌\",\"album\":\"专辑\",\"albumId\":\"2\",\"length\":\"00:03:25\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc\",\"trcUrl\":\"\",\"artists\":[{\"name\":\"歌手\"}],\"albumImgs\":[{\"img\":\"https://img.example/a.jpg\"}],\"newRateFormats\":[{\"formatType\":\"PQ\",\"size\":\"3000000\"},{\"formatType\":\"ZQ\",\"androidSize\":\"40000000\"}]}]}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "encoding": "utf8",
+      "body": "5191ABC4445482952EA47606D4569A9DD9DE90EA54058D4CD6A48E43CF0767B79E8950B1C85D321708249BA54DDCF63B1B10C6F61A66F6675AC5D35C018A0AFC601D557EFCCBC544007C9339475209A2973AED8CBB8141B081AAF227100955B93EAF84F7FFA8977C0662BBCD7292C9B52F81929B55D262A6040232FFAE35D1D57A760390685F6D704AE2FD2FE4348DDA2402F9CD1A0471334AEAFB0B2990EBB240C9E5EBF7DF0F8E4E25376A244D46CF44C3E5552D2645FF26FB0337E23C69C780C3CB0F6A10836E2CAE2D1E0564D8A8E38238005C4655B95CE35FDA1D68F83417EE02A2877E4390285B3143DAA3C7D255963857DEFF6F825FB563124262F9112D970206DB6A2300B95FEA0814B8167224660F8FEECD138A24A56CF62E8C6C71DBFE4331B72B19FC4D07793423944FC5A22309CD243027CE12BB44476119CBAB762BE32AC6484C760A9301BE150470B0EF463095C62BC646C216239A5E1BE43B93FA792EB254DDFE8AF9D49A0FD81788B8517046B08AD97CFDE7E0075438613B5CF0876CD6BC46B6A088996A3AC2D185F0995599A48C24E101097D23FF676B6E3AE263513899EF0A5519C63538698EB93496937EAD6A04243F0DD5D69BA47BEEF625C02F7CB9B0EBB712EFE8DF7051A7"
+     }
+    }
+   ],
+   "expected": {
+    "lyric": "[00:01.000]第一句\n[00:03.500]第二句 &amp;\n[01:05.432]有缩进的行\n[01:10.000]没有逐字的一行\n[62:03.004]原文",
+    "tlyric": "",
+    "lxlyric": "[00:01.000]<0,300>第<300,400>一<700,300>句\n[00:03.500]<0,500>第<500,500>二<1000,500>句 &amp;\n[01:05.432]<0,1000>有缩进<1000,1000>的行\n[62:03.004]<0,400>原<400,400>文"
+   }
+  },
+  {
+   "name": "lyric-404",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1",
+      "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc",
+      "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "trcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 404,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": "[00:01.00]第一句的翻译\n[00:03.50]第二句的翻译"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "lyric-500",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "mg_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "mg",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": "",
+      "copyrightId": "C1",
+      "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/lrc",
+      "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "trcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/mrc",
+      "encoding": "utf8",
+      "body": "5191ABC4445482952EA47606D4569A9DD9DE90EA54058D4CD6A48E43CF0767B79E8950B1C85D321708249BA54DDCF63B1B10C6F61A66F6675AC5D35C018A0AFC601D557EFCCBC544007C9339475209A2973AED8CBB8141B081AAF227100955B93EAF84F7FFA8977C0662BBCD7292C9B52F81929B55D262A6040232FFAE35D1D57A760390685F6D704AE2FD2FE4348DDA2402F9CD1A0471334AEAFB0B2990EBB240C9E5EBF7DF0F8E4E25376A244D46CF44C3E5552D2645FF26FB0337E23C69C780C3CB0F6A10836E2CAE2D1E0564D8A8E38238005C4655B95CE35FDA1D68F83417EE02A2877E4390285B3143DAA3C7D255963857DEFF6F825FB563124262F9112D970206DB6A2300B95FEA0814B8167224660F8FEECD138A24A56CF62E8C6C71DBFE4331B72B19FC4D07793423944FC5A22309CD243027CE12BB44476119CBAB762BE32AC6484C760A9301BE150470B0EF463095C62BC646C216239A5E1BE43B93FA792EB254DDFE8AF9D49A0FD81788B8517046B08AD97CFDE7E0075438613B5CF0876CD6BC46B6A088996A3AC2D185F0995599A48C24E101097D23FF676B6E3AE263513899EF0A5519C63538698EB93496937EAD6A04243F0DD5D69BA47BEEF625C02F7CB9B0EBB712EFE8DF7051A7"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 500,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 500,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 500,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 500,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 500,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 500,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 6 Build/LYZ28E) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Mobile Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://app.c.nf.migu.cn/",
+      "channel": "0146921"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 500,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://d.musicapp.migu.cn/data/oss/resource/00/test/trc",
+      "encoding": "utf8",
+      "body": ""
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "boards",
+   "op": "leaderboard.getBoards",
+   "args": [],
+   "requests": [],
+   "expected": [
+    {
+     "id": "mg__27553319",
+     "name": "新歌榜",
+     "bangid": "27553319"
+    },
+    {
+     "id": "mg__27186466",
+     "name": "热歌榜",
+     "bangid": "27186466"
+    },
+    {
+     "id": "mg__27553408",
+     "name": "原创榜",
+     "bangid": "27553408"
+    },
+    {
+     "id": "mg__75959118",
+     "name": "音乐风向榜",
+     "bangid": "75959118"
+    },
+    {
+     "id": "mg__76557036",
+     "name": "彩铃分贝榜",
+     "bangid": "76557036"
+    },
+    {
+     "id": "mg__76557745",
+     "name": "会员臻爱榜",
+     "bangid": "76557745"
+    },
+    {
+     "id": "mg__23189800",
+     "name": "港台榜",
+     "bangid": "23189800"
+    },
+    {
+     "id": "mg__23189399",
+     "name": "内地榜",
+     "bangid": "23189399"
+    },
+    {
+     "id": "mg__19190036",
+     "name": "欧美榜",
+     "bangid": "19190036"
+    },
+    {
+     "id": "mg__83176390",
+     "name": "国风金曲榜",
+     "bangid": "83176390"
+    }
+   ]
+  },
+  {
+   "name": "board-list",
+   "op": "leaderboard.getList",
+   "args": [
+    "27553319",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"SUCCESS\",\"columnInfo\":{\"contents\":[{\"objectInfo\":{\"songId\":\"1144731952\",\"copyrightId\":\"60004000730\",\"songName\":\"月下签\",\"album\":\"月下签\",\"albumId\":\"1144731951\",\"length\":\"00:03:23\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/0f24a83d220b48a684de32d93c2a70b8\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/f3b3c8d3d25f4429803268a2990cf3f8\",\"trcUrl\":\"\",\"artists\":[{\"name\":\"蒲熠星\"}],\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/5eb38a5bd7b24483bdd97886dd53c78f.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/f20a04d82abf43a6ac68cfc0e7a167ff.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/09f803e6ddba41de85b1bc334d0958d1.webp\"}],\"newRateFormats\":[{\"formatType\":\"PQ\",\"size\":\"3260292\"},{\"formatType\":\"HQ\",\"size\":\"8150415\"},{\"formatType\":\"SQ\",\"size\":\"25919014\",\"androidSize\":\"25919014\"}]}},{\"objectInfo\":{\"songId\":\"1145167522\",\"copyrightId\":\"6005667KN03\",\"songName\":\"Hong Kong (feat. 王菲季候风)\",\"album\":\"Hong Kong (feat. 王菲季候风)\",\"albumId\":\"1145167521\",\"length\":\"00:03:36\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/j3/e175ce5391a148268021f8188bbcfa45\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/j3/79a15c24eb13473ba56170b7f619a766\",\"trcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/j9/85c09f8db5164c8e90bbb438876c3db5\",\"artists\":[{\"name\":\"The Weeknd\"}],\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/iu/ca81cbd9060449459c147edb58c169e9.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/iu/d9d43fac5ee94516b820c943add9ad6e.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/iu/2aea4eafd269449c9bc011cc3cfeedc4.webp\"}],\"newRateFormats\":[{\"formatType\":\"PQ\",\"size\":\"3473033\"},{\"formatType\":\"HQ\",\"size\":\"8682268\"},{\"formatType\":\"SQ\",\"size\":\"35621335\",\"androidSize\":\"35621335\"}]}},{\"objectInfo\":{\"songId\":\"1144731955\",\"copyrightId\":\"60004000732\",\"songName\":\"游梦\",\"album\":\"游梦\",\"albumId\":\"1144731948\",\"length\":\"00:04:16\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2s/111c45c590f642fe80de5135ca3dea95\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2s/81117558ec484e2981568503228eddbf\",\"trcUrl\":\"\",\"artists\":[{\"name\":\"邹沛沛\"}],\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2x/5da6eb4dc4c644f1a4561583217cb2e8.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2x/97417df825894d419b0c60e7f1afb9c5.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2t/ddbb2d0a53e540d08eee76228fa89c98.webp\"}],\"newRateFormats\":[{\"formatType\":\"PQ\",\"size\":\"4109167\"},{\"formatType\":\"HQ\",\"size\":\"10272603\"},{\"formatType\":\"SQ\",\"size\":\"25285636\",\"androidSize\":\"25285636\"}]}}]}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "mg_1144731952",
+      "name": "月下签",
+      "singer": "蒲熠星",
+      "source": "mg",
+      "interval": "03:23",
+      "meta": {
+       "songId": "1144731952",
+       "albumName": "月下签",
+       "picUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/5eb38a5bd7b24483bdd97886dd53c78f.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.11 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "7.77 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "24.72 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "3.11 MiB"
+        },
+        "320k": {
+         "size": "7.77 MiB"
+        },
+        "flac": {
+         "size": "24.72 MiB"
+        }
+       },
+       "albumId": "1144731951",
+       "copyrightId": "60004000730",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/0f24a83d220b48a684de32d93c2a70b8",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/f3b3c8d3d25f4429803268a2990cf3f8",
+       "trcUrl": ""
+      }
+     },
+     {
+      "id": "mg_1145167522",
+      "name": "Hong Kong (feat. 王菲季候风)",
+      "singer": "The Weeknd",
+      "source": "mg",
+      "interval": "03:36",
+      "meta": {
+       "songId": "1145167522",
+       "albumName": "Hong Kong (feat. 王菲季候风)",
+       "picUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/iu/ca81cbd9060449459c147edb58c169e9.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.31 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "8.28 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "33.97 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "3.31 MiB"
+        },
+        "320k": {
+         "size": "8.28 MiB"
+        },
+        "flac": {
+         "size": "33.97 MiB"
+        }
+       },
+       "albumId": "1145167521",
+       "copyrightId": "6005667KN03",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/j3/e175ce5391a148268021f8188bbcfa45",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/j3/79a15c24eb13473ba56170b7f619a766",
+       "trcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/j9/85c09f8db5164c8e90bbb438876c3db5"
+      }
+     },
+     {
+      "id": "mg_1144731955",
+      "name": "游梦",
+      "singer": "邹沛沛",
+      "source": "mg",
+      "interval": "04:16",
+      "meta": {
+       "songId": "1144731955",
+       "albumName": "游梦",
+       "picUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2x/5da6eb4dc4c644f1a4561583217cb2e8.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.92 MiB"
+        },
+        {
+         "type": "320k",
+         "size": "9.80 MiB"
+        },
+        {
+         "type": "flac",
+         "size": "24.11 MiB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "3.92 MiB"
+        },
+        "320k": {
+         "size": "9.80 MiB"
+        },
+        "flac": {
+         "size": "24.11 MiB"
+        }
+       },
+       "albumId": "1144731948",
+       "copyrightId": "60004000732",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2s/111c45c590f642fe80de5135ca3dea95",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2s/81117558ec484e2981568503228eddbf",
+       "trcUrl": ""
+      }
+     }
+    ],
+    "total": 3,
+    "page": 1,
+    "limit": 200,
+    "source": "mg"
+   }
+  },
+  {
+   "name": "pic-board",
+   "op": "getPic",
+   "args": [
+    {
+     "id": "mg_1144731952",
+     "name": "月下签",
+     "singer": "蒲熠星",
+     "source": "mg",
+     "interval": "03:23",
+     "meta": {
+      "songId": "1144731952",
+      "albumName": "月下签",
+      "picUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/5eb38a5bd7b24483bdd97886dd53c78f.webp",
+      "qualitys": [
+       {
+        "type": "128k",
+        "size": "3.11 MiB"
+       },
+       {
+        "type": "320k",
+        "size": "7.77 MiB"
+       },
+       {
+        "type": "flac",
+        "size": "24.72 MiB"
+       }
+      ],
+      "_qualitys": {
+       "128k": {
+        "size": "3.11 MiB"
+       },
+       "320k": {
+        "size": "7.77 MiB"
+       },
+       "flac": {
+        "size": "24.72 MiB"
+       }
+      },
+      "albumId": "1144731951",
+      "copyrightId": "60004000730",
+      "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/0f24a83d220b48a684de32d93c2a70b8",
+      "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/f3b3c8d3d25f4429803268a2990cf3f8",
+      "trcUrl": ""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "post",
+     "url": "https://c.musicapp.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceType=2",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json",
+      "content-type": "application/x-www-form-urlencoded"
+     },
+     "body": "resourceId=1144731952",
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://c.musicapp.migu.cn/MIGUM2.0/v1.0/content/resourceinfo.do?resourceType=2",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"\",\"resource\":[{\"songId\":\"1144731952\",\"copyrightId\":\"60004000730\",\"songName\":\"月下签\",\"album\":\"月下签\",\"albumId\":\"1144731951\",\"length\":\"00:03:23\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/0f24a83d220b48a684de32d93c2a70b8\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2v/f3b3c8d3d25f4429803268a2990cf3f8\",\"trcUrl\":\"\",\"artists\":[{\"name\":\"蒲熠星\"}],\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/5eb38a5bd7b24483bdd97886dd53c78f.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/f20a04d82abf43a6ac68cfc0e7a167ff.webp\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/09f803e6ddba41de85b1bc334d0958d1.webp\"}],\"newRateFormats\":[{\"formatType\":\"PQ\",\"size\":\"3260292\"},{\"formatType\":\"HQ\",\"size\":\"8150415\"},{\"formatType\":\"SQ\",\"size\":\"25919014\",\"androidSize\":\"25919014\"}]}]}"
+     }
+    }
+   ],
+   "expected": "https://d.musicapp.migu.cn/data/oss/resource/00/62/2w/5eb38a5bd7b24483bdd97886dd53c78f.webp"
+  },
+  {
+   "name": "board-fail",
+   "op": "leaderboard.getList",
+   "args": [
+    "27553319",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+      "encoding": "utf8",
+      "body": "{\"code\":\"200001\"}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+      "encoding": "utf8",
+      "body": "{\"code\":\"200001\"}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/MIGUM2.0/v1.0/content/querycontentbyId.do?columnId=27553319&needAll=0",
+      "encoding": "utf8",
+      "body": "{\"code\":\"200001\"}"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "sorts",
+   "op": "songlist.sorts",
+   "args": [],
+   "requests": [],
+   "expected": [
+    {
+     "id": "15127315",
+     "name": "推荐"
+    }
+   ]
+  },
+  {
+   "name": "tags",
+   "op": "songlist.getTags",
+   "args": [],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/pc/v1.0/template/musiclistplaza-taglist/release",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/pc/v1.0/template/musiclistplaza-taglist/release",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":[{\"content\":[{\"texts\":[\"网络热歌\",\"1001076096\",\"%E7%BD%91%E7%BB%9C%E7%83%AD%E6%AD%8C\"]},{\"texts\":[\"流行\",\"1000001672\",\"%E6%B5%81%E8%A1%8C\"]},{\"texts\":[\"经典老歌\",\"1000001635\",\"%E7%BB%8F%E5%85%B8%E8%80%81%E6%AD%8C\"]}],\"header\":{\"actionUrl\":\"31129104\",\"title\":\"热门\"}},{\"content\":[{\"texts\":[\"流行\",\"1000001672\",\"%E6%B5%81%E8%A1%8C\"]},{\"texts\":[\"电子\",\"1000001682\",\"%E7%94%B5%E5%AD%90\"]},{\"texts\":[\"国风\",\"1000001675\",\"%E5%9B%BD%E9%A3%8E\"]}],\"header\":{\"actionUrl\":\"31420392\",\"title\":\"风格\"}},{\"content\":[{\"texts\":[\"国语\",\"1000001762\",\"%E5%9B%BD%E8%AF%AD\"]},{\"texts\":[\"粤语\",\"1000001763\",\"%E7%B2%A4%E8%AF%AD\"]},{\"texts\":[\"英语\",\"1000001766\",\"%E8%8B%B1%E8%AF%AD\"]}],\"header\":{\"actionUrl\":\"31420726\",\"title\":\"语种\"}}]}"
+     }
+    }
+   ],
+   "expected": {
+    "tags": [
+     {
+      "name": "风格",
+      "list": [
+       {
+        "id": "1000001672",
+        "name": "流行",
+        "source": "mg"
+       },
+       {
+        "id": "1000001682",
+        "name": "电子",
+        "source": "mg"
+       },
+       {
+        "id": "1000001675",
+        "name": "国风",
+        "source": "mg"
+       }
+      ]
+     },
+     {
+      "name": "语种",
+      "list": [
+       {
+        "id": "1000001762",
+        "name": "国语",
+        "source": "mg"
+       },
+       {
+        "id": "1000001763",
+        "name": "粤语",
+        "source": "mg"
+       },
+       {
+        "id": "1000001766",
+        "name": "英语",
+        "source": "mg"
+       }
+      ]
+     }
+    ],
+    "hotTags": [
+     {
+      "id": "1001076096",
+      "name": "网络热歌",
+      "source": "mg"
+     },
+     {
+      "id": "1000001672",
+      "name": "流行",
+      "source": "mg"
+     },
+     {
+      "id": "1000001635",
+      "name": "经典老歌",
+      "source": "mg"
+     }
+    ],
+    "source": "mg"
+   }
+  },
+  {
+   "name": "list-recommend",
+   "op": "songlist.getList",
+   "args": [
+    "15127315",
+    null,
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"contents\":[{\"contents\":[{\"contents\":[{\"txt\":\"沉迷工作，日富一日\",\"img\":\"https://d.musicapp.migu.cn/data/oss/column/00/1v/i8/d9.webp\"}]},{\"contents\":[{\"resType\":\"2021\",\"resId\":\"235103429\",\"txt\":\"【经典粤语】港岛旧曲，岁月如歌\",\"txt2\":\"回望港岛黄金年代，每首老歌都是一段温柔旧时光。旋律里藏着市井烟火与爱恨离愁，唱腔婉转道尽人间悲欢。泛黄歌词写满遗憾与温柔，熟悉前奏一响便勾起无数回忆。泡一壶茶静静循环，在醇厚港乐里重温逝去岁月，打捞藏在旋律里的旧心事。（99字）\",\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/pb/a4000439d8b14a19a4bba6ee4e9e7d89.jpeg\"},{\"resType\":\"2021\",\"resId\":\"233847917\",\"txt\":\"甜度微醺｜来一首R&B，氛围感拉满\",\"txt2\":\"用心去享受生活的美好，享受每一杯茶的滋味，享受每一次的相聚。人们有时候总是纠结于各种人生繁杂，此刻，季节的美丽就挂在窗前，不如就让自己在这平淡的生活中寻一点浪漫与诗意。\",\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/op/b7add71385104350955e4ae45686afea.png\"},{\"resType\":\"2021\",\"resId\":\"233831545\",\"txt\":\"欧美精选：播放即心动\",\"txt2\":\"精选全球欧美热单与质感旋律，每一首都经过精挑细选。节奏抓耳、嗓音迷人、编曲高级，一播放就瞬间心动。无论是通勤、独处、派对还是放松时刻，点开即沦陷，越听越上瘾。用最纯粹的欧美声浪，承包你所有情绪，让好音乐时刻在线，心动不停。\",\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/op/3b93c831a47e4be99a3d97d4183baeee.jpeg\"}]}]},{\"contents\":[{\"txt\":\"深度·歌手\"}]},{\"contents\":[{\"resType\":\"2021\",\"resId\":\"220352860\",\"txt\":\"〔深度·凤凰传奇〕最炫流行，全民合唱\",\"txt2\":\"凤凰传奇是中国著名的音乐组合，以其独特的音乐风格和精湛的演唱技巧赢得了无数歌迷的喜爱。这个歌单收录了他们最具代表性的歌曲，让你感受到他们深沉的情感和独特的音乐魅力～\",\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/pw/cea4e7801f284e49a45043eb4b4f4ca7.png\"},{\"resType\":\"2021\",\"resId\":\"219459417\",\"txt\":\"〔深度·梁静茹〕情歌天后，温暖如初\",\"txt2\":\"梁静茹，华语流行乐女歌手。1997年，因参加歌唱比赛而被李宗盛发掘，并独自前往中国台湾发展。1999年，推出首张个人音乐专辑《一夜长大》，从而正式出道。2000年，凭借歌曲《勇气》获得了一定的关注度。2004年，凭借专辑《美丽人生》获得了第15届台湾金曲奖最佳国语女演唱人奖的提名。2004年，推出第6张个人音乐专辑《燕尾蝶下定爱的决心》。2005年，推出第7张个人音乐专辑《丝路》。2006年，推出第8张个人音乐专辑《亲亲》。\",\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/px/65a4809f2f12449bbcfef85aa7efc715.png\"},{\"resType\":\"2021\",\"resId\":\"220353367\",\"txt\":\"〔深度·张学友〕见证时间与不朽经典\",\"txt2\":\"张学友是华语音乐界的传奇人物，以其独特的嗓音和深情的歌声赢得了无数歌迷的喜爱。这个歌单收录了他最脍炙人口的歌曲，让你感受到他独特的音乐魅力和深情的情感。\",\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/pw/432e6a50a81848989940baae626d8a43.png\"}]}],\"header\":{\"dataVersion\":\"1793872098900\",\"nextPageNo\":1,\"nextPageNo2\":1,\"title\":\"（新）歌单广场\",\"update\":false}}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "235103429",
+      "name": "【经典粤语】港岛旧曲，岁月如歌",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/pb/a4000439d8b14a19a4bba6ee4e9e7d89.jpeg",
+      "desc": "回望港岛黄金年代，每首老歌都是一段温柔旧时光。旋律里藏着市井烟火与爱恨离愁，唱腔婉转道尽人间悲欢。泛黄歌词写满遗憾与温柔，熟悉前奏一响便勾起无数回忆。泡一壶茶静静循环，在醇厚港乐里重温逝去岁月，打捞藏在旋律里的旧心事。（99字）",
+      "source": "mg"
+     },
+     {
+      "id": "233847917",
+      "name": "甜度微醺｜来一首R&B，氛围感拉满",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/op/b7add71385104350955e4ae45686afea.png",
+      "desc": "用心去享受生活的美好，享受每一杯茶的滋味，享受每一次的相聚。人们有时候总是纠结于各种人生繁杂，此刻，季节的美丽就挂在窗前，不如就让自己在这平淡的生活中寻一点浪漫与诗意。",
+      "source": "mg"
+     },
+     {
+      "id": "233831545",
+      "name": "欧美精选：播放即心动",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/op/3b93c831a47e4be99a3d97d4183baeee.jpeg",
+      "desc": "精选全球欧美热单与质感旋律，每一首都经过精挑细选。节奏抓耳、嗓音迷人、编曲高级，一播放就瞬间心动。无论是通勤、独处、派对还是放松时刻，点开即沦陷，越听越上瘾。用最纯粹的欧美声浪，承包你所有情绪，让好音乐时刻在线，心动不停。",
+      "source": "mg"
+     },
+     {
+      "id": "220352860",
+      "name": "〔深度·凤凰传奇〕最炫流行，全民合唱",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/pw/cea4e7801f284e49a45043eb4b4f4ca7.png",
+      "desc": "凤凰传奇是中国著名的音乐组合，以其独特的音乐风格和精湛的演唱技巧赢得了无数歌迷的喜爱。这个歌单收录了他们最具代表性的歌曲，让你感受到他们深沉的情感和独特的音乐魅力～",
+      "source": "mg"
+     },
+     {
+      "id": "219459417",
+      "name": "〔深度·梁静茹〕情歌天后，温暖如初",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/px/65a4809f2f12449bbcfef85aa7efc715.png",
+      "desc": "梁静茹，华语流行乐女歌手。1997年，因参加歌唱比赛而被李宗盛发掘，并独自前往中国台湾发展。1999年，推出首张个人音乐专辑《一夜长大》，从而正式出道。2000年，凭借歌曲《勇气》获得了一定的关注度。2004年，凭借专辑《美丽人生》获得了第15届台湾金曲奖最佳国语女演唱人奖的提名。2004年，推出第6张个人音乐专辑《燕尾蝶下定爱的决心》。2005年，推出第7张个人音乐专辑《丝路》。2006年，推出第8张个人音乐专辑《亲亲》。",
+      "source": "mg"
+     },
+     {
+      "id": "220353367",
+      "name": "〔深度·张学友〕见证时间与不朽经典",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/pw/432e6a50a81848989940baae626d8a43.png",
+      "desc": "张学友是华语音乐界的传奇人物，以其独特的嗓音和深情的歌声赢得了无数歌迷的喜爱。这个歌单收录了他最脍炙人口的歌曲，让你感受到他独特的音乐魅力和深情的情感。",
+      "source": "mg"
+     }
+    ],
+    "total": 99999,
+    "page": 1,
+    "limit": 30,
+    "source": "mg"
+   }
+  },
+  {
+   "name": "list-tag",
+   "op": "songlist.getList",
+   "args": [
+    "15127315",
+    "1000001672",
+    2
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/pc/v1.0/template/musiclistplaza-listbytag/release?pageNumber=2&templateVersion=2&tagId=1000001672",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/pc/v1.0/template/musiclistplaza-listbytag/release?pageNumber=2&templateVersion=2&tagId=1000001672",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"nextPageUrl\":\"http://app.c.nf.migu.cn/MIGUM3.0/v1.0/template/musiclistplaza-listbytag?templateVersion=2&tagId=1000001672&pageNumber=3\",\"enablePullRefresh\":false,\"contentItemList\":[{\"template\":\"blank\",\"style\":{\"height\":10,\"backgroundColor\":\"#FFFFFF00\"}},{\"template\":\"group1\",\"itemList\":[{\"template\":\"ZJ-歌单宫格\",\"barList\":[{\"title\":\"161.7万\"}],\"cellType\":11,\"noBlank\":true,\"actionUrl\":\"mgmusic://song-list-info?id=205818061&logId=gd205818061@90000002\",\"title\":\"流行粤语：入坑便不可自拔\",\"track\":\"gdgcgdtj_ddgd\",\"logEvent\":{\"contentId\":\"205818061\",\"contentName\":\"流行粤语：入坑便不可自拔\",\"contentType\":\"2021\",\"index\":\"var:index\",\"subContentId\":\"\",\"subContentType\":\"\"},\"imageUrl\":\"https://d.musicapp.migu.cn/data/oss/service66/00/2b/0k/hz.webp\"},{\"template\":\"ZJ-歌单宫格\",\"barList\":[{\"title\":\"250.7万\"}],\"cellType\":11,\"noBlank\":true,\"actionUrl\":\"mgmusic://song-list-info?id=205809208&logId=gd205809208@90000002\",\"title\":\"欧美经典 | 开口沦陷，百听不厌\",\"track\":\"gdgcgdtj_ddgd\",\"logEvent\":{\"contentId\":\"205809208\",\"contentName\":\"欧美经典 | 开口沦陷，百听不厌\",\"contentType\":\"2021\",\"index\":\"var:index\",\"subContentId\":\"\",\"subContentType\":\"\"},\"imageUrl\":\"https://d.musicapp.migu.cn/prod/playlist-service/playListimg/75cb6471-8eb1-4dba-950a-46f1dad8cb34.jpg\"},{\"template\":\"ZJ-歌单宫格\",\"barList\":[{\"title\":\"27.4万\"}],\"cellType\":11,\"noBlank\":true,\"actionUrl\":\"mgmusic://song-list-info?id=205640909&logId=gd205640909@90000002\",\"title\":\"华语 | 浪漫掉落在三餐四季里\",\"track\":\"gdgcgdtj_ddgd\",\"logEvent\":{\"contentId\":\"205640909\",\"contentName\":\"华语 | 浪漫掉落在三餐四季里\",\"contentType\":\"2021\",\"index\":\"var:index\",\"subContentId\":\"\",\"subContentType\":\"\"},\"imageUrl\":\"https://d.musicapp.migu.cn/data/oss/service66/00/2b/18/00.webp\"}],\"style\":{\"rowInterval\":16,\"colInterval\":10,\"marginX\":14}}]}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "205818061",
+      "name": "流行粤语：入坑便不可自拔",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service66/00/2b/0k/hz.webp",
+      "desc": "",
+      "playCount": "161.7万",
+      "source": "mg"
+     },
+     {
+      "id": "205809208",
+      "name": "欧美经典 | 开口沦陷，百听不厌",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/prod/playlist-service/playListimg/75cb6471-8eb1-4dba-950a-46f1dad8cb34.jpg",
+      "desc": "",
+      "playCount": "250.7万",
+      "source": "mg"
+     },
+     {
+      "id": "205640909",
+      "name": "华语 | 浪漫掉落在三餐四季里",
+      "author": "",
+      "img": "https://d.musicapp.migu.cn/data/oss/service66/00/2b/18/00.webp",
+      "desc": "",
+      "playCount": "27.4万",
+      "source": "mg"
+     }
+    ],
+    "total": 99999,
+    "page": 2,
+    "limit": 30,
+    "source": "mg"
+   }
+  },
+  {
+   "name": "list-fail",
+   "op": "songlist.getList",
+   "args": [
+    "15127315",
+    null,
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+      "encoding": "utf8",
+      "body": "{\"code\":\"999999\"}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+      "encoding": "utf8",
+      "body": "{\"code\":\"999999\"}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/pc/bmw/page-data/playlist-square-recommend/v1.0?templateVersion=2&pageNo=1",
+      "encoding": "utf8",
+      "body": "{\"code\":\"999999\"}"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "detail-id",
+   "op": "songlist.getDetail",
+   "args": [
+    "235103429",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=235103429",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=235103429",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"resourceType\":\"2021\",\"title\":\"【经典粤语】港岛旧曲，岁月如歌\",\"musicListId\":\"235103429\",\"publishTime\":\"20260918142554\",\"summary\":\"回望港岛黄金年代，每首老歌都是一段温柔旧时光。旋律里藏着市井烟火与爱恨离愁，唱腔婉转道尽人间悲欢。泛黄歌词写满遗憾与温柔，熟悉前奏一响便勾起无数回忆。泡一壶茶静静循环，在醇厚港乐里重温逝去岁月，打捞藏在旋律里的旧心事。（99字）\",\"imgItem\":{\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/pb/a4000439d8b14a19a4bba6ee4e9e7d89.jpeg\",\"imgOri\":\"\",\"webpImg\":\"\"},\"originalImgUrl\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/pb/a4000439d8b14a19a4bba6ee4e9e7d89.jpeg\",\"ownerId\":\"4c31e3ed-ed08-4a2d-a647-f67c3196bdbc\",\"ownerName\":\"南方人不懂暖气香啦\",\"musicNum\":102,\"opNumItem\":{\"playNum\":1231459,\"playNumDesc\":\"123.1万\",\"keepNum\":37,\"keepNumDesc\":\"37\",\"commentNum\":8,\"commentNumDesc\":\"8\",\"shareNum\":41,\"shareNumDesc\":\"41\",\"orderNumByWeek\":0,\"orderNumByWeekDesc\":\"0\",\"orderNumByTotal\":0,\"orderNumByTotalDesc\":\"0\",\"thumbNum\":0,\"thumbNumDesc\":\"0\",\"followNum\":0,\"followNumDesc\":\"0\",\"subscribeNum\":0,\"subscribeNumDesc\":\"0\",\"livePlayNum\":1231459,\"livePlayNumDesc\":\"123.1万\",\"popularNum\":0,\"popularNumDesc\":\"0\",\"bookingNum\":0,\"bookingNumDesc\":\"0\",\"settingNum\":0,\"settingNumDesc\":\"0\",\"callNum\":0,\"callNumDesc\":\"0\",\"callingPlayNum\":0,\"callingPlayNumDesc\":\"0\",\"callingPlayDuration\":0,\"callingPlayDurationDesc\":\"0\",\"calledPlayDuration\":0,\"calledPlayDurationDesc\":\"0\",\"ringtoneAppPlayNum\":0,\"ringtoneAppPlayNumDesc\":\"0\",\"ringtoneAppSettingNum\":0,\"ringtoneAppSettingNumDesc\":\"0\",\"callingPlayDefaultNum\":0,\"callingPlayDefaultNumDesc\":\"0\",\"playDefaultNum\":0,\"playDefaultDesc\":\"0\",\"rewardUserNum\":0,\"rewardUserNumDesc\":\"0\",\"rewardTotalNum\":0,\"rewardTotalNumDesc\":\"0\",\"aiSongTotalNum\":0,\"aiSongTotalNumDesc\":\"0\"},\"havePrivatePic\":\"01\",\"tags\":[{\"tagId\":\"1000001672\",\"tagName\":\"流行\"},{\"tagId\":\"1000001763\",\"tagName\":\"粤语\"},{\"tagId\":\"1002598740\",\"tagName\":\"中国香港\"}],\"type\":\"0\",\"ownerPic\":\"https://pl.nf.migu.cn/group2/M00/00/03/CrUBJGEUGm-ITA4YAAERlmxkYn4AAAG1ANuGs0AARGu83.jpeg\",\"status\":1,\"userIdentityInfoItems\":[],\"channel\":\"1\",\"officialConfig\":{\"immersive\":true,\"topConfig\":\"https://d.musicapp.migu.cn/data/oss/service64/00/29/9e/85fe87e9abb547c1b5633a120ffe5607.jpeg\",\"topConfigType\":\"gif\",\"actionUrl\":\"\",\"listTextColor\":\"ffcc66\",\"listBgColor\":\"23170A\"},\"createTime\":\"2026-07-07 15:45:30\",\"operationFlagList\":[\"A14\"]}}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=235103429",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=235103429",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"totalCount\":102,\"publishTime\":\"2026-09-18 14:25:54\",\"songList\":[{\"songId\":\"1000717114\",\"copyrightId\":\"6005665ACSW\",\"songName\":\"万水千山总是情\",\"album\":\"万水千山总是情\",\"albumId\":\"1142801548\",\"duration\":181,\"img1\":\"/data/oss/resource/00/5w/xv/8c82093c60ac4e35abdf8c1893f7fcbc.webp\",\"img2\":\"/data/oss/resource/00/5w/xv/bc30f449cfa24885836fa5f701e7908b.webp\",\"img3\":\"/data/oss/resource/00/5w/xv/f8621c42f9884747a53bf8542821b356.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2i/4o/r8\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2c/tk/r5\",\"singerList\":[{\"name\":\"汪明荃\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"2863649\",\"isize\":\"2863649\"},{\"formatType\":\"HQ\",\"asize\":\"7158807\",\"isize\":\"7158807\"},{\"formatType\":\"SQ\",\"asize\":\"18378940\",\"isize\":\"18690507\"}]},{\"songId\":\"248231\",\"copyrightId\":\"63480201250\",\"songName\":\"最冷一天\",\"album\":\"永远张国荣 最完整精选全纪录\",\"albumId\":\"1104718760\",\"duration\":254,\"img1\":\"/data/oss/resource/00/5i/38/c14575ce618d48e09126ea077e65106a.webp\",\"img2\":\"/data/oss/resource/00/5i/38/fbf7cab93b2248f2b7775efb01f3d90d.webp\",\"img3\":\"/data/oss/resource/00/5i/38/2431d638f22e4b5cb6f29b7ded36e432.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/61/d0/b75df343cfde42268f09606a029f1e88\",\"mrcUrl\":\"\",\"singerList\":[{\"name\":\"张国荣\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"4123378\",\"isize\":\"4123378\"},{\"formatType\":\"HQ\",\"asize\":\"10308129\",\"isize\":\"10308129\"},{\"formatType\":\"SQ\",\"asize\":\"26084491\",\"isize\":\"26392709\"}]},{\"songId\":\"1142301715\",\"copyrightId\":\"6005751F6T9\",\"songName\":\"敢爱敢做\",\"album\":\"最爱 40 - Beloved 40\",\"albumId\":\"1135192329\",\"duration\":300,\"img1\":\"/data/oss/resource/00/5i/1r/9008ce56fbab4b52bbbce51def071c31.webp\",\"img2\":\"/data/oss/resource/00/5i/1r/d8a01054dcbb48e3b73e12fbe4737261.webp\",\"img3\":\"/data/oss/resource/00/5i/1r/0fdb334cde2c44849be459c903e75b94.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5i/1d/3009bc7974b64a38b562cd784bc35366\",\"mrcUrl\":\"\",\"singerList\":[{\"name\":\"林子祥\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"4805320\",\"isize\":\"4805320\"},{\"formatType\":\"HQ\",\"asize\":\"12006966\",\"isize\":\"12006966\"},{\"formatType\":\"SQ\",\"asize\":\"33949522\",\"isize\":\"34344319\"}]}]}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "mg_1000717114",
+      "name": "万水千山总是情",
+      "singer": "汪明荃",
+      "source": "mg",
+      "interval": "03:01",
+      "meta": {
+       "songId": "1000717114",
+       "albumName": "万水千山总是情",
+       "picUrl": "/data/oss/resource/00/5w/xv/f8621c42f9884747a53bf8542821b356.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1142801548",
+       "copyrightId": "6005665ACSW",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2i/4o/r8",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2c/tk/r5"
+      }
+     },
+     {
+      "id": "mg_248231",
+      "name": "最冷一天",
+      "singer": "张国荣",
+      "source": "mg",
+      "interval": "04:14",
+      "meta": {
+       "songId": "248231",
+       "albumName": "永远张国荣 最完整精选全纪录",
+       "picUrl": "/data/oss/resource/00/5i/38/2431d638f22e4b5cb6f29b7ded36e432.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1104718760",
+       "copyrightId": "63480201250",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/61/d0/b75df343cfde42268f09606a029f1e88",
+       "mrcUrl": ""
+      }
+     },
+     {
+      "id": "mg_1142301715",
+      "name": "敢爱敢做",
+      "singer": "林子祥",
+      "source": "mg",
+      "interval": "05:00",
+      "meta": {
+       "songId": "1142301715",
+       "albumName": "最爱 40 - Beloved 40",
+       "picUrl": "/data/oss/resource/00/5i/1r/0fdb334cde2c44849be459c903e75b94.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1135192329",
+       "copyrightId": "6005751F6T9",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/5i/1d/3009bc7974b64a38b562cd784bc35366",
+       "mrcUrl": ""
+      }
+     }
+    ],
+    "total": 102,
+    "page": 1,
+    "limit": 30,
+    "source": "mg",
+    "info": {
+     "name": "【经典粤语】港岛旧曲，岁月如歌",
+     "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/pb/a4000439d8b14a19a4bba6ee4e9e7d89.jpeg",
+     "desc": "回望港岛黄金年代，每首老歌都是一段温柔旧时光。旋律里藏着市井烟火与爱恨离愁，唱腔婉转道尽人间悲欢。泛黄歌词写满遗憾与温柔，熟悉前奏一响便勾起无数回忆。泡一壶茶静静循环，在醇厚港乐里重温逝去岁月，打捞藏在旋律里的旧心事。（99字）",
+     "author": "南方人不懂暖气香啦",
+     "playCount": "123.1万"
+    }
+   }
+  },
+  {
+   "name": "detail-v5-link",
+   "op": "songlist.getDetail",
+   "args": [
+    "https://music.migu.cn/v5/#/playlist?playlistId=233847917",
+    2
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=233847917",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=233847917",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"resourceType\":\"2021\",\"title\":\"甜度微醺｜来一首R&B，氛围感拉满\",\"musicListId\":\"233847917\",\"publishTime\":\"20260918142545\",\"summary\":\"用心去享受生活的美好，享受每一杯茶的滋味，享受每一次的相聚。人们有时候总是纠结于各种人生繁杂，此刻，季节的美丽就挂在窗前，不如就让自己在这平淡的生活中寻一点浪漫与诗意。\",\"imgItem\":{\"img\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/op/b7add71385104350955e4ae45686afea.png\",\"imgOri\":\"\",\"webpImg\":\"\"},\"originalImgUrl\":\"https://d.musicapp.migu.cn/data/oss/service98/00/1w/op/b7add71385104350955e4ae45686afea.png\",\"ownerId\":\"0c1751f0-9dbe-4646-9c40-0095d3f5d98f\",\"ownerName\":\"整顿职场从我始哟\",\"musicNum\":125,\"opNumItem\":{\"playNum\":452652,\"playNumDesc\":\"45.3万\",\"keepNum\":13,\"keepNumDesc\":\"13\",\"commentNum\":5,\"commentNumDesc\":\"5\",\"shareNum\":280,\"shareNumDesc\":\"280\",\"orderNumByWeek\":0,\"orderNumByWeekDesc\":\"0\",\"orderNumByTotal\":0,\"orderNumByTotalDesc\":\"0\",\"thumbNum\":0,\"thumbNumDesc\":\"0\",\"followNum\":0,\"followNumDesc\":\"0\",\"subscribeNum\":0,\"subscribeNumDesc\":\"0\",\"livePlayNum\":452652,\"livePlayNumDesc\":\"45.3万\",\"popularNum\":0,\"popularNumDesc\":\"0\",\"bookingNum\":0,\"bookingNumDesc\":\"0\",\"settingNum\":0,\"settingNumDesc\":\"0\",\"callNum\":0,\"callNumDesc\":\"0\",\"callingPlayNum\":0,\"callingPlayNumDesc\":\"0\",\"callingPlayDuration\":0,\"callingPlayDurationDesc\":\"0\",\"calledPlayDuration\":0,\"calledPlayDurationDesc\":\"0\",\"ringtoneAppPlayNum\":0,\"ringtoneAppPlayNumDesc\":\"0\",\"ringtoneAppSettingNum\":0,\"ringtoneAppSettingNumDesc\":\"0\",\"callingPlayDefaultNum\":0,\"callingPlayDefaultNumDesc\":\"0\",\"playDefaultNum\":0,\"playDefaultDesc\":\"0\",\"rewardUserNum\":0,\"rewardUserNumDesc\":\"0\",\"rewardTotalNum\":0,\"rewardTotalNumDesc\":\"0\",\"aiSongTotalNum\":0,\"aiSongTotalNumDesc\":\"0\"},\"havePrivatePic\":\"01\",\"tags\":[{\"tagId\":\"1000001766\",\"tagName\":\"英语\"},{\"tagId\":\"1000001808\",\"tagName\":\"R&B\"},{\"tagId\":\"1003450590\",\"tagName\":\"浪漫\"}],\"type\":\"0\",\"ownerPic\":\"https://pl.nf.migu.cn/group2/M00/00/03/CrUBJGEUGmaINiIFAAEQcq-chX8AAAG1AEjT1QAARCK62.jpeg\",\"status\":1,\"userIdentityInfoItems\":[],\"channel\":\"1\",\"officialConfig\":{\"immersive\":false,\"topConfig\":\"\",\"topConfigType\":\"\",\"actionUrl\":\"\",\"listTextColor\":\"\",\"listBgColor\":\"\"},\"createTime\":\"2026-04-10 10:08:00\",\"operationFlagList\":[\"A14\"]}}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=2&pageSize=30&playlistId=233847917",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=2&pageSize=30&playlistId=233847917",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"totalCount\":125,\"publishTime\":\"2026-09-18 14:25:45\",\"songList\":[{\"songId\":\"1110104753\",\"copyrightId\":\"6005752BZD0\",\"songName\":\"Speechless\",\"album\":\"Dan+Shay\",\"albumId\":\"1110256317\",\"duration\":213,\"img1\":\"/data/oss/resource/00/27/a8/pq\",\"img2\":\"/data/oss/resource/00/27/a8/pp\",\"img3\":\"/data/oss/resource/00/27/a8/po\",\"lrcUrl\":\"https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/6539f2d817970af45470aa5deb5abcf6/44896d472b0656b1f8500425ffdbd76e\",\"mrcUrl\":\"\",\"singerList\":[{\"name\":\"Dan + Shay\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3419367\",\"isize\":\"3419367\"},{\"formatType\":\"HQ\",\"asize\":\"8542084\",\"isize\":\"8542084\"}]},{\"songId\":\"1114337565\",\"copyrightId\":\"6005751WUDC\",\"songName\":\"Everything I Need\",\"album\":\"《海王》电影原声(豪华加长版)\",\"albumId\":\"1115774462\",\"duration\":200,\"img1\":\"/data/oss/resource/00/2f/5x/kz.webp\",\"img2\":\"/data/oss/resource/00/2f/5x/ky.webp\",\"img3\":\"/data/oss/resource/00/2f/5x/kx.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3u/vy/71431edbe4d74fec94eb6a62d08d9d70\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3u/vy/bdcd83119cf84c77acad1473330dbc8d\",\"singerList\":[{\"name\":\"Skylar Grey\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3210138\",\"isize\":\"3210138\"},{\"formatType\":\"HQ\",\"asize\":\"8025028\",\"isize\":\"8025028\"},{\"formatType\":\"SQ\",\"asize\":\"19867212\",\"isize\":\"20387536\"}]},{\"songId\":\"1138960186\",\"copyrightId\":\"6005752K1QX\",\"songName\":\"17 (feat. Hanin Dhiya)\",\"album\":\"17 (feat. Hanin Dhiya)\",\"albumId\":\"1136009501\",\"duration\":160,\"img1\":\"/data/oss/resource/00/27/3z/hd\",\"img2\":\"/data/oss/resource/00/27/3z/hc\",\"img3\":\"/data/oss/resource/00/27/3z/hb\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5a/mi/bda7a1bb069c40c88faf9e5a9ebb9737\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5a/mi/139185bd0b3c4e60a6af2dbc2e89df53\",\"singerList\":[{\"name\":\"Pink Sweat$\"},{\"name\":\"Hanin Dhiya\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"2574004\",\"isize\":\"2574004\"},{\"formatType\":\"HQ\",\"asize\":\"6434693\",\"isize\":\"6434693\"}]}]}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "mg_1110104753",
+      "name": "Speechless",
+      "singer": "Dan + Shay",
+      "source": "mg",
+      "interval": "03:33",
+      "meta": {
+       "songId": "1110104753",
+       "albumName": "Dan+Shay",
+       "picUrl": "/data/oss/resource/00/27/a8/po",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1110256317",
+       "copyrightId": "6005752BZD0",
+       "lrcUrl": "https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/6539f2d817970af45470aa5deb5abcf6/44896d472b0656b1f8500425ffdbd76e",
+       "mrcUrl": ""
+      }
+     },
+     {
+      "id": "mg_1114337565",
+      "name": "Everything I Need",
+      "singer": "Skylar Grey",
+      "source": "mg",
+      "interval": "03:20",
+      "meta": {
+       "songId": "1114337565",
+       "albumName": "《海王》电影原声(豪华加长版)",
+       "picUrl": "/data/oss/resource/00/2f/5x/kx.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1115774462",
+       "copyrightId": "6005751WUDC",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/3u/vy/71431edbe4d74fec94eb6a62d08d9d70",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/3u/vy/bdcd83119cf84c77acad1473330dbc8d"
+      }
+     },
+     {
+      "id": "mg_1138960186",
+      "name": "17 (feat. Hanin Dhiya)",
+      "singer": "Pink Sweat$、Hanin Dhiya",
+      "source": "mg",
+      "interval": "02:40",
+      "meta": {
+       "songId": "1138960186",
+       "albumName": "17 (feat. Hanin Dhiya)",
+       "picUrl": "/data/oss/resource/00/27/3z/hb",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1136009501",
+       "copyrightId": "6005752K1QX",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/5a/mi/bda7a1bb069c40c88faf9e5a9ebb9737",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/5a/mi/139185bd0b3c4e60a6af2dbc2e89df53"
+      }
+     }
+    ],
+    "total": 125,
+    "page": 2,
+    "limit": 30,
+    "source": "mg",
+    "info": {
+     "name": "甜度微醺｜来一首R&B，氛围感拉满",
+     "img": "https://d.musicapp.migu.cn/data/oss/service98/00/1w/op/b7add71385104350955e4ae45686afea.png",
+     "desc": "用心去享受生活的美好，享受每一杯茶的滋味，享受每一次的相聚。人们有时候总是纠结于各种人生繁杂，此刻，季节的美丽就挂在窗前，不如就让自己在这平淡的生活中寻一点浪漫与诗意。",
+     "author": "整顿职场从我始哟",
+     "playCount": "45.2万"
+    }
+   }
+  },
+  {
+   "name": "detail-h5-link",
+   "op": "songlist.getDetail",
+   "args": [
+    "https://h5.nf.migu.cn/app/v4/p/share/playlist/index.html?id=205818061&channel=0146921",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=205818061",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=205818061",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"resourceType\":\"2021\",\"title\":\"流行粤语：入坑便不可自拔\",\"musicListId\":\"205818061\",\"publishTime\":\"20261105133120\",\"summary\":\"流行粤语指南，个个心醉，有种想要学会粤语的冲动～\",\"imgItem\":{\"img\":\"https://d.musicapp.migu.cn/data/oss/service66/00/2b/0k/hz.webp\",\"imgOri\":\"\",\"webpImg\":\"\"},\"originalImgUrl\":\"https://d.musicapp.migu.cn/data/oss/service66/00/2b/0k/hz\",\"ownerId\":\"4ef97a5c-9138-48b8-8ef6-963da541f17f\",\"ownerName\":\"午休躺平中\",\"musicNum\":143,\"opNumItem\":{\"playNum\":1617137,\"playNumDesc\":\"161.7万\",\"keepNum\":1359,\"keepNumDesc\":\"1359\",\"commentNum\":32,\"commentNumDesc\":\"32\",\"shareNum\":816,\"shareNumDesc\":\"816\",\"orderNumByWeek\":0,\"orderNumByWeekDesc\":\"0\",\"orderNumByTotal\":0,\"orderNumByTotalDesc\":\"0\",\"thumbNum\":0,\"thumbNumDesc\":\"0\",\"followNum\":0,\"followNumDesc\":\"0\",\"subscribeNum\":0,\"subscribeNumDesc\":\"0\",\"livePlayNum\":1617137,\"livePlayNumDesc\":\"161.7万\",\"popularNum\":0,\"popularNumDesc\":\"0\",\"bookingNum\":0,\"bookingNumDesc\":\"0\",\"settingNum\":756,\"settingNumDesc\":\"756\",\"callNum\":0,\"callNumDesc\":\"0\",\"callingPlayNum\":0,\"callingPlayNumDesc\":\"0\",\"callingPlayDuration\":0,\"callingPlayDurationDesc\":\"0\",\"calledPlayDuration\":0,\"calledPlayDurationDesc\":\"0\",\"ringtoneAppPlayNum\":0,\"ringtoneAppPlayNumDesc\":\"0\",\"ringtoneAppSettingNum\":0,\"ringtoneAppSettingNumDesc\":\"0\",\"callingPlayDefaultNum\":0,\"callingPlayDefaultNumDesc\":\"0\",\"playDefaultNum\":0,\"playDefaultDesc\":\"0\",\"rewardUserNum\":0,\"rewardUserNumDesc\":\"0\",\"rewardTotalNum\":0,\"rewardTotalNumDesc\":\"0\",\"aiSongTotalNum\":0,\"aiSongTotalNumDesc\":\"0\"},\"havePrivatePic\":\"01\",\"tags\":[{\"tagId\":\"1000001672\",\"tagName\":\"流行\"},{\"tagId\":\"1000001763\",\"tagName\":\"粤语\"},{\"tagId\":\"1003450094\",\"tagName\":\"工作\"}],\"type\":\"0\",\"ownerPic\":\"https://pl.nf.migu.cn/group1/M00/00/11/CrUBImEUGnKISeyBAAD715KPqWgAAAG2AFUYo4AAPvv02.jpeg\",\"status\":1,\"userIdentityInfoItems\":[],\"channel\":\"1\",\"officialConfig\":{\"immersive\":false},\"createTime\":\"2021-11-01 17:04:04\"}}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=205818061",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=205818061",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"totalCount\":143,\"publishTime\":\"2026-11-05 13:31:20\",\"songList\":[{\"songId\":\"1004548622\",\"copyrightId\":\"6005661L8VU\",\"songName\":\"孤雏\",\"album\":\"Luna\",\"albumId\":\"1108736002\",\"duration\":293,\"img1\":\"/data/oss/resource/00/61/yj/fdd8425d3395467fb144d2d696a8bb9b.webp\",\"img2\":\"/data/oss/resource/00/61/yj/7cdc209b0a8a413dbeaed3e6bdbc75eb.webp\",\"img3\":\"/data/oss/resource/00/61/yj/23b38546f4714969abe3ba1ce7169a4c.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2d/9b/ux\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2d/9b/uw\",\"singerList\":[{\"name\":\"AGA\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"4714623\",\"isize\":\"4714623\"},{\"formatType\":\"HQ\",\"asize\":\"11780223\",\"isize\":\"11780223\"},{\"formatType\":\"SQ\",\"asize\":\"32099660\",\"isize\":\"32806733\"}]},{\"songId\":\"1003025582\",\"copyrightId\":\"6005662JGVS\",\"songName\":\"于心有愧\",\"album\":\"H³M\",\"albumId\":\"1137579058\",\"duration\":238,\"img1\":\"/data/oss/resource/00/25/6z/hm.webp\",\"img2\":\"/data/oss/resource/00/25/6z/hl.webp\",\"img3\":\"/data/oss/resource/00/25/6z/hk.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2g/49/xx\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2g/49/xw\",\"singerList\":[{\"name\":\"陈奕迅\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3808238\",\"isize\":\"3808238\"},{\"formatType\":\"HQ\",\"asize\":\"9520277\",\"isize\":\"9520277\"},{\"formatType\":\"SQ\",\"asize\":\"24864491\",\"isize\":\"25421728\"}]},{\"songId\":\"1002236819\",\"copyrightId\":\"6005971DFB7\",\"songName\":\"亲爱的仇人\",\"album\":\"Escape\",\"albumId\":\"1002226547\",\"duration\":242,\"img1\":\"/data/oss/resource/00/2u/ig/19777055e72a435783f3af77a7321aa3.webp\",\"img2\":\"/data/oss/resource/00/2u/ig/1656d61b08d149be99b87c1b2432689d.webp\",\"img3\":\"/data/oss/resource/00/2u/ig/1f27062495a44143aee9cbd155e17dca.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5h/dg/9ae85170295e4e40a58d9e27919a6399\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5h/dg/0a6a376ef89a4fd48a21ae81c81231c9\",\"singerList\":[{\"name\":\"陈柏宇\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3886396\",\"isize\":\"3886396\"},{\"formatType\":\"HQ\",\"asize\":\"9715673\",\"isize\":\"9715673\"},{\"formatType\":\"SQ\",\"asize\":\"23266601\",\"isize\":\"24140768\"}]}]}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "mg_1004548622",
+      "name": "孤雏",
+      "singer": "AGA",
+      "source": "mg",
+      "interval": "04:53",
+      "meta": {
+       "songId": "1004548622",
+       "albumName": "Luna",
+       "picUrl": "/data/oss/resource/00/61/yj/23b38546f4714969abe3ba1ce7169a4c.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1108736002",
+       "copyrightId": "6005661L8VU",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2d/9b/ux",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2d/9b/uw"
+      }
+     },
+     {
+      "id": "mg_1003025582",
+      "name": "于心有愧",
+      "singer": "陈奕迅",
+      "source": "mg",
+      "interval": "03:58",
+      "meta": {
+       "songId": "1003025582",
+       "albumName": "H³M",
+       "picUrl": "/data/oss/resource/00/25/6z/hk.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1137579058",
+       "copyrightId": "6005662JGVS",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2g/49/xx",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2g/49/xw"
+      }
+     },
+     {
+      "id": "mg_1002236819",
+      "name": "亲爱的仇人",
+      "singer": "陈柏宇",
+      "source": "mg",
+      "interval": "04:02",
+      "meta": {
+       "songId": "1002236819",
+       "albumName": "Escape",
+       "picUrl": "/data/oss/resource/00/2u/ig/1f27062495a44143aee9cbd155e17dca.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1002226547",
+       "copyrightId": "6005971DFB7",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/5h/dg/9ae85170295e4e40a58d9e27919a6399",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/5h/dg/0a6a376ef89a4fd48a21ae81c81231c9"
+      }
+     }
+    ],
+    "total": 143,
+    "page": 1,
+    "limit": 30,
+    "source": "mg",
+    "info": {
+     "name": "流行粤语：入坑便不可自拔",
+     "img": "https://d.musicapp.migu.cn/data/oss/service66/00/2b/0k/hz.webp",
+     "desc": "流行粤语指南，个个心醉，有种想要学会粤语的冲动～",
+     "author": "午休躺平中",
+     "playCount": "161.7万"
+    }
+   }
+  },
+  {
+   "name": "detail-web-link",
+   "op": "songlist.getDetail",
+   "args": [
+    "https://music.migu.cn/v3/music/playlist/161044573?page=1",
+    1
+   ],
+   "requests": [],
+   "rejects": true
+  },
+  {
+   "name": "detail-short-link",
+   "op": "songlist.getDetail",
+   "args": [
+    "http://c.migu.cn/00bTY6?ifrom=babddaadfde4ebeda289d671ab62f236",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://c.migu.cn/00bTY6?ifrom=babddaadfde4ebeda289d671ab62f236",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1",
+      "accept": "application/json",
+      "referer": "http://c.migu.cn/00bTY6?ifrom=babddaadfde4ebeda289d671ab62f236"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://h5.nf.migu.cn/app/v4/p/share/playlist/index.html?id=205809208&channel=0146921",
+      "encoding": "utf8",
+      "body": "<html></html>"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=205809208",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=205809208",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"resourceType\":\"2021\",\"title\":\"欧美经典 | 开口沦陷，百听不厌\",\"musicListId\":\"205809208\",\"publishTime\":\"20260722150401\",\"summary\":\"欧美经典歌曲，看看是不是都是你之前点了红心的歌曲呢？\",\"imgItem\":{\"img\":\"https://d.musicapp.migu.cn/prod/playlist-service/playListimg/75cb6471-8eb1-4dba-950a-46f1dad8cb34.jpg\",\"imgOri\":\"\",\"webpImg\":\"\"},\"originalImgUrl\":\"https://d.musicapp.migu.cn/prod/playlist-service/playListimg/75cb6471-8eb1-4dba-950a-46f1dad8cb34.jpg\",\"ownerId\":\"1d9238da-ea3d-4f54-9b4a-85d91f63fdc1\",\"ownerName\":\"清空了又满了\",\"musicNum\":115,\"opNumItem\":{\"playNum\":2507346,\"playNumDesc\":\"250.7万\",\"keepNum\":1779,\"keepNumDesc\":\"1779\",\"commentNum\":64,\"commentNumDesc\":\"64\",\"shareNum\":5371,\"shareNumDesc\":\"5371\",\"orderNumByWeek\":0,\"orderNumByWeekDesc\":\"0\",\"orderNumByTotal\":0,\"orderNumByTotalDesc\":\"0\",\"thumbNum\":0,\"thumbNumDesc\":\"0\",\"followNum\":0,\"followNumDesc\":\"0\",\"subscribeNum\":0,\"subscribeNumDesc\":\"0\",\"livePlayNum\":2507346,\"livePlayNumDesc\":\"250.7万\",\"popularNum\":0,\"popularNumDesc\":\"0\",\"bookingNum\":0,\"bookingNumDesc\":\"0\",\"settingNum\":646,\"settingNumDesc\":\"646\",\"callNum\":0,\"callNumDesc\":\"0\",\"callingPlayNum\":0,\"callingPlayNumDesc\":\"0\",\"callingPlayDuration\":0,\"callingPlayDurationDesc\":\"0\",\"calledPlayDuration\":0,\"calledPlayDurationDesc\":\"0\",\"ringtoneAppPlayNum\":0,\"ringtoneAppPlayNumDesc\":\"0\",\"ringtoneAppSettingNum\":0,\"ringtoneAppSettingNumDesc\":\"0\",\"callingPlayDefaultNum\":0,\"callingPlayDefaultNumDesc\":\"0\",\"playDefaultNum\":0,\"playDefaultDesc\":\"0\",\"rewardUserNum\":0,\"rewardUserNumDesc\":\"0\",\"rewardTotalNum\":0,\"rewardTotalNumDesc\":\"0\",\"aiSongTotalNum\":0,\"aiSongTotalNumDesc\":\"0\"},\"havePrivatePic\":\"01\",\"tags\":[{\"tagId\":\"1000001672\",\"tagName\":\"流行\"},{\"tagId\":\"1000001766\",\"tagName\":\"英语\"},{\"tagId\":\"1000001777\",\"tagName\":\"欧美\"}],\"type\":\"0\",\"ownerPic\":\"https://pl.nf.migu.cn/group2/M00/00/03/CrUBJGEUGmaINiIFAAEQcq-chX8AAAG1AEjT1QAARCK62.jpeg\",\"status\":1,\"userIdentityInfoItems\":[],\"channel\":\"1\",\"officialConfig\":{\"immersive\":false},\"createTime\":\"2021-11-01 11:20:25\"}}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=205809208",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=205809208",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"info\":\"操作成功\",\"data\":{\"totalCount\":115,\"publishTime\":\"2026-07-22 15:04:01\",\"songList\":[{\"songId\":\"1115814980\",\"copyrightId\":\"6005752L5K4\",\"songName\":\"Dance Monkey\",\"album\":\"Summer Party\",\"albumId\":\"1138854047\",\"duration\":209,\"img1\":\"/data/oss/resource/00/2t/gw/97e782281a4b499fb284849b89f333e4.webp\",\"img2\":\"/data/oss/resource/00/2t/gw/456e081da6c14d01a74c884f3ec2ee8d.webp\",\"img3\":\"/data/oss/resource/00/2t/gw/4875f3d0f35a4ceebbadf0b85b87b76e.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/68f1d2bf68bdd0301a682cdb629e3790/e98accdc8120d6b7846676a6ad31533e\",\"mrcUrl\":\"https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/a0bbb3c70321537887b02e94a2885ff8/58b4152a1e8b4de03dde05386353a6e3\",\"singerList\":[{\"name\":\"Tones and I\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3352244\",\"isize\":\"3352244\"},{\"formatType\":\"HQ\",\"asize\":\"8380293\",\"isize\":\"8380293\"},{\"formatType\":\"SQ\",\"asize\":\"23889370\",\"isize\":\"24325480\"}]},{\"songId\":\"1106609835\",\"copyrightId\":\"6005970RXFV\",\"songName\":\"Paralyse\",\"album\":\"Polarheart\",\"albumId\":\"1106750776\",\"duration\":186,\"img1\":\"/data/oss/resource/00/5w/p2/623f692dc35b4ed0a07d3382e07a9504.webp\",\"img2\":\"/data/oss/resource/00/5w/p2/f0a2d745182045218d01afaf1c62dbaa.webp\",\"img3\":\"/data/oss/resource/00/5w/p2/7d10afb007514316b1de1f2360e6cb89.webp\",\"lrcUrl\":\"https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/7aec6351d8a994aed76a02302dc271ba/bceb1cbee1f94c1321007722f3838c51\",\"mrcUrl\":\"https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/d32ca1eeb3fa4a64bf6af8977d0f9585/a987c5393eb59a5818a159a0bcab27f3\",\"singerList\":[{\"name\":\"Polarheart\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"2977584\",\"isize\":\"2977584\"},{\"formatType\":\"HQ\",\"asize\":\"7437627\",\"isize\":\"7437627\"},{\"formatType\":\"SQ\",\"asize\":\"22629829\",\"isize\":\"22840431\"}]},{\"songId\":\"1002979632\",\"copyrightId\":\"6005751LX8W\",\"songName\":\"We Don't Talk Anymore\",\"album\":\"Nine Track Mind (Special Edition)\",\"albumId\":\"1106775743\",\"duration\":218,\"img1\":\"/data/oss/resource/00/25/5g/8f\",\"img2\":\"/data/oss/resource/00/25/5g/8e\",\"img3\":\"/data/oss/resource/00/25/5g/8d\",\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2e/to/3z\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2e/to/3y\",\"singerList\":[{\"name\":\"Selena Gomez\"},{\"name\":\"Charlie Puth\"}],\"audioFormats\":[{\"formatType\":\"PQ\",\"asize\":\"3489166\",\"isize\":\"3489166\"},{\"formatType\":\"HQ\",\"asize\":\"8716582\",\"isize\":\"8716582\"},{\"formatType\":\"SQ\",\"asize\":\"25403481\",\"isize\":\"25573422\"}]}]}}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "mg_1115814980",
+      "name": "Dance Monkey",
+      "singer": "Tones and I",
+      "source": "mg",
+      "interval": "03:29",
+      "meta": {
+       "songId": "1115814980",
+       "albumName": "Summer Party",
+       "picUrl": "/data/oss/resource/00/2t/gw/4875f3d0f35a4ceebbadf0b85b87b76e.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1138854047",
+       "copyrightId": "6005752L5K4",
+       "lrcUrl": "https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/68f1d2bf68bdd0301a682cdb629e3790/e98accdc8120d6b7846676a6ad31533e",
+       "mrcUrl": "https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/a0bbb3c70321537887b02e94a2885ff8/58b4152a1e8b4de03dde05386353a6e3"
+      }
+     },
+     {
+      "id": "mg_1106609835",
+      "name": "Paralyse",
+      "singer": "Polarheart",
+      "source": "mg",
+      "interval": "03:06",
+      "meta": {
+       "songId": "1106609835",
+       "albumName": "Polarheart",
+       "picUrl": "/data/oss/resource/00/5w/p2/7d10afb007514316b1de1f2360e6cb89.webp",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1106750776",
+       "copyrightId": "6005970RXFV",
+       "lrcUrl": "https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/7aec6351d8a994aed76a02302dc271ba/bceb1cbee1f94c1321007722f3838c51",
+       "mrcUrl": "https://d.musicapp.migu.cn/prod/file-service/file-down/4eedd78464c21ce789dea6928415b323/d32ca1eeb3fa4a64bf6af8977d0f9585/a987c5393eb59a5818a159a0bcab27f3"
+      }
+     },
+     {
+      "id": "mg_1002979632",
+      "name": "We Don't Talk Anymore",
+      "singer": "Selena Gomez、Charlie Puth",
+      "source": "mg",
+      "interval": "03:38",
+      "meta": {
+       "songId": "1002979632",
+       "albumName": "Nine Track Mind (Special Edition)",
+       "picUrl": "/data/oss/resource/00/25/5g/8d",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "0 B"
+        },
+        {
+         "type": "320k",
+         "size": "0 B"
+        },
+        {
+         "type": "flac",
+         "size": "0 B"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "0 B"
+        },
+        "320k": {
+         "size": "0 B"
+        },
+        "flac": {
+         "size": "0 B"
+        }
+       },
+       "albumId": "1106775743",
+       "copyrightId": "6005751LX8W",
+       "lrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2e/to/3z",
+       "mrcUrl": "https://d.musicapp.migu.cn/data/oss/resource/00/2e/to/3y"
+      }
+     }
+    ],
+    "total": 115,
+    "page": 1,
+    "limit": 30,
+    "source": "mg",
+    "info": {
+     "name": "欧美经典 | 开口沦陷，百听不厌",
+     "img": "https://d.musicapp.migu.cn/prod/playlist-service/playListimg/75cb6471-8eb1-4dba-950a-46f1dad8cb34.jpg",
+     "desc": "欧美经典歌曲，看看是不是都是你之前点了红心的歌曲呢？",
+     "author": "清空了又满了",
+     "playCount": "250.7万"
+    }
+   }
+  },
+  {
+   "name": "detail-short-no-redirect",
+   "op": "songlist.getDetail",
+   "args": [
+    "http://c.migu.cn/nothing",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://c.migu.cn/nothing",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1",
+      "accept": "application/json",
+      "referer": "http://c.migu.cn/nothing"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://c.migu.cn/nothing",
+      "encoding": "utf8",
+      "body": "x"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "detail-short-query-only",
+   "op": "songlist.getDetail",
+   "args": [
+    "http://c.migu.cn/q?x=1",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://c.migu.cn/q?x=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1",
+      "accept": "application/json",
+      "referer": "http://c.migu.cn/q?x=1"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://c.migu.cn/q?x=2",
+      "encoding": "utf8",
+      "body": "x"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "detail-short-404",
+   "op": "songlist.getDetail",
+   "args": [
+    "http://c.migu.cn/404",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://c.migu.cn/404",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1",
+      "accept": "application/json",
+      "referer": "http://c.migu.cn/404"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 404,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://c.migu.cn/404",
+      "encoding": "utf8",
+      "body": "x"
+     }
+    },
+    {
+     "method": "get",
+     "url": "http://c.migu.cn/404",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1",
+      "accept": "application/json",
+      "referer": "http://c.migu.cn/404"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 404,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://c.migu.cn/404",
+      "encoding": "utf8",
+      "body": "x"
+     }
+    },
+    {
+     "method": "get",
+     "url": "http://c.migu.cn/404",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1",
+      "accept": "application/json",
+      "referer": "http://c.migu.cn/404"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 404,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://c.migu.cn/404",
+      "encoding": "utf8",
+      "body": "x"
+     }
+    },
+    {
+     "method": "get",
+     "url": "http://c.migu.cn/404",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 9_1 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Version/9.0 Mobile/13B143 Safari/601.1",
+      "accept": "application/json",
+      "referer": "http://c.migu.cn/404"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 404,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://c.migu.cn/404",
+      "encoding": "utf8",
+      "body": "x"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "detail-fail",
+   "op": "songlist.getDetail",
+   "args": [
+    "123",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=123",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=123",
+      "encoding": "utf8",
+      "body": "{\"code\":\"999999\"}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=123",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://c.musicapp.migu.cn/MIGUM3.0/resource/playlist/v2.0?playlistId=123",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"data\":{\"title\":\"t\",\"imgItem\":{},\"opNumItem\":{\"playNum\":1}}}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=123",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=123",
+      "encoding": "utf8",
+      "body": "{\"code\":\"999999\"}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=123",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1",
+      "accept": "application/json",
+      "referer": "https://m.music.migu.cn/"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://app.c.nf.migu.cn/MIGUM3.0/resource/playlist/song/v2.0?pageNo=1&pageSize=30&playlistId=123",
+      "encoding": "utf8",
+      "body": "{\"code\":\"999999\"}"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "hot",
+   "op": "hotSearch",
+   "args": [],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://jadeite.migu.cn:7090/music_search/v3/search/hotword",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json;charset=UTF-8"
+      },
+      "url": "http://jadeite.migu.cn:7090/music_search/v3/search/hotword",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"resultNum\":3,\"info\":\"成功\",\"data\":{\"hotwords\":[{\"hotwordList\":[{\"word\":\"慢慢喜欢你\",\"resourceType\":\"song\"},{\"word\":\"彩铃随身听 PSY.P\",\"resourceType\":\"song\"},{\"word\":\"潮\",\"resourceType\":\"song\"}]}],\"discovery\":[{\"type\":\"0\",\"word\":\"周杰伦\"},{\"type\":\"0\",\"word\":\"许嵩\"},{\"type\":\"0\",\"word\":\"薛之谦\"}],\"songs\":[{\"id\":\"1113192951\",\"resourceType\":\"2\",\"contentId\":\"600913000007927641\",\"copyrightId\":\"6404689Z0V4\",\"topQuality\":\"SQ\",\"name\":\"慢慢喜欢你(蒙面唱将)\",\"lyricUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/37/ov/0adebefc6bad474598b992da9207f3f5\",\"trcUrl\":\"\",\"imgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5u/bj/3c959b0fb9fb41c6afac7fcbf2f7ab87.webp\",\"imgSizeType\":\"01\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5u/bj/dcb5a5d95a08421d881ab429ea1495db.webp\",\"imgSizeType\":\"02\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5u/bj/3f04cbd574e44122bd349746cfa80764.webp\",\"imgSizeType\":\"03\"}],\"relatedSongs\":[{\"resourceType\":\"E\",\"resourceTypeName\":\"无损\",\"copyrightId\":\"6404689Z0V4\",\"productId\":\"600913000007927641\"},{\"resourceType\":\"1\",\"resourceTypeName\":\"振铃\",\"copyrightId\":\"6404689Z0V4\",\"productId\":\"600913000007927640\"},{\"resourceType\":\"0\",\"resourceTypeName\":\"彩铃\",\"copyrightId\":\"64046803307\",\"productId\":\"600929000006413811\"}],\"toneControl\":\"111111\",\"rateFormats\":[{\"resourceType\":\"3\",\"formatType\":\"LQ\",\"format\":\"000019\",\"size\":\"2400840\",\"fileType\":\"mp3\",\"price\":\"200\"},{\"resourceType\":\"2\",\"formatType\":\"PQ\",\"format\":\"020007\",\"size\":\"4801308\",\"fileType\":\"mp3\",\"price\":\"200\"},{\"resourceType\":\"2\",\"formatType\":\"HQ\",\"format\":\"020010\",\"size\":\"12002954\",\"fileType\":\"mp3\",\"price\":\"200\"}],\"newRateFormats\":[{\"resourceType\":\"2\",\"formatType\":\"PQ\",\"format\":\"020007\",\"size\":\"4801308\",\"fileType\":\"mp3\",\"price\":\"200\"},{\"resourceType\":\"2\",\"formatType\":\"HQ\",\"format\":\"020010\",\"size\":\"12002954\",\"fileType\":\"mp3\",\"price\":\"200\"},{\"resourceType\":\"E\",\"formatType\":\"SQ\",\"format\":\"011002\",\"size\":\"32891051\",\"price\":\"200\",\"iosSize\":\"33425639\",\"androidSize\":\"32891051\",\"iosFormat\":\"011003\",\"androidFormat\":\"011002\",\"iosAccuracyLevel\":\"16bit\",\"androidAccuracyLevel\":\"16bit\"}],\"songType\":\"\",\"isInDAlbum\":\"0\",\"copyright\":\"1\",\"digitalColumnId\":\"\",\"mrcurl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/37/ov/2218f43861fd4cfd96c7d83b9328bb26\",\"songDescs\":\"《蒙面唱将猜猜猜 第三季》参演歌曲\",\"songAliasName\":\"\",\"invalidateDate\":\"2028-12-31\",\"isInSalesPeriod\":\"0\",\"opNumItem\":{\"playNum\":5171509,\"playNumDesc\":\"517.2万\",\"keepNum\":17098,\"keepNumDesc\":\"1.7万\",\"commentNum\":210,\"commentNumDesc\":\"210\",\"shareNum\":1595,\"shareNumDesc\":\"1595\",\"orderNumByWeek\":0,\"orderNumByWeekDesc\":\"0\",\"orderNumByTotal\":3653,\"orderNumByTotalDesc\":\"3653\",\"thumbNum\":0,\"thumbNumDesc\":\"0\",\"followNum\":0,\"followNumDesc\":\"0\",\"subscribeNum\":0,\"subscribeNumDesc\":\"0\",\"livePlayNum\":5171509,\"livePlayNumDesc\":\"517.2万\",\"popularNum\":0,\"popularNumDesc\":\"0\",\"bookingNum\":0,\"bookingNumDesc\":\"0\"},\"dalbumId\":\"\",\"isInSideDalbum\":\"0\",\"vipType\":\"\",\"chargeAuditions\":\"0\",\"scopeOfcopyright\":\"01\",\"songDescription\":\"《蒙面唱将猜猜猜 第三季》参演歌曲\",\"songId\":\"1113192951\",\"songName\":\"慢慢喜欢你(蒙面唱将)\",\"singerId\":\"290049\",\"singer\":\"徐佳莹\",\"albumId\":\"1113192947\",\"album\":\"蒙面唱将猜猜猜第三季第四期\",\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5u/bj/3c959b0fb9fb41c6afac7fcbf2f7ab87.webp\",\"imgSizeType\":\"01\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5u/bj/dcb5a5d95a08421d881ab429ea1495db.webp\",\"imgSizeType\":\"02\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5u/bj/3f04cbd574e44122bd349746cfa80764.webp\",\"imgSizeType\":\"03\"}],\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/37/ov/0adebefc6bad474598b992da9207f3f5\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/37/ov/2218f43861fd4cfd96c7d83b9328bb26\",\"singerImg\":{\"290049\":{\"singerName\":\"徐佳莹\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5i/cr/a7be0468d9ab4472929a5eff25d34bcc.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5i/cr/8a21a227d4e042ba8e104fb890d6549b.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5i/cr/4b5dff9184444ec8944c87d89e2c781d.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]}},\"songNamePinyin\":\"manmanxihuannimengmianchangjiang\",\"albumNamePinyin\":\"mengmianchangjiangcaicaicaidisanjidisiqi\",\"artists\":[{\"name\":\"徐佳莹\",\"id\":\"290049\",\"nameSpelling\":\"xujiaying\"}],\"collect\":0,\"showTag\":[\"i24\",\"a24\"],\"isCprWhite\":\"0\"},{\"id\":\"1144055009\",\"resourceType\":\"2\",\"contentId\":\"600930000002808896\",\"copyrightId\":\"60004000676\",\"topQuality\":\"SQ\",\"name\":\"潮\",\"lyricUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/2p/cd7ccb02002940a88ef68a0e81c39197\",\"trcUrl\":\"\",\"imgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1b/3912e0d793964b0097c8ad4076e80b25.webp\",\"imgSizeType\":\"01\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1b/d39d2b1964b5419e9ee4e1ee764d53e3.webp\",\"imgSizeType\":\"02\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1b/4a422c1d07e54ccd9e13b4d3cbbe207c.webp\",\"imgSizeType\":\"03\"}],\"relatedSongs\":[{\"resourceType\":\"E\",\"resourceTypeName\":\"无损\",\"copyrightId\":\"60004000676\",\"productId\":\"600930000002808896\"},{\"resourceType\":\"1\",\"resourceTypeName\":\"振铃\",\"copyrightId\":\"60004000676\",\"productId\":\"600930000002808895\"},{\"resourceType\":\"0\",\"resourceTypeName\":\"彩铃\",\"copyrightId\":\"60004000676\",\"productId\":\"600930000002808894\"}],\"toneControl\":\"111111\",\"rateFormats\":[{\"resourceType\":\"3\",\"formatType\":\"LQ\",\"format\":\"000019\",\"size\":\"1871077\",\"fileType\":\"mp3\",\"price\":\"200\"},{\"resourceType\":\"2\",\"formatType\":\"PQ\",\"format\":\"020007\",\"size\":\"3741781\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]},{\"resourceType\":\"2\",\"formatType\":\"HQ\",\"format\":\"020010\",\"size\":\"9354137\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]}],\"newRateFormats\":[{\"resourceType\":\"2\",\"formatType\":\"PQ\",\"format\":\"020007\",\"size\":\"3741781\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]},{\"resourceType\":\"2\",\"formatType\":\"HQ\",\"format\":\"020010\",\"size\":\"9354137\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]},{\"resourceType\":\"E\",\"formatType\":\"SQ\",\"format\":\"011002\",\"size\":\"30870598\",\"price\":\"200\",\"iosSize\":\"31478732\",\"androidSize\":\"30870598\",\"iosFormat\":\"011003\",\"androidFormat\":\"011002\",\"iosAccuracyLevel\":\"16bit\",\"androidAccuracyLevel\":\"16bit\",\"showTag\":[\"vip\"]}],\"songType\":\"\",\"isInDAlbum\":\"0\",\"copyright\":\"1\",\"digitalColumnId\":\"\",\"mrcurl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/2p/fe3275f06d434a1290f8a704298a34c0\",\"songDescs\":\"\",\"invalidateDate\":\"2126-09-18\",\"isInSalesPeriod\":\"0\",\"opNumItem\":{\"playNum\":351470,\"playNumDesc\":\"35.1万\",\"keepNum\":1967,\"keepNumDesc\":\"1967\",\"commentNum\":725,\"commentNumDesc\":\"725\",\"shareNum\":207,\"shareNumDesc\":\"207\",\"orderNumByWeek\":0,\"orderNumByWeekDesc\":\"0\",\"orderNumByTotal\":0,\"orderNumByTotalDesc\":\"0\",\"thumbNum\":0,\"thumbNumDesc\":\"0\",\"followNum\":0,\"followNumDesc\":\"0\",\"subscribeNum\":0,\"subscribeNumDesc\":\"0\",\"livePlayNum\":351470,\"livePlayNumDesc\":\"35.1万\",\"popularNum\":0,\"popularNumDesc\":\"0\",\"bookingNum\":0,\"bookingNumDesc\":\"0\"},\"dalbumId\":\"\",\"isInSideDalbum\":\"0\",\"vipType\":\"1\",\"chargeAuditions\":\"1\",\"scopeOfcopyright\":\"01\",\"songDescription\":\"\",\"songId\":\"1144055009\",\"songName\":\"潮\",\"singerId\":\"1106619015|1000041869|5209|1106620732|128126|1004363275|1140408109|1125375880\",\"singer\":\"任嘉伦|欧豪|王栎鑫|曾舜晞|周柏豪|林秋楠|陈少熙|刘宇\",\"albumId\":\"1144055008\",\"album\":\"潮\",\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1b/3912e0d793964b0097c8ad4076e80b25.webp\",\"imgSizeType\":\"01\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1b/d39d2b1964b5419e9ee4e1ee764d53e3.webp\",\"imgSizeType\":\"02\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1b/4a422c1d07e54ccd9e13b4d3cbbe207c.webp\",\"imgSizeType\":\"03\"}],\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/2p/cd7ccb02002940a88ef68a0e81c39197\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/2p/fe3275f06d434a1290f8a704298a34c0\",\"singerImg\":{\"5209\":{\"singerName\":\"王栎鑫\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5c/wn/374d6c30b49e42008091ced335d1731c.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5c/wn/85e3f7f054fc4ee2ad666b7b3a2269b5.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5c/wn/b06ef560c2fb47f0b09fa9f01dcc75f0.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"128126\":{\"singerName\":\"周柏豪\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/fq/3fcf65ef58fb485f8e5272039a26cc97.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/fq/bf7363421d784df4a892a679b6d5082a.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/fq/61df5b40e2774b768ddc1e93ea7cb32b.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"1000041869\":{\"singerName\":\"欧豪\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/48/fm/907508893b7d48adbf804314b829a653.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/48/fm/bd58556648ac4e3facfc76b22566657d.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/48/fm/d776038eafda4318985879658b2d29f7.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"1004363275\":{\"singerName\":\"林秋楠\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1a/60f7e654bdab43dba8c1dcb90a867ae9.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1a/c5abfd2b07df4ab0beb98d3531527ace.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/60/1a/671bb69e83134706a1d948fc01813520.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"1106619015\":{\"singerName\":\"任嘉伦\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3q/5b/d564d42ca6cb4f15bdf89807aed1cd08.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3q/5b/02c5fab5a4b44150997888ff27e9f633.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3q/5b/2d9fcbfae6564c41862eb3886fbadf8b.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"1106620732\":{\"singerName\":\"曾舜晞\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/1b/8e43cf9d2cea4616947b7cf91b79bef3.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/1b/a78c49d1f809497d8e6c72a3aca5253a.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/62/1b/ae2ea45da4574e72a8b32395b3dc7922.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"1125375880\":{\"singerName\":\"刘宇\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5v/5x/04d8ea3d0475416d836e83a55ad59c07.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5v/5x/059a38a99688452eb7315672389b3eba.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/5v/5x/ac56664c30ab4fdaafd2b5ac42544417.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"1140408109\":{\"singerName\":\"陈少熙\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/de/d9b0b3e99ff34544919dd817455ee36f.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/de/38af342b575d46509f8777fa0dcc0991.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/de/6cb517ccec2845579f78559ccf497c29.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]}},\"songNamePinyin\":\"chao\",\"albumNamePinyin\":\"chao\",\"artists\":[{\"name\":\"任嘉伦\",\"id\":\"1106619015\",\"nameSpelling\":\"renjialun\"},{\"name\":\"欧豪\",\"id\":\"1000041869\",\"nameSpelling\":\"ouhao\"},{\"name\":\"王栎鑫\",\"id\":\"5209\",\"nameSpelling\":\"wanglixin\"}],\"collect\":0,\"showTag\":[\"vip\",\"i24\",\"a24\"],\"listenFlag\":\"11\",\"isCprWhite\":\"0\"},{\"id\":\"1004386104\",\"resourceType\":\"2\",\"contentId\":\"600913000007051293\",\"copyrightId\":\"6005751XLRC\",\"topQuality\":\"SQ\",\"name\":\"How to Love\",\"lyricUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2d/c5/pz\",\"trcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2d/c5/py\",\"imgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/6f/4d2d3233609e4254965517784a094d0a.webp\",\"imgSizeType\":\"01\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/6f/9bef35c09d6f4cd8a480b318c77b7aab.webp\",\"imgSizeType\":\"02\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/6f/a69b52d41dde451ead6e9fc11b16e2aa.webp\",\"imgSizeType\":\"03\"}],\"relatedSongs\":[{\"resourceType\":\"E\",\"resourceTypeName\":\"无损\",\"copyrightId\":\"6005751XLRC\",\"productId\":\"600913000007051293\"},{\"resourceType\":\"1\",\"resourceTypeName\":\"振铃\",\"copyrightId\":\"6005751XLRC\",\"productId\":\"600913000007051292\"},{\"resourceType\":\"0\",\"resourceTypeName\":\"彩铃\",\"copyrightId\":\"6005751XLRC\",\"productId\":\"600913000007051291\"}],\"toneControl\":\"111100\",\"rateFormats\":[{\"resourceType\":\"3\",\"formatType\":\"LQ\",\"format\":\"000019\",\"size\":\"1754676\",\"fileType\":\"mp3\",\"price\":\"200\"},{\"resourceType\":\"2\",\"formatType\":\"PQ\",\"format\":\"020007\",\"size\":\"3508979\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]},{\"resourceType\":\"2\",\"formatType\":\"HQ\",\"format\":\"020010\",\"size\":\"8772130\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]}],\"newRateFormats\":[{\"resourceType\":\"2\",\"formatType\":\"PQ\",\"format\":\"020007\",\"size\":\"3508979\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]},{\"resourceType\":\"2\",\"formatType\":\"HQ\",\"format\":\"020010\",\"size\":\"8772130\",\"fileType\":\"mp3\",\"price\":\"200\",\"showTag\":[\"vip\"]},{\"resourceType\":\"E\",\"formatType\":\"SQ\",\"format\":\"011002\",\"size\":\"28373709\",\"price\":\"200\",\"iosSize\":\"28727402\",\"androidSize\":\"28373709\",\"iosFormat\":\"011003\",\"androidFormat\":\"011002\",\"iosAccuracyLevel\":\"16bit\",\"androidAccuracyLevel\":\"16bit\",\"showTag\":[\"vip\"]}],\"songType\":\"\",\"isInDAlbum\":\"0\",\"copyright\":\"1\",\"digitalColumnId\":\"\",\"mrcurl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2d/c5/px\",\"songDescs\":\"\",\"songAliasName\":\"\",\"translateName\":\"如何去爱\",\"invalidateDate\":\"2099-12-31\",\"isInSalesPeriod\":\"0\",\"opNumItem\":{\"playNum\":2311678,\"playNumDesc\":\"231.2万\",\"keepNum\":22242,\"keepNumDesc\":\"2.2万\",\"commentNum\":1485,\"commentNumDesc\":\"999+\",\"shareNum\":955,\"shareNumDesc\":\"955\",\"orderNumByWeek\":0,\"orderNumByWeekDesc\":\"0\",\"orderNumByTotal\":218,\"orderNumByTotalDesc\":\"218\",\"thumbNum\":0,\"thumbNumDesc\":\"0\",\"followNum\":0,\"followNumDesc\":\"0\",\"subscribeNum\":0,\"subscribeNumDesc\":\"0\",\"livePlayNum\":2311678,\"livePlayNumDesc\":\"231.2万\",\"popularNum\":0,\"popularNumDesc\":\"0\",\"bookingNum\":0,\"bookingNumDesc\":\"0\"},\"dalbumId\":\"\",\"isInSideDalbum\":\"0\",\"vipType\":\"1\",\"chargeAuditions\":\"1\",\"scopeOfcopyright\":\"01\",\"songDescription\":\"\",\"songId\":\"1004386104\",\"songName\":\"How to Love\",\"singerId\":\"323423|1002068326\",\"singer\":\"Cash Cash|Sofia Reyes\",\"albumId\":\"1110300509\",\"album\":\"Blood, Sweat & 3 Years\",\"albumImgs\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/6f/4d2d3233609e4254965517784a094d0a.webp\",\"imgSizeType\":\"01\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/6f/9bef35c09d6f4cd8a480b318c77b7aab.webp\",\"imgSizeType\":\"02\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/3z/6f/a69b52d41dde451ead6e9fc11b16e2aa.webp\",\"imgSizeType\":\"03\"}],\"lrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2d/c5/pz\",\"mrcUrl\":\"https://d.musicapp.migu.cn/data/oss/resource/00/2d/c5/px\",\"singerImg\":{\"323423\":{\"singerName\":\"Cash Cash\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/40/yh/0433fc282bda4b698b737a8e692bbf8a.webp\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/40/yh/b465d00f8b3d499399547ad1b0ee64f1.webp\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/oss/resource/00/40/yh/6ca4a398dc364a2da6f9f3c052d3f3ab.webp\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]},\"1002068326\":{\"singerName\":\"Sofia Reyes\",\"miguImgItems\":[{\"img\":\"https://d.musicapp.migu.cn/data/resource-service/file-down/00/33/b2/no\",\"imgSizeType\":\"01\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/resource-service/file-down/00/33/b2/np\",\"imgSizeType\":\"02\",\"imgOri\":\"\",\"webpImg\":\"\"},{\"img\":\"https://d.musicapp.migu.cn/data/resource-service/file-down/00/33/b2/nn\",\"imgSizeType\":\"03\",\"imgOri\":\"\",\"webpImg\":\"\"}]}},\"songNamePinyin\":\"HowtoLove\",\"albumNamePinyin\":\"BloodSweatsanYears\",\"artists\":[{\"name\":\"Cash Cash\",\"id\":\"323423\",\"nameSpelling\":\"CashCash\"},{\"name\":\"Sofia Reyes\",\"id\":\"1002068326\",\"nameSpelling\":\"Sofia Reyes\"}],\"collect\":0,\"showTag\":[\"vip\",\"isq\",\"asq\"],\"listenFlag\":\"11\",\"isCprWhite\":\"0\"}]}}"
+     }
+    }
+   ],
+   "expected": [
+    "慢慢喜欢你",
+    "彩铃随身听 PSY.P",
+    "潮"
+   ]
+  },
+  {
+   "name": "hot-mock",
+   "op": "hotSearch",
+   "args": [],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://jadeite.migu.cn:7090/music_search/v3/search/hotword",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://jadeite.migu.cn:7090/music_search/v3/search/hotword",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"data\":{\"hotwords\":[{\"hotwordList\":[{\"word\":\"歌\",\"resourceType\":\"song\"},{\"word\":\"歌手\",\"resourceType\":\"singer\"},{\"word\":\"歌2\",\"resourceType\":\"song\"}]},{\"hotwordList\":[{\"word\":\"别组\",\"resourceType\":\"song\"}]}]}}"
+     }
+    }
+   ],
+   "expected": [
+    "歌",
+    "歌2"
+   ]
+  },
+  {
+   "name": "tip",
+   "op": "tipSearch",
+   "args": [
+    "周杰伦"
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://music.migu.cn/v3/api/search/suggest?keyword=%E5%91%A8%E6%9D%B0%E4%BC%A6",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://music.migu.cn/v3"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/html"
+      },
+      "url": "https://music.migu.cn/v5/",
+      "encoding": "utf8",
+      "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"Pragma\" content=\"no-cache\" />\n    <meta http-equiv=\"Cache-control\" content=\"no-cache\" />\n    <meta http-equiv=\"Cache\" content=\"no-cache\" />\n    <link rel=\"icon\" href=\"./favicon.png\" type=\"image/png\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>咪咕音乐</title>\n    <script type=\"module\" crossorigin src=\"./static/js/main-4f72ecaf.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@migusdk-617e3513.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@vue-df20709a.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/mitt-f7ef348c.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/vue-demi-71ba0ef2.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/pinia-0985cfc4.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@element-plus-1821b5ee.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/lodash-es-7c7a8676.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@ctrl-f8748455.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@popperjs-c75af06c.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/normalize-wheel-es-ed76fb12.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/element-plus-dfcfd0af.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/dijkstrajs-f906a09e.js\">\n    <link rel=\"m"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://music.migu.cn/v3/api/search/suggest?keyword=%E5%91%A8%E6%9D%B0%E4%BC%A6",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://music.migu.cn/v3"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/html"
+      },
+      "url": "https://music.migu.cn/v5/",
+      "encoding": "utf8",
+      "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"Pragma\" content=\"no-cache\" />\n    <meta http-equiv=\"Cache-control\" content=\"no-cache\" />\n    <meta http-equiv=\"Cache\" content=\"no-cache\" />\n    <link rel=\"icon\" href=\"./favicon.png\" type=\"image/png\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>咪咕音乐</title>\n    <script type=\"module\" crossorigin src=\"./static/js/main-4f72ecaf.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@migusdk-617e3513.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@vue-df20709a.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/mitt-f7ef348c.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/vue-demi-71ba0ef2.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/pinia-0985cfc4.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@element-plus-1821b5ee.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/lodash-es-7c7a8676.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@ctrl-f8748455.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@popperjs-c75af06c.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/normalize-wheel-es-ed76fb12.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/element-plus-dfcfd0af.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/dijkstrajs-f906a09e.js\">\n    <link rel=\"m"
+     }
+    },
+    {
+     "method": "get",
+     "url": "https://music.migu.cn/v3/api/search/suggest?keyword=%E5%91%A8%E6%9D%B0%E4%BC%A6",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://music.migu.cn/v3"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/html"
+      },
+      "url": "https://music.migu.cn/v5/",
+      "encoding": "utf8",
+      "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta http-equiv=\"Pragma\" content=\"no-cache\" />\n    <meta http-equiv=\"Cache-control\" content=\"no-cache\" />\n    <meta http-equiv=\"Cache\" content=\"no-cache\" />\n    <link rel=\"icon\" href=\"./favicon.png\" type=\"image/png\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>咪咕音乐</title>\n    <script type=\"module\" crossorigin src=\"./static/js/main-4f72ecaf.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@migusdk-617e3513.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@vue-df20709a.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/mitt-f7ef348c.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/vue-demi-71ba0ef2.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/pinia-0985cfc4.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@element-plus-1821b5ee.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/lodash-es-7c7a8676.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@ctrl-f8748455.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/@popperjs-c75af06c.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/normalize-wheel-es-ed76fb12.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/element-plus-dfcfd0af.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./static/js/dijkstrajs-f906a09e.js\">\n    <link rel=\"m"
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "tip-mock",
+   "op": "tipSearch",
+   "args": [
+    "测试"
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://music.migu.cn/v3/api/search/suggest?keyword=%E6%B5%8B%E8%AF%95",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json",
+      "referer": "https://music.migu.cn/v3"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "https://music.migu.cn/v3/api/search/suggest?keyword=%E6%B5%8B%E8%AF%95",
+      "encoding": "utf8",
+      "body": "{\"code\":\"000000\",\"data\":{\"songs\":[{\"name\":\"歌一\",\"singerName\":\"甲\"},{\"name\":\"歌二\",\"singerName\":\"乙\"}]}}"
+     }
+    }
+   ],
+   "expected": [
+    "歌一 - 甲",
+    "歌二 - 乙"
+   ]
+  }
+ ]
+}
