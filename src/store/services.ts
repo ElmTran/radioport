@@ -3,6 +3,7 @@
  * 每个入口都先确保 RN 版 platform 已注入，调用方不用操心启动顺序。
  */
 import type { Library } from '@/core/data/library';
+import { activeUrlSource } from '@/store/sources';
 import { OnlineMusic, type OnlineSettings, type UrlSource } from '@/core/music/online';
 import { getProvider } from '@/core/sdk/registry';
 import type { MusicProvider } from '@/core/sdk/types';
@@ -24,11 +25,11 @@ export function library(): Library {
 }
 
 /**
- * 当前生效的音源。音源运行时在手机上还跑不起来（QuickJS 沙箱的 Kotlin 还没写），
- * 所以现在总是 null；写好以后换成 hostUrlSource(当前的 SourceHost)。
+ * 当前生效的音源（音源页里选中的那个）。第一次调用时顺带启动它；
+ * 没有音源、还在初始化或者初始化失败时是 null。
  */
 export function currentUrlSource(): UrlSource | null {
-  return null;
+  return activeUrlSource();
 }
 
 let online: OnlineMusic | null = null;
