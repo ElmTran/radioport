@@ -12,7 +12,7 @@ import Constants from 'expo-constants';
 import { createMMKV } from 'react-native-mmkv';
 
 import LxNative from '../../modules/lx-native';
-import { TimeoutError, type Crypto, type HttpRequest, type HttpResponse, type Platform, type Zip } from '@/core/platform';
+import { setPlatform, TimeoutError, type Crypto, type HttpRequest, type HttpResponse, type Platform, type Zip } from '@/core/platform';
 import { base64ToBytes, bytesToBase64 } from '@/core/util/bytes';
 
 async function request(req: HttpRequest): Promise<HttpResponse> {
@@ -88,4 +88,13 @@ export function createRnPlatform(): Platform {
       console[level === 'debug' ? 'log' : level](...args);
     },
   };
+}
+
+let installed = false;
+
+/** 注入 RN 版 platform，可以重复调用。启动时不急着调，用到 core 的页面或服务再调 */
+export function ensurePlatform(): void {
+  if (installed) return;
+  setPlatform(createRnPlatform());
+  installed = true;
 }
