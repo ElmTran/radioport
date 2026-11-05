@@ -20,9 +20,13 @@ import { layout, photo, radius, space } from '@/ui/tokens';
 const RATIOS = [1, 4 / 5, 5 / 4, 1, 3 / 4, 1];
 /** 榜单默认只露出前几个，其余点"全部"展开 */
 const BOARDS_SHOWN = 6;
+const BOARD_ASPECT = 3 / 2;
 
 export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  // 榜单卡片两列，宽高直接按屏幕算：百分比宽度 + flexGrow + aspectRatio 在折行容器里算不对，真机上卡片画不出来
+  const boardW = (width - layout.pagePad * 2 - layout.wall.columnGap) / 2;
+  const boardSize = { width: boardW, height: boardW / BOARD_ASPECT };
   const [plat, setPlat] = useState<OnlineSource>('wy');
   const [allBoards, setAllBoards] = useState(false);
   const [sortIndex, setSortIndex] = useState(0);
@@ -92,7 +96,7 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
         ) : (
           <View style={styles.boards} onLayout={at('boards')}>
             {shownBoards.map((b) => (
-              <Pressable key={b.id} onPress={() => push({ kind: 'board', source: plat, board: b })} style={styles.board} accessibilityLabel={b.name}>
+              <Pressable key={b.id} onPress={() => push({ kind: 'board', source: plat, board: b })} style={[styles.board, boardSize]} accessibilityLabel={b.name}>
                 <ParallaxCover
                   seed={`${plat}-${b.name}`}
                   glyph={b.name}
@@ -180,7 +184,7 @@ const styles = StyleSheet.create({
   inner: { paddingHorizontal: layout.pagePad, paddingTop: 6 },
   secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.s },
   boards: { flexDirection: 'row', flexWrap: 'wrap', gap: layout.wall.columnGap },
-  board: { width: '48%', flexGrow: 1, aspectRatio: 3 / 2, overflow: 'hidden', borderRadius: radius.none },
+  board: { overflow: 'hidden', borderRadius: radius.none },
   boardSrc: { position: 'absolute', left: 10, top: 10 },
   boardName: { position: 'absolute', left: 10, right: 10, bottom: 9 },
   section: { marginTop: space.xxxl },
