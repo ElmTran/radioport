@@ -1,0 +1,314 @@
+/**
+ * 数据层（PRD §6、F6）：歌单、歌曲、最近播放、各类缓存。
+ *
+ * SQL 和 DAO 写在 core 里，驱动通过 SqlDriver 注入：
+ * - App：expo-sqlite 的同步 API（src/data/driver.ts）
+ * - 测试：node:sqlite（tests/support/node-sqlite.ts）
+ *
+ * 歌曲以 lx 新版 MusicInfo 的 JSON 原样保存（meta 不裁剪，PRD §6），
+ * 另外抽出几个列用于查询和排序。
+ */
+
+export type SqlValue = string | number | null;
+
+export type SqlDriver = {
+  exec(sql: string): void;
+  run(sql: string, params?: SqlValue[]): { changes: number };
+  all<T>(sql: string, params?: SqlValue[]): T[];
+  get<T>(sql: string, params?: SqlValue[]): T | undefined;
+  transaction(fn: () => void): void;
+};
+
+// -------------------------------------------------------------------- 迁移
+
+/** 每个元素是一个版本。只能追加，不能修改已发布的版本 */
+export const MIGRATIONS: readonly string[] = [
+  // v1
+  `
+  CREATE TABLE playlist (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    position INTEGER NOT NULL,
+    source TEXT,
+    source_list_id TEXT,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE TABLE song (
+    id TEXT PRIMARY KEY,
+    source TEXT NOT NULL,
+    name TEXT NOT NULL,
+    singer TEXT NOT NULL,
+    json TEXT NOT NULL
+  );
+  CREATE TABLE playlist_song (
+    playlist_id TEXT NOT NULL REFERENCES playlist(id) ON DELETE CASCADE,
+    song_id TEXT NOT NULL REFERENCES song(id),
+    position INTEGER NOT NULL,
+    added_at INTEGER NOT NULL,
+    PRIMARY KEY (playlist_id, song_id)
+  );
+  CREATE INDEX playlist_song_order ON playlist_song(playlist_id, position);
+  CREATE TABLE history (
+    song_id TEXT PRIMARY KEY REFERENCES song(id),
+    played_at INTEGER NOT NULL
+  );
+  CREATE INDEX history_time ON history(played_at DESC);
+  CREATE TABLE cache (
+    kind TEXT NOT NULL,
+    key TEXT NOT NULL,
+    value TEXT NOT NULL,
+    expires_at INTEGER,
+    PRIMARY KEY (kind, key)
+  );
+  INSERT INTO playlist (id, name, position, updated_at) VALUES ('love', '我喜欢', 0, 0);
+  `,
+];
+
+export function migrate(db: SqlDriver): number {
+  db.exec('PRAGMA foreign_keys = ON');
+  const row = db.get<{ user_version: number }>('PRAGMA user_version');
+  const from = row?.user_version ?? 0;
+  for (let v = from; v < MIGRATIONS.length; v++) {
+    db.transaction(() => {
+      db.exec(MIGRATIONS[v] as string);
+      db.exec(`PRAGMA user_version = ${v + 1}`);
+    });
+  }
+  return MIGRATIONS.length;
+}
+
+// -------------------------------------------------------------------- 类型
+
+export type SongRecord = { id: string; source: string; name: string; singer: string } & Record<string, unknown>;
+
+export type Playlist = {
+  id: string;
+  name: string;
+  position: number;
+  source: string | null;
+  sourceListId: string | null;
+  updatedAt: number;
+  count: number;
+};
+
+export const LOVE_ID = 'love';
+export const HISTORY_LIMIT = 500;
+
+// -------------------------------------------------------------------- DAO
+
+export class Library {
+  constructor(
+    private db: SqlDriver,
+    private now: () => number = Date.now,
+  ) {}
+
+  // ---- 歌单
+
+  playlists(): Playlist[] {
+    return this.db
+      .all<{
+        id: string;
+        name: string;
+        position: number;
+        source: string | null;
+        source_list_id: string | null;
+        updated_at: number;
+        count: number;
+      }>(
+        `SELECT p.*, (SELECT COUNT(*) FROM playlist_song s WHERE s.playlist_id = p.id) AS count
+         FROM playlist p ORDER BY p.position`,
+      )
+      .map((r) => ({
+        id: r.id,
+        name: r.name,
+        position: r.position,
+        source: r.source,
+        sourceListId: r.source_list_id,
+        updatedAt: r.updated_at,
+        count: r.count,
+      }));
+  }
+
+  createPlaylist(p: { id: string; name: string; source?: string; sourceListId?: string }): void {
+    const pos = this.db.get<{ n: number }>('SELECT COALESCE(MAX(position), 0) + 1 AS n FROM playlist')?.n ?? 1;
+    this.db.run('INSERT INTO playlist (id, name, position, source, source_list_id, updated_at) VALUES (?, ?, ?, ?, ?, ?)', [
+      p.id,
+      p.name,
+      pos,
+      p.source ?? null,
+      p.sourceListId ?? null,
+      this.now(),
+    ]);
+  }
+
+  renamePlaylist(id: string, name: string): void {
+    this.db.run('UPDATE playlist SET name = ?, updated_at = ? WHERE id = ?', [name, this.now(), id]);
+  }
+
+  /** "我喜欢"不能删 */
+  deletePlaylist(id: string): void {
+    if (id === LOVE_ID) throw new Error('"我喜欢"不能删除');
+    this.db.run('DELETE FROM playlist WHERE id = ?', [id]);
+  }
+
+  /** 调整歌单顺序。"我喜欢"始终在第一个 */
+  reorderPlaylists(ids: string[]): void {
+    const rest = ids.filter((id) => id !== LOVE_ID);
+    this.db.transaction(() => {
+      rest.forEach((id, i) => this.db.run('UPDATE playlist SET position = ? WHERE id = ?', [i + 1, id]));
+    });
+  }
+
+  // ---- 歌曲
+
+  private upsertSong(s: SongRecord): void {
+    this.db.run(
+      `INSERT INTO song (id, source, name, singer, json) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET name = excluded.name, singer = excluded.singer, json = excluded.json`,
+      [s.id, s.source, s.name, s.singer ?? '', JSON.stringify(s)],
+    );
+  }
+
+  songs(playlistId: string): SongRecord[] {
+    return this.db
+      .all<{ json: string }>(
+        `SELECT s.json FROM playlist_song ps JOIN song s ON s.id = ps.song_id
+         WHERE ps.playlist_id = ? ORDER BY ps.position`,
+        [playlistId],
+      )
+      .map((r) => JSON.parse(r.json) as SongRecord);
+  }
+
+  /** 列表内搜索：歌名或歌手包含关键字（不区分大小写） */
+  searchIn(playlistId: string, keyword: string): SongRecord[] {
+    const k = `%${keyword.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
+    return this.db
+      .all<{ json: string }>(
+        `SELECT s.json FROM playlist_song ps JOIN song s ON s.id = ps.song_id
+         WHERE ps.playlist_id = ? AND (s.name LIKE ? ESCAPE '\\' OR s.singer LIKE ? ESCAPE '\\')
+         ORDER BY ps.position`,
+        [playlistId, k, k],
+      )
+      .map((r) => JSON.parse(r.json) as SongRecord);
+  }
+
+  /**
+   * 添加歌曲。同一列表里 id 相同的只保留一首（PRD F6 去重）。
+   * at：'end' 追加到末尾，'start' 插到最前面。返回实际新增的数量。
+   */
+  addSongs(playlistId: string, songs: SongRecord[], at: 'end' | 'start' = 'end'): number {
+    let added = 0;
+    this.db.transaction(() => {
+      const existing = new Set(
+        this.db.all<{ song_id: string }>('SELECT song_id FROM playlist_song WHERE playlist_id = ?', [playlistId]).map((r) => r.song_id),
+      );
+      const fresh: SongRecord[] = [];
+      for (const s of songs) {
+        if (existing.has(s.id)) continue;
+        existing.add(s.id);
+        fresh.push(s);
+      }
+      if (!fresh.length) return;
+      const bounds = this.db.get<{ lo: number | null; hi: number | null }>(
+        'SELECT MIN(position) AS lo, MAX(position) AS hi FROM playlist_song WHERE playlist_id = ?',
+        [playlistId],
+      );
+      let pos = at === 'end' ? (bounds?.hi ?? -1) + 1 : (bounds?.lo ?? 0) - fresh.length;
+      const t = this.now();
+      for (const s of fresh) {
+        this.upsertSong(s);
+        this.db.run('INSERT INTO playlist_song (playlist_id, song_id, position, added_at) VALUES (?, ?, ?, ?)', [playlistId, s.id, pos++, t]);
+      }
+      this.touch(playlistId);
+      added = fresh.length;
+    });
+    return added;
+  }
+
+  removeSongs(playlistId: string, songIds: string[]): void {
+    this.db.transaction(() => {
+      for (const id of songIds) this.db.run('DELETE FROM playlist_song WHERE playlist_id = ? AND song_id = ?', [playlistId, id]);
+      this.touch(playlistId);
+    });
+  }
+
+  moveSongs(from: string, to: string, songIds: string[]): void {
+    const all = this.songs(from);
+    const pick = all.filter((s) => songIds.includes(s.id));
+    this.db.transaction(() => {
+      this.addSongs(to, pick);
+      this.removeSongs(from, songIds);
+    });
+  }
+
+  /** 拖拽排序：按给定顺序重写 position */
+  reorderSongs(playlistId: string, songIds: string[]): void {
+    this.db.transaction(() => {
+      songIds.forEach((id, i) =>
+        this.db.run('UPDATE playlist_song SET position = ? WHERE playlist_id = ? AND song_id = ?', [i, playlistId, id]),
+      );
+      this.touch(playlistId);
+    });
+  }
+
+  /** 收藏的在线歌单重新拉取后整体替换 */
+  replaceSongs(playlistId: string, songs: SongRecord[]): void {
+    this.db.transaction(() => {
+      this.db.run('DELETE FROM playlist_song WHERE playlist_id = ?', [playlistId]);
+      this.addSongs(playlistId, songs);
+    });
+  }
+
+  private touch(playlistId: string): void {
+    this.db.run('UPDATE playlist SET updated_at = ? WHERE id = ?', [this.now(), playlistId]);
+  }
+
+  // ---- 最近播放
+
+  recordPlay(s: SongRecord): void {
+    this.db.transaction(() => {
+      this.upsertSong(s);
+      this.db.run(
+        'INSERT INTO history (song_id, played_at) VALUES (?, ?) ON CONFLICT(song_id) DO UPDATE SET played_at = excluded.played_at',
+        [s.id, this.now()],
+      );
+      this.db.run(
+        `DELETE FROM history WHERE song_id IN (
+           SELECT song_id FROM history ORDER BY played_at DESC LIMIT -1 OFFSET ?
+         )`,
+        [HISTORY_LIMIT],
+      );
+    });
+  }
+
+  history(limit = HISTORY_LIMIT): SongRecord[] {
+    return this.db
+      .all<{ json: string }>('SELECT s.json FROM history h JOIN song s ON s.id = h.song_id ORDER BY h.played_at DESC LIMIT ?', [limit])
+      .map((r) => JSON.parse(r.json) as SongRecord);
+  }
+
+  // ---- 缓存（播放链接、歌词、换源结果）
+
+  cacheGet(kind: string, key: string): string | undefined {
+    const r = this.db.get<{ value: string; expires_at: number | null }>('SELECT value, expires_at FROM cache WHERE kind = ? AND key = ?', [kind, key]);
+    if (!r) return undefined;
+    if (r.expires_at !== null && r.expires_at <= this.now()) {
+      this.db.run('DELETE FROM cache WHERE kind = ? AND key = ?', [kind, key]);
+      return undefined;
+    }
+    return r.value;
+  }
+
+  cacheSet(kind: string, key: string, value: string, ttlMs?: number): void {
+    this.db.run(
+      `INSERT INTO cache (kind, key, value, expires_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT(kind, key) DO UPDATE SET value = excluded.value, expires_at = excluded.expires_at`,
+      [kind, key, value, ttlMs === undefined ? null : this.now() + ttlMs],
+    );
+  }
+
+  cacheClear(kind?: string): void {
+    if (kind) this.db.run('DELETE FROM cache WHERE kind = ?', [kind]);
+    else this.db.run('DELETE FROM cache');
+  }
+}
