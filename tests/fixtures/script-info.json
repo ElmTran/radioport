@@ -1,0 +1,52 @@
+[
+  {
+    "input": "/*!\n * @name 示例音源\n * @description 描述\n * @version 1.0.0\n * @author someone\n * @homepage https://example.com\n */",
+    "expected": {
+      "name": "示例音源",
+      "description": "描述",
+      "version": "1.0.0",
+      "author": "someone",
+      "homepage": "https://example.com"
+    }
+  },
+  {
+    "input": "/*!\n * @name 这是一个非常非常非常非常非常非常长的音源名称超过二十四个字\n * @description 描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描\n * @author aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n */",
+    "expected": {
+      "name": "这是一个非常非常非常非常非常非常长的音源名称超过...",
+      "description": "描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描描...",
+      "author": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+      "homepage": "",
+      "version": ""
+    }
+  },
+  {
+    "input": "/**\r\n * @name  前后有空格  \r\n * @version 2\r\n * @unknown 忽略\r\n */",
+    "expected": {
+      "name": "前后有空格",
+      "version": "2",
+      "description": "",
+      "author": "",
+      "homepage": ""
+    }
+  },
+  {
+    "input": "/*!\n * 没有字段的注释\n */",
+    "expected": {
+      "name": "",
+      "description": "",
+      "author": "",
+      "homepage": "",
+      "version": ""
+    }
+  },
+  {
+    "input": "/*!\n * @name 全豆要[聚合音源]\n * @description 迭代9.3版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路自动回退\n * @version 9.3 93特供版 DeepSeek优化\n * @author 全豆要 and Gemini优化 Toskysun去混淆 TZB679兼容性处理\n */",
+    "expected": {
+      "name": "全豆要[聚合音源]",
+      "description": "迭代9.3版本，聚合 星海/溯音/念心/长青/歌一刀专属汽水音乐，多链路...",
+      "version": "9.3 93特供版 DeepSeek优化",
+      "author": "全豆要 and Gemini优化 Toskysun去混淆 TZB679兼容性处理",
+      "homepage": ""
+    }
+  }
+]
