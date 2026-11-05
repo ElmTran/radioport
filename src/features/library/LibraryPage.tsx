@@ -20,6 +20,9 @@ import { usePlaylistCover } from './util';
 /** 首页只列最近播放的前几首，完整的 500 首以后做成单独的页面 */
 const RECENT_SHOWN = 10;
 
+/** 空歌单从最近播放的前几首里挑封面 */
+const EMPTY_COVER_FROM = 6;
+
 export function LibraryPage({ bottomInset }: { bottomInset: number }) {
   const { height } = useWindowDimensions();
   const scrollY = useSharedValue(0);
@@ -134,14 +137,15 @@ function Tile({
   contentY: number;
 }) {
   const { cover, minutes } = usePlaylistSummary(playlist.id);
-  const uri = usePlaylistCover(playlist.id, cover);
+  // 空歌单没有歌可挑封面：用最近播放里的一首，比一个大字好看
+  const recent = useHistory(EMPTY_COVER_FROM);
+  const uri = usePlaylistCover(playlist.id, cover.length ? cover : recent);
   return (
     <Pressable onPress={onPress} accessibilityLabel={playlist.name}>
       <ParallaxCover
         uri={uri}
         seed={playlist.name}
-        glyph={playlist.name}
-        glyphSize={hero ? 180 : 120}
+        glyph=""
         style={{ aspectRatio: hero ? layout.wall.heroAspect : 1 }}
         {...parallax}
       />

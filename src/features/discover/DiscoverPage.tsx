@@ -4,15 +4,16 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
+import Animated, { useAnimatedScrollHandler, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import type { SonglistItem } from '@/core/sdk/types';
+import type { Board, SonglistItem } from '@/core/sdk/types';
 import type { OnlineSource } from '@/core/types/music';
 import { platformName, PlatformTabs } from '@/features/common/PlatformTabs';
 import { PagedStatus, Status } from '@/features/common/Status';
 import { TAB_DISCOVER, useShell } from '@/features/shell/state';
 import { useAsync, usePaged } from '@/store/async';
+import { useBoardCover } from '@/store/board-covers';
 import { sdk } from '@/store/services';
 import { Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
 import { layout, photo, radius, space } from '@/ui/tokens';
@@ -96,32 +97,16 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
         ) : (
           <View style={styles.boards} onLayout={at('boards')}>
             {shownBoards.map((b) => (
-              <Pressable key={b.id} onPress={() => push({ kind: 'board', source: plat, board: b })} style={[styles.board, boardSize]} accessibilityLabel={b.name}>
-                <ParallaxCover
-                  seed={`${plat}-${b.name}`}
-                  glyph={b.name}
-                  glyphSize={72}
-                  scrollY={scrollY}
-                  viewportHeight={height}
-                  contentY={ys.boards ?? 0}
-                  style={StyleSheet.absoluteFill}
-                />
-                <View
-                  pointerEvents="none"
-                  style={[
-                    StyleSheet.absoluteFill,
-                    {
-                      experimental_backgroundImage: `linear-gradient(180deg, rgba(8,8,9,0.38) 0%, rgba(8,8,9,0) 34%, rgba(8,8,9,0) 42%, ${photo.shade})`,
-                    },
-                  ]}
-                />
-                <Text variant="number" ink="onPhotoMuted" style={styles.boardSrc}>
-                  {platformName(plat)}
-                </Text>
-                <Text variant="song" ink="onPhoto" style={styles.boardName} numberOfLines={1}>
-                  {b.name}
-                </Text>
-              </Pressable>
+              <BoardCard
+                key={b.id}
+                source={plat}
+                board={b}
+                size={boardSize}
+                onPress={() => push({ kind: 'board', source: plat, board: b })}
+                scrollY={scrollY}
+                viewportHeight={height}
+                contentY={ys.boards ?? 0}
+              />
             ))}
           </View>
         )}
@@ -177,6 +162,45 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
         </View>
       </View>
     </Animated.ScrollView>
+  );
+}
+
+/** 排行榜卡片：封面用榜首那首歌的封面（平台不给榜单图），取到之前是渐变 */
+function BoardCard({
+  source,
+  board,
+  size,
+  onPress,
+  ...parallax
+}: {
+  source: OnlineSource;
+  board: Board;
+  size: { width: number; height: number };
+  onPress: () => void;
+  scrollY: SharedValue<number>;
+  viewportHeight: number;
+  contentY: number;
+}) {
+  const cover = useBoardCover(source, board);
+  return (
+    <Pressable onPress={onPress} style={[styles.board, size]} accessibilityLabel={board.name}>
+      <ParallaxCover uri={cover} seed={`${source}-${board.name}`} glyph="" {...parallax} style={StyleSheet.absoluteFill} />
+      <View
+        pointerEvents="none"
+        style={[
+          StyleSheet.absoluteFill,
+          {
+            experimental_backgroundImage: `linear-gradient(180deg, rgba(8,8,9,0.38) 0%, rgba(8,8,9,0) 34%, rgba(8,8,9,0) 42%, ${photo.shade})`,
+          },
+        ]}
+      />
+      <Text variant="number" ink="onPhotoMuted" style={styles.boardSrc}>
+        {platformName(source)}
+      </Text>
+      <Text variant="song" ink="onPhoto" style={styles.boardName} numberOfLines={1}>
+        {board.name}
+      </Text>
+    </Pressable>
   );
 }
 
