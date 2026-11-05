@@ -63,8 +63,13 @@ export function parseSettings(raw: string | undefined): Settings {
 }
 
 function read(): Settings {
-  ensurePlatform();
-  return parseSettings(getPlatform().storage.get(KEY));
+  // 主题在根布局就要读设置；存储出了问题也要能起来，用默认值
+  try {
+    ensurePlatform();
+    return parseSettings(getPlatform().storage.get(KEY));
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
 }
 
 type SettingsStore = Settings & { update(patch: Partial<Settings>): void };

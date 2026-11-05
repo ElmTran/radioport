@@ -156,6 +156,41 @@ describe('取链 → 播放', () => {
   });
 });
 
+describe('load 还没返回时的操作', () => {
+  it('暂停和拖动在 load 返回后再补一次，不被 autoplay、startMs 盖掉', async () => {
+    let finish!: () => void;
+    h.engine.load = async (track, opts) => {
+      h.engine.loads.push({ track, opts });
+      h.engine.calls.push(`load ${track.id}@${opts?.startMs ?? 0}`);
+      await new Promise<void>((r) => (finish = r));
+    };
+    store().playList(songs, 0, '测试歌单');
+    await settle();
+    expect(store().phase).toEqual({ kind: 'buffer' });
+    store().seek(20_000);
+    store().toggle();
+    expect(store().state).toBe('paused');
+    finish();
+    await settle();
+    expect(h.engine.transport()).toEqual(['load kw_1@0', 'seek 20000', 'pause', 'seek 20000', 'pause']);
+  });
+
+  it('恢复的会话第一次播放时不重新取歌词', async () => {
+    await playAt(1);
+    boot({ keepStorage: true });
+    await settle();
+    // restore 时取过一次（假的取链服务没有歌词，状态是 none）
+    expect(store().lyric).toMatchObject({ songId: 'kw_2', status: 'none' });
+    const getLyric = jest.fn(h.online.getLyric);
+    h.online.getLyric = getLyric;
+    store().toggle();
+    await settle();
+    expect(getLyric).not.toHaveBeenCalled();
+    expect(store().lyric).toMatchObject({ songId: 'kw_2', status: 'none' });
+    expect(h.engine.loads[0]?.track.id).toBe('kw_2');
+  });
+});
+
 describe('进度', () => {
   it('progress 事件写进度和时长；别的歌的事件丢掉', async () => {
     await playAt(0);
@@ -300,6 +335,18 @@ describe('播放模式和切歌', () => {
     ended('kw_1');
     await settle();
     expect(h.engine.loads.at(-1)?.track.id).toBe('kw_9');
+  });
+
+  it('换一个歌单，点同一位置的另一首：时长和相邻的歌按新歌算', async () => {
+    await playAt(1);
+    h.engine.emit({ type: 'progress', id: 'kw_2', positionMs: 1000, durationMs: 200_000, bufferedMs: 0 });
+    const other = [song(7), { ...song(8), interval: '04:00' }, song(9)];
+    store().playList(other, 1, '另一个歌单');
+    await settle();
+    expect(progress.lastDuration()).toBe(240_000);
+    expect(progress.lastPosition()).toBe(0);
+    expect(store()).toMatchObject({ upNext: 2, upPrev: 0 });
+    expect(h.engine.loads.at(-1)?.track.id).toBe('kw_8');
   });
 
   it('点正在放的这首：换成新的队列，不重新加载', async () => {

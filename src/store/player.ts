@@ -139,6 +139,11 @@ let failure = initialFailure();
 let loaded: { id: string; cacheKey: string } | null = null;
 let lastSavedPos = 0;
 let started = false;
+/**
+ * engine.load 还没返回时用户做的暂停和拖动。load 带着 autoplay 和 startMs，
+ * 原生那边可能在这些操作之后才生效，把它们盖掉，所以 load 返回后再补一次。
+ */
+let pendingLoad: { token: number; paused: boolean; seekTo: number | null } | null = null;
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const get = (): PlayerStore => usePlayer.getState();
@@ -330,23 +335,33 @@ async function fetchAndLoad(song: MusicInfo, token: number, refresh: boolean): P
   if (r.via) {
     get().showToast(`已从${SOURCE_NAME[r.via] ?? r.via}获取`, `${SOURCE_NAME[song.source] ?? song.source}取链失败，已自动换源`);
   }
+  const pending = { token, paused: false, seekTo: null as number | null };
+  pendingLoad = pending;
   try {
     // 起点读当前位置：取链期间用户可能拖过进度
     await engine.load(trackOf(song, r.url, cacheKey), { autoplay: true, startMs: Math.round(lastPosition()) });
   } catch (e) {
+    if (pendingLoad === pending) pendingLoad = null;
     if (!isCurrent(token) || loaded?.id !== song.id) return;
     loaded = null;
     fail(song, 'playback', message(e));
+    return;
   }
+  if (pendingLoad === pending) pendingLoad = null;
+  if (!isCurrent(token) || loaded?.id !== song.id) return;
+  if (pending.seekTo !== null) call(() => engine.seekTo(pending.seekTo!));
+  if (pending.paused) call(() => engine.pause());
 }
 
 /**
- * 开始播放队列里的第 index 首。refresh 为 true 时是播放失败后重新取链：
- * 绕过链接缓存，从出错的位置接着播，不重新记最近播放、不重新取歌词。
- * afterEnded 为 true 时上一首是自然播完的，不用再暂停它。
+ * 开始播放队列里的第 index 首。
+ * - refresh：播放失败后重新取链。绕过链接缓存，从出错的位置接着播，不重新记最近播放、不重新取歌词
+ * - resume：界面上已经是这一首（恢复的会话第一次播放、停下后再按播放），保留歌词、时长和相邻的歌
+ * - afterEnded：上一首是自然播完的，不用再暂停它
  */
-function start(index: number, { startMs = 0, refresh = false, afterEnded = false } = {}): void {
+function start(index: number, { startMs = 0, refresh = false, resume = false, afterEnded = false } = {}): void {
   const token = ++loadSeq;
+  pendingLoad = null;
   const s = get();
   const song = getSong(s.queue[index]);
   if (!song) return;
@@ -357,6 +372,12 @@ function start(index: number, { startMs = 0, refresh = false, afterEnded = false
 
   if (refresh) {
     set({ state: 'loading', phase: { kind: 'refresh' } });
+  } else if (resume && index === s.index) {
+    set({ state: 'loading', phase: { kind: 'fetch' }, quality: null, via: null });
+    if (!lastDuration()) setDuration(parseInterval(song.interval));
+    syncProgress(startMs);
+    recordPlay(song);
+    if (get().lyric?.songId !== song.id) loadExtras(song);
   } else {
     set({ index, ...neighbors(queueOf({ ...s, index }), s.mode), state: 'loading', phase: { kind: 'fetch' }, quality: null, via: null, lyric: null });
     setDuration(parseInterval(song.interval));
@@ -579,6 +600,7 @@ export const usePlayer = create<PlayerStore>(() => ({
     const has = isLoaded();
     if (s.state === 'playing' || (s.state === 'loading' && has)) {
       if (has) call(() => engine.pause());
+      if (pendingLoad) pendingLoad.paused = true;
       setRunning(false);
       set({ state: 'paused', phase: null });
       saveState();
@@ -594,11 +616,12 @@ export const usePlayer = create<PlayerStore>(() => ({
     failure = initialFailure();
     if (has) {
       call(() => engine.play());
+      if (pendingLoad) pendingLoad.paused = false;
       set({ state: 'playing' });
       return;
     }
     // 恢复的会话、没有音源、出错停下：从当前位置重新开始
-    start(s.index, { startMs: lastPosition() });
+    start(s.index, { startMs: lastPosition(), resume: true });
   },
 
   seek(ms) {
@@ -606,6 +629,7 @@ export const usePlayer = create<PlayerStore>(() => ({
     const target = Math.max(0, d > 0 ? Math.min(ms, d) : ms);
     syncProgress(target);
     if (isLoaded()) call(() => engine.seekTo(Math.round(target)));
+    if (pendingLoad) pendingLoad.seekTo = Math.round(target);
     saveState();
   },
 
