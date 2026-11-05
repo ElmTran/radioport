@@ -1,0 +1,270 @@
+/**
+ * 底部面板：S6 队列、歌曲操作。下拉关闭，按速度决定（DESIGN.md §7.5）。
+ */
+import { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
+
+import { MODE_LABEL, usePlayer } from '@/store/player';
+import { coverUrl, sample, songById } from '@/store/sample';
+import { Cover, Hairline, Icon, Pressable, Text, type IconName } from '@/ui/components';
+import { clamp, perMs, progressVelocity, settleOpen } from '@/ui/motion/physics';
+import { springTo } from '@/ui/motion/spring';
+import { useTheme } from '@/ui/theme';
+import { layout, radius, release, space } from '@/ui/tokens';
+
+import { useShell } from './state';
+
+export function Sheets() {
+  const sheet = useShell((s) => s.sheet);
+  const closing = useShell((s) => s.sheetClosing);
+  const openSheet = useShell((s) => s.openSheet);
+  const clearSheet = useShell((s) => s.clearSheet);
+
+  if (!sheet) return null;
+  return (
+    <SheetFrame
+      key={sheet.kind === 'song' ? `song-${sheet.songId}` : 'queue'}
+      closing={closing}
+      tall={sheet.kind === 'queue'}
+      onRequestClose={() => openSheet(null)}
+      onClosed={clearSheet}
+    >
+      {sheet.kind === 'queue' ? <Queue /> : <SongActions songId={sheet.songId} />}
+    </SheetFrame>
+  );
+}
+
+function SheetFrame({
+  children,
+  closing,
+  tall,
+  onRequestClose,
+  onClosed,
+}: {
+  children: React.ReactNode;
+  closing: boolean;
+  tall: boolean;
+  onRequestClose: () => void;
+  onClosed: () => void;
+}) {
+  const { height: H } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const { colors, reducedMotion } = useTheme();
+  const v = useSharedValue(0);
+  const [h, setH] = useState(tall ? Math.min(612, H * 0.75) : 400);
+
+  useEffect(() => {
+    springTo(v, closing ? 0 : 1, 0, reducedMotion, undefined, (done) => {
+      'worklet';
+      if (done && closing) scheduleOnRN(onClosed);
+    });
+  }, [closing, v, reducedMotion, onClosed]);
+
+  const pan = usePanGesture({
+    activeOffsetY: release.slop,
+    failOffsetX: [-release.slop, release.slop],
+    onUpdate: (e) => {
+      'worklet';
+      v.set(clamp(1 - e.translationY / h, 0, 1));
+    },
+    onDeactivate: (e) => {
+      'worklet';
+      const vy = perMs(e.velocityY);
+      const stay = settleOpen(-vy, v.value, release.sheet.velocity, release.sheet.position);
+      if (stay) springTo(v, 1, progressVelocity(vy, h, -1), reducedMotion);
+      else scheduleOnRN(onRequestClose);
+    },
+  });
+
+  const scrim = useAnimatedStyle(() => ({ opacity: v.value }));
+  const panel = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - v.value) * (h + 8) }] }));
+
+  return (
+    <>
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }, scrim]}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={onRequestClose} accessibilityLabel="关闭">
+          <View />
+        </Pressable>
+      </Animated.View>
+      <GestureDetector gesture={pan}>
+        <Animated.View
+          onLayout={(e) => setH(e.nativeEvent.layout.height)}
+          style={[
+            styles.sheet,
+            { backgroundColor: colors.surface, borderTopColor: colors.hairStrong, paddingBottom: insets.bottom },
+            tall && { height: Math.min(612, H * 0.75) + insets.bottom },
+            panel,
+          ]}
+        >
+          <View style={[styles.grab, { backgroundColor: colors.hairStrong }]} />
+          {children}
+        </Animated.View>
+      </GestureDetector>
+    </>
+  );
+}
+
+/** S6 队列：当前一首用 ember 圆点，点击跳转，移除按钮代替左滑 */
+function Queue() {
+  const queue = usePlayer((s) => s.queue);
+  const index = usePlayer((s) => s.index);
+  const mode = usePlayer((s) => s.mode);
+  const jump = usePlayer((s) => s.jump);
+  const remove = usePlayer((s) => s.remove);
+  const move = usePlayer((s) => s.move);
+  const cycleMode = usePlayer((s) => s.cycleMode);
+  const { colors } = useTheme();
+  const modeIcon: IconName = mode === 'single-loop' ? 'repeat1' : mode === 'random' ? 'shuffle' : mode === 'sequence' ? 'sequence' : 'repeat';
+
+  return (
+    <View style={styles.flex}>
+      <View style={[styles.qHead, { borderBottomColor: colors.hair }]}>
+        <View style={styles.qTitle}>
+          <Text variant="sheetTitle" ink="inkStrong">
+            播放队列
+          </Text>
+          <Text variant="meta" ink="inkFaint">
+            {queue.length} 首
+          </Text>
+        </View>
+        <Pressable onPress={cycleMode} style={styles.qMode}>
+          <Icon name={modeIcon} size={16} ink="inkMuted" />
+          <Text variant="uiSmall" ink="inkMuted">
+            {MODE_LABEL[mode]}
+          </Text>
+        </Pressable>
+      </View>
+      <ScrollView contentContainerStyle={styles.qList}>
+        {queue.map((id, i) => {
+          const s = songById(id);
+          const current = i === index;
+          return (
+            <View key={`${id}-${i}`}>
+              <Pressable onPress={() => jump(i)} onLongPress={() => i > 0 && move(i, i - 1)}>
+                <View style={styles.qRow}>
+                  <View style={styles.qNo}>
+                    {current ? (
+                      <View style={[styles.qDot, { backgroundColor: colors.accent }]} />
+                    ) : (
+                      <Text variant="duration" ink="inkFaint">
+                        {String(i + 1).padStart(2, '0')}
+                      </Text>
+                    )}
+                  </View>
+                  <Cover uri={coverUrl(s.coverSeed, 120)} seed={s.coverSeed} style={styles.qCover} rounded />
+                  <View style={styles.flex}>
+                    <Text variant="song" ink={current ? 'inkStrong' : 'ink'} numberOfLines={1}>
+                      {s.name}
+                    </Text>
+                    <Text variant="uiSmall" ink="inkMuted" numberOfLines={1}>
+                      {s.singer}
+                    </Text>
+                  </View>
+                  {current ? null : (
+                    <Pressable onPress={() => remove(i)} style={styles.qBtn} accessibilityLabel="从队列移除">
+                      <Icon name="x" size={16} ink="inkFaint" />
+                    </Pressable>
+                  )}
+                </View>
+              </Pressable>
+              <Hairline style={styles.qLine} />
+            </View>
+          );
+        })}
+        <Text variant="uiSmall" ink="inkFaint" style={styles.qTip}>
+          长按一首往上挪一位。拖拽排序会在真机上调好手感后加上。
+        </Text>
+      </ScrollView>
+    </View>
+  );
+}
+
+function SongActions({ songId }: { songId: string }) {
+  const s = songById(songId);
+  const playNext = usePlayer((st) => st.playNext);
+  const showToast = usePlayer((st) => st.showToast);
+  const openSheet = useShell((st) => st.openSheet);
+  const { colors } = useTheme();
+  const done = (fn: () => void) => () => {
+    fn();
+    openSheet(null);
+  };
+
+  return (
+    <View style={styles.act}>
+      <View style={[styles.actTitle, { borderBottomColor: colors.hair }]}>
+        <Cover uri={coverUrl(s.coverSeed, 120)} seed={s.coverSeed} style={styles.qCover} rounded />
+        <View style={styles.flex}>
+          <Text variant="song" ink="inkStrong" numberOfLines={1}>
+            {s.name}
+          </Text>
+          <Text variant="uiSmall" ink="inkMuted" numberOfLines={1}>
+            {s.singer} · {s.album}
+          </Text>
+        </View>
+      </View>
+      <ActionRow icon="plus" label="下一首播放" onPress={done(() => playNext(s.id))} />
+      <ActionRow icon="heart" label="添加到我喜欢" onPress={done(() => showToast('已添加到我喜欢'))} />
+      {sample.playlists.slice(1).map((p) => (
+        <ActionRow
+          key={p.id}
+          icon="queue"
+          label={p.name}
+          zh
+          hint={`${p.songIds.length} 首`}
+          onPress={done(() => showToast(`已添加到「${p.name}」`))}
+        />
+      ))}
+    </View>
+  );
+}
+
+function ActionRow({ icon, label, hint, zh, onPress }: { icon: IconName; label: string; hint?: string; zh?: boolean; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress}>
+      <View style={styles.actRow}>
+        <Icon name={icon} size={19} ink="inkMuted" />
+        <Text variant={zh ? 'song' : 'body'} ink="ink" style={styles.flex}>
+          {label}
+        </Text>
+        {hint ? (
+          <Text variant="meta" ink="inkFaint">
+            {hint}
+          </Text>
+        ) : null}
+      </View>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1, minWidth: 0 },
+  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopWidth: 1 },
+  grab: { position: 'absolute', alignSelf: 'center', top: 9, width: 36, height: 4, borderRadius: radius.pill },
+  qHead: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    paddingTop: 30,
+    paddingBottom: space.l,
+    paddingHorizontal: layout.pagePad,
+    borderBottomWidth: 1,
+  },
+  qTitle: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
+  qMode: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingVertical: 6, paddingLeft: 10 },
+  qList: { paddingBottom: 48 },
+  qRow: { height: layout.queueRowHeight, flexDirection: 'row', alignItems: 'center', gap: space.m, paddingLeft: layout.pagePad, paddingRight: space.m },
+  qNo: { width: 22, justifyContent: 'center' },
+  qDot: { width: 6, height: 6, borderRadius: radius.pill, marginLeft: 4 },
+  qCover: { width: 40, height: 40 },
+  qBtn: { width: 40, height: 48, alignItems: 'center', justifyContent: 'center' },
+  qLine: { marginLeft: layout.pagePad + 86, marginRight: layout.pagePad },
+  qTip: { marginTop: space.l, marginHorizontal: layout.pagePad },
+  act: { paddingTop: 26, paddingBottom: 30 },
+  actTitle: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad, paddingBottom: 14, borderBottomWidth: 1 },
+  actRow: { height: 54, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad },
+});
