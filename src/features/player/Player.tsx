@@ -30,9 +30,9 @@ import { Image } from 'expo-image';
 
 import { lyricsOpen, miniThumbRect, playerOpen, useShell } from '@/features/shell/state';
 import type { MusicInfo } from '@/core/types/music';
-import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong } from '@/store/player';
-import { durationMs, formatTime, positionMs, seekTo } from '@/store/progress';
-import { albumOf, getSong, useCoverUrl } from '@/store/songs';
+import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong, useNeighbor, type LoadPhase } from '@/store/player';
+import { durationMs, formatTime, positionMs, progressOf } from '@/store/progress';
+import { albumOf, useCoverUrl } from '@/store/songs';
 import { Aperture, Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Text } from '@/ui/components';
 import { clamp, lateFade, perMs, progressVelocity, settleOpen, settleSwipe } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
@@ -58,6 +58,17 @@ export function Player() {
   const miniX = useSharedValue(0);
   const drag = useSharedValue<'none' | 'open' | 'close' | 'lyr' | 'swipe'>('none');
   const start = useSharedValue(0);
+
+  // 相邻两首（和真正会切到的一致，随机模式下是预先抽好的那首）。没有时滑动切歌弹回原位
+  const prevSong = useNeighbor(-1);
+  const nextSong = useNeighbor(1);
+  const canPrev = useSharedValue(false);
+  const canNext = useSharedValue(false);
+  useEffect(() => {
+    canPrev.set(!!prevSong);
+    canNext.set(!!nextSong);
+  }, [prevSong, nextSong, canPrev, canNext]);
+  const swipeTo = (dir: 1 | -1) => skip(dir, { restart: false });
 
   // mini 条出现（I2）
   useEffect(() => {
@@ -115,12 +126,13 @@ export function Player() {
         if (toOpen) open(v);
         else close(v);
       } else if (drag.value === 'swipe') {
-        const dir = settleSwipe(e.translationX, vx, release.miniSwipe);
+        const settled = settleSwipe(e.translationX, vx, release.miniSwipe);
+        const dir = (settled === 1 && !canNext.value) || (settled === -1 && !canPrev.value) ? 0 : settled;
         if (dir === 0) springTo(miniX, 0, e.velocityX, reducedMotion);
         else
           springTo(miniX, -dir * release.miniSwipe.exit, e.velocityX, reducedMotion, undefined, (done) => {
             'worklet';
-            if (done) scheduleOnRN(skip, dir);
+            if (done) scheduleOnRN(swipeTo, dir);
           });
       }
       drag.set('none');
@@ -173,12 +185,13 @@ export function Player() {
         const toLyrics = settleOpen(-vy, lyricsOpen.value, release.lyrics.velocity, release.lyrics.position);
         springTo(lyricsOpen, toLyrics ? 1 : 0, progressVelocity(vy, lyr_travel, -1), reducedMotion);
       } else if (drag.value === 'swipe') {
-        const dir = settleSwipe(swipeX.value, vx);
+        const settled = settleSwipe(swipeX.value, vx);
+        const dir = (settled === 1 && !canNext.value) || (settled === -1 && !canPrev.value) ? 0 : settled;
         if (dir === 0) springTo(swipeX, 0, e.velocityX, reducedMotion);
         else
           springTo(swipeX, -dir * W, e.velocityX, reducedMotion, undefined, (done) => {
             'worklet';
-            if (done) scheduleOnRN(skip, dir);
+            if (done) scheduleOnRN(swipeTo, dir);
           });
       } else if (drag.value === 'close') {
         const stay = settleOpen(-vy, playerOpen.value, release.closePlayer.velocity, release.closePlayer.position);
@@ -292,8 +305,6 @@ export function Player() {
   }));
   const miniThumbVisible = useAnimatedStyle(() => ({ opacity: playerOpen.value > 0.0005 ? 0 : 1 }));
 
-  const prevSong = useNeighbor(-1);
-  const nextSong = useNeighbor(1);
   const cover = useCoverUrl(song);
 
   if (!song) return null;
@@ -429,14 +440,6 @@ export function Player() {
 
 // -------------------------------------------------------------------- 子组件
 
-function useNeighbor(k: -1 | 1): MusicInfo | null {
-  return usePlayer((s) => {
-    const n = s.queue.length;
-    if (n < 2) return null;
-    return getSong(s.queue[(s.index + k + n) % n]) ?? null;
-  });
-}
-
 function Neighbor({
   song,
   style,
@@ -551,20 +554,29 @@ function SongInfo({ song }: { song: MusicInfo }) {
   );
 }
 
+function phaseText(phase: NonNullable<LoadPhase>): string {
+  switch (phase.kind) {
+    case 'fallback': {
+      const from = SOURCE_NAME[phase.from] ?? phase.from;
+      return phase.to ? `${from}取链失败 · 正在换源到${SOURCE_NAME[phase.to] ?? phase.to}` : `${from}取链失败 · 正在其他平台找这首歌`;
+    }
+    case 'refresh':
+      return '播放失败 · 正在重新取链';
+    case 'buffer':
+      return '正在缓冲';
+    case 'fetch':
+      return '正在取链';
+  }
+}
+
 function Meta({ song }: { song: MusicInfo }) {
   const { colors } = useTheme();
   const state = usePlayer((s) => s.state);
   const phase = usePlayer((s) => s.phase);
   const quality = usePlayer((s) => s.quality);
-  const simulated = usePlayer((s) => s.simulated);
+  const via = usePlayer((s) => s.via);
   if (state === 'loading' && phase) {
-    const from = SOURCE_NAME[phase.kind === 'fallback' ? phase.from : ''] ?? '';
-    const text =
-      phase.kind === 'fallback'
-        ? phase.to
-          ? `${from}取链失败 · 正在换源到${SOURCE_NAME[phase.to] ?? phase.to}`
-          : `${from}取链失败 · 正在其他平台找这首歌`
-        : '正在取链';
+    const text = phaseText(phase);
     return (
       <View style={styles.metaRow}>
         <View style={[styles.dot, { backgroundColor: colors.accent }]} />
@@ -576,17 +588,29 @@ function Meta({ song }: { song: MusicInfo }) {
   }
   return (
     <Text variant="meta" ink="inkFaint" style={styles.meta}>
-      {[quality ? (QUALITY_LABEL[quality] ?? quality) : null, SOURCE_NAME[song.source] ?? song.source, simulated ? '模拟播放' : null].filter(Boolean).join(' · ')}
+      {[
+        quality ? (QUALITY_LABEL[quality] ?? quality) : null,
+        SOURCE_NAME[song.source] ?? song.source,
+        via ? `换源自${SOURCE_NAME[via] ?? via}` : null,
+      ]
+        .filter(Boolean)
+        .join(' · ')}
     </Text>
   );
 }
 
+const MINI_PHASE: Record<NonNullable<LoadPhase>['kind'], string> = {
+  fetch: '正在取链…',
+  fallback: '正在换源…',
+  refresh: '正在重新取链…',
+  buffer: '正在缓冲…',
+};
+
 function MiniSub({ song }: { song: MusicInfo }) {
-  const loading = usePlayer((s) => s.state === 'loading');
-  const fallback = usePlayer((s) => s.phase?.kind === 'fallback');
+  const phase = usePlayer((s) => (s.state === 'loading' ? (s.phase?.kind ?? 'fetch') : null));
   return (
-    <Text variant="uiSmall" ink={loading ? 'inkFaint' : 'inkMuted'} numberOfLines={1}>
-      {loading ? (fallback ? '正在换源…' : '正在取链…') : song.singer}
+    <Text variant="uiSmall" ink={phase ? 'inkFaint' : 'inkMuted'} numberOfLines={1}>
+      {phase ? MINI_PHASE[phase] : song.singer}
     </Text>
   );
 }
@@ -594,20 +618,28 @@ function MiniSub({ song }: { song: MusicInfo }) {
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 /** 进度条：底条 + ember 填充（scaleX）+ 圆点；拖动可以 seek。时间文字用 animatedProps 更新，不重渲染 */
+/** 正在取链（还没有声音）时进度条换成扫描光带；缓冲、重新取链时保留进度，光带叠在上面 */
+function useFetching(): { loading: boolean; fetching: boolean } {
+  const loading = usePlayer((s) => s.state === 'loading');
+  const fetching = usePlayer((s) => s.state === 'loading' && (s.phase?.kind === 'fetch' || s.phase?.kind === 'fallback'));
+  return { loading, fetching };
+}
+
 function SeekBar({ width }: { width: number }) {
   const { colors } = useTheme();
-  const loading = usePlayer((s) => s.state === 'loading');
+  const { loading, fetching } = useFetching();
+  const seek = usePlayer((s) => s.seek);
   const scrub = useSharedValue(-1);
 
-  const p = useDerivedValue(() => (scrub.value >= 0 ? scrub.value : positionMs.value / durationMs.value));
+  const p = useDerivedValue(() => (scrub.value >= 0 ? scrub.value : progressOf(positionMs.value, durationMs.value)));
   const fill = useAnimatedStyle(() => ({ transform: [{ scaleX: p.value }] }));
   const knob = useAnimatedStyle(() => ({ transform: [{ translateX: p.value * width }] }));
   const cur = useAnimatedProps(() => {
-    const text = formatTime(p.value * durationMs.value);
+    const text = formatTime(scrub.value >= 0 ? scrub.value * durationMs.value : positionMs.value);
     return { text, defaultValue: text } as object;
   });
   const dur = useAnimatedProps(() => {
-    const text = formatTime(durationMs.value);
+    const text = durationMs.value > 0 ? formatTime(durationMs.value) : '--:--';
     return { text, defaultValue: text } as object;
   });
 
@@ -623,7 +655,8 @@ function SeekBar({ width }: { width: number }) {
     },
     onFinalize: () => {
       'worklet';
-      if (scrub.value >= 0) scheduleOnRN(seekTo, scrub.value * durationMs.value);
+      // 时长还不知道时没法换算成位置，不 seek
+      if (scrub.value >= 0 && durationMs.value > 0) scheduleOnRN(seek, scrub.value * durationMs.value);
       scrub.set(-1);
     },
   });
@@ -632,11 +665,11 @@ function SeekBar({ width }: { width: number }) {
     <GestureDetector gesture={pan}>
       <View style={styles.seekBox}>
         <View style={[styles.track, { backgroundColor: colors.hairStrong }]}>
-          <Animated.View style={[StyleSheet.absoluteFill, styles.fill, { backgroundColor: colors.accent, opacity: loading ? 0 : 1 }, fill]} />
+          <Animated.View style={[StyleSheet.absoluteFill, styles.fill, { backgroundColor: colors.accent, opacity: fetching ? 0 : 1 }, fill]} />
           {loading ? <LoadScan width={width} /> : null}
         </View>
         <Animated.View
-          style={[styles.knob, { backgroundColor: colors.accent, opacity: loading ? 0 : 1 }, knob]}
+          style={[styles.knob, { backgroundColor: colors.accent, opacity: fetching ? 0 : 1 }, knob]}
         />
         <View style={styles.times}>
           <AnimatedTextInput editable={false} style={[type.duration, styles.time, { color: colors.inkFaint }]} animatedProps={cur} />
@@ -675,12 +708,12 @@ function LoadScan({ width }: { width: number }) {
 
 function MiniProgress() {
   const { colors } = useTheme();
-  const loading = usePlayer((s) => s.state === 'loading');
-  const fill = useAnimatedStyle(() => ({ transform: [{ scaleX: positionMs.value / durationMs.value }] }));
+  const { loading, fetching } = useFetching();
+  const fill = useAnimatedStyle(() => ({ transform: [{ scaleX: progressOf(positionMs.value, durationMs.value) }] }));
   return (
     <View style={[styles.miniBar, { backgroundColor: colors.hair }]}>
       <Animated.View
-        style={[StyleSheet.absoluteFill, styles.fill, { backgroundColor: colors.accent, opacity: loading ? 0 : 1 }, fill]}
+        style={[StyleSheet.absoluteFill, styles.fill, { backgroundColor: colors.accent, opacity: fetching ? 0 : 1 }, fill]}
       />
       {loading ? <LoadScan width={200} /> : null}
     </View>

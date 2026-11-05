@@ -1,29 +1,75 @@
 /**
  * 播放状态（界面层）。
  *
- * 流程是真的：选歌 → 记最近播放 → 取链（PRD §5，失败时换源）→ 取歌词和封面。
- * 但手机上还没有播放器（Media3 模块还没写），也跑不了音源（QuickJS 沙箱还没写），
- * 所以取不到链接时进入"模拟播放"：进度按歌曲时长走，没有声音，界面上会标出来。
- * 播放器接好后，把 startEngine 换成真实播放，其余不用改。
+ * 流程：选歌 → 记最近播放 → 播放器已经完整缓存这一首、又有缓存的链接时直接播 →
+ * 否则取链（PRD §5，失败时换源）→ 交给原生播放器（src/player，契约见 types.ts）。歌词和封面同时取。
  *
- * 规则（TECH.md §5）：进度不进 store，走 Reanimated shared value，见 progress.ts。
+ * 原生只播"当前这一首"。队列、播放模式、取链都在这里；通知栏、锁屏、耳机的上一首 / 下一首
+ * 以 remote 事件交回来，和界面上的按钮走同一条路（skip）。
+ *
+ * 规则：
+ * - 进度不进 store，走 Reanimated shared value（TECH.md §5），见 progress.ts。
+ * - 播放流程里不用 JS 定时器：Android 上 App 在后台时 JS 定时器不走。播完切歌靠播放器的 ended 事件，
+ *   定期保存位置靠数 progress 事件。
+ * - 切歌规则见 core/player/logic.ts 的 step。"上一首"在这首已经播了超过 3 秒时回到开头
+ *   （PREV_RESTARTS_AFTER_MS），通知栏和耳机的上一首也一样。
+ * - 失败处理见 logic.ts 的 onFailure：播放失败先绕过链接缓存重新取链一次（音源取不到时 online.ts 会换源），
+ *   还不行就跳到下一首并提示原因；连续 3 首失败或音源说"请求过多"时停下。
+ * - 会话（队列、当前曲、模式、进度）存在 MMKV，启动时恢复但不自动播放；第一次按播放时从存的位置开始。
  */
+import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { create } from 'zustand';
 
 import { buildLyric, type LyricLine } from '@/core/lyric/parse';
-import { isTooManyRequests } from '@/core/music/online';
-import { MAX_CONSECUTIVE_FAILURES, pickQuality } from '@/core/player/logic';
-import { isOnline, QUALITIES, type MusicInfo, type MusicInfoOnline, type Quality } from '@/core/types/music';
+import { isTooManyRequests, type UrlSource } from '@/core/music/online';
+import { getPlatform } from '@/core/platform';
+import {
+  cachedQualities,
+  initialFailure,
+  insertNext,
+  MAX_CONSECUTIVE_FAILURES,
+  move as moveItem,
+  moveTo,
+  onFailure,
+  onPlaying,
+  parseSession,
+  peekNext,
+  peekPrev,
+  PLAY_MODES,
+  removeAt,
+  serializeQueue,
+  serializeState,
+  step,
+  trackCacheKey,
+  type FailureCause,
+  type PlayMode,
+  type Queue,
+} from '@/core/player/logic';
+import { isOnline, type MusicInfo, type MusicInfoOnline, type OnlineSource, type Quality } from '@/core/types/music';
+import { ensurePlatform } from '@/platform';
+import { engine } from '@/player/engine';
+import type { EngineEvent, EngineStatus, EngineTrack } from '@/player/types';
 
 import { recordPlay } from './library';
-import { currentUrlSource, onlineMusic, PLAYBACK_SETTINGS } from './services';
-import { getSong, remember, useCovers } from './songs';
+import { lastDuration, lastPosition, parseInterval, setDuration, setRunning, syncProgress, useProgressClock } from './progress';
+import { currentUrlSource, library, onlineMusic } from './services';
+import { useSettings } from './settings';
+import { albumOf, coverOf, getSong, isMusicInfo, remember, useCovers } from './songs';
 
-export type PlayMode = 'list-loop' | 'single-loop' | 'random' | 'sequence';
+export type { PlayMode };
 export type PlayState = 'idle' | 'loading' | 'playing' | 'paused';
 
-/** 取链阶段，用来在 mini 条和播放页显示"正在取链 / 正在换源"。to 为空表示还在其他平台搜这首歌 */
-export type LoadPhase = { kind: 'fetch' } | { kind: 'fallback'; from: string; to?: string } | null;
+/**
+ * 加载阶段，mini 条和播放页据此显示"正在取链 / 正在换源 / 正在缓冲"。
+ * fallback 的 to 为空表示还在其他平台搜这首歌；refresh 是播放失败后重新取链。
+ */
+export type LoadPhase =
+  | { kind: 'fetch' }
+  | { kind: 'fallback'; from: string; to?: string }
+  | { kind: 'refresh' }
+  | { kind: 'buffer' }
+  | null;
 
 export type Toast = { id: number; text: string; sub?: string } | null;
 
@@ -33,20 +79,31 @@ type PlayerStore = {
   queue: string[];
   queueName: string;
   index: number;
+  /** 随机模式的播放历史（队列下标），"上一首"按它回退 */
+  played: number[];
+  /** 手动按下一首会切到的下标，随机模式下是预先抽好的；null 表示没有下一首。界面用来显示相邻的封面 */
+  upNext: number | null;
+  /** 手动按上一首会切到的下标；null 表示没有或无法预知 */
+  upPrev: number | null;
   state: PlayState;
   phase: LoadPhase;
   mode: PlayMode;
   /** 这首实际用的音质；还没取到链接时为 null */
   quality: Quality | null;
-  /** 正在模拟播放（没有播放器或没有音源） */
-  simulated: boolean;
+  /** 换源成功时，链接实际来自哪个平台 */
+  via: OnlineSource | null;
   lyric: LyricState;
   toast: Toast;
 
   current(): MusicInfo | null;
   playList(songs: MusicInfo[], index: number, name: string): void;
   toggle(): void;
-  skip(dir: 1 | -1): void;
+  seek(ms: number): void;
+  /**
+   * 上一首 / 下一首（按钮、通知栏、耳机）。上一首在这首播了超过 3 秒时回到开头；
+   * 左右滑封面切歌时传 restart: false，总是真的换一首。
+   */
+  skip(dir: 1 | -1, opts?: { restart?: boolean }): void;
   jump(index: number): void;
   playNext(song: MusicInfo): void;
   remove(index: number): void;
@@ -55,7 +112,6 @@ type PlayerStore = {
   showToast(text: string, sub?: string): void;
 };
 
-const MODES: PlayMode[] = ['list-loop', 'single-loop', 'random', 'sequence'];
 export const MODE_LABEL: Record<PlayMode, string> = {
   'list-loop': '列表循环',
   'single-loop': '单曲循环',
@@ -70,185 +126,561 @@ export const QUALITY_LABEL: Record<string, string> = {
   flac24bit: 'FLAC 24BIT',
 };
 
+const QUEUE_KEY = 'player.queue';
+const STATE_KEY = 'player.state';
+/** 播放中每走这么多就存一次位置；暂停、切到后台时也存 */
+const SAVE_EVERY_MS = 5000;
+
 let toastSeq = 0;
-/** 每次切歌加一，晚到的取链、歌词、封面结果对不上就丢掉 */
+/** 每次切歌（或重新取链）加一，晚到的取链、歌词、封面结果对不上就丢掉 */
 let loadSeq = 0;
-/** 连续取链失败的歌曲数，连续 3 首就停（PRD F4） */
-let failures = 0;
+let failure = initialFailure();
+/** 交给播放器的那一首。只认这首的事件；null 表示播放器里没有可用的当前曲（还没加载、正在取链、出错了） */
+let loaded: { id: string; cacheKey: string } | null = null;
+let lastSavedPos = 0;
+let started = false;
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const get = (): PlayerStore => usePlayer.getState();
+const set = (patch: Partial<PlayerStore>): void => usePlayer.setState(patch);
+const isCurrent = (token: number) => token === loadSeq;
+const currentId = () => get().queue[get().index];
+const isLoaded = () => !!loaded && loaded.id === currentId();
+const queueOf = (s: PlayerStore = get()): Queue<string> => ({ items: s.queue, index: s.index, played: s.played });
 
-/** 没有音源时显示的音质：假设音源什么都支持，按首选音质挑 */
-const displayQuality = (song: MusicInfoOnline): Quality => pickQuality(PLAYBACK_SETTINGS.quality, song.meta._qualitys, QUALITIES);
+function storage() {
+  ensurePlatform();
+  return getPlatform().storage;
+}
 
-export const usePlayer = create<PlayerStore>((set, get) => {
-  const isCurrent = (token: number) => token === loadSeq;
+/** 播放器的同步方法出错时（比如原生模块还没接上）提示一下，不让整个流程断掉 */
+function call(fn: () => void): void {
+  try {
+    fn();
+  } catch (e) {
+    ensurePlatform();
+    getPlatform().log('warn', '播放器调用失败', e);
+    get().showToast('播放器出错了', message(e));
+  }
+}
 
-  const loadLyric = (song: MusicInfoOnline, token: number) => {
-    set({ lyric: { songId: song.id, status: 'loading', lines: [] } });
-    onlineMusic()
-      .getLyric(song)
-      .then(
-        (r) => {
-          if (!isCurrent(token)) return;
-          const lines = buildLyric(r.lyric);
-          set({ lyric: { songId: song.id, status: lines.length ? 'ready' : 'none', lines } });
-        },
-        () => isCurrent(token) && set({ lyric: { songId: song.id, status: 'none', lines: [] } }),
-      );
-  };
+/**
+ * 不播了（失败太多、没有音源）：让播放器也放下手里的那首。
+ * 不然它还拿着上一首（换歌时只是暂停了），在通知栏按播放会响起和界面对不上的歌。
+ */
+function halt(): void {
+  loaded = null;
+  setRunning(false);
+  call(() => engine.stop());
+  set({ state: 'paused', phase: null });
+  saveState();
+}
 
-  const loadCover = (song: MusicInfoOnline) => {
-    if (song.meta.picUrl || useCovers.getState().urls[song.id]) return;
-    onlineMusic()
-      .getPic(song)
-      .then(
-        (r) => useCovers.getState().put(song.id, r.url),
-        () => {},
-      );
-  };
+/** 相邻两首。随机模式下 upNext 每次重新抽 */
+function neighbors(q: Queue<string>, mode: PlayMode): Pick<PlayerStore, 'upNext' | 'upPrev'> {
+  return { upNext: peekNext(q, mode), upPrev: peekPrev(q, mode) };
+}
 
-  /** 拿到链接后开始播放。播放器还没接，先模拟 */
-  const startEngine = (_url: string | null, quality: Quality | null) => {
-    set({ state: 'playing', phase: null, quality, simulated: true });
-  };
+/** 编辑队列后：原来的下一首还在队列里就保留（比如"下一首播放"插进来的），否则重新算 */
+function neighborsAfterEdit(q: Queue<string>, mode: PlayMode, before: PlayerStore): Pick<PlayerStore, 'upNext' | 'upPrev'> {
+  const n = neighbors(q, mode);
+  const id = before.upNext === null ? undefined : before.queue[before.upNext];
+  const kept = id === undefined ? -1 : q.items.indexOf(id);
+  return kept >= 0 && kept !== q.index ? { ...n, upNext: kept } : n;
+}
 
-  const onUrlFailed = (song: MusicInfo, err: unknown, token: number) => {
-    if (!isCurrent(token)) return;
-    failures++;
-    const reason = message(err);
-    if (failures >= MAX_CONSECUTIVE_FAILURES || isTooManyRequests(err)) {
-      set({ state: 'paused', phase: null });
-      get().showToast('播放已停止', failures >= MAX_CONSECUTIVE_FAILURES ? `连续 ${failures} 首都没取到链接：${reason}` : reason);
-      failures = 0;
-      return;
-    }
-    get().showToast(`「${song.name}」播放失败，已跳过`, reason);
-    get().skip(1);
-  };
+// ---------------------------------------------------------------- 会话
 
-  const load = (index: number) => {
-    const token = ++loadSeq;
-    const song = getSong(get().queue[index]);
-    if (!song) return;
-    set({ index, state: 'loading', phase: { kind: 'fetch' }, quality: null, lyric: null });
-    recordPlay(song);
-    if (!isOnline(song)) {
-      startEngine(null, null);
-      return;
-    }
-    loadLyric(song, token);
-    loadCover(song);
+function saveState(): void {
+  const { queue, index, mode } = get();
+  const id = queue[index];
+  if (!id) return;
+  lastSavedPos = lastPosition();
+  storage().set(STATE_KEY, serializeState({ id, index, mode, positionMs: lastSavedPos, durationMs: lastDuration() }));
+}
 
-    if (!currentUrlSource()) {
-      // 没有音源：短暂显示"正在取链"再开始模拟，和真实流程的观感一致
-      setTimeout(() => isCurrent(token) && startEngine(null, displayQuality(song)), 400);
-      return;
-    }
-    onlineMusic()
-      .getMusicUrl(song, {
-        onFallback: (candidate) => isCurrent(token) && set({ phase: { kind: 'fallback', from: song.source, to: candidate?.source } }),
-      })
-      .then((r) => {
-        if (!isCurrent(token)) return;
-        failures = 0;
-        startEngine(r.url, r.quality);
-        if (r.music.source !== song.source) {
-          get().showToast(`已从${SOURCE_NAME[r.music.source] ?? r.music.source}获取`, `${SOURCE_NAME[song.source] ?? song.source}取链失败，已自动换源`);
-        }
-      })
-      .catch((e) => onUrlFailed(song, e, token));
-  };
+function saveQueue(): void {
+  const { queue, queueName } = get();
+  const songs = queue.map(getSong).filter((s): s is MusicInfo => !!s);
+  storage().set(QUEUE_KEY, serializeQueue(queueName, songs));
+  saveState();
+}
 
+/** 恢复上次的队列、当前曲和进度，停在暂停状态 */
+function restore(): void {
+  if (get().state !== 'idle') return;
+  const kv = storage();
+  const s = parseSession(kv.get(QUEUE_KEY), kv.get(STATE_KEY), isMusicInfo);
+  if (!s) return;
+  const song = s.items[s.index];
+  if (!song) return;
+  remember(s.items);
+  const q: Queue<string> = { items: s.items.map((x) => x.id), index: s.index, played: [] };
+  set({ queue: q.items, queueName: s.name, index: s.index, mode: s.mode, played: [], ...neighbors(q, s.mode), state: 'paused', phase: null });
+  setDuration(s.durationMs || parseInterval(song.interval));
+  syncProgress(s.positionMs);
+  lastSavedPos = s.positionMs;
+  loadExtras(song);
+}
+
+// ---------------------------------------------------------------- 歌词、封面
+
+/** 歌词按歌曲认：取消取链、重新取链都不影响已经在取的歌词 */
+function loadLyric(song: MusicInfoOnline): void {
+  set({ lyric: { songId: song.id, status: 'loading', lines: [] } });
+  const stillWanted = () => get().lyric?.songId === song.id && currentId() === song.id;
+  onlineMusic()
+    .getLyric(song)
+    .then(
+      (r) => {
+        if (!stillWanted()) return;
+        const lines = buildLyric(r.lyric);
+        set({ lyric: { songId: song.id, status: lines.length ? 'ready' : 'none', lines } });
+      },
+      () => stillWanted() && set({ lyric: { songId: song.id, status: 'none', lines: [] } }),
+    );
+}
+
+/** 多数平台列表里不带封面，播放时才取。晚于 load 到达时补给通知栏和锁屏 */
+function loadCover(song: MusicInfoOnline): void {
+  if (song.meta.picUrl || useCovers.getState().urls[song.id]) return;
+  onlineMusic()
+    .getPic(song)
+    .then(
+      (r) => {
+        useCovers.getState().put(song.id, r.url);
+        if (loaded?.id === song.id) engine.updateMetadata(song.id, { artwork: r.url });
+      },
+      () => {},
+    );
+}
+
+function loadExtras(song: MusicInfo): void {
+  if (!isOnline(song)) {
+    set({ lyric: { songId: song.id, status: 'none', lines: [] } });
+    return;
+  }
+  loadLyric(song);
+  loadCover(song);
+}
+
+// ---------------------------------------------------------------- 取链、加载
+
+type Resolved = { url: string; quality: Quality; via: OnlineSource | null };
+
+/** 播放器已经完整缓存、又有缓存的链接时，不用等音源（音源可能还在初始化，或者根本没导入） */
+async function cachedTrack(song: MusicInfoOnline, source: UrlSource | null): Promise<Resolved | null> {
+  const qualities = cachedQualities(useSettings.getState().quality, song.meta._qualitys, source?.qualities(song.source));
+  for (const quality of qualities) {
+    const key = trackCacheKey(song.id, quality);
+    const url = library().cacheGet('url', key);
+    if (url && (await engine.isCached(key).catch(() => false))) return { url, quality, via: null };
+  }
+  return null;
+}
+
+/** 返回 null 表示没有可用的音源 */
+async function resolveUrl(song: MusicInfo, token: number, refresh: boolean): Promise<Resolved | null> {
+  if (!isOnline(song)) throw new Error('本地歌曲还不能播放');
+  const source = currentUrlSource();
+  if (!refresh) {
+    const hit = await cachedTrack(song, source);
+    if (hit) return hit;
+  }
+  if (!source) return null;
+  const r = await onlineMusic().getMusicUrl(song, {
+    refresh,
+    onFallback: (candidate) => isCurrent(token) && set({ phase: { kind: 'fallback', from: song.source, to: candidate?.source } }),
+  });
+  return { url: r.url, quality: r.quality, via: r.music.source === song.source ? null : r.music.source };
+}
+
+function trackOf(song: MusicInfo, url: string, cacheKey: string): EngineTrack {
+  const album = albumOf(song);
   return {
-    queue: [],
-    queueName: '',
-    index: 0,
-    state: 'idle',
-    phase: null,
-    mode: 'list-loop',
-    quality: null,
-    simulated: false,
-    lyric: null,
-    toast: null,
-
-    current() {
-      const { queue, index, state } = get();
-      if (state === 'idle') return null;
-      return getSong(queue[index]) ?? null;
-    },
-
-    playList(songs, index, name) {
-      remember(songs);
-      failures = 0;
-      set({ queue: songs.map((s) => s.id), queueName: name });
-      load(index);
-    },
-
-    toggle() {
-      const { state } = get();
-      if (state === 'playing') set({ state: 'paused' });
-      else if (state === 'paused') set({ state: 'playing' });
-    },
-
-    skip(dir) {
-      const { queue, index, mode } = get();
-      if (!queue.length) return;
-      const n = queue.length;
-      const next = mode === 'random' && n > 1 ? (index + 1 + Math.floor(Math.random() * (n - 1))) % n : (index + dir + n) % n;
-      load(next);
-    },
-
-    jump(index) {
-      load(index);
-    },
-
-    playNext(song) {
-      remember([song]);
-      const { queue, index, state } = get();
-      if (state === 'idle' || !queue.length) {
-        get().playList([song], 0, '下一首播放');
-        return;
-      }
-      const cur = queue[index] ?? '';
-      if (song.id === cur) return;
-      const rest = queue.filter((x) => x !== song.id);
-      const at = rest.indexOf(cur) + 1;
-      rest.splice(at, 0, song.id);
-      set({ queue: rest, index: rest.indexOf(cur) });
-      get().showToast('已添加到下一首播放');
-    },
-
-    remove(i) {
-      const { queue, index } = get();
-      if (i === index || queue.length <= 1) return;
-      const q = queue.slice();
-      q.splice(i, 1);
-      set({ queue: q, index: i < index ? index - 1 : index });
-    },
-
-    move(from, to) {
-      const { queue, index } = get();
-      const q = queue.slice();
-      const [id] = q.splice(from, 1);
-      if (id === undefined) return;
-      q.splice(to, 0, id);
-      const cur = queue[index] ?? '';
-      set({ queue: q, index: q.indexOf(cur) });
-    },
-
-    cycleMode() {
-      const next = MODES[(MODES.indexOf(get().mode) + 1) % MODES.length] ?? 'list-loop';
-      set({ mode: next });
-      get().showToast(MODE_LABEL[next]);
-    },
-
-    showToast(text, sub) {
-      set({ toast: { id: ++toastSeq, text, sub } });
-    },
+    id: song.id,
+    url,
+    title: song.name,
+    artist: song.singer,
+    album: album || undefined,
+    artwork: coverOf(song, useCovers.getState().urls[song.id]) ?? undefined,
+    durationMs: parseInterval(song.interval) || undefined,
+    cacheKey,
   };
-});
+}
+
+async function fetchAndLoad(song: MusicInfo, token: number, refresh: boolean): Promise<void> {
+  let r: Resolved | null;
+  try {
+    r = await resolveUrl(song, token, refresh);
+  } catch (e) {
+    if (isCurrent(token)) fail(song, 'url', message(e), isTooManyRequests(e));
+    return;
+  }
+  if (!isCurrent(token)) return;
+  if (!r) {
+    halt();
+    get().showToast('还没有可用的音源', '在「设置 · 音源」里导入一个');
+    return;
+  }
+
+  const cacheKey = trackCacheKey(song.id, r.quality);
+  loaded = { id: song.id, cacheKey };
+  set({ quality: r.quality, via: r.via, phase: { kind: 'buffer' } });
+  if (r.via) {
+    get().showToast(`已从${SOURCE_NAME[r.via] ?? r.via}获取`, `${SOURCE_NAME[song.source] ?? song.source}取链失败，已自动换源`);
+  }
+  try {
+    // 起点读当前位置：取链期间用户可能拖过进度
+    await engine.load(trackOf(song, r.url, cacheKey), { autoplay: true, startMs: Math.round(lastPosition()) });
+  } catch (e) {
+    if (!isCurrent(token) || loaded?.id !== song.id) return;
+    loaded = null;
+    fail(song, 'playback', message(e));
+  }
+}
+
+/**
+ * 开始播放队列里的第 index 首。refresh 为 true 时是播放失败后重新取链：
+ * 绕过链接缓存，从出错的位置接着播，不重新记最近播放、不重新取歌词。
+ * afterEnded 为 true 时上一首是自然播完的，不用再暂停它。
+ */
+function start(index: number, { startMs = 0, refresh = false, afterEnded = false } = {}): void {
+  const token = ++loadSeq;
+  const s = get();
+  const song = getSong(s.queue[index]);
+  if (!song) return;
+  // 换歌时先停掉上一首，别在取链的这段时间里还响着。不用 stop()：它会撤掉通知，后台时可能被系统杀掉
+  if (loaded && loaded.id !== song.id && !afterEnded) call(() => engine.pause());
+  loaded = null;
+  setRunning(false);
+
+  if (refresh) {
+    set({ state: 'loading', phase: { kind: 'refresh' } });
+  } else {
+    set({ index, ...neighbors(queueOf({ ...s, index }), s.mode), state: 'loading', phase: { kind: 'fetch' }, quality: null, via: null, lyric: null });
+    setDuration(parseInterval(song.interval));
+    syncProgress(startMs);
+    recordPlay(song);
+    loadExtras(song);
+  }
+  saveState();
+  void fetchAndLoad(song, token, refresh);
+}
+
+// ---------------------------------------------------------------- 失败、切歌
+
+function fail(song: MusicInfo, cause: FailureCause, reason: string, tooManyRequests = false): void {
+  const d = onFailure(failure, { cause, tooManyRequests });
+  failure = d.state;
+  if (d.step === 'refresh') {
+    start(get().index, { refresh: true });
+    return;
+  }
+  if (d.step === 'stop') {
+    halt();
+    get().showToast(
+      '播放已停止',
+      d.why === 'too-many-requests' ? `音源请求过多，稍后再试：${reason}` : `连续 ${MAX_CONSECUTIVE_FAILURES} 首都没能播放：${reason}`,
+    );
+    return;
+  }
+  // 跳过时单曲循环也要往前走，不然会一直重试同一首
+  const s = get();
+  const r = step(queueOf(s), s.mode === 'single-loop' ? 'list-loop' : s.mode, 1, { auto: true, upNext: s.upNext });
+  if (r.kind === 'play') {
+    get().showToast(`「${song.name}」播放失败，已跳过`, reason);
+    set({ played: r.queue.played });
+    start(r.queue.index);
+  } else if (r.kind === 'restart') {
+    // 队列里只有这一首：再试一次，连续失败计数照样累加
+    get().showToast(`「${song.name}」播放失败，正在重试`, reason);
+    start(s.index);
+  } else {
+    // 顺序播放的最后一首：没有下一首可跳
+    halt();
+    get().showToast(`「${song.name}」播放失败`, reason);
+  }
+}
+
+/**
+ * 当前这首回到开头。auto 为 true 是单曲循环播完了：播放器停在末尾，要再叫一次 play；
+ * 手动按上一首时保持原来的播放 / 暂停状态。
+ */
+function restart(auto: boolean): void {
+  if (isLoaded()) {
+    get().seek(0);
+    if (auto) call(() => engine.play());
+    return;
+  }
+  // 播放器里还没有这一首（恢复的会话还没播过、出错停下了、正在取链）：把起点改成开头
+  syncProgress(0);
+  saveState();
+}
+
+/** auto：播完自然切换；否则是用户（或通知栏、耳机）按了上一首 / 下一首 */
+function advance(dir: 1 | -1, auto: boolean, allowRestart = true): void {
+  const s = get();
+  const r = step(queueOf(s), s.mode, dir, { auto, positionMs: allowRestart ? lastPosition() : 0, upNext: s.upNext });
+  switch (r.kind) {
+    case 'none':
+      get().showToast('已经是最后一首了');
+      return;
+    case 'stop':
+      // 顺序播放播完了：停在这一首的开头
+      if (isLoaded()) {
+        call(() => engine.pause());
+        call(() => engine.seekTo(0));
+      }
+      setRunning(false);
+      syncProgress(0);
+      set({ state: 'paused', phase: null });
+      saveState();
+      return;
+    case 'restart':
+      restart(auto);
+      return;
+    case 'play':
+      set({ played: r.queue.played });
+      start(r.queue.index, { afterEnded: auto });
+  }
+}
+
+// ---------------------------------------------------------------- 播放器事件
+
+function onState(status: EngineStatus, playing: boolean): void {
+  const s = get();
+  if (playing) {
+    failure = onPlaying();
+    setRunning(true);
+    if (s.state !== 'playing' || s.phase) set({ state: 'playing', phase: null });
+    return;
+  }
+  setRunning(false);
+  if (status === 'buffering') {
+    if (s.state === 'playing' || s.state === 'loading') set({ state: 'loading', phase: { kind: 'buffer' } });
+  } else if (status === 'ready') {
+    // 暂停：可能是 JS 叫的，也可能是通知栏、来电、拔耳机（音频焦点由原生处理）
+    if (s.state !== 'paused') {
+      set({ state: 'paused', phase: null });
+      saveState();
+    }
+  }
+  // idle、ended、error 由各自的事件处理
+}
+
+function playbackReason(e: Extract<EngineEvent, { type: 'error' }>): string {
+  const status = e.httpStatus;
+  if (status === 403 || status === 404 || status === 410) return `链接已失效（HTTP ${status}）`;
+  if (status) return `播放失败（HTTP ${status}）`;
+  return e.message || e.code;
+}
+
+function onEngineEvent(e: EngineEvent): void {
+  if (e.type === 'remote') {
+    get().skip(e.action === 'next' ? 1 : -1);
+    return;
+  }
+  if (!loaded || e.id !== loaded.id) return;
+  switch (e.type) {
+    case 'progress':
+      syncProgress(e.positionMs, e.durationMs);
+      if (Math.abs(e.positionMs - lastSavedPos) >= SAVE_EVERY_MS) saveState();
+      return;
+    case 'state':
+      onState(e.status, e.playing);
+      return;
+    case 'ended':
+      setRunning(false);
+      advance(1, true);
+      return;
+    case 'error': {
+      const song = getSong(loaded.id);
+      loaded = null;
+      setRunning(false);
+      if (song) fail(song, 'playback', playbackReason(e), e.httpStatus === 429 || isTooManyRequests(e.message));
+    }
+  }
+}
+
+/** 启动时调用一次：接上播放器事件，应用缓存上限，恢复会话，切到后台时保存位置 */
+export function initPlayer(): void {
+  if (started) return;
+  started = true;
+  ensurePlatform();
+  // 每一步单独兜住：原生模块出错不能让整个界面起不来
+  const attempt = (what: string, fn: () => void) => {
+    try {
+      fn();
+    } catch (e) {
+      getPlatform().log('error', what, e);
+    }
+  };
+  attempt('接播放器事件失败', () => engine.addListener(onEngineEvent));
+  attempt('设置缓存上限失败', () => engine.setCacheLimit(useSettings.getState().cacheLimit));
+  attempt('恢复播放会话失败', restore);
+  AppState.addEventListener('change', (next) => {
+    if (next !== 'active') saveState();
+  });
+}
+
+/** 在根布局挂一次：进度时钟 + 播放器初始化 */
+export function usePlayerRuntime(): void {
+  useProgressClock();
+  useEffect(() => initPlayer(), []);
+}
+
+// ---------------------------------------------------------------- store
+
+export const usePlayer = create<PlayerStore>(() => ({
+  queue: [],
+  queueName: '',
+  index: 0,
+  played: [],
+  upNext: null,
+  upPrev: null,
+  state: 'idle',
+  phase: null,
+  mode: 'list-loop',
+  quality: null,
+  via: null,
+  lyric: null,
+  toast: null,
+
+  current() {
+    const { queue, index, state } = get();
+    if (state === 'idle') return null;
+    return getSong(queue[index]) ?? null;
+  },
+
+  playList(songs, index, name) {
+    const target = songs[index];
+    if (!target) return;
+    remember(songs);
+    failure = initialFailure();
+    const before = get();
+    const same = before.state !== 'idle' && before.queue[before.index] === target.id;
+    const items = songs.map((x) => x.id);
+    set({ queue: items, queueName: name, played: [] });
+    if (same) {
+      // 点的就是正在放的这首：换成新的队列，不打断播放
+      set({ index, ...neighbors({ items, index, played: [] }, before.mode) });
+      saveQueue();
+      if (before.state === 'paused') get().toggle();
+      return;
+    }
+    saveQueue();
+    start(index);
+  },
+
+  toggle() {
+    const s = get();
+    if (s.state === 'idle' || !currentId()) return;
+    const has = isLoaded();
+    if (s.state === 'playing' || (s.state === 'loading' && has)) {
+      if (has) call(() => engine.pause());
+      setRunning(false);
+      set({ state: 'paused', phase: null });
+      saveState();
+      return;
+    }
+    // 正在取链时按下：取消，停在这一首。再按播放时重新取（多半命中链接缓存）
+    if (s.state === 'loading') {
+      ++loadSeq;
+      set({ state: 'paused', phase: null });
+      saveState();
+      return;
+    }
+    failure = initialFailure();
+    if (has) {
+      call(() => engine.play());
+      set({ state: 'playing' });
+      return;
+    }
+    // 恢复的会话、没有音源、出错停下：从当前位置重新开始
+    start(s.index, { startMs: lastPosition() });
+  },
+
+  seek(ms) {
+    const d = lastDuration();
+    const target = Math.max(0, d > 0 ? Math.min(ms, d) : ms);
+    syncProgress(target);
+    if (isLoaded()) call(() => engine.seekTo(Math.round(target)));
+    saveState();
+  },
+
+  skip(dir, opts) {
+    const s = get();
+    if (s.state === 'idle' || !s.queue.length) return;
+    failure = initialFailure();
+    advance(dir, false, opts?.restart ?? true);
+  },
+
+  jump(i) {
+    const s = get();
+    if (!getSong(s.queue[i])) return;
+    if (i === s.index && s.state !== 'idle') {
+      if (s.state === 'paused') get().toggle();
+      return;
+    }
+    failure = initialFailure();
+    set({ played: moveTo(queueOf(s), i, s.mode).played });
+    start(i);
+  },
+
+  playNext(song) {
+    remember([song]);
+    const s = get();
+    if (s.state === 'idle' || !s.queue.length) {
+      get().playList([song], 0, '下一首播放');
+      return;
+    }
+    if (song.id === s.queue[s.index]) return;
+    const q = insertNext(queueOf(s), song.id, (a, b) => a === b);
+    // 随机模式下也让它真的是下一首
+    set({ queue: q.items, index: q.index, played: q.played, ...neighbors(q, s.mode), upNext: q.index + 1 });
+    saveQueue();
+    get().showToast('已添加到下一首播放');
+  },
+
+  remove(i) {
+    const s = get();
+    if (s.queue.length <= 1) return;
+    const q = removeAt(queueOf(s), i);
+    if (q.items === s.queue) return;
+    set({ queue: q.items, index: q.index, played: q.played, ...neighborsAfterEdit(q, s.mode, s) });
+    saveQueue();
+  },
+
+  move(from, to) {
+    const s = get();
+    const q = moveItem(queueOf(s), from, to);
+    if (q.items === s.queue) return;
+    set({ queue: q.items, index: q.index, played: q.played, ...neighborsAfterEdit(q, s.mode, s) });
+    saveQueue();
+  },
+
+  cycleMode() {
+    const s = get();
+    const mode = PLAY_MODES[(PLAY_MODES.indexOf(s.mode) + 1) % PLAY_MODES.length] ?? 'list-loop';
+    set({ mode, ...neighbors(queueOf(s), mode) });
+    saveState();
+    get().showToast(MODE_LABEL[mode]);
+  },
+
+  showToast(text, sub) {
+    set({ toast: { id: ++toastSeq, text, sub } });
+  },
+}));
 
 export function useCurrentSong(): MusicInfo | null {
   return usePlayer((s) => (s.state === 'idle' ? null : (getSong(s.queue[s.index]) ?? null)));
+}
+
+/** 相邻的一首（切歌时露出的封面），和真正会切到的一致 */
+export function useNeighbor(dir: 1 | -1): MusicInfo | null {
+  return usePlayer((s) => {
+    const i = dir === 1 ? s.upNext : s.upPrev;
+    return i === null ? null : (getSong(s.queue[i]) ?? null);
+  });
 }
