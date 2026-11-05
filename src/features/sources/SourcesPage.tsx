@@ -1,55 +1,52 @@
 /**
- * S8 音源管理：西文大标题、已导入列表（状态、支持的平台和音质）、导入入口。
+ * S8 音源管理（PRD F1）：西文大标题、已导入列表、导入入口。对照 design/demos/b-physical.html 的 openSources。
  *
- * 手机上的音源运行时（QuickJS 沙箱）还没写，所以列表现在总是空的，导入入口也还不能用。
- * 运行时接好后，useSources 改为读真实的音源列表和状态。
+ * - 点一行切换当前音源；当前音源初始化失败时可以重试
+ * - 每行：名称、版本、作者、状态；可用时列出支持的平台和音质；主页、更新提醒开关、删除
+ * - 对话框（从链接导入、删除确认、更新提示）在全局的 SourcesLayer 里
  */
-import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import type { SourceEntry, SourceState } from '@/core/source/manager';
 import { PLATFORMS } from '@/features/common/PlatformTabs';
-import { usePlayer } from '@/store/player';
-import { Aperture, Hairline, Icon, Kicker, Pressable, Text } from '@/ui/components';
+import { QUALITY_LABEL, usePlayer } from '@/store/player';
+import { errorText, retrySource, setActiveSource, setSourceUpdateAlert, startSources, useSources } from '@/store/sources';
+import { Aperture, Hairline, Icon, Kicker, Pressable, Text, type IconName } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
-import { layout, radius, space } from '@/ui/tokens';
+import { hairline, layout, radius, space } from '@/ui/tokens';
 
 import { useShell } from '../shell/state';
-
-type SourceView = {
-  id: string;
-  name: string;
-  version: string;
-  author: string;
-  status: 'ready' | 'failed';
-  error?: string;
-  /** 平台 → 支持的音质 */
-  platforms: Partial<Record<string, string[]>>;
-};
-
-const NOT_READY = '音源运行时还没接上，暂时不能导入和初始化';
-
-/** 已导入的音源。运行时接好之前没有 */
-function useSources(): SourceView[] {
-  return [];
-}
+import { importFromFile, useSourceDialog } from './actions';
 
 export function SourcesPage({ bottomInset }: { bottomInset: number }) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const pop = useShell((s) => s.pop);
-  const showToast = usePlayer((s) => s.showToast);
-  const sources = useSources();
-  const [active, setActive] = useState<string | null>(null);
-  const activeId = active ?? sources[0]?.id;
-  const busy: string | null = null;
+  const list = useSources((s) => s.list);
+  const activeId = useSources((s) => s.activeId);
+  const status = useSources((s) => s.status);
+  const loaded = useSources((s) => s.loaded);
+  const openDialog = useSourceDialog((s) => s.open);
+  const [picking, setPicking] = useState(false);
 
-  const retry = (_id: string, name: string) => showToast(NOT_READY, name);
+  // 打开音源页也算"用到音源"：没启动的话现在启动
+  useEffect(() => {
+    void startSources();
+  }, []);
+
+  const pickFile = async () => {
+    if (picking) return;
+    setPicking(true);
+    await importFromFile();
+    setPicking(false);
+  };
 
   return (
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={{ paddingBottom: bottomInset }}>
-        <View style={[styles.head, { paddingTop: insets.top + 72 }]}>
+        <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.l }]}>
           <Kicker>设置 · 音源</Kicker>
           <View style={styles.titleRow}>
             <Text variant="display" ink="inkStrong">
@@ -60,85 +57,28 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
             </Text>
           </View>
           <Text variant="ui" ink="inkMuted" style={styles.lede}>
-            音源只负责把一首歌换成可播放的链接。同一时间只启用一个；搜索、歌词和封面不经过音源。
+            音源只负责把一首歌换成可播放的链接。同一时间只启用一个，点一下切换；搜索、歌词和封面不经过音源。
           </Text>
         </View>
 
         <View style={[styles.list, { borderTopColor: colors.hairStrong }]}>
-          {sources.length ? null : (
+          {loaded && !list.length ? (
             <Text variant="ui" ink="inkFaint" style={styles.empty}>
               还没有导入音源。没有音源时可以搜索、看歌词，但取不到播放链接。
             </Text>
-          )}
-          {sources.map((s) => {
-            const isActive = s.id === activeId;
-            const failed = s.status === 'failed';
-            return (
-              <Pressable key={s.id} onPress={() => !failed && setActive(s.id)} accessibilityState={{ selected: isActive }}>
-                <View style={styles.src}>
-                  <View style={[styles.radio, { borderColor: isActive ? colors.accent : colors.hairStrong }]}>
-                    {isActive ? <View style={[styles.radioDot, { backgroundColor: colors.accent }]} /> : null}
-                  </View>
-                  <View style={styles.flex}>
-                    <View style={styles.srcTop}>
-                      <Text variant="song" ink="inkStrong">
-                        {s.name}
-                      </Text>
-                      <Text variant="meta" ink="inkFaint">
-                        v{s.version}
-                      </Text>
-                    </View>
-                    <Text variant="uiSmall" ink="inkMuted" style={styles.srcMeta}>
-                      {s.author} · {busy === s.id ? '正在初始化…' : failed ? '初始化失败' : '可用'}
-                    </Text>
-                    {failed ? (
-                      <>
-                        <View style={styles.err}>
-                          <Icon name="alert" size={15} ink="inkMuted" />
-                          <Text variant="uiSmall" ink="inkBody">
-                            {s.error ?? '未知错误'}
-                          </Text>
-                        </View>
-                        <Pressable onPress={() => retry(s.id, s.name)} style={[styles.pill, { borderColor: colors.hairStrong }]}>
-                          {busy === s.id ? <Aperture size={15} /> : <Icon name="refresh" size={15} />}
-                          <Text variant="ui" ink="inkStrong">
-                            重试
-                          </Text>
-                        </Pressable>
-                      </>
-                    ) : (
-                      <View style={styles.plats}>
-                        {PLATFORMS.map(([k, name]) => {
-                          const qs = s.platforms[k];
-                          if (!qs?.length) return null;
-                          return (
-                            <View key={k} style={styles.platRow}>
-                              <Text variant="uiSmall" ink="inkBody" style={styles.platName}>
-                                {name}
-                              </Text>
-                              <Text variant="meta" ink="inkFaint">
-                                {qs.join(' · ')}
-                              </Text>
-                            </View>
-                          );
-                        })}
-                      </View>
-                    )}
-                  </View>
-                </View>
-                <Hairline />
-              </Pressable>
-            );
-          })}
+          ) : null}
+          {list.map((e) => (
+            <SourceRow key={e.id} entry={e} state={status[e.id] ?? IDLE} active={e.id === activeId} onRemove={() => openDialog({ kind: 'remove', id: e.id })} />
+          ))}
         </View>
 
         <View style={styles.imports}>
           <Kicker style={styles.importsTitle}>导入</Kicker>
-          <ImportRow icon="file" label="从本地文件导入" hint=".js" />
-          <ImportRow icon="link" label="从链接导入" hint="URL" />
+          <ImportRow icon="file" label="从本地文件导入" hint=".js" busy={picking} onPress={pickFile} />
+          <ImportRow icon="link" label="从链接导入" hint="URL" onPress={() => openDialog({ kind: 'url' })} />
         </View>
         <Text variant="uiSmall" ink="inkFaint" style={styles.foot}>
-          兼容 LX Music 自定义源（API 2.0.0）。脚本在独立的沙箱里运行，切换音源时旧的会被停止。
+          兼容 LX Music 自定义源（API 2.0.0）。脚本开头需要带 @name、@version 等信息注释；导入后在独立的沙箱里初始化，切换音源时旧的会被停止，失败时会在这里写明原因。
         </Text>
       </ScrollView>
 
@@ -151,16 +91,183 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
   );
 }
 
-function ImportRow({ icon, label, hint }: { icon: 'file' | 'link'; label: string; hint: string }) {
-  const showToast = usePlayer((s) => s.showToast);
+const IDLE: SourceState = { state: 'idle' };
+
+function stateLabel(state: SourceState, active: boolean): string {
+  switch (state.state) {
+    case 'initing':
+      return '初始化中';
+    case 'ready':
+      return active ? '可用 · 当前' : '可用';
+    case 'failed':
+      return '失败';
+    default:
+      // 只有当前音源会运行；其他的显示"未启用"，当前的在懒启动之前显示"等待启动"
+      return active ? '等待启动' : '未启用';
+  }
+}
+
+function SourceRow({ entry, state, active, onRemove }: { entry: SourceEntry; state: SourceState; active: boolean; onRemove: () => void }) {
+  const { colors } = useTheme();
+  const { info } = entry;
+  const busy = state.state === 'initing';
+
+  const select = () => {
+    if (active) return;
+    setActiveSource(entry.id).then(
+      (s) => s?.state === 'failed' && usePlayer.getState().showToast(`「${info.name}」初始化失败`, s.error),
+      () => {},
+    );
+    usePlayer.getState().showToast(`已切换到「${info.name}」`, '正在初始化');
+  };
+  const retry = () => {
+    retrySource().then(
+      (s) => {
+        // idle：重试途中切到了别的音源，不用提示
+        if (s?.state === 'ready') usePlayer.getState().showToast(`「${info.name}」已可用`);
+        else if (s?.state === 'failed') usePlayer.getState().showToast(`「${info.name}」还是失败了`, s.error);
+      },
+      () => {},
+    );
+  };
+  const openHome = () => {
+    Linking.openURL(info.homepage).catch((e) => usePlayer.getState().showToast('打不开主页', errorText(e)));
+  };
+  const home = /^https?:\/\//i.test(info.homepage) ? info.homepage : null;
+  const meta = [info.author || '未知作者', stateLabel(state, active)].join(' · ');
+
   return (
-    <Pressable onPress={() => showToast(NOT_READY)}>
+    <View>
+      <Pressable onPress={select} accessibilityRole="radio" accessibilityState={{ selected: active }} accessibilityLabel={`${info.name}，${stateLabel(state, active)}`}>
+        <View style={styles.src}>
+          <View style={[styles.radio, { borderColor: active ? colors.accent : colors.hairStrong }]}>
+            {active ? <View style={[styles.radioDot, { backgroundColor: colors.accent }]} /> : null}
+          </View>
+          <View style={styles.flex}>
+            <View style={styles.srcTop}>
+              <Text variant="song" ink="inkStrong" numberOfLines={1} style={styles.shrink}>
+                {info.name}
+              </Text>
+              {info.version ? (
+                <Text variant="duration" ink="inkFaint" numberOfLines={1} style={styles.shrink}>
+                  v{info.version}
+                </Text>
+              ) : null}
+            </View>
+            <View style={styles.srcMeta}>
+              {busy ? <Aperture size={15} /> : null}
+              <Text variant="uiSmall" ink="inkMuted" numberOfLines={1} style={styles.shrink}>
+                {meta}
+              </Text>
+            </View>
+            {info.description ? (
+              <Text variant="uiSmall" ink="inkFaint" numberOfLines={2} style={styles.desc}>
+                {info.description}
+              </Text>
+            ) : null}
+            {state.state === 'ready' ? <Platforms sources={state.sources} /> : null}
+          </View>
+        </View>
+      </Pressable>
+
+      {state.state === 'failed' ? (
+        <View style={styles.indent}>
+          <View style={styles.err}>
+            <Icon name="alert" size={15} ink="inkMuted" />
+            <Text variant="uiSmall" ink="inkBody" selectable style={styles.flex}>
+              {state.error || '初始化失败'}
+            </Text>
+          </View>
+          <Pill icon="refresh" label="重试" onPress={retry} />
+        </View>
+      ) : null}
+
+      <View style={[styles.indent, styles.tools]}>
+        {home ? <Tool icon="link" label="主页" onPress={openHome} /> : null}
+        <Tool
+          icon={entry.allowUpdateAlert ? 'check' : 'x'}
+          label={entry.allowUpdateAlert ? '提醒更新' : '不提醒更新'}
+          onPress={() => setSourceUpdateAlert(entry.id, !entry.allowUpdateAlert)}
+          accessibilityState={{ checked: entry.allowUpdateAlert }}
+        />
+        <View style={styles.flex} />
+        <Tool icon="trash" label="删除" onPress={onRemove} />
+      </View>
+      <Hairline />
+    </View>
+  );
+}
+
+function Platforms({ sources }: { sources: Record<string, { qualitys: string[] }> }) {
+  const rows = PLATFORMS.filter(([k]) => sources[k]?.qualitys.length);
+  if (!rows.length) {
+    return (
+      <Text variant="uiSmall" ink="inkFaint" style={styles.plats}>
+        这个音源没有声明支持的平台
+      </Text>
+    );
+  }
+  return (
+    <View style={styles.plats}>
+      {rows.map(([k, name]) => (
+        <View key={k} style={styles.platRow}>
+          <Text variant="uiSmall" ink="inkBody" style={styles.platName}>
+            {name}
+          </Text>
+          <Text variant="meta" ink="inkFaint" style={styles.flex}>
+            {sources[k]!.qualitys.map((q) => QUALITY_LABEL[q] ?? q).join(' · ')}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function Pill({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+  const { colors } = useTheme();
+  // 外面包一层只占胶囊大小的 View，否则整行宽度都能点到
+  return (
+    <View style={styles.pillWrap}>
+      <Pressable onPress={onPress} accessibilityRole="button" style={[styles.pill, { borderColor: colors.hairStrong }]}>
+        <Icon name={icon} size={15} />
+        <Text variant="ui" ink="inkStrong">
+          {label}
+        </Text>
+      </Pressable>
+    </View>
+  );
+}
+
+function Tool({
+  icon,
+  label,
+  onPress,
+  accessibilityState,
+}: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+  accessibilityState?: { checked: boolean };
+}) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole={accessibilityState ? 'switch' : 'button'} accessibilityState={accessibilityState} style={styles.tool}>
+      <Icon name={icon} size={14} ink="inkFaint" />
+      <Text variant="uiSmall" ink="inkMuted">
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+function ImportRow({ icon, label, hint, busy, onPress }: { icon: 'file' | 'link'; label: string; hint: string; busy?: boolean; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} disabled={busy} accessibilityRole="button">
       <View style={styles.importRow}>
-        <Icon name={icon} size={19} ink="inkMuted" />
+        {busy ? <Aperture size={19} /> : <Icon name={icon} size={19} ink="inkMuted" />}
         <Text variant="body" ink="ink" style={styles.flex}>
           {label}
         </Text>
-        <Text variant="meta" ink="inkFaint">
+        <Text variant="duration" ink="inkFaint">
           {hint}
         </Text>
       </View>
@@ -169,25 +276,32 @@ function ImportRow({ icon, label, hint }: { icon: 'file' | 'link'; label: string
   );
 }
 
+/** 单选圈左边留的宽度：14 的圈 + 16 的间距，和示例的 padding-left: 30px 一致 */
+const RADIO = 14;
+const INDENT = RADIO + space.l;
+
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1, minWidth: 0 },
+  shrink: { flexShrink: 1 },
   head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
   titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginVertical: 10 },
   lede: { lineHeight: 23 },
-  list: { marginTop: 26, marginHorizontal: layout.pagePad, borderTopWidth: 1 },
+  list: { marginTop: 26, marginHorizontal: layout.pagePad, borderTopWidth: hairline },
   empty: { paddingVertical: 18, lineHeight: 21 },
-  src: { flexDirection: 'row', gap: space.l, paddingVertical: 18 },
-  radio: { width: 14, height: 14, marginTop: 5, borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  src: { flexDirection: 'row', gap: space.l, paddingTop: 18, paddingBottom: space.m },
+  radio: { width: RADIO, height: RADIO, marginTop: 5, borderRadius: radius.pill, borderWidth: hairline, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 6, height: 6, borderRadius: radius.pill },
   srcTop: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
-  srcMeta: { marginTop: space.xs },
+  srcMeta: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: space.xs },
+  desc: { marginTop: space.xs },
   plats: { marginTop: space.m, gap: 7 },
   platRow: { flexDirection: 'row', alignItems: 'baseline' },
   platName: { width: 64 },
-  err: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10 },
+  indent: { marginLeft: INDENT },
+  err: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
+  pillWrap: { alignSelf: 'flex-start' },
   pill: {
-    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.s,
@@ -195,9 +309,11 @@ const styles = StyleSheet.create({
     marginTop: space.m,
     paddingLeft: 13,
     paddingRight: space.l,
-    borderWidth: 1,
+    borderWidth: hairline,
     borderRadius: radius.pill,
   },
+  tools: { flexDirection: 'row', alignItems: 'center', marginTop: space.xs, marginBottom: space.s },
+  tool: { flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingVertical: space.m, paddingRight: space.l },
   imports: { marginTop: 34, marginHorizontal: layout.pagePad },
   importsTitle: { marginBottom: space.xs },
   importRow: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 14 },
