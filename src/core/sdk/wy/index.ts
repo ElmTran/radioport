@@ -1,3 +1,88 @@
-import { notImplementedProvider } from '../not-implemented';
+/** 网易云音乐。行为参考 lx wy/，由 tests/sdk/replay.test.ts 差分 */
+import { BadResponseError, requestJson, retry } from '../http';
+import type { MusicPage, MusicProvider } from '../types';
+import { expectSource, formatPlayTime, formatSingerName, toMusicInfo, type RawSong } from '../util';
+import { weapi } from './crypto';
+import * as leaderboard from './leaderboard';
+import { getLyric } from './lyric';
+import * as songlist from './songlist';
+import { eapiRequest, joinSingers, parseQualities, sizeFromSong, UA } from './util';
 
-export const wy = notImplementedProvider('wy', '网易音乐');
+const DEFAULT_LIMIT = 30;
+
+function parseSearchSong(raw: any): RawSong {
+  const item = raw.baseInfo.simpleSongData;
+  return {
+    singer: joinSingers(item.ar),
+    name: item.name,
+    albumName: item.al.name,
+    albumId: item.al.id,
+    source: 'wy',
+    interval: formatPlayTime(item.dt / 1000),
+    songmid: item.id,
+    img: item.al.picUrl,
+    ...parseQualities(item, item.privilege, sizeFromSong),
+  };
+}
+
+/** lx 返回的 limit 总是 30（不管传进来多少），这里返回实际用的 limit */
+async function search(keyword: string, page: number, limit: number = DEFAULT_LIMIT): Promise<MusicPage> {
+  const body = await retry(async () => {
+    const { body } = await eapiRequest('/api/search/song/list/page', {
+      keyword,
+      needCorrect: '1',
+      channel: 'typing',
+      offset: limit * (page - 1),
+      scene: 'normal',
+      total: page === 1,
+      limit,
+    });
+    if (!body || body.code !== 200) throw new BadResponseError('搜索失败');
+    return body;
+  });
+  const raw: any[] = body.data.resources || [];
+  return {
+    list: raw.map((item) => toMusicInfo(parseSearchSong(item))),
+    total: body.data.totalCount || 0,
+    page,
+    limit,
+    source: 'wy',
+  };
+}
+
+export const wy: MusicProvider = {
+  source: 'wy',
+  name: '网易音乐',
+  search,
+  getLyric,
+
+  /** 歌曲信息里的专辑封面 */
+  async getPic(music) {
+    const { songId } = expectSource(music, 'wy').meta;
+    const { body } = await requestJson('https://music.163.com/weapi/v3/song/detail', {
+      headers: { 'User-Agent': UA, Referer: `https://music.163.com/song?id=${songId}`, origin: 'https://music.163.com' },
+      form: weapi({ c: `[{"id":${songId}}]`, ids: `[${songId}]` }),
+    });
+    if (body.code !== 200 || !body.songs.length) throw new Error('获取歌曲信息失败');
+    return body.songs[0].al.picUrl;
+  },
+
+  leaderboard,
+  songlist,
+
+  async hotSearch() {
+    const { statusCode, body } = await eapiRequest('/api/search/chart/detail', { id: 'HOT_SEARCH_SONG#@#' });
+    if (statusCode !== 200 || body.code !== 200) throw new Error('获取热搜词失败');
+    return body.data.itemList.map((item: any) => item.searchWord);
+  },
+
+  /** 只给歌曲的联想：`歌名 - 歌手` */
+  async tipSearch(keyword) {
+    const { statusCode, body } = await requestJson('https://music.163.com/weapi/search/suggest/web', {
+      headers: { referer: 'https://music.163.com/', origin: 'https://music.163.com/' },
+      form: weapi({ s: keyword }),
+    });
+    if (statusCode !== 200 || Number(body.code) !== 200) throw new Error('获取搜索建议失败');
+    return body.result.songs.map((info: any) => `${info.name} - ${formatSingerName(info.artists, 'name')}`);
+  },
+};
