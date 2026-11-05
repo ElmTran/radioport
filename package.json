@@ -8,7 +8,7 @@
     "android": "expo run:android",
     "prebuild": "expo prebuild -p android --clean",
     "lint": "expo lint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "test": "jest"
   },
   "dependencies": {
