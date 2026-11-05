@@ -1,15 +1,28 @@
 import { describe, expect, it } from '@jest/globals';
 
 import {
+  cachedQualities,
   createQueue,
+  initialFailure,
   insertNext,
+  MAX_CONSECUTIVE_FAILURES,
   move,
   moveTo,
   nextIndex,
   onFailure,
-  initialFailure,
+  onPlaying,
+  parseSession,
+  peekNext,
+  peekPrev,
   pickQuality,
+  PREV_RESTARTS_AFTER_MS,
   removeAt,
+  serializeQueue,
+  serializeState,
+  step,
+  trackCacheKey,
+  type FailureCause,
+  type FailureState,
 } from '@/core/player/logic';
 
 describe('pickQuality（PRD §5 第 1 步）', () => {
@@ -107,35 +120,197 @@ describe('队列编辑', () => {
   });
 });
 
+describe('切歌 step', () => {
+  const q = createQueue(['a', 'b', 'c', 'd'], 1);
+
+  it('列表循环：前进、后退、首尾相接', () => {
+    expect(step(q, 'list-loop', 1, { auto: true })).toMatchObject({ kind: 'play', queue: { index: 2 } });
+    expect(step(q, 'list-loop', -1, { auto: false })).toMatchObject({ kind: 'play', queue: { index: 0 } });
+    expect(step({ ...q, index: 3 }, 'list-loop', 1, { auto: false })).toMatchObject({ kind: 'play', queue: { index: 0 } });
+  });
+
+  it('单曲循环：播完从头播，手动切歌照常前进', () => {
+    expect(step(q, 'single-loop', 1, { auto: true })).toEqual({ kind: 'restart' });
+    expect(step(q, 'single-loop', 1, { auto: false })).toMatchObject({ kind: 'play', queue: { index: 2 } });
+    expect(step(q, 'single-loop', -1, { auto: false })).toMatchObject({ kind: 'play', queue: { index: 0 } });
+  });
+
+  it('顺序播放：播完最后一首停下；在最后一首按下一首不动；在第一首按上一首从头播', () => {
+    const last = { ...q, index: 3 };
+    expect(step(last, 'sequence', 1, { auto: true })).toEqual({ kind: 'stop' });
+    expect(step(last, 'sequence', 1, { auto: false })).toEqual({ kind: 'none' });
+    expect(step({ ...q, index: 0 }, 'sequence', -1, { auto: false })).toEqual({ kind: 'restart' });
+    expect(step(q, 'sequence', 1, { auto: true })).toMatchObject({ kind: 'play', queue: { index: 2 } });
+  });
+
+  it(`上一首：播放超过 ${PREV_RESTARTS_AFTER_MS}ms 时回到开头，否则切到上一首`, () => {
+    expect(step(q, 'list-loop', -1, { auto: false, positionMs: PREV_RESTARTS_AFTER_MS + 1 })).toEqual({ kind: 'restart' });
+    expect(step(q, 'list-loop', -1, { auto: false, positionMs: PREV_RESTARTS_AFTER_MS })).toMatchObject({ kind: 'play', queue: { index: 0 } });
+    // 下一首不受位置影响
+    expect(step(q, 'list-loop', 1, { auto: false, positionMs: 60_000 })).toMatchObject({ kind: 'play', queue: { index: 2 } });
+    // 随机模式也一样
+    expect(step({ ...q, played: [3] }, 'random', -1, { auto: false, positionMs: 10_000 })).toEqual({ kind: 'restart' });
+  });
+
+  it('随机：下一首用预先抽好的 upNext，并记进播放历史；上一首回到历史里的那首', () => {
+    const r = step(q, 'random', 1, { auto: true, upNext: 3 });
+    expect(r).toMatchObject({ kind: 'play', queue: { index: 3, played: [1] } });
+    if (r.kind !== 'play') throw new Error('unreachable');
+    expect(step(r.queue, 'random', -1, { auto: false })).toMatchObject({ kind: 'play', queue: { index: 1, played: [] } });
+  });
+
+  it('随机：upNext 无效（越界、就是当前这首）时重新抽，不选当前', () => {
+    for (const upNext of [null, 1, 9, -1]) {
+      const r = step(q, 'random', 1, { auto: false, upNext, random: () => 0.5 });
+      expect(r.kind).toBe('play');
+      if (r.kind === 'play') expect(r.queue.index).not.toBe(1);
+    }
+  });
+
+  it('只有一首时下一首、上一首都是从头播；空队列停下', () => {
+    const one = createQueue(['a']);
+    expect(step(one, 'list-loop', 1, { auto: true })).toEqual({ kind: 'restart' });
+    expect(step(one, 'list-loop', -1, { auto: false })).toEqual({ kind: 'restart' });
+    expect(step(one, 'random', 1, { auto: false })).toEqual({ kind: 'restart' });
+    expect(step(createQueue([]), 'list-loop', 1, { auto: true })).toEqual({ kind: 'stop' });
+  });
+
+  it('peekNext / peekPrev：界面上相邻的封面和真正会切到的一首一致', () => {
+    expect(peekNext(q, 'list-loop')).toBe(2);
+    expect(peekPrev(q, 'list-loop')).toBe(0);
+    expect(peekNext({ ...q, index: 3 }, 'sequence')).toBeNull();
+    expect(peekPrev({ ...q, index: 0 }, 'sequence')).toBeNull();
+    expect(peekNext(createQueue(['a']), 'list-loop')).toBeNull();
+    expect(peekPrev(q, 'random')).toBeNull();
+    expect(peekPrev({ ...q, played: [2, 3] }, 'random')).toBe(3);
+    const up = peekNext(q, 'random', () => 0.99);
+    expect(up).not.toBeNull();
+    expect(step(q, 'random', 1, { auto: false, upNext: up })).toMatchObject({ kind: 'play', queue: { index: up } });
+  });
+});
+
+describe('音频缓存', () => {
+  const song = { '128k': {}, '320k': {}, flac: {} };
+
+  it('缓存 key 是 歌曲 id + 音质', () => {
+    expect(trackCacheKey('kw_123', '320k')).toBe('kw_123_320k');
+  });
+
+  it('有音源时只看取链会选的那个音质', () => {
+    expect(cachedQualities('flac', song, ['128k', '320k'])).toEqual(['320k']);
+  });
+
+  it('没有音源时从首选音质往下，歌曲有的都看', () => {
+    expect(cachedQualities('flac24bit', song, undefined)).toEqual(['flac', '320k', '128k']);
+    expect(cachedQualities('320k', song, undefined)).toEqual(['320k', '128k']);
+    expect(cachedQualities('128k', song, undefined)).toEqual(['128k']);
+  });
+});
+
 describe('失败策略（PRD F4）', () => {
-  it('先刷新，再换源，再跳过', () => {
-    let s = initialFailure();
+  /** 一首歌连续失败，直到决定跳过或停止，返回经历的步骤 */
+  const failSong = (s: FailureState, causes: FailureCause[]) => {
     const steps: string[] = [];
-    for (let i = 0; i < 3; i++) {
-      const r = onFailure(s, { allowFallback: true });
+    for (const cause of causes) {
+      const r = onFailure(s, { cause });
       steps.push(r.step);
       s = r.state;
+      if (r.step !== 'refresh') break;
     }
-    expect(steps).toEqual(['refresh', 'fallback', 'skip']);
+    return { steps, state: s };
+  };
+
+  it('播放失败：先刷新链接重试一次，再失败就跳过', () => {
+    expect(failSong(initialFailure(), ['playback', 'playback']).steps).toEqual(['refresh', 'skip']);
   });
 
-  it('不允许换源或"请求过多"时跳过换源', () => {
-    const s = onFailure(initialFailure(), { allowFallback: true }).state;
-    expect(onFailure(s, { allowFallback: false }).step).toBe('skip');
-    expect(onFailure(s, { allowFallback: true, tooManyRequests: true }).step).toBe('skip');
+  it('刷新时取链失败（音源和换源都不行）也跳过', () => {
+    expect(failSong(initialFailure(), ['playback', 'url']).steps).toEqual(['refresh', 'skip']);
   });
 
-  it('连续失败 3 首后停止', () => {
+  it('取链失败直接跳过：online.ts 已经试过音源和换源', () => {
+    expect(onFailure(initialFailure(), { cause: 'url' }).step).toBe('skip');
+  });
+
+  it(`连续 ${MAX_CONSECUTIVE_FAILURES} 首失败后停止，计数清零`, () => {
     let s = initialFailure();
     const results: string[] = [];
-    for (let song = 0; song < 3; song++) {
-      let r;
-      do {
-        r = onFailure(s, { allowFallback: false });
-        s = r.state;
-      } while (r.step === 'refresh');
-      results.push(r.step);
+    for (let song = 0; song < MAX_CONSECUTIVE_FAILURES; song++) {
+      const r = failSong(s, ['playback', 'playback']);
+      results.push(r.steps[r.steps.length - 1]!);
+      s = r.state;
     }
     expect(results).toEqual(['skip', 'skip', 'stop']);
+    expect(s).toEqual(initialFailure());
+    expect(onFailure({ refreshed: true, consecutive: 2 }, { cause: 'playback' })).toMatchObject({ step: 'stop', why: 'too-many-failures' });
+  });
+
+  it('跳过后下一首重新有一次刷新机会', () => {
+    const r = onFailure({ refreshed: true, consecutive: 0 }, { cause: 'playback' });
+    expect(r).toEqual({ step: 'skip', state: { refreshed: false, consecutive: 1 } });
+    expect(onFailure(r.state, { cause: 'playback' }).step).toBe('refresh');
+  });
+
+  it('"请求过多"立即停止，不刷新也不跳过', () => {
+    expect(onFailure(initialFailure(), { cause: 'url', tooManyRequests: true })).toMatchObject({ step: 'stop', why: 'too-many-requests' });
+    expect(onFailure(initialFailure(), { cause: 'playback', tooManyRequests: true }).step).toBe('stop');
+  });
+
+  it('正常出声后清零', () => {
+    expect(onPlaying()).toEqual({ refreshed: false, consecutive: 0 });
+  });
+});
+
+describe('会话恢复', () => {
+  type Item = { id: string; name: string };
+  const isItem = (x: unknown): x is Item =>
+    !!x && typeof x === 'object' && typeof (x as Item).id === 'string' && typeof (x as Item).name === 'string';
+  const items: Item[] = [
+    { id: 'kw_1', name: '一' },
+    { id: 'kw_2', name: '二' },
+    { id: 'kw_3', name: '三' },
+  ];
+  const queue = serializeQueue('我喜欢', items);
+  const state = (over: Partial<Parameters<typeof serializeState>[0]> = {}) =>
+    serializeState({ id: 'kw_2', index: 1, mode: 'random', positionMs: 61_234.6, durationMs: 200_000, ...over });
+
+  it('原样存回读出', () => {
+    expect(parseSession(queue, state(), isItem)).toEqual({
+      items,
+      name: '我喜欢',
+      index: 1,
+      mode: 'random',
+      positionMs: 61_235,
+      durationMs: 200_000,
+    });
+  });
+
+  it('index 错位时按 id 找回当前这首', () => {
+    expect(parseSession(queue, state({ index: 0 }), isItem)).toMatchObject({ index: 1, positionMs: 61_235 });
+  });
+
+  it('当前这首已经不在队列里：停在原来的位置，进度归零', () => {
+    expect(parseSession(queue, state({ id: 'kw_9', index: 2 }), isItem)).toMatchObject({ index: 2, positionMs: 0, durationMs: 0 });
+    expect(parseSession(queue, state({ id: 'kw_9', index: 7 }), isItem)).toMatchObject({ index: 2, positionMs: 0 });
+  });
+
+  it('位置记录缺失或坏掉时从第一首开头开始', () => {
+    for (const raw of [undefined, '', '{坏', '[]', JSON.stringify({ v: 99, id: 'kw_2' })]) {
+      expect(parseSession(queue, raw, isItem)).toMatchObject({ index: 0, mode: 'list-loop', positionMs: 0 });
+    }
+  });
+
+  it('不认识的模式按列表循环；进度不超过时长；负数、NaN 归零', () => {
+    const raw = (o: object) => JSON.stringify({ v: 1, id: 'kw_2', index: 1, mode: 'shuffle', positionMs: 500_000, durationMs: 200_000, ...o });
+    expect(parseSession(queue, raw({}), isItem)).toMatchObject({ mode: 'list-loop', positionMs: 200_000 });
+    expect(parseSession(queue, raw({ positionMs: -5, durationMs: 'x' }), isItem)).toMatchObject({ positionMs: 0, durationMs: 0 });
+  });
+
+  it('队列坏掉、为空、版本不对时没有会话；坏掉的歌曲跳过', () => {
+    for (const raw of [undefined, '', 'null', '{坏', serializeQueue('x', []), JSON.stringify({ v: 2, items })]) {
+      expect(parseSession(raw, state(), isItem)).toBeNull();
+    }
+    const mixed = JSON.stringify({ v: 1, name: 'x', items: [null, 3, { id: 'kw_2', name: '二' }, { id: 5 }] });
+    expect(parseSession(mixed, state(), isItem)).toMatchObject({ items: [{ id: 'kw_2' }], index: 0, positionMs: 61_235 });
   });
 });

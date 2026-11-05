@@ -11,8 +11,10 @@ import type { OnlineSource } from '@/core/types/music';
 import { getLibrary } from '@/data/driver';
 import { ensurePlatform } from '@/platform';
 
-/** 首选音质、自动换源。F8 设置页做好之前先用固定值 */
-export const PLAYBACK_SETTINGS: OnlineSettings = { quality: '320k', allowFallback: true };
+import { playbackSettings } from './settings';
+
+/** 首选音质、自动换源，读设置页的值 */
+export const PLAYBACK_SETTINGS: OnlineSettings = playbackSettings;
 
 export function sdk(source: OnlineSource): MusicProvider {
   ensurePlatform();

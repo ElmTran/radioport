@@ -27,7 +27,7 @@ import { layout, radius, space } from '@/ui/tokens';
 
 import { useShell, type Pushed } from './state';
 
-export type DetailPage = Exclude<Pushed, { kind: 'sources' }>;
+export type DetailPage = Exclude<Pushed, { kind: 'sources' } | { kind: 'settings' }>;
 
 /** 收藏时最多拉多少首，免得超大歌单一次请求太久 */
 const SAVE_LIMIT = 2000;

@@ -20,6 +20,20 @@ export function getSong(id: string | undefined): MusicInfo | undefined {
   return id === undefined ? undefined : byId.get(id);
 }
 
+/** 从存储读回来的歌曲（恢复的播放队列）先粗查一下形状，坏的丢掉 */
+export function isMusicInfo(x: unknown): x is MusicInfo {
+  if (!x || typeof x !== 'object') return false;
+  const s = x as Record<string, unknown>;
+  return (
+    typeof s.id === 'string' &&
+    typeof s.name === 'string' &&
+    typeof s.singer === 'string' &&
+    typeof s.source === 'string' &&
+    !!s.meta &&
+    typeof s.meta === 'object'
+  );
+}
+
 type Covers = { urls: Record<string, string>; put(id: string, url: string): void };
 
 export const useCovers = create<Covers>((set) => ({

@@ -1,15 +1,15 @@
 /**
- * 主题：深色 / 浅色 / 跟随系统，以及"减少动效"。
- *
- * 设置持久化留到 F8（MMKV）时接入；现在只在内存里，默认跟随系统。
+ * 主题：深色 / 浅色 / 跟随系统，以及"减少动效"。两项都存在设置里（store/settings.ts）。
  */
-import { createContext, use, useMemo, useState, type ReactNode } from 'react';
+import { createContext, use, useMemo, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
+import { useSettings, type ThemePreference } from '@/store/settings';
+
 import { palettes, type ColorScheme, type Palette } from './tokens';
 
-export type ThemePreference = ColorScheme | 'system';
+export type { ThemePreference };
 
 type ThemeValue = {
   scheme: ColorScheme;
@@ -26,8 +26,9 @@ const ThemeContext = createContext<ThemeValue | null>(null);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
   const systemReduced = useReducedMotion();
-  const [preference, setPreference] = useState<ThemePreference>('system');
-  const [appReduced, setReducedMotion] = useState(false);
+  const preference = useSettings((s) => s.theme);
+  const appReduced = useSettings((s) => s.reduceMotion);
+  const update = useSettings((s) => s.update);
 
   const scheme: ColorScheme = preference === 'system' ? (system === 'light' ? 'light' : 'dark') : preference;
 
@@ -36,11 +37,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       scheme,
       colors: palettes[scheme],
       preference,
-      setPreference,
+      setPreference: (theme) => update({ theme }),
       reducedMotion: systemReduced || appReduced,
-      setReducedMotion,
+      setReducedMotion: (reduceMotion) => update({ reduceMotion }),
     }),
-    [scheme, preference, systemReduced, appReduced],
+    [scheme, preference, systemReduced, appReduced, update],
   );
 
   return <ThemeContext value={value}>{children}</ThemeContext>;

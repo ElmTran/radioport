@@ -21,7 +21,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import { lineAt, wordProgress, type LyricLine } from '@/core/lyric/parse';
 import { usePlayer } from '@/store/player';
-import { positionMs, seekTo } from '@/store/progress';
+import { positionMs } from '@/store/progress';
 import { Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { curve, duration, layout, spring } from '@/ui/tokens';
@@ -91,7 +91,7 @@ function Line({ line, nextTime, i, index, active }: { line: LyricLine; nextTime:
   const sub = line.translation ?? line.roman;
 
   return (
-    <Pressable onPress={() => seekTo(line.time)} accessibilityLabel={line.text}>
+    <Pressable onPress={() => usePlayer.getState().seek(line.time)} accessibilityLabel={line.text}>
       <Animated.View style={[styles.line, style]}>
         {active ? (
           <Words line={line} nextTime={nextTime} />

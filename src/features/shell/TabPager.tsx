@@ -1,5 +1,5 @@
 /**
- * S7 顶部文字 tab + 横向翻页（DESIGN.md §7.4、§7.5）。
+ * S7 顶部文字 tab + 横向翻页（DESIGN.md §7.4、§7.5）。右侧是"设置"入口（音源管理在设置里）。
  * 指示条和文字亮度跟着手指走；松手按速度投射取整，最多翻一页。
  * 有推入页时禁用翻页手势。
  */
@@ -25,10 +25,10 @@ const startPage = makeMutable(0);
 type Props = {
   top: number;
   pages: [ReactNode, ReactNode, ReactNode];
-  onOpenSources: () => void;
+  onOpenSettings: () => void;
 };
 
-export function TabPager({ top, pages, onOpenSources }: Props) {
+export function TabPager({ top, pages, onOpenSettings }: Props) {
   const { width } = useWindowDimensions();
   const { colors, reducedMotion } = useTheme();
   const setTab = useShell((s) => s.setTab);
@@ -85,9 +85,9 @@ export function TabPager({ top, pages, onOpenSources }: Props) {
           ))}
           <Indicator centers={centers} value={pagerValue} />
         </View>
-        <Pressable onPress={onOpenSources} style={styles.src} hitSlop={space.s}>
+        <Pressable onPress={onOpenSettings} style={styles.src} hitSlop={space.s} accessibilityLabel="设置">
           <Text variant="ui" ink="inkMuted" style={styles.srcText}>
-            音源
+            设置
           </Text>
         </Pressable>
       </View>
