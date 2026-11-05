@@ -47,7 +47,7 @@ export function Aperture({ size = icon.size, spinning = true, color }: Props) {
       cancelAnimation(r);
       return;
     }
-    r.value = withRepeat(withTiming(r.value + 360, { duration: choreography.loading.aperture, easing: Easing.linear }), -1, false);
+    r.set(withRepeat(withTiming(r.value + 360, { duration: choreography.loading.aperture, easing: Easing.linear }), -1, false));
     return () => cancelAnimation(r);
   }, [spinning, reducedMotion, r]);
 

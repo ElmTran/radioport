@@ -24,7 +24,7 @@ export function Pressable({ style, children, onPressIn, onPressOut, ...rest }: P
 
   const to = (v: number) => {
     // 减少动效时也保留这个反馈：它只是 160ms 的淡入淡出，在允许范围内
-    pressed.value = reducedMotion ? v : withTiming(v, { duration: duration.press, easing: ease });
+    pressed.set(reducedMotion ? v : withTiming(v, { duration: duration.press, easing: ease }));
   };
 
   return (

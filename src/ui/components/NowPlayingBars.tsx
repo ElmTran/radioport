@@ -36,14 +36,11 @@ function Bar({ period, phase, active }: { period: number; phase: number; active:
   useEffect(() => {
     if (!active || reducedMotion) {
       cancelAnimation(s);
-      if (reducedMotion) s.value = 0.6;
+      if (reducedMotion) s.set(0.6);
       return;
     }
-    s.value = from;
-    s.value = withDelay(
-      phase * 120,
-      withRepeat(withTiming(to, { duration: period, easing: ease }), -1, true),
-    );
+    s.set(from);
+    s.set(withDelay(phase * 120, withRepeat(withTiming(to, { duration: period, easing: ease }), -1, true)));
     return () => cancelAnimation(s);
   }, [active, reducedMotion, period, phase, s]);
 
