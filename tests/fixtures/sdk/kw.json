@@ -1,0 +1,2242 @@
+{
+ "source": "kw",
+ "lx": "0669d1b",
+ "now": 1793869005278,
+ "random": 0.1234567890123456,
+ "scenarios": [
+  {
+   "name": "search",
+   "op": "search",
+   "args": [
+    "富士山下 陈奕迅",
+    1,
+    3
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://search.kuwo.cn/r.s?client=kt&all=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%8B%20%E9%99%88%E5%A5%95%E8%BF%85&pn=0&rn=3&uid=794762570&ver=kwplayer_ar_9.2.2.1&vipver=1&show_copyright_off=1&newver=1&ft=music&cluster=0&strategy=2012&encoding=utf8&rformat=json&vermerge=1&mobi=1&issubtitle=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/plain; charset=utf-8"
+      },
+      "url": "http://search.kuwo.cn/r.s?client=kt&all=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E4%B8%8B%20%E9%99%88%E5%A5%95%E8%BF%85&pn=0&rn=3&uid=794762570&ver=kwplayer_ar_9.2.2.1&vipver=1&show_copyright_off=1&newver=1&ft=music&cluster=0&strategy=2012&encoding=utf8&rformat=json&vermerge=1&mobi=1&issubtitle=1",
+      "encoding": "utf8",
+      "body": "{\"ARTISTPIC\":\"\",\"HIT\":\"5471\",\"HITMODE\":\"song\",\"HIT_BUT_OFFLINE\":\"0\",\"MSHOW\":\"0\",\"NEW\":\"0\",\"PN\":\"0\",\"RN\":\"3\",\"SHOW\":\"3\",\"TOTAL\":\"5471\",\"UK\":\"4af45fdf-59aa-4121-8adc-6fa42fd727e6\",\"abslist\":[{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"What's Going On...?\",\"ALBUMID\":\"9665399\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"28423286\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"259\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"0\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.29Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:h,bitrate:128,format:mp3,size:3.96Mb\",\"MUSICRID\":\"MUSIC_28423286\",\"MVFLAG\":\"0\",\"MVPIC\":\"\",\"MVQUALITY\":\"\",\"NAME\":\"富士山下\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.96Mb;level:bcms,bitrate:22000,format:mgg,size:20.64Mb;level:zply,bitrate:20900,format:mflac,size:160.49Mb;level:zpga501,bitrate:20501,format:mflac,size:68.32Mb;level:zpga201,bitrate:20201,format:mflac,size:26.42Mb;level:zpga714,bitrate:24000,format:mgg,size:31.43Mb;level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.29Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:h,bitrate:128,format:mp3,size:3.96Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"富士山下\",\"SUBLIST\":[{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"What's Going On...? (2nd Edition)\",\"ALBUMID\":\"791861\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"63217775\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"259\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"0\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.29Mb;level:p,bitrate:300,format:ogg,size:9.52Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:h,bitrate:128,format:mp3,size:3.96Mb\",\"MUSICRID\":\"MUSIC_63217775\",\"MVFLAG\":\"0\",\"MVPIC\":\"\",\"MVQUALITY\":\"\",\"NAME\":\"富士山下\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.96Mb;level:bcms,bitrate:22000,format:mgg,size:20.64Mb;level:zply,bitrate:20900,format:mflac,size:160.5Mb;level:zpga501,bitrate:20501,format:mflac,size:68.54Mb;level:zpga201,bitrate:20201,format:mflac,size:26.42Mb;level:zpga714,bitrate:24000,format:mgg,size:31.43Mb;level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.29Mb;level:p,bitrate:300,format:ogg,size:9.52Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:h,bitrate:128,format:mp3,size:3.96Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"富士山下\",\"SUBTITLE\":\"\",\"TAG\":\"http://218.30.20.121:5699/caiqin/caiqinijx1002/1023163279.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"1\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"0\",\"refrain_start\":\"0\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s80/96/1290718577.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"2023-12-08 00:00:00\"},{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"What's Going On...? (Remastered 2019)\",\"ALBUMID\":\"9570\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"317730\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"259\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"3\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.62Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:h,bitrate:128,format:mp3,size:3.96Mb\",\"MUSICRID\":\"MUSIC_317730\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/23/88/3748245235.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"富士山下\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.96Mb;level:bcms,bitrate:22000,format:mgg,size:20.64Mb;level:zply,bitrate:20900,format:mflac,size:160.5Mb;level:zpga501,bitrate:20501,format:mflac,size:68.35Mb;level:zpga201,bitrate:20201,format:mflac,size:26.41Mb;level:zpga714,bitrate:24000,format:mgg,size:31.43Mb;level:ff,bitrate:2000,format:flac,size:26.62Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:h,bitrate:128,format:mp3,size:3.96Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"富士山下\",\"SUBTITLE\":\"《爱情呼叫转移》电影主题曲|《爱我请留言》电视剧插曲\",\"TAG\":\"http://wool.poptang.com/mp3/2031263850.wma\",\"TMEMINFO\":\"level:ff,bitrate:1910,format:mnac,size:13.64Mb;level:ff,bitrate:1900,format:mflac,size:26.62Mb;level:p,bitrate:310,format:mgg,size:9.52Mb;level:h,bitrate:110,format:mgg,size:2.74Mb\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":83968,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img1.kuwo.cn/wmvpic/324/23/88/3748245235.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"8934516\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"101672\",\"refrain_start\":\"58597\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s69/37/149648405.png\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"2019-12-23 00:00:00\"},{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"Love Best 最爱情歌集\",\"ALBUMID\":\"20171\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"387111\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"259\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"3\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.27Mb;level:p,bitrate:300,format:ogg,size:9.5Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.9Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:h,bitrate:128,format:mp3,size:3.96Mb\",\"MUSICRID\":\"MUSIC_387111\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/57/14/4233454018.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"富士山下\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.97Mb;level:bcms,bitrate:22000,format:mgg,size:20.7Mb;level:zply,bitrate:20900,format:mflac,size:160.52Mb;level:zpga501,bitrate:20501,format:mflac,size:68.35Mb;level:zpga201,bitrate:20201,format:mflac,size:26.42Mb;level:zpga714,bitrate:24000,format:mgg,size:31.43Mb;level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.27Mb;level:p,bitrate:300,format:ogg,size:9.5Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.9Mb;level:h,bitrate:128,format:mp3,size:3.96Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"富士山下\",\"SUBTITLE\":\"《爱情转移》粤语版\",\"TAG\":\"http://data5.13139.com/fd1/5/1364/49045549.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":18432,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img2.kuwo.cn/wmvpic/324/57/14/4233454018.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"8934516\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"101642\",\"refrain_start\":\"58606\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/89/38/698947751.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"\"}],\"SUBTITLE\":\"\",\"TAG\":\"http://w04.funmtv.com/Wmam/L/200512203187926/1401048683.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"1\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"101672\",\"refrain_start\":\"58597\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s66/70/1259603879.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"\"},{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"认了吧\",\"ALBUMID\":\"10157\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"239082\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"260\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"3\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.38Mb;level:p,bitrate:192,format:ogg,size:5.39Mb;level:p,bitrate:300,format:ogg,size:9.6Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.92Mb;level:s,bitrate:48,format:aac,size:1.5Mb;level:h,bitrate:128,format:mp3,size:3.97Mb\",\"MUSICRID\":\"MUSIC_239082\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/73/48/2243545378.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"爱情转移\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.99Mb;level:bcms,bitrate:22000,format:mgg,size:20.75Mb;level:zply,bitrate:20900,format:mflac,size:161.1Mb;level:zpga501,bitrate:20501,format:mflac,size:67.23Mb;level:zpga201,bitrate:20201,format:mflac,size:26.13Mb;level:zpga714,bitrate:24000,format:mgg,size:31.46Mb;level:ff,bitrate:2000,format:flac,size:26.38Mb;level:p,bitrate:192,format:ogg,size:5.39Mb;level:p,bitrate:300,format:ogg,size:9.6Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.92Mb;level:h,bitrate:128,format:mp3,size:3.97Mb;level:s,bitrate:48,format:aac,size:1.5Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"爱情转移\",\"SUBLIST\":[{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"爱情呼叫转移\",\"ALBUMID\":\"2176437\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"22817680\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"255\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"0\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.97Mb;level:p,bitrate:192,format:ogg,size:5.42Mb;level:p,bitrate:300,format:ogg,size:9.69Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.76Mb;level:s,bitrate:48,format:aac,size:1.48Mb;level:h,bitrate:128,format:mp3,size:3.91Mb\",\"MUSICRID\":\"MUSIC_22817680\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/13/88/3572915383.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"爱情转移\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.88Mb;level:bcms,bitrate:22000,format:mgg,size:20.85Mb;level:zply,bitrate:20900,format:mflac,size:161.67Mb;level:zpga501,bitrate:20501,format:mflac,size:68.08Mb;level:zpga201,bitrate:20201,format:mflac,size:26.53Mb;level:zpga714,bitrate:24000,format:mgg,size:31.52Mb;level:ff,bitrate:2000,format:flac,size:26.97Mb;level:p,bitrate:192,format:ogg,size:5.42Mb;level:p,bitrate:300,format:ogg,size:9.69Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.76Mb;level:h,bitrate:128,format:mp3,size:3.91Mb;level:s,bitrate:48,format:aac,size:1.48Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"爱情转移\",\"SUBTITLE\":\"《爱情呼叫转移》电影主题曲\",\"TAG\":\"http://data5.13139.com/fd1/2/599/2013780772.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img3.kuwo.cn/wmvpic/324/13/88/3572915383.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"8247190\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"1\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"101661\",\"refrain_start\":\"58984\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s47/80/4198335286.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"\"},{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"The First Eleven Years 然后呢 - 1997-2007陈奕迅跨世纪国语精选\",\"ALBUMID\":\"552678\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"7077416\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"262\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"0\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.38Mb;level:p,bitrate:300,format:ogg,size:9.57Mb;level:h,bitrate:100,format:ogg,size:2.78Mb;level:p,bitrate:320,format:mp3,size:10.0Mb;level:s,bitrate:48,format:aac,size:1.51Mb;level:h,bitrate:128,format:mp3,size:4.0Mb\",\"MUSICRID\":\"MUSIC_7077416\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/13/88/3572915383.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"爱情转移\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:7.04Mb;level:bcms,bitrate:22000,format:mgg,size:20.72Mb;level:zply,bitrate:20900,format:mflac,size:161.46Mb;level:zpga501,bitrate:20501,format:mflac,size:67.3Mb;level:zpga201,bitrate:20201,format:mflac,size:26.15Mb;level:zpga714,bitrate:24000,format:mgg,size:31.49Mb;level:ff,bitrate:2000,format:flac,size:26.38Mb;level:p,bitrate:300,format:ogg,size:9.57Mb;level:h,bitrate:100,format:ogg,size:2.78Mb;level:p,bitrate:320,format:mp3,size:10.0Mb;level:h,bitrate:128,format:mp3,size:4.0Mb;level:s,bitrate:48,format:aac,size:1.51Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"爱情转移\",\"SUBTITLE\":\"《爱情呼叫转移》电影主题曲\",\"TAG\":\"http://www.piaohoo.com/images/lizongsheng/music/1273241623.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img1.kuwo.cn/wmvpic/324/13/88/3572915383.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"8247190\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"104201\",\"refrain_start\":\"61153\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/69/57/4131465418.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"2009-12-28 00:00:00\"},{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"LOVE 国语情歌集\",\"ALBUMID\":\"27211\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"1037102\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"255\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"2\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:26.97Mb;level:p,bitrate:300,format:ogg,size:9.69Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.76Mb;level:s,bitrate:48,format:aac,size:1.48Mb;level:h,bitrate:128,format:mp3,size:3.91Mb\",\"MUSICRID\":\"MUSIC_1037102\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/68/55/1629050735.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"爱情转移\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.88Mb;level:bcms,bitrate:22000,format:mgg,size:20.85Mb;level:zply,bitrate:20900,format:mflac,size:161.68Mb;level:zpga501,bitrate:20501,format:mflac,size:68.07Mb;level:zpga201,bitrate:20201,format:mflac,size:26.55Mb;level:zpga714,bitrate:24000,format:mgg,size:31.52Mb;level:ff,bitrate:2000,format:flac,size:26.97Mb;level:p,bitrate:300,format:ogg,size:9.69Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.76Mb;level:h,bitrate:128,format:mp3,size:3.91Mb;level:s,bitrate:48,format:aac,size:1.48Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"爱情转移\",\"SUBTITLE\":\"《爱情呼叫转移》电影主题曲\",\"TAG\":\"http://data1.13139.com/fd1/music_tt9014/19/1867228646.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img2.kuwo.cn/wmvpic/324/68/55/1629050735.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"251878\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"88745\",\"refrain_start\":\"57350\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s26/76/2333532971.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"2009-12-28 00:00:00\"}],\"SUBTITLE\":\"《爱情呼叫转移》电影主题曲\",\"TAG\":\"http://data3.13139.com/fd1/music/1/410/1133641728.wma\",\"TMEMINFO\":\"level:ff,bitrate:1910,format:mnac,size:13.68Mb\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":81920,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img4.kuwo.cn/wmvpic/324/73/48/2243545378.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"251878\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"1\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"101707\",\"refrain_start\":\"59105\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,9,10,20\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s27/17/4193958611.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"2020-07-06 00:00:00\"},{\"AARTIST\":\"Eason Chan\",\"ALBUM\":\"空\",\"ALBUMID\":\"2531733\",\"ALIAS\":\"\",\"ARTIST\":\"陈奕迅\",\"ARTISTID\":\"47\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"244504942\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"104\",\"FARTIST\":\"陈奕迅\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"0\",\"MINFO\":\"level:h,bitrate:100,format:ogg,size:1.12Mb;level:s,bitrate:48,format:aac,size:621.58Kb;level:h,bitrate:128,format:mp3,size:1.59Mb\",\"MUSICRID\":\"MUSIC_244504942\",\"MVFLAG\":\"0\",\"MVPIC\":\"\",\"MVQUALITY\":\"\",\"NAME\":\"富士山下 (2007年度十大劲歌金曲颁奖典礼现场)\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:2.8Mb;level:bcms,bitrate:22000,format:mgg,size:6.91Mb;level:zpga501,bitrate:20501,format:mflac,size:29.81Mb;level:zpga201,bitrate:20201,format:mflac,size:11.34Mb;level:zpga714,bitrate:24000,format:mgg,size:12.18Mb;level:h,bitrate:100,format:ogg,size:1.12Mb;level:h,bitrate:128,format:mp3,size:1.59Mb;level:s,bitrate:48,format:aac,size:621.58Kb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"富士山下 (2007年度十大劲歌金曲颁奖典礼现场)\",\"SUBLIST\":[],\"SUBTITLE\":\"\",\"TAG\":\"http://5.531bbs.com:2/2005/01/0207/2125008660.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"47\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"\",\"info\":\"xxxx\",\"iot_info\":\"\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"0\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"0\",\"overseas_nplay\":\"0\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"38000\",\"refrain_start\":\"8000\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/22/23/1085433849.jpg\",\"web_artistpic_short\":\"120/37/26/3816222178.jpg\",\"web_timingonline\":\"\"}],\"searchgroup\":\"englishcorrect\"}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "kw_28423286",
+      "name": "富士山下",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": "04:19",
+      "meta": {
+       "songId": "28423286",
+       "albumName": "What's Going On...?",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.96Mb"
+        },
+        {
+         "type": "320k",
+         "size": "9.89Mb"
+        },
+        {
+         "type": "flac",
+         "size": "26.62Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "26.62MB"
+        },
+        "320k": {
+         "size": "9.89MB"
+        },
+        "128k": {
+         "size": "3.96MB"
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_239082",
+      "name": "爱情转移",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": "04:20",
+      "meta": {
+       "songId": "239082",
+       "albumName": "认了吧",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.97Mb"
+        },
+        {
+         "type": "320k",
+         "size": "9.92Mb"
+        },
+        {
+         "type": "flac",
+         "size": "26.38Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "26.38MB"
+        },
+        "320k": {
+         "size": "9.92MB"
+        },
+        "128k": {
+         "size": "3.97MB"
+        }
+       },
+       "albumId": "10157"
+      }
+     },
+     {
+      "id": "kw_244504942",
+      "name": "富士山下 (2007年度十大劲歌金曲颁奖典礼现场)",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": "01:44",
+      "meta": {
+       "songId": "244504942",
+       "albumName": "空",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "1.59Mb"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "1.59MB"
+        }
+       },
+       "albumId": "2531733"
+      }
+     }
+    ],
+    "total": 5471,
+    "page": 1,
+    "limit": 3,
+    "source": "kw"
+   }
+  },
+  {
+   "name": "search-entity",
+   "op": "search",
+   "args": [
+    "R&B",
+    1,
+    2
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://search.kuwo.cn/r.s?client=kt&all=R%26B&pn=0&rn=2&uid=794762570&ver=kwplayer_ar_9.2.2.1&vipver=1&show_copyright_off=1&newver=1&ft=music&cluster=0&strategy=2012&encoding=utf8&rformat=json&vermerge=1&mobi=1&issubtitle=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/plain; charset=utf-8"
+      },
+      "url": "http://search.kuwo.cn/r.s?client=kt&all=R%26B&pn=0&rn=2&uid=794762570&ver=kwplayer_ar_9.2.2.1&vipver=1&show_copyright_off=1&newver=1&ft=music&cluster=0&strategy=2012&encoding=utf8&rformat=json&vermerge=1&mobi=1&issubtitle=1",
+      "encoding": "utf8",
+      "body": "{\"ARTISTPIC\":\"\",\"HIT\":\"6797\",\"HITMODE\":\"song\",\"HIT_BUT_OFFLINE\":\"0\",\"MSHOW\":\"0\",\"NEW\":\"0\",\"PN\":\"0\",\"RN\":\"2\",\"SHOW\":\"2\",\"TOTAL\":\"6797\",\"UK\":\"eb3169d0-10ab-4360-a330-a387a668178a\",\"abslist\":[{\"AARTIST\":\"娃娃脸\",\"ALBUM\":\"Grown & Sexy\",\"ALBUMID\":\"6532\",\"ALIAS\":\"\",\"ARTIST\":\"Babyface\",\"ARTISTID\":\"4087\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"113322\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"236\",\"FARTIST\":\"Babyface\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"关于邂逅、爱情和相守的故事\",\"KMARK\":\"1\",\"MINFO\":\"level:h,bitrate:100,format:ogg,size:2.68Mb;level:p,bitrate:320,format:mp3,size:9.01Mb;level:s,bitrate:48,format:aac,size:1.38Mb;level:h,bitrate:128,format:mp3,size:3.6Mb\",\"MUSICRID\":\"MUSIC_113322\",\"MVFLAG\":\"0\",\"MVPIC\":\"\",\"MVQUALITY\":\"\",\"NAME\":\"Drama, Love & 'Lationships\",\"NEW\":\"0\",\"N_MINFO\":\"level:h,bitrate:100,format:ogg,size:2.68Mb;level:p,bitrate:320,format:mp3,size:9.01Mb;level:h,bitrate:128,format:mp3,size:3.6Mb;level:s,bitrate:48,format:aac,size:1.38Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"Drama, Love & 'Lationships\",\"SUBLIST\":[],\"SUBTITLE\":\"\",\"TAG\":\"http://222.33.56.102:8089/wma/nan/chenxing/cx_tcgd/880747603.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"4087\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,C_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"1\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"0\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"0\",\"overseas_nplay\":\"0\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"220896\",\"refrain_start\":\"174484\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,6,7,9,10\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s39/43/1782688963.jpg\",\"web_artistpic_short\":\"120/s4s53/49/3043464127.jpg\",\"web_timingonline\":\"2005-10-06 00:00:00\"},{\"AARTIST\":\"碧昂丝·诺利斯\",\"ALBUM\":\"Songs for Japan\",\"ALBUMID\":\"3619720\",\"ALIAS\":\"\",\"ARTIST\":\"Beyoncé\",\"ARTISTID\":\"41403\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"226668\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"228\",\"FARTIST\":\"Beyoncé\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"无可替代\",\"KMARK\":\"0\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:28.46Mb;level:p,bitrate:320,format:mp3,size:8.72Mb;level:s,bitrate:48,format:aac,size:1.32Mb;level:h,bitrate:128,format:mp3,size:3.49Mb\",\"MUSICRID\":\"MUSIC_226668\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/55/56/2274000619.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"Irreplaceable\",\"NEW\":\"0\",\"N_MINFO\":\"level:ff,bitrate:2000,format:flac,size:28.46Mb;level:p,bitrate:320,format:mp3,size:8.72Mb;level:h,bitrate:128,format:mp3,size:3.49Mb;level:s,bitrate:48,format:aac,size:1.32Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"Irreplaceable\",\"SUBLIST\":[{\"AARTIST\":\"碧昂丝·诺利斯\",\"ALBUM\":\"B'Day (Deluxe Edition)\",\"ALBUMID\":\"10028\",\"ALIAS\":\"\",\"ARTIST\":\"Beyoncé\",\"ARTISTID\":\"41403\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"234027\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"228\",\"FARTIST\":\"Beyoncé\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"无可替代\",\"KMARK\":\"0\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:28.54Mb;level:p,bitrate:320,format:mp3,size:8.72Mb;level:s,bitrate:48,format:aac,size:1.33Mb;level:h,bitrate:128,format:mp3,size:3.49Mb\",\"MUSICRID\":\"MUSIC_234027\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/s4s34/62/3879179815.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"Irreplaceable\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.14Mb;level:bcms,bitrate:22000,format:mgg,size:20.9Mb;level:zply,bitrate:20900,format:mflac,size:164.09Mb;level:zpga501,bitrate:20501,format:mflac,size:71.86Mb;level:zpga201,bitrate:20201,format:mflac,size:27.79Mb;level:zpga714,bitrate:24000,format:mgg,size:32.31Mb;level:ff,bitrate:2000,format:flac,size:28.54Mb;level:p,bitrate:320,format:mp3,size:8.72Mb;level:h,bitrate:128,format:mp3,size:3.49Mb;level:s,bitrate:48,format:aac,size:1.33Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"16711935\",\"PROVIDER\":\"\",\"SONGNAME\":\"Irreplaceable\",\"SUBTITLE\":\"\",\"TAG\":\"http://dx.moto8.cn/2028125928.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"41403\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img2.kuwo.cn/wmvpic/324/s4s34/62/3879179815.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,C_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"1\",\"download\":\"1\",\"play\":\"1\",\"vid\":\"8104937\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"0\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"0\",\"overseas_nplay\":\"0\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"68661\",\"refrain_start\":\"43526\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,6,7,9,10\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s41/14/3955504848.jpg\",\"web_artistpic_short\":\"120/46/18/728805695.jpg\",\"web_timingonline\":\"2014-11-17 00:00:00\"},{\"AARTIST\":\"碧昂丝·诺利斯\",\"ALBUM\":\"B'day\",\"ALBUMID\":\"289265\",\"ALIAS\":\"\",\"ARTIST\":\"Beyoncé\",\"ARTISTID\":\"41403\",\"CanSetRing\":\"1\",\"CanSetRingback\":\"1\",\"DC_TARGETID\":\"138170\",\"DC_TARGETTYPE\":\"music\",\"DURATION\":\"227\",\"FARTIST\":\"Beyoncé\",\"FORMAT\":\"wma\",\"FSONGNAME\":\"\",\"KMARK\":\"0\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:28.41Mb;level:p,bitrate:192,format:ogg,size:5.56Mb;level:p,bitrate:300,format:ogg,size:9.48Mb;level:h,bitrate:100,format:ogg,size:2.68Mb;level:p,bitrate:320,format:mp3,size:8.69Mb;level:s,bitrate:48,format:aac,size:1.32Mb;level:h,bitrate:128,format:mp3,size:3.48Mb\",\"MUSICRID\":\"MUSIC_138170\",\"MVFLAG\":\"1\",\"MVPIC\":\"324/55/56/2274000619.jpg\",\"MVQUALITY\":\"MP4;MP4L\",\"NAME\":\"Irreplaceable\",\"NEW\":\"0\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.12Mb;level:bcms,bitrate:22000,format:mgg,size:20.81Mb;level:zply,bitrate:20900,format:mflac,size:163.07Mb;level:zpga501,bitrate:20501,format:mflac,size:71.62Mb;level:zpga201,bitrate:20201,format:mflac,size:27.67Mb;level:zpga714,bitrate:24000,format:mgg,size:32.08Mb;level:ff,bitrate:2000,format:flac,size:28.41Mb;level:p,bitrate:192,format:ogg,size:5.56Mb;level:p,bitrate:300,format:ogg,size:9.48Mb;level:h,bitrate:100,format:ogg,size:2.68Mb;level:p,bitrate:320,format:mp3,size:8.69Mb;level:h,bitrate:128,format:mp3,size:3.48Mb;level:s,bitrate:48,format:aac,size:1.32Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"ONLINE\":\"1\",\"PAY\":\"8913032\",\"PROVIDER\":\"\",\"SONGNAME\":\"Irreplaceable\",\"SUBTITLE\":\"\",\"TAG\":\"http://dv.ha9123.com/bbxx2006/55acd/00895/2013515041.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"41403\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"0\",\"hts_MVPIC\":\"https://img3.kuwo.cn/wmvpic/324/55/56/2274000619.jpg\",\"info\":\"xxxx\",\"iot_info\":\"D_1,G_1,H_1\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"224964\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"0\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1000\",\"download\":\"1000\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"0\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"0\",\"local_encrypt\":\"0\",\"ndown\":\"000111111111\",\"nplay\":\"000111111111\",\"overseas_ndown\":\"0\",\"overseas_nplay\":\"0\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":0,\"play\":\"1000\",\"refrain_end\":\"67651\",\"refrain_start\":\"44025\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"0\",\"web_albumpic_short\":\"120/s4s51/8/938722296.jpg\",\"web_artistpic_short\":\"120/46/18/728805695.jpg\",\"web_timingonline\":\"2006-09-05 00:00:00\"}],\"SUBTITLE\":\"\",\"TAG\":\"http://1.yyttt.com/20070310/Y/200722819791/675493008.wma\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"allartistid\":\"41403\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"content_type\":\"0\",\"fpay\":\"1\",\"hts_MVPIC\":\"https://img3.kuwo.cn/wmvpic/324/55/56/2274000619.jpg\",\"info\":\"xxxx\",\"iot_info\":\"A_10,B_10,C_10,D_10,F_10,G_10,H_10\",\"isRedSong\":0,\"isdownload\":\"0\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"224964\"},\"nationid\":\"0\",\"opay\":\"0\",\"originalsongtype\":\"0\",\"overseas_copyright\":\"1\",\"overseas_pay\":\"0\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"0\",\"overseas_nplay\":\"0\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"68662\",\"refrain_start\":\"44035\",\"tips_intercept\":\"0\"},\"react_type\":\"\",\"signal\":\"\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"svip_preview\":\"0\",\"terminal\":\"1,2,3,4,5,6,7,9,10\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\",\"web_albumpic_short\":\"120/s4s38/42/1160247958.jpg\",\"web_artistpic_short\":\"120/46/18/728805695.jpg\",\"web_timingonline\":\"\"}],\"searchgroup\":\"englishcorrect\"}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "kw_113322",
+      "name": "Drama, Love & 'Lationships",
+      "singer": "Babyface",
+      "source": "kw",
+      "interval": "03:56",
+      "meta": {
+       "songId": "113322",
+       "albumName": "Grown & Sexy",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.6Mb"
+        },
+        {
+         "type": "320k",
+         "size": "9.01Mb"
+        }
+       ],
+       "_qualitys": {
+        "320k": {
+         "size": "9.01MB"
+        },
+        "128k": {
+         "size": "3.6MB"
+        }
+       },
+       "albumId": "6532"
+      }
+     },
+     {
+      "id": "kw_226668",
+      "name": "Irreplaceable",
+      "singer": "Beyoncé",
+      "source": "kw",
+      "interval": "03:48",
+      "meta": {
+       "songId": "226668",
+       "albumName": "Songs for Japan",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.49Mb"
+        },
+        {
+         "type": "320k",
+         "size": "8.72Mb"
+        },
+        {
+         "type": "flac",
+         "size": "28.46Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "28.46MB"
+        },
+        "320k": {
+         "size": "8.72MB"
+        },
+        "128k": {
+         "size": "3.49MB"
+        }
+       },
+       "albumId": "3619720"
+      }
+     }
+    ],
+    "total": 6797,
+    "page": 1,
+    "limit": 2,
+    "source": "kw"
+   }
+  },
+  {
+   "name": "pic",
+   "op": "getPic",
+   "args": [
+    {
+     "id": "kw_28423286",
+     "name": "富士山下",
+     "singer": "陈奕迅",
+     "source": "kw",
+     "interval": "04:19",
+     "meta": {
+      "songId": "28423286",
+      "albumName": "What's Going On...?",
+      "picUrl": null,
+      "qualitys": [
+       {
+        "type": "128k",
+        "size": "3.96Mb"
+       },
+       {
+        "type": "320k",
+        "size": "9.89Mb"
+       },
+       {
+        "type": "flac",
+        "size": "26.62Mb"
+       }
+      ],
+      "_qualitys": {
+       "flac": {
+        "size": "26.62MB"
+       },
+       "320k": {
+        "size": "9.89MB"
+       },
+       "128k": {
+        "size": "3.96MB"
+       }
+      },
+      "albumId": "9665399"
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://artistpicserver.kuwo.cn/pic.web?corp=kuwo&type=rid_pic&pictype=500&size=500&rid=28423286",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/html"
+      },
+      "url": "http://artistpicserver.kuwo.cn/pic.web?corp=kuwo&type=rid_pic&pictype=500&size=500&rid=28423286",
+      "encoding": "utf8",
+      "body": "http://img1.kwcdn.kuwo.cn/star/albumcover/500/s4s66/70/1259603879.jpg"
+     }
+    }
+   ],
+   "expected": "http://img1.kwcdn.kuwo.cn/star/albumcover/500/s4s66/70/1259603879.jpg"
+  },
+  {
+   "name": "lyric-lrcx",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "kw_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "kw",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": ""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": true,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+      "encoding": "base64",
+      "body": "dHA9Y29udGVudA0KY29udGVudC1sZW5ndGg6IDENCg0KeJwlz0F2qjAYBtAFOaB5BpUhFCJQQRD48susREAgWlupUlbf0/MWcAc3OEe2r6OS2An7rehj5yMlnpT8o3HWQRLwYDY4065jeyW8lVpHn+LHUPNpu1m4hxFdNH/3Ktl0KmHtYr7G23AIWp5unyVouKVFL4YyRwhYSnqizvJzSdpsSCMAG0tir/WP0qkUVpUBIbFbQ0PtLOsJpEsHgC3F9J4BVVdXb8dltACmnBijQhQTYL1m+H59RnLHHhd7db/srfqz/jeuvOlh9mo2QSJuCKcUuYBkY4hCO4Rb/d8hx2AChaNIm6HkvjQRNxkTIA81DRaAt4hH40s1m0oCde6NIPeQkwYkf4gn/3JXR7efg/7FOO7eGfdtY3l4JHoqATPKGFQs4r8fUu9Q0aCr1loHXbN7tuMXtco1rg/j3G3I7e7+vd0n0fGSdgCkxNnOWMELMf25MBP6RMz0W+Pq93t39wtSopQd"
+     }
+    }
+   ],
+   "expected": {
+    "lyric": "[ver:v1.0]\n[ti:测试歌名 & 副题]\n[ar:测试歌手]\n[kuwo:0357]\n[00:01.000]第一句\n[00:03.500]第二句\n[00:05.000]没有翻译的第三句\n[00:07.200]末句\n",
+    "tlyric": "[ver:v1.0]\n[ti:测试歌名 & 副题]\n[ar:测试歌手]\n[kuwo:0357]\n[00:01.000]第一句的翻译\n[00:03.500]第二句的翻译\n",
+    "lxlyric": "[ver:v1.0]\n[ti:测试歌名 & 副题]\n[ar:测试歌手]\n[00:01.000]<0,300>第<300,400>一<700,300>句\n[00:03.500]<0,300>第<300,200>二<500,100>句\n[00:05.000]<100,300>没有翻译的第三句\n[00:07.200]<0,600>末句"
+   }
+  },
+  {
+   "name": "lyric-plain",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "kw_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "kw",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": ""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": true,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+      "encoding": "base64",
+      "body": "dHA9Y29udGVudA0KY29udGVudC1sZW5ndGg6IDENCg0KeJwFwdEOgiAUANAP8sEIkHzwodLNO4dJzRv6Ci1zpGylC7++c2AoJM6x3XjMBWgfs7U9jMNbPplRrFGclccoXNfG/XpEDjeCpoaJEra5dKZa+LJI7l3QhOeI9qzzCsT3IqN0X9HldaKPUO+WemscmpakFolVsqM6eNolMPUMxg9RWfYHXygqjA=="
+     }
+    }
+   ],
+   "expected": {
+    "lyric": "[ti:没有逐字]\n[ar:测试]\n[00:01.000]普通一行\n[00:02.5]时间少一位\n[00:03.250]两位小数\n",
+    "tlyric": "",
+    "lxlyric": ""
+   }
+  },
+  {
+   "name": "lyric-bad-dup",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "kw_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "kw",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": ""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": true,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+      "encoding": "base64",
+      "body": "dHA9Y29udGVudA0KY29udGVudC1sZW5ndGg6IDENCg0KeJw1z81uwyAQReFX6khlwSILEjlSXBkHHF9odi2G/HQqdVElyE+fxdgvcD6dAwNgzq5h9Ibudq/aSMiedG7N9LDEBQ2Hgeq5u9B8ZKSR9BcI6ByxHRmRanJQbW+2vx3r7Agnx1y6qh9HrmdA9QMhWXP9OYgXxfOrB/Hq4l0hnl88VcRrF4++xePF80E8v3of4tWUZoW4tyXwBJwaG4O7AQgBf2bA+L7D//pQpGnz5+zzAI3wNpV4czs8N5sXkfliCQ=="
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "lyric-bad-head",
+   "op": "getLyric",
+   "args": [
+    {
+     "id": "kw_1",
+     "name": "测试",
+     "singer": "测试",
+     "source": "kw",
+     "interval": "03:00",
+     "meta": {
+      "songId": "1",
+      "albumName": "",
+      "picUrl": null,
+      "qualitys": [],
+      "_qualitys": {},
+      "albumId": ""
+     }
+    }
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": true,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {},
+      "url": "http://mlyric.kuwo.cn/mobi.s?f=web&type=lyric&lrcx=1&rid=1&encode=utf8",
+      "encoding": "base64",
+      "body": "bm90aGluZw=="
+     }
+    }
+   ],
+   "rejects": true
+  },
+  {
+   "name": "boards",
+   "op": "leaderboard.getBoards",
+   "args": [],
+   "requests": [],
+   "expected": [
+    {
+     "id": "kw__93",
+     "name": "飙升榜",
+     "bangid": "93"
+    },
+    {
+     "id": "kw__17",
+     "name": "新歌榜",
+     "bangid": "17"
+    },
+    {
+     "id": "kw__16",
+     "name": "热歌榜",
+     "bangid": "16"
+    },
+    {
+     "id": "kw__158",
+     "name": "抖音热歌榜",
+     "bangid": "158"
+    },
+    {
+     "id": "kw__292",
+     "name": "铃声榜",
+     "bangid": "292"
+    },
+    {
+     "id": "kw__284",
+     "name": "热评榜",
+     "bangid": "284"
+    },
+    {
+     "id": "kw__290",
+     "name": "ACG新歌榜",
+     "bangid": "290"
+    },
+    {
+     "id": "kw__286",
+     "name": "台湾KKBOX榜",
+     "bangid": "286"
+    },
+    {
+     "id": "kw__279",
+     "name": "冬日暖心榜",
+     "bangid": "279"
+    },
+    {
+     "id": "kw__281",
+     "name": "巴士随身听榜",
+     "bangid": "281"
+    },
+    {
+     "id": "kw__255",
+     "name": "KTV点唱榜",
+     "bangid": "255"
+    },
+    {
+     "id": "kw__280",
+     "name": "家务进行曲榜",
+     "bangid": "280"
+    },
+    {
+     "id": "kw__282",
+     "name": "熬夜修仙榜",
+     "bangid": "282"
+    },
+    {
+     "id": "kw__283",
+     "name": "枕边轻音乐榜",
+     "bangid": "283"
+    },
+    {
+     "id": "kw__278",
+     "name": "古风音乐榜",
+     "bangid": "278"
+    },
+    {
+     "id": "kw__264",
+     "name": "Vlog音乐榜",
+     "bangid": "264"
+    },
+    {
+     "id": "kw__242",
+     "name": "电音榜",
+     "bangid": "242"
+    },
+    {
+     "id": "kw__187",
+     "name": "流行趋势榜",
+     "bangid": "187"
+    },
+    {
+     "id": "kw__204",
+     "name": "现场音乐榜",
+     "bangid": "204"
+    },
+    {
+     "id": "kw__186",
+     "name": "ACG神曲榜",
+     "bangid": "186"
+    },
+    {
+     "id": "kw__185",
+     "name": "最强翻唱榜",
+     "bangid": "185"
+    },
+    {
+     "id": "kw__26",
+     "name": "经典怀旧榜",
+     "bangid": "26"
+    },
+    {
+     "id": "kw__104",
+     "name": "华语榜",
+     "bangid": "104"
+    },
+    {
+     "id": "kw__182",
+     "name": "粤语榜",
+     "bangid": "182"
+    },
+    {
+     "id": "kw__22",
+     "name": "欧美榜",
+     "bangid": "22"
+    },
+    {
+     "id": "kw__184",
+     "name": "韩语榜",
+     "bangid": "184"
+    },
+    {
+     "id": "kw__183",
+     "name": "日语榜",
+     "bangid": "183"
+    },
+    {
+     "id": "kw__145",
+     "name": "会员畅听榜",
+     "bangid": "145"
+    },
+    {
+     "id": "kw__153",
+     "name": "网红新歌榜",
+     "bangid": "153"
+    },
+    {
+     "id": "kw__64",
+     "name": "影视金曲榜",
+     "bangid": "64"
+    },
+    {
+     "id": "kw__176",
+     "name": "DJ嗨歌榜",
+     "bangid": "176"
+    },
+    {
+     "id": "kw__106",
+     "name": "真声音",
+     "bangid": "106"
+    },
+    {
+     "id": "kw__12",
+     "name": "Billboard榜",
+     "bangid": "12"
+    },
+    {
+     "id": "kw__49",
+     "name": "iTunes音乐榜",
+     "bangid": "49"
+    },
+    {
+     "id": "kw__180",
+     "name": "beatport电音榜",
+     "bangid": "180"
+    },
+    {
+     "id": "kw__13",
+     "name": "英国UK榜",
+     "bangid": "13"
+    },
+    {
+     "id": "kw__164",
+     "name": "百大DJ榜",
+     "bangid": "164"
+    },
+    {
+     "id": "kw__246",
+     "name": "YouTube音乐排行榜",
+     "bangid": "246"
+    },
+    {
+     "id": "kw__265",
+     "name": "韩国Genie榜",
+     "bangid": "265"
+    },
+    {
+     "id": "kw__14",
+     "name": "韩国M-net榜",
+     "bangid": "14"
+    },
+    {
+     "id": "kw__8",
+     "name": "香港电台榜",
+     "bangid": "8"
+    },
+    {
+     "id": "kw__15",
+     "name": "日本公信榜",
+     "bangid": "15"
+    },
+    {
+     "id": "kw__151",
+     "name": "腾讯音乐人原创榜",
+     "bangid": "151"
+    }
+   ]
+  },
+  {
+   "name": "board-list",
+   "op": "leaderboard.getList",
+   "args": [
+    "93",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://wbd.kuwo.cn/api/bd/bang/bang_info?data=WkMIYYRh9KUzeRRawjXXaoMHen4RKh1V8Fy%2BlzIzNADTo666ORiMDeHjlF3tGF1DepboQy7YV9oPoe2hryX1o7hmVXa4ujFXpqu5jktJwVK3WTe8ueldViwbQG5VjKWlpXwLzByjOVdZyaNRJv4Q8gXL13wm9%2FT8WlIYYzxXlkdUKWavA4WIWz0nJvDyuZXc&time=1793869005278&appId=y67sprxhhpws&sign=8CABB0DB1625E9676D317487B20EC42E",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/json"
+      },
+      "url": "https://wbd.kuwo.cn/api/bd/bang/bang_info?data=WkMIYYRh9KUzeRRawjXXaoMHen4RKh1V8Fy%2BlzIzNADTo666ORiMDeHjlF3tGF1DepboQy7YV9oPoe2hryX1o7hmVXa4ujFXpqu5jktJwVK3WTe8ueldViwbQG5VjKWlpXwLzByjOVdZyaNRJv4Q8gXL13wm9%2FT8WlIYYzxXlkdUKWavA4WIWz0nJvDyuZXc&time=1793869005278&appId=y67sprxhhpws&sign=8CABB0DB1625E9676D317487B20EC42E",
+      "encoding": "utf8",
+      "body": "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"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "kw_651621673",
+      "name": "无奈的思绪",
+      "singer": "嘉慧",
+      "source": "kw",
+      "interval": "02:36",
+      "meta": {
+       "songId": 651621673,
+       "albumName": "无奈的思绪",
+       "picUrl": "http://img1.kuwo.cn/star/albumcover/300/s4s70/51/3051602051.jpg",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "2.39MB"
+        },
+        {
+         "type": "320k",
+         "size": "5.98MB"
+        },
+        {
+         "type": "flac",
+         "size": "17.29MB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "2.39MB"
+        },
+        "flac": {
+         "size": "17.29MB"
+        },
+        "320k": {
+         "size": "5.98MB"
+        }
+       },
+       "albumId": 103342892
+      }
+     },
+     {
+      "id": "kw_363391",
+      "name": "大海",
+      "singer": "杨培安",
+      "source": "kw",
+      "interval": "04:41",
+      "meta": {
+       "songId": 363391,
+       "albumName": "杨培安III",
+       "picUrl": "http://img1.kuwo.cn/star/albumcover/300/s4s87/74/1414889935.jpg",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "4.3MB"
+        },
+        {
+         "type": "320k",
+         "size": "10.76MB"
+        },
+        {
+         "type": "flac",
+         "size": "30.45MB"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "30.45MB"
+        },
+        "320k": {
+         "size": "10.76MB"
+        },
+        "128k": {
+         "size": "4.3MB"
+        }
+       },
+       "albumId": 17356
+      }
+     },
+     {
+      "id": "kw_664104766",
+      "name": "中国人能飞(双胞胎乐队)",
+      "singer": "梦境里的神、赵茂茂、霉霉",
+      "source": "kw",
+      "interval": "01:11",
+      "meta": {
+       "songId": 664104766,
+       "albumName": "中国人能飞（正版）",
+       "picUrl": "http://img1.kuwo.cn/star/albumcover/300/s4s81/36/463894587.jpg",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "1.09MB"
+        },
+        {
+         "type": "320k",
+         "size": "2.73MB"
+        },
+        {
+         "type": "flac",
+         "size": "13.3MB"
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": "1.09MB"
+        },
+        "flac": {
+         "size": "13.3MB"
+        },
+        "320k": {
+         "size": "2.73MB"
+        }
+       },
+       "albumId": 106396367
+      }
+     }
+    ],
+    "total": 300,
+    "page": 1,
+    "limit": 100,
+    "source": "kw"
+   }
+  },
+  {
+   "name": "sorts",
+   "op": "songlist.sorts",
+   "args": [],
+   "requests": [],
+   "expected": [
+    {
+     "id": "new",
+     "name": "最新"
+    },
+    {
+     "id": "hot",
+     "name": "最热"
+    }
+   ]
+  },
+  {
+   "name": "tags",
+   "op": "songlist.getTags",
+   "args": [],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getTagList?cmd=rcm_keyword_playlist&user=0&prod=kwplayer_pc_9.0.5.0&vipver=9.0.5.0&source=kwplayer_pc_9.0.5.0&loginUid=0&loginSid=0&appUid=76039576",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "",
+      "headers": {
+       "content-type": "application/json;charset=UTF-8"
+      },
+      "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getTagList?cmd=rcm_keyword_playlist&user=0&prod=kwplayer_pc_9.0.5.0&vipver=9.0.5.0&source=kwplayer_pc_9.0.5.0&loginUid=0&loginSid=0&appUid=76039576",
+      "encoding": "utf8",
+      "body": "{\"code\":200,\"curTime\":1793869008008,\"data\":[{\"img\":\"http://img1.kwcdn.kuwo.cn/star/upload/3/3/1531190823779_.png\",\"mdigest\":\"5\",\"data\":[{\"extend\":\"\",\"img\":\"https://kwimg4.kuwo.cn/star/upload/57/71/1600940613945_.png\",\"name\":\"经典老歌专区\",\"digest\":\"43\",\"id\":\"211\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"https://kwimg3.kuwo.cn/star/upload/21/79/1617004704765_.png\",\"name\":\"网红专区\",\"digest\":\"43\",\"id\":\"87\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"https://kwimg4.kuwo.cn/star/upload/5/86/1617253194650_.png\",\"name\":\"DJ专区\",\"digest\":\"43\",\"id\":\"1\",\"isnew\":\"0\"}],\"name\":\"专区\",\"id\":\"68\",\"type\":\"list\",\"img1\":\"http://kwimg3.kuwo.cn/star/upload/47/20/1548987670838_.png\"},{\"img\":\"http://img2.kwcdn.kuwo.cn/star/upload/11/11/1531190823851_.png\",\"mdigest\":\"5\",\"data\":[{\"extend\":\"|HOT\",\"img\":\"https://h5s.kuwo.cn/upload/pictures/20260707/fbc9f8dd0ab9b35a81581a6a055d227a.jpg\",\"name\":\"短视频\",\"digest\":\"10000\",\"id\":\"2189\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/upload/6/6/1507883159190_.png\",\"name\":\"经典\",\"digest\":\"10000\",\"id\":\"1265\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"http://kwimg3.kuwo.cn/star/upload/44/27/1640834798273_.jpeg\",\"name\":\"情歌\",\"digest\":\"10000\",\"id\":\"2200\",\"isnew\":\"0\"}],\"name\":\"主题\",\"id\":\"5\",\"type\":\"list\",\"img1\":\"http://kwimg2.kuwo.cn/star/upload/46/19/1548987670837_.png\"},{\"img\":\"http://img1.kwcdn.kuwo.cn/star/upload/15/15/1531191300399_.png\",\"mdigest\":\"5\",\"data\":[{\"extend\":\"\",\"img\":\"http://img3.kwcdn.kuwo.cn/star/upload/7/7/1507880388103_.png\",\"name\":\"伤感\",\"digest\":\"10000\",\"id\":\"146\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"http://img4.kwcdn.kuwo.cn/star/upload/3/3/1517380562355_.png\",\"name\":\"解压\",\"digest\":\"10000\",\"id\":\"62\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"http://img3.kwcdn.kuwo.cn/star/upload/13/13/1507881732397_.png\",\"name\":\"励志\",\"digest\":\"10000\",\"id\":\"58\",\"isnew\":\"0\"}],\"name\":\"心情\",\"id\":\"1\",\"type\":\"list\",\"img1\":\"http://kwimg4.kuwo.cn/star/upload/24/53/1548987666657_.png\"}],\"msg\":\"success\",\"profileId\":\"site\",\"reqId\":\"d9816452-afca-44b4-b572-2998f0210f16\",\"tId\":\"\"}"
+     }
+    },
+    {
+     "method": "get",
+     "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getRcmTagList?loginUid=0&loginSid=0&appUid=76039576",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "",
+      "headers": {
+       "content-type": "application/json;charset=UTF-8"
+      },
+      "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getRcmTagList?loginUid=0&loginSid=0&appUid=76039576",
+      "encoding": "utf8",
+      "body": "{\"code\":200,\"curTime\":1793869008085,\"data\":[{\"img\":\"\",\"mdigest\":\"5\",\"data\":[{\"extend\":\"\",\"img\":\"https://h5s.kuwo.cn/upload/pictures/20260707/fbc9f8dd0ab9b35a81581a6a055d227a.jpg\",\"name\":\"短视频\",\"digest\":\"10000\",\"id\":\"2189\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/upload/6/6/1507883159190_.png\",\"name\":\"经典\",\"digest\":\"10000\",\"id\":\"1265\",\"isnew\":\"0\"},{\"extend\":\"\",\"img\":\"http://kwimg3.kuwo.cn/star/upload/44/27/1640834798273_.jpeg\",\"name\":\"情歌\",\"digest\":\"10000\",\"id\":\"2200\",\"isnew\":\"0\"}],\"name\":\"首页推荐标签\",\"id\":\"1\",\"type\":\"list\"}],\"msg\":\"success\",\"profileId\":\"site\",\"reqId\":\"55b01c0f-71e1-4a65-b569-4b3cc9fe4fcf\",\"tId\":\"\"}"
+     }
+    }
+   ],
+   "expected": {
+    "tags": [
+     {
+      "name": "专区",
+      "list": [
+       {
+        "id": "211-43",
+        "name": "经典老歌专区",
+        "parentId": "68",
+        "parentName": "专区",
+        "source": "kw"
+       },
+       {
+        "id": "87-43",
+        "name": "网红专区",
+        "parentId": "68",
+        "parentName": "专区",
+        "source": "kw"
+       },
+       {
+        "id": "1-43",
+        "name": "DJ专区",
+        "parentId": "68",
+        "parentName": "专区",
+        "source": "kw"
+       }
+      ]
+     },
+     {
+      "name": "主题",
+      "list": [
+       {
+        "id": "2189-10000",
+        "name": "短视频",
+        "parentId": "5",
+        "parentName": "主题",
+        "source": "kw"
+       },
+       {
+        "id": "1265-10000",
+        "name": "经典",
+        "parentId": "5",
+        "parentName": "主题",
+        "source": "kw"
+       },
+       {
+        "id": "2200-10000",
+        "name": "情歌",
+        "parentId": "5",
+        "parentName": "主题",
+        "source": "kw"
+       }
+      ]
+     },
+     {
+      "name": "心情",
+      "list": [
+       {
+        "id": "146-10000",
+        "name": "伤感",
+        "parentId": "1",
+        "parentName": "心情",
+        "source": "kw"
+       },
+       {
+        "id": "62-10000",
+        "name": "解压",
+        "parentId": "1",
+        "parentName": "心情",
+        "source": "kw"
+       },
+       {
+        "id": "58-10000",
+        "name": "励志",
+        "parentId": "1",
+        "parentName": "心情",
+        "source": "kw"
+       }
+      ]
+     }
+    ],
+    "hotTags": [
+     {
+      "id": "2189-10000",
+      "name": "短视频",
+      "source": "kw"
+     },
+     {
+      "id": "1265-10000",
+      "name": "经典",
+      "source": "kw"
+     },
+     {
+      "id": "2200-10000",
+      "name": "情歌",
+      "source": "kw"
+     }
+    ],
+    "source": "kw"
+   }
+  },
+  {
+   "name": "list-all",
+   "op": "songlist.getList",
+   "args": [
+    "new",
+    null,
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getRcmPlayList?loginUid=0&loginSid=0&appUid=76039576&&pn=1&rn=36&order=new",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "",
+      "headers": {
+       "content-type": "application/json;charset=UTF-8"
+      },
+      "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getRcmPlayList?loginUid=0&loginSid=0&appUid=76039576&&pn=1&rn=36&order=new",
+      "encoding": "utf8",
+      "body": "{\"code\":200,\"curTime\":1793869008117,\"data\":{\"total\":9082,\"data\":[{\"img\":\"http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_500.jpg\",\"uname\":\"深爱i\",\"lossless_mark\":\"0\",\"favorcnt\":\"102\",\"isnew\":\"\",\"extend\":\"\",\"uid\":\"224567894\",\"total\":\"34\",\"commentcnt\":\"\",\"imgscript\":\"\",\"digest\":\"8\",\"name\":\"开口惊艳✨一秒会爱上的古风嗓\",\"listencnt\":\"97173\",\"id\":\"3677881091\",\"attribute\":\"\",\"radio_id\":\"\",\"desc\":\"\",\"info\":\"\"},{\"img\":\"http://img1.kuwo.cn/star/userpl2015/18/22/1767838375330_224570418_500.jpg\",\"uname\":\"小小宁\",\"lossless_mark\":\"0\",\"favorcnt\":\"102\",\"isnew\":\"\",\"extend\":\"\",\"uid\":\"224570418\",\"total\":\"55\",\"commentcnt\":\"\",\"imgscript\":\"\",\"digest\":\"8\",\"name\":\"R&B随身听：迷人夜晚感觉至上\",\"listencnt\":\"135123\",\"id\":\"3678812486\",\"attribute\":\"\",\"radio_id\":\"\",\"desc\":\"\",\"info\":\"\"},{\"img\":\"http://img1.kuwo.cn/star/userpl2015/35/22/1781381677702_224577035_500.jpg\",\"uname\":\"以梦为马\",\"lossless_mark\":\"0\",\"favorcnt\":\"210\",\"isnew\":\"\",\"extend\":\"\",\"uid\":\"224577035\",\"total\":\"42\",\"commentcnt\":\"\",\"imgscript\":\"\",\"digest\":\"8\",\"name\":\"欧美：开口惊艳 节奏致瘾 沉迷其中无法自拔\",\"listencnt\":\"76644\",\"id\":\"3707900244\",\"attribute\":\"\",\"radio_id\":\"\",\"desc\":\"\",\"info\":\"\"}],\"rn\":36,\"pn\":1},\"msg\":\"success\",\"profileId\":\"site\",\"reqId\":\"8919937d-6a4d-403f-864a-77c2e9951b80\",\"tId\":\"\"}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "digest-8__3677881091",
+      "name": "开口惊艳✨一秒会爱上的古风嗓",
+      "author": "深爱i",
+      "img": "http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_500.jpg",
+      "desc": "",
+      "playCount": "9.7万",
+      "total": 34,
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__3678812486",
+      "name": "R&B随身听：迷人夜晚感觉至上",
+      "author": "小小宁",
+      "img": "http://img1.kuwo.cn/star/userpl2015/18/22/1767838375330_224570418_500.jpg",
+      "desc": "",
+      "playCount": "13.5万",
+      "total": 55,
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__3707900244",
+      "name": "欧美：开口惊艳 节奏致瘾 沉迷其中无法自拔",
+      "author": "以梦为马",
+      "img": "http://img1.kuwo.cn/star/userpl2015/35/22/1781381677702_224577035_500.jpg",
+      "desc": "",
+      "playCount": "7.6万",
+      "total": 42,
+      "source": "kw"
+     }
+    ],
+    "total": 9082,
+    "page": 1,
+    "limit": 36,
+    "source": "kw"
+   }
+  },
+  {
+   "name": "list-tag",
+   "op": "songlist.getList",
+   "args": [
+    "new",
+    "2189-10000",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getTagPlayList?loginUid=0&loginSid=0&appUid=76039576&pn=1&id=2189&rn=36",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "",
+      "headers": {
+       "content-type": "application/json;charset=UTF-8"
+      },
+      "url": "http://wapi.kuwo.cn/api/pc/classify/playlist/getTagPlayList?loginUid=0&loginSid=0&appUid=76039576&pn=1&id=2189&rn=36",
+      "encoding": "utf8",
+      "body": "{\"code\":200,\"curTime\":1793869008157,\"data\":{\"total\":10499,\"data\":[{\"img\":\"http://img1.kuwo.cn/star/userpl2015/3/1/1734947414950_546974803_500.jpg\",\"uname\":\"小熊不伤心\",\"lossless_mark\":\"0\",\"favorcnt\":\"62\",\"isnew\":\"\",\"extend\":\"\",\"uid\":\"546974803\",\"total\":\"59\",\"commentcnt\":\"\",\"imgscript\":\"\",\"digest\":\"8\",\"name\":\"准点下班｜邀落日分享情歌温柔\",\"listencnt\":\"12585\",\"id\":\"3602662459\",\"attribute\":\"\",\"radio_id\":\"\",\"desc\":\"\",\"info\":\"\"},{\"img\":\"http://img1.kuwo.cn/star/userpl2015/23/76/1768379343889_135259123_500.jpg\",\"uname\":\"随阳而安\",\"lossless_mark\":\"0\",\"favorcnt\":\"8890\",\"isnew\":\"\",\"extend\":\"\",\"uid\":\"135259123\",\"total\":\"445\",\"commentcnt\":\"\",\"imgscript\":\"\",\"digest\":\"8\",\"name\":\"2026短视频热门歌曲合集【精选】\",\"listencnt\":\"1834978\",\"id\":\"3680085909\",\"attribute\":\"\",\"radio_id\":\"\",\"desc\":\"\",\"info\":\"\"},{\"img\":\"http://img1.kuwo.cn/star/userpl2015/23/76/1767173818366_135259123_500.jpg\",\"uname\":\"随阳而安\",\"lossless_mark\":\"0\",\"favorcnt\":\"1452\",\"isnew\":\"\",\"extend\":\"\",\"uid\":\"135259123\",\"total\":\"585\",\"commentcnt\":\"\",\"imgscript\":\"\",\"digest\":\"8\",\"name\":\"短视频歌曲最火的歌2026\",\"listencnt\":\"198673\",\"id\":\"3677534966\",\"attribute\":\"\",\"radio_id\":\"\",\"desc\":\"\",\"info\":\"\"}],\"rn\":36,\"pn\":1},\"msg\":\"success\",\"profileId\":\"site\",\"reqId\":\"818f735c-b3c6-4f62-954f-246b0f7eace7\",\"tId\":\"\"}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "digest-8__3602662459",
+      "name": "准点下班｜邀落日分享情歌温柔",
+      "author": "小熊不伤心",
+      "img": "http://img1.kuwo.cn/star/userpl2015/3/1/1734947414950_546974803_500.jpg",
+      "desc": "",
+      "playCount": "1.2万",
+      "total": 59,
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__3680085909",
+      "name": "2026短视频热门歌曲合集【精选】",
+      "author": "随阳而安",
+      "img": "http://img1.kuwo.cn/star/userpl2015/23/76/1768379343889_135259123_500.jpg",
+      "desc": "",
+      "playCount": "183.4万",
+      "total": 445,
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__3677534966",
+      "name": "短视频歌曲最火的歌2026",
+      "author": "随阳而安",
+      "img": "http://img1.kuwo.cn/star/userpl2015/23/76/1767173818366_135259123_500.jpg",
+      "desc": "",
+      "playCount": "19.8万",
+      "total": 585,
+      "source": "kw"
+     }
+    ],
+    "total": 10499,
+    "page": 1,
+    "limit": 36,
+    "source": "kw"
+   }
+  },
+  {
+   "name": "list-group",
+   "op": "songlist.getList",
+   "args": [
+    "new",
+    "211-43",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://mobileinterfaces.kuwo.cn/er.s?type=get_pc_qz_data&f=web&id=211&prod=pc",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "application/octct-stream"
+      },
+      "url": "http://mobileinterfaces.kuwo.cn/er.s?type=get_pc_qz_data&f=web&id=211&prod=pc",
+      "encoding": "utf8",
+      "body": "[{\"label\":\"分类经典老歌\",\"list\":[{\"desc\":\"\",\"digest\":\"8\",\"id\":\"3003724795\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/83/96/1588231214824_513761883b.jpg\",\"name\":\"经典国语\",\"pc_new_focus\":\"\",\"type\":\"songlist\"},{\"desc\":\"\",\"digest\":\"8\",\"id\":\"3003726119\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/83/96/1588231140568_513761883b.jpg\",\"name\":\"经典粤语\",\"pc_new_focus\":\"\",\"type\":\"songlist\"},{\"desc\":\"\",\"digest\":\"8\",\"id\":\"3003445076\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/83/96/1588231089440_513761883b.jpg\",\"name\":\"经典英文\",\"pc_new_focus\":\"http://imga.kwcdn.kuwo.cn/star/upload/5/5/1578025664693_.jpg\",\"type\":\"songlist\"}],\"mdata\":\"\",\"mdigest\":\"\",\"mid\":\"\",\"type\":\"square\"},{\"label\":\"热推甄选经典歌单\",\"list\":[{\"desc\":\"经典老歌值得拥有\",\"digest\":\"8\",\"id\":\"2424277785\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/43/57/1520704141281_414900543b.jpg\",\"name\":\"80后喜欢的90年代经典老歌\",\"pc_new_focus\":\"http://star.kuwo.cn/star/userpl2015/94/43/1489254181535_264384394b.jpg\",\"type\":\"songlist\"},{\"desc\":\"【双旦】经典女声精选！\",\"digest\":\"8\",\"id\":\"2651910698\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/47/31/1546141733935_11868547b.jpg\",\"name\":\"经典女声丨岁月如歌，人生如梦\",\"pc_new_focus\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/19/30/1527114050222_195090519_700.jpg\",\"type\":\"songlist\"},{\"desc\":\"好音质，用酷我\",\"digest\":\"8\",\"id\":\"379085945\",\"img\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/31/53/1518190953191_123732431b.jpg\",\"name\":\"怀旧丨经典经的起时间洗刷\",\"pc_new_focus\":\"http://img1.kwcdn.kuwo.cn/star/userpl2015/30/50/1533800608557_120722630b.jpg\",\"type\":\"songlist\"}],\"mdata\":\"\",\"mdigest\":\"5\",\"mid\":\"534299\",\"type\":\"square\"},{\"label\":\"经典老唱片\",\"list\":[{\"desc\":\"1993年，戴着歌神皇冠转战台湾的张学友，以他的母语征服了台湾的歌迷，《吻别》的全球销量竟达400万张，实在令人目瞪口呆。专辑内由伍思凯友情创作的《情网》，改编自《分手总要在雨天》和《李香兰》的《一路上有你》和《秋意浓》，都深受歌迷们欢迎，凄美绝伦的《吻别》更是一首令人无法忘怀的经典情歌，并获得“台湾金曲奖最佳年度歌曲”，学友的热潮从粤语覆盖到国语，从香港席卷整个台湾以及内地，真正成为全球华人心目中的歌神。\",\"digest\":\"13\",\"id\":\"1087\",\"img\":\"http://img1.kwcdn.kuwo.cn:81/star/albumcover/500/96/53/610609249.jpg\",\"name\":\"吻别\",\"pc_new_focus\":\"http://img1.kwcdn.kuwo.cn:81/star/albumcover/180/96/53/610609249.jpg\",\"publish\":\"1993-01-01\",\"type\":\"album\"},{\"desc\":\"这是一个充满希望的春天<br>也是一个寒冷绝望的冬天<br>这是一个多情的年代<br>也是一个无情的年代<br>我们拥有一切<br>我们也一无所有<br>出道一年，王杰在歌坛获致了前所未有的成功，伴随荣耀而来的，却也是各式各样的冷眼与闲言。在沉默中活着，似乎只是为著成为别人的靶心而活着，似乎早已忘了自己真实的喜怒哀乐。<br>过去这一段蜚短流长的日子，王杰也许一辈子不能遗忘。因为成名而付出的代价如此巨大，几乎让他怀疑：我是不是真的要来走这一遭？<br>谁也无法代替他回答。因为赢得世界的人可能一无所有，多情与无情也只在一线之隔，谁又能为别人的生命负责？<br>如果王杰当初不唱歌，也许还在人海中不知哪一个角落翻腾，如果王杰一旦受了挫折、受了嫉恨，就怀忧丧志、裹足不前，我们也只能把他写入传奇，怅然地留下一个名字。<br>这是历史无情的浪涛，这也是多情的人儿必须穿过的考验！<br>他在流泪，他在流汗，他在思索。<br>这张专辑出版的前三个月，也就是风雨正盛的时期，王杰某天晚上的遭遇，彻底改变了自己。那是个同样寒冷的夜里，走在平常熟悉的小径，灯火都已熟睡，却隐约飘来自己的歌声。<br>继续走去，听清楚了是自己的第一张专辑。在路边一座“守望相助”的岗亭里，一位六十开外的老伯，正聚精会神地从老旧的录音机上听王杰的歌，面容沉静而安逸。<br>王杰掩面而过，因为他哭了。两旁大厦有多少人家，天亮后的世界有多么繁华，然而此刻，这一间木屋、一位老者，却真正安抚了一颗疲累的心。跨越了年龄、背景的领会及了解，让空气都温暖起来。<br>王杰事后回忆起来，承认这件事对他的重大。他重新发现自己和别人是凭借著什么在交流、在感动，这些绝不是建筑在不实的幻象或道听途说的议论中，而是在他的音乐。今天，如果他唱得不如人，他甘心落败，否则，他不能这样输得不明不白。<br>就这样，王杰发现了他只是一个歌者，也应该只是一个歌者。<br>他回到香港，在所有人的期盼下，筹备他衣锦还乡的第一张专辑。他抬起头面对台湾，这块让他又爱又痛的地方，默默进行新唱片的录音，他无可避免的知道：有太多人不希望王杰令他们失望。<br>鲜花、掌声、名利和爱情，都可能只是梦与游戏之间的过眼云烟，王杰也许沉默不语、也许依然脆弱，但是他必须一直向前走去。<br>长夜里的歌声诚然温暖，黑暗中的灯火诚然动情，但王杰只能把感激和启示藏在心里，头也不回地，向前走去。<br><br>王杰此时已成飞碟唱片力捧的首席男歌星，因此专辑主打歌《是否我真的一无所有》不仅由飞碟唱片的头牌词曲创作拍档陈志远、陈乐融操刀编写，MV更找来了刘德\",\"digest\":\"13\",\"id\":\"861\",\"img\":\"http://img1.kwcdn.kuwo.cn:81/star/albumcover/500/59/78/1871450541.jpg\",\"name\":\"是否我真的一无所有\",\"pc_new_focus\":\"http://img1.kwcdn.kuwo.cn:81/star/albumcover/180/59/78/1871450541.jpg\",\"publish\":\"2018-06-01\",\"type\":\"album\"},{\"desc\":\"百代百年系列之周璇精选专辑 \",\"digest\":\"13\",\"id\":\"2169864\",\"img\":\"http://img1.kwcdn.kuwo.cn:81/star/albumcover/500/1/9/2567329762.jpg\",\"name\":\"采槟榔\",\"pc_new_focus\":\"http://img1.kwcdn.kuwo.cn:81/star/albumcover/180/1/9/2567329762.jpg\",\"publish\":\"2005-12-08\",\"type\":\"album\"}],\"mdata\":\"\",\"mdigest\":\"\",\"mid\":\"\",\"type\":\"square\"}]"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "digest-8__3003724795",
+      "name": "经典国语",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn/star/userpl2015/83/96/1588231214824_513761883b.jpg",
+      "desc": "",
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__3003726119",
+      "name": "经典粤语",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn/star/userpl2015/83/96/1588231140568_513761883b.jpg",
+      "desc": "",
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__3003445076",
+      "name": "经典英文",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn/star/userpl2015/83/96/1588231089440_513761883b.jpg",
+      "desc": "",
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__2424277785",
+      "name": "80后喜欢的90年代经典老歌",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn/star/userpl2015/43/57/1520704141281_414900543b.jpg",
+      "desc": "经典老歌值得拥有",
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__2651910698",
+      "name": "经典女声丨岁月如歌，人生如梦",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn/star/userpl2015/47/31/1546141733935_11868547b.jpg",
+      "desc": "【双旦】经典女声精选！",
+      "source": "kw"
+     },
+     {
+      "id": "digest-8__379085945",
+      "name": "怀旧丨经典经的起时间洗刷",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn/star/userpl2015/31/53/1518190953191_123732431b.jpg",
+      "desc": "好音质，用酷我",
+      "source": "kw"
+     },
+     {
+      "id": "digest-13__1087",
+      "name": "吻别",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn:81/star/albumcover/500/96/53/610609249.jpg",
+      "desc": "1993年，戴着歌神皇冠转战台湾的张学友，以他的母语征服了台湾的歌迷，《吻别》的全球销量竟达400万张，实在令人目瞪口呆。专辑内由伍思凯友情创作的《情网》，改编自《分手总要在雨天》和《李香兰》的《一路上有你》和《秋意浓》，都深受歌迷们欢迎，凄美绝伦的《吻别》更是一首令人无法忘怀的经典情歌，并获得“台湾金曲奖最佳年度歌曲”，学友的热潮从粤语覆盖到国语，从香港席卷整个台湾以及内地，真正成为全球华人心目中的歌神。",
+      "source": "kw"
+     },
+     {
+      "id": "digest-13__861",
+      "name": "是否我真的一无所有",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn:81/star/albumcover/500/59/78/1871450541.jpg",
+      "desc": "这是一个充满希望的春天<br>也是一个寒冷绝望的冬天<br>这是一个多情的年代<br>也是一个无情的年代<br>我们拥有一切<br>我们也一无所有<br>出道一年，王杰在歌坛获致了前所未有的成功，伴随荣耀而来的，却也是各式各样的冷眼与闲言。在沉默中活着，似乎只是为著成为别人的靶心而活着，似乎早已忘了自己真实的喜怒哀乐。<br>过去这一段蜚短流长的日子，王杰也许一辈子不能遗忘。因为成名而付出的代价如此巨大，几乎让他怀疑：我是不是真的要来走这一遭？<br>谁也无法代替他回答。因为赢得世界的人可能一无所有，多情与无情也只在一线之隔，谁又能为别人的生命负责？<br>如果王杰当初不唱歌，也许还在人海中不知哪一个角落翻腾，如果王杰一旦受了挫折、受了嫉恨，就怀忧丧志、裹足不前，我们也只能把他写入传奇，怅然地留下一个名字。<br>这是历史无情的浪涛，这也是多情的人儿必须穿过的考验！<br>他在流泪，他在流汗，他在思索。<br>这张专辑出版的前三个月，也就是风雨正盛的时期，王杰某天晚上的遭遇，彻底改变了自己。那是个同样寒冷的夜里，走在平常熟悉的小径，灯火都已熟睡，却隐约飘来自己的歌声。<br>继续走去，听清楚了是自己的第一张专辑。在路边一座“守望相助”的岗亭里，一位六十开外的老伯，正聚精会神地从老旧的录音机上听王杰的歌，面容沉静而安逸。<br>王杰掩面而过，因为他哭了。两旁大厦有多少人家，天亮后的世界有多么繁华，然而此刻，这一间木屋、一位老者，却真正安抚了一颗疲累的心。跨越了年龄、背景的领会及了解，让空气都温暖起来。<br>王杰事后回忆起来，承认这件事对他的重大。他重新发现自己和别人是凭借著什么在交流、在感动，这些绝不是建筑在不实的幻象或道听途说的议论中，而是在他的音乐。今天，如果他唱得不如人，他甘心落败，否则，他不能这样输得不明不白。<br>就这样，王杰发现了他只是一个歌者，也应该只是一个歌者。<br>他回到香港，在所有人的期盼下，筹备他衣锦还乡的第一张专辑。他抬起头面对台湾，这块让他又爱又痛的地方，默默进行新唱片的录音，他无可避免的知道：有太多人不希望王杰令他们失望。<br>鲜花、掌声、名利和爱情，都可能只是梦与游戏之间的过眼云烟，王杰也许沉默不语、也许依然脆弱，但是他必须一直向前走去。<br>长夜里的歌声诚然温暖，黑暗中的灯火诚然动情，但王杰只能把感激和启示藏在心里，头也不回地，向前走去。<br><br>王杰此时已成飞碟唱片力捧的首席男歌星，因此专辑主打歌《是否我真的一无所有》不仅由飞碟唱片的头牌词曲创作拍档陈志远、陈乐融操刀编写，MV更找来了刘德",
+      "source": "kw"
+     },
+     {
+      "id": "digest-13__2169864",
+      "name": "采槟榔",
+      "author": "",
+      "img": "http://img1.kwcdn.kuwo.cn:81/star/albumcover/500/1/9/2567329762.jpg",
+      "desc": "百代百年系列之周璇精选专辑 ",
+      "source": "kw"
+     }
+    ],
+    "total": 1000,
+    "page": 1,
+    "limit": 1000,
+    "source": "kw"
+   }
+  },
+  {
+   "name": "detail-digest8",
+   "op": "songlist.getDetail",
+   "args": [
+    "digest-8__3677881091",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://nplserver.kuwo.cn/pl.svc?op=getlistinfo&pid=3677881091&pn=0&rn=1000&encode=utf8&keyset=pl2012&identity=kuwo&pcmp4=1&vipver=MUSIC_9.0.5.0_W1&newver=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/html; charset=utf-8"
+      },
+      "url": "http://nplserver.kuwo.cn/pl.svc?op=getlistinfo&pid=3677881091&pn=0&rn=1000&encode=utf8&keyset=pl2012&identity=kuwo&pcmp4=1&vipver=MUSIC_9.0.5.0_W1&newver=1",
+      "encoding": "utf8",
+      "body": "{\"abstime\":1767221082,\"ctime\":1767221082,\"id\":3677881091,\"info\":\"今天集妹为大家带来了一些开口跪的神仙古风嗓盘点！！<br><br>有些歌手的音色实在太独特，仿佛他张口的那一瞬间，像小石子吸引进了漩涡～让人觉得不是在听歌曲，而是在听他本身，是有幸叩开他的宇宙，倾听他通过不同声调散发而出的一切起承转合，和集妹一起沉浸在神仙们构建的古风音乐世界里吧～\",\"ispub\":true,\"musiclist\":[{\"AARTIST\":\"\",\"FALBUM\":\"\",\"FARTIST\":\"刘宇\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:24.94Mb;level:p,bitrate:192,format:ogg,size:4.89Mb;level:p,bitrate:300,format:ogg,size:8.43Mb;level:h,bitrate:100,format:ogg,size:2.38Mb;level:p,bitrate:320,format:mp3,size:7.94Mb;level:s,bitrate:48,format:aac,size:1.21Mb;level:h,bitrate:128,format:mp3,size:3.18Mb\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:5.59Mb;level:bcms,bitrate:22000,format:mgg,size:17.53Mb;level:zply,bitrate:20900,format:mflac,size:137.6Mb;level:zpga501,bitrate:20501,format:mflac,size:57.73Mb;level:zpga201,bitrate:20201,format:mflac,size:22.26Mb;level:zpga714,bitrate:24000,format:mgg,size:27.81Mb;level:ff,bitrate:2000,format:flac,size:24.94Mb;level:p,bitrate:192,format:ogg,size:4.89Mb;level:p,bitrate:300,format:ogg,size:8.43Mb;level:h,bitrate:100,format:ogg,size:2.38Mb;level:p,bitrate:320,format:mp3,size:7.94Mb;level:h,bitrate:128,format:mp3,size:3.18Mb;level:s,bitrate:48,format:aac,size:1.21Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"听雨\",\"albumid\":\"75184723\",\"albumpic\":\"http://img3.kuwo.cn/star/albumcover/120/s4s96/39/2722725914.jpg\",\"artist\":\"刘宇\",\"artistPic\":\"http://img1.kuwo.cn/star/starheads/120/s3s87/47/2256451648.jpg\",\"artistid\":\"3308461\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"collect_num\":\"0\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"208\",\"firstrecordtime\":\"2025-09-04 18:55:37\",\"formats\":\"AAC48|ALFLAC|MP3128|MP3H|OGG192|OGG96|OGGH|WMA128|WMA96|ZPLY|ZPGA201|ZPGA501|BCMS|ZPGA714|DTSX|EXMP4|EXMP4BD|EXMP4HV|EXMP4L|EXMP4UL|EXMV500|EXMV700ZP|\",\"fpay\":\"1\",\"hasmv\":\"1\",\"id\":\"496876346\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2082627701\",\"mp3sig2\":\"2670561610\",\"mp4sig1\":\"3307804966\",\"mp4sig2\":\"2422640791\",\"musicPic\":\"\",\"musicattachinfoid\":\"496876346\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"1\",\"download\":\"1\",\"play\":\"1\",\"vid\":\"18010995\"},\"name\":\"思君朝与暮\",\"nationid\":\"0\",\"nsig1\":\"580759988\",\"nsig2\":\"1871646572\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffff17ffffffffffffffbfffff7fffffffffffffdfffffffbfffff\",\"overseas_pay\":\"16711935\",\"params\":\"思君朝与暮;刘宇;听雨;580759988;1871646572;MUSIC_496876346;2082627701;2670561610;496876346;3402829928;1949189227;MV_6189488;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"11111\",\"overseas_nplay\":\"11111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"95845\",\"refrain_start\":\"66285\",\"tips_intercept\":\"0\"},\"score100\":\"41\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"},{\"AARTIST\":\"\",\"FALBUM\":\"\",\"FARTIST\":\"邓寓君(等什么君)\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:53.56Mb;level:p,bitrate:192,format:ogg,size:5.73Mb;level:h,bitrate:100,format:ogg,size:2.83Mb;level:p,bitrate:320,format:mp3,size:9.49Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:h,bitrate:128,format:mp3,size:3.8Mb\",\"N_MINFO\":\"level:bcms,bitrate:22000,format:mgg,size:21.19Mb;level:zply,bitrate:20900,format:mflac,size:170.88Mb;level:ff,bitrate:2000,format:flac,size:53.56Mb;level:p,bitrate:192,format:ogg,size:5.73Mb;level:h,bitrate:100,format:ogg,size:2.83Mb;level:ac4,bitrate:11000,format:mp4,size:7.63Mb;level:dd4,bitrate:11500,format:mp4,size:13.3Mb;level:dd6,bitrate:11600,format:mp4,size:18.99Mb;level:dd7,bitrate:11700,format:mp4,size:22.81Mb;level:p,bitrate:320,format:mp3,size:9.49Mb;level:h,bitrate:128,format:mp3,size:3.8Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"霜雪千年\",\"albumid\":\"50561150\",\"albumpic\":\"http://img1.kuwo.cn/star/albumcover/120/s4s53/68/336253330.jpg\",\"artist\":\"邓寓君(等什么君)\",\"artistPic\":\"http://img3.kuwo.cn/star/starheads/120/29/68/208515757.jpg\",\"artistid\":\"3190540\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"collect_num\":\"0\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"248\",\"firstrecordtime\":\"2024-04-12 18:22:27\",\"formats\":\"AAC48|AC4256|ALFLAC|DDJOC448|DDJOC640|DDJOC768|MP3128|MP3H|OGG192|OGG96|WMA128|WMA96|ZPLY|BCMSZP|\",\"fpay\":\"1\",\"hasmv\":\"0\",\"id\":\"362043523\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2382579732\",\"mp3sig2\":\"122979246\",\"mp4sig1\":\"0\",\"mp4sig2\":\"0\",\"musicPic\":\"\",\"musicattachinfoid\":\"362043523\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"name\":\"霜雪千年\",\"nationid\":\"0\",\"nsig1\":\"1435552538\",\"nsig2\":\"2551630267\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"overseas_pay\":\"16711935\",\"params\":\"霜雪千年;邓寓君(等什么君);霜雪千年;1435552538;2551630267;MUSIC_362043523;2382579732;122979246;362043523;0;0;MV_0;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"89754\",\"refrain_start\":\"58461\",\"tips_intercept\":\"0\"},\"score100\":\"47\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"},{\"AARTIST\":\"Jason\",\"FALBUM\":\"\",\"FARTIST\":\"张杰\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:48.75Mb;level:p,bitrate:192,format:ogg,size:5.24Mb;level:h,bitrate:100,format:ogg,size:2.54Mb;level:p,bitrate:320,format:mp3,size:8.91Mb;level:s,bitrate:48,format:aac,size:1.35Mb;level:h,bitrate:128,format:mp3,size:3.56Mb\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.27Mb;level:bcms,bitrate:22000,format:mgg,size:18.33Mb;level:zply,bitrate:20900,format:mflac,size:153.55Mb;level:zpga501,bitrate:20501,format:mflac,size:64.1Mb;level:zpga201,bitrate:20201,format:mflac,size:25.02Mb;level:zpga714,bitrate:24000,format:mgg,size:28.77Mb;level:ff,bitrate:2000,format:flac,size:48.75Mb;level:p,bitrate:192,format:ogg,size:5.24Mb;level:h,bitrate:100,format:ogg,size:2.54Mb;level:p,bitrate:320,format:mp3,size:8.91Mb;level:h,bitrate:128,format:mp3,size:3.56Mb;level:s,bitrate:48,format:aac,size:1.35Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"是龙\",\"albumid\":\"47761089\",\"albumpic\":\"http://img2.kuwo.cn/star/albumcover/120/s4s47/17/3345313089.jpg\",\"artist\":\"张杰\",\"artistPic\":\"http://img1.kuwo.cn/star/starheads/120/76/9/646457804.jpg\",\"artistid\":\"680\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"collect_num\":\"1\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"233\",\"firstrecordtime\":\"2024-02-22 10:04:57\",\"formats\":\"AAC48|ALFLAC|MP3128|MP3H|OGG192|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|DTSXZP|\",\"fpay\":\"1\",\"hasmv\":\"0\",\"id\":\"343346236\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2796133137\",\"mp3sig2\":\"4155928199\",\"mp4sig1\":\"0\",\"mp4sig2\":\"0\",\"musicPic\":\"\",\"musicattachinfoid\":\"343346236\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"name\":\"是龙\",\"nationid\":\"0\",\"nsig1\":\"3263279691\",\"nsig2\":\"4117080179\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"overseas_pay\":\"16711935\",\"params\":\"是龙;张杰;是龙;3263279691;4117080179;MUSIC_343346236;2796133137;4155928199;343346236;0;0;MV_0;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"91869\",\"refrain_start\":\"64765\",\"tips_intercept\":\"0\"},\"score100\":\"48\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"}],\"pic\":\"http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_150.jpg\",\"playnum\":97383,\"pn\":0,\"result\":\"ok\",\"rn\":1000,\"sharenum\":6,\"songtime\":1767221084,\"state\":0,\"tag\":\"古风,华语\",\"tagid\":\"127,37\",\"title\":\"开口惊艳✨一秒会爱上的古风嗓\",\"total\":34,\"type\":\"\",\"uid\":224567894,\"uname\":\"kw2433614258\",\"validtotal\":0}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "kw_496876346",
+      "name": "思君朝与暮",
+      "singer": "刘宇",
+      "source": "kw",
+      "interval": "03:28",
+      "meta": {
+       "songId": "496876346",
+       "albumName": "听雨",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.18Mb"
+        },
+        {
+         "type": "320k",
+         "size": "7.94Mb"
+        },
+        {
+         "type": "flac",
+         "size": "24.94Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "24.94MB"
+        },
+        "320k": {
+         "size": "7.94MB"
+        },
+        "128k": {
+         "size": "3.18MB"
+        }
+       },
+       "albumId": "75184723"
+      }
+     },
+     {
+      "id": "kw_362043523",
+      "name": "霜雪千年",
+      "singer": "邓寓君(等什么君)",
+      "source": "kw",
+      "interval": "04:08",
+      "meta": {
+       "songId": "362043523",
+       "albumName": "霜雪千年",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.8Mb"
+        },
+        {
+         "type": "320k",
+         "size": "9.49Mb"
+        },
+        {
+         "type": "flac",
+         "size": "53.56Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "53.56MB"
+        },
+        "320k": {
+         "size": "9.49MB"
+        },
+        "128k": {
+         "size": "3.8MB"
+        }
+       },
+       "albumId": "50561150"
+      }
+     },
+     {
+      "id": "kw_343346236",
+      "name": "是龙",
+      "singer": "张杰",
+      "source": "kw",
+      "interval": "03:53",
+      "meta": {
+       "songId": "343346236",
+       "albumName": "是龙",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.56Mb"
+        },
+        {
+         "type": "320k",
+         "size": "8.91Mb"
+        },
+        {
+         "type": "flac",
+         "size": "48.75Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "48.75MB"
+        },
+        "320k": {
+         "size": "8.91MB"
+        },
+        "128k": {
+         "size": "3.56MB"
+        }
+       },
+       "albumId": "47761089"
+      }
+     }
+    ],
+    "total": 34,
+    "page": 1,
+    "limit": 1000,
+    "source": "kw",
+    "info": {
+     "name": "开口惊艳✨一秒会爱上的古风嗓",
+     "img": "http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_150.jpg",
+     "desc": "今天集妹为大家带来了一些开口跪的神仙古风嗓盘点！！<br><br>有些歌手的音色实在太独特，仿佛他张口的那一瞬间，像小石子吸引进了漩涡～让人觉得不是在听歌曲，而是在听他本身，是有幸叩开他的宇宙，倾听他通过不同声调散发而出的一切起承转合，和集妹一起沉浸在神仙们构建的古风音乐世界里吧～",
+     "author": "kw2433614258",
+     "playCount": "9.7万"
+    }
+   }
+  },
+  {
+   "name": "detail-link",
+   "op": "songlist.getDetail",
+   "args": [
+    "http://www.kuwo.cn/playlist_detail/3677881091",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://nplserver.kuwo.cn/pl.svc?op=getlistinfo&pid=3677881091&pn=0&rn=1000&encode=utf8&keyset=pl2012&identity=kuwo&pcmp4=1&vipver=MUSIC_9.0.5.0_W1&newver=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/html; charset=utf-8"
+      },
+      "url": "http://nplserver.kuwo.cn/pl.svc?op=getlistinfo&pid=3677881091&pn=0&rn=1000&encode=utf8&keyset=pl2012&identity=kuwo&pcmp4=1&vipver=MUSIC_9.0.5.0_W1&newver=1",
+      "encoding": "utf8",
+      "body": "{\"abstime\":1767221082,\"ctime\":1767221082,\"id\":3677881091,\"info\":\"今天集妹为大家带来了一些开口跪的神仙古风嗓盘点！！<br><br>有些歌手的音色实在太独特，仿佛他张口的那一瞬间，像小石子吸引进了漩涡～让人觉得不是在听歌曲，而是在听他本身，是有幸叩开他的宇宙，倾听他通过不同声调散发而出的一切起承转合，和集妹一起沉浸在神仙们构建的古风音乐世界里吧～\",\"ispub\":true,\"musiclist\":[{\"AARTIST\":\"\",\"FALBUM\":\"\",\"FARTIST\":\"刘宇\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:24.94Mb;level:p,bitrate:192,format:ogg,size:4.89Mb;level:p,bitrate:300,format:ogg,size:8.43Mb;level:h,bitrate:100,format:ogg,size:2.38Mb;level:p,bitrate:320,format:mp3,size:7.94Mb;level:s,bitrate:48,format:aac,size:1.21Mb;level:h,bitrate:128,format:mp3,size:3.18Mb\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:5.59Mb;level:bcms,bitrate:22000,format:mgg,size:17.53Mb;level:zply,bitrate:20900,format:mflac,size:137.6Mb;level:zpga501,bitrate:20501,format:mflac,size:57.73Mb;level:zpga201,bitrate:20201,format:mflac,size:22.26Mb;level:zpga714,bitrate:24000,format:mgg,size:27.81Mb;level:ff,bitrate:2000,format:flac,size:24.94Mb;level:p,bitrate:192,format:ogg,size:4.89Mb;level:p,bitrate:300,format:ogg,size:8.43Mb;level:h,bitrate:100,format:ogg,size:2.38Mb;level:p,bitrate:320,format:mp3,size:7.94Mb;level:h,bitrate:128,format:mp3,size:3.18Mb;level:s,bitrate:48,format:aac,size:1.21Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"听雨\",\"albumid\":\"75184723\",\"albumpic\":\"http://img4.kuwo.cn/star/albumcover/120/s4s96/39/2722725914.jpg\",\"artist\":\"刘宇\",\"artistPic\":\"http://img4.kuwo.cn/star/starheads/120/s3s87/47/2256451648.jpg\",\"artistid\":\"3308461\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"collect_num\":\"0\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"208\",\"firstrecordtime\":\"2025-09-04 18:55:37\",\"formats\":\"AAC48|ALFLAC|MP3128|MP3H|OGG192|OGG96|OGGH|WMA128|WMA96|ZPLY|ZPGA201|ZPGA501|BCMS|ZPGA714|DTSX|EXMP4|EXMP4BD|EXMP4HV|EXMP4L|EXMP4UL|EXMV500|EXMV700ZP|\",\"fpay\":\"1\",\"hasmv\":\"1\",\"id\":\"496876346\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2082627701\",\"mp3sig2\":\"2670561610\",\"mp4sig1\":\"3307804966\",\"mp4sig2\":\"2422640791\",\"musicPic\":\"\",\"musicattachinfoid\":\"496876346\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"1\",\"download\":\"1\",\"play\":\"1\",\"vid\":\"18010995\"},\"name\":\"思君朝与暮\",\"nationid\":\"0\",\"nsig1\":\"580759988\",\"nsig2\":\"1871646572\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffff17ffffffffffffffbfffff7fffffffffffffdfffffffbfffff\",\"overseas_pay\":\"16711935\",\"params\":\"思君朝与暮;刘宇;听雨;580759988;1871646572;MUSIC_496876346;2082627701;2670561610;496876346;3402829928;1949189227;MV_6189488;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"11111\",\"overseas_nplay\":\"11111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"95845\",\"refrain_start\":\"66285\",\"tips_intercept\":\"0\"},\"score100\":\"41\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"},{\"AARTIST\":\"\",\"FALBUM\":\"\",\"FARTIST\":\"邓寓君(等什么君)\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:53.56Mb;level:p,bitrate:192,format:ogg,size:5.73Mb;level:h,bitrate:100,format:ogg,size:2.83Mb;level:p,bitrate:320,format:mp3,size:9.49Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:h,bitrate:128,format:mp3,size:3.8Mb\",\"N_MINFO\":\"level:bcms,bitrate:22000,format:mgg,size:21.19Mb;level:zply,bitrate:20900,format:mflac,size:170.88Mb;level:ff,bitrate:2000,format:flac,size:53.56Mb;level:p,bitrate:192,format:ogg,size:5.73Mb;level:h,bitrate:100,format:ogg,size:2.83Mb;level:ac4,bitrate:11000,format:mp4,size:7.63Mb;level:dd4,bitrate:11500,format:mp4,size:13.3Mb;level:dd6,bitrate:11600,format:mp4,size:18.99Mb;level:dd7,bitrate:11700,format:mp4,size:22.81Mb;level:p,bitrate:320,format:mp3,size:9.49Mb;level:h,bitrate:128,format:mp3,size:3.8Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"霜雪千年\",\"albumid\":\"50561150\",\"albumpic\":\"http://img3.kuwo.cn/star/albumcover/120/s4s53/68/336253330.jpg\",\"artist\":\"邓寓君(等什么君)\",\"artistPic\":\"http://img4.kuwo.cn/star/starheads/120/29/68/208515757.jpg\",\"artistid\":\"3190540\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"collect_num\":\"0\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"248\",\"firstrecordtime\":\"2024-04-12 18:22:27\",\"formats\":\"AAC48|AC4256|ALFLAC|DDJOC448|DDJOC640|DDJOC768|MP3128|MP3H|OGG192|OGG96|WMA128|WMA96|ZPLY|BCMSZP|\",\"fpay\":\"1\",\"hasmv\":\"0\",\"id\":\"362043523\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2382579732\",\"mp3sig2\":\"122979246\",\"mp4sig1\":\"0\",\"mp4sig2\":\"0\",\"musicPic\":\"\",\"musicattachinfoid\":\"362043523\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"name\":\"霜雪千年\",\"nationid\":\"0\",\"nsig1\":\"1435552538\",\"nsig2\":\"2551630267\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"overseas_pay\":\"16711935\",\"params\":\"霜雪千年;邓寓君(等什么君);霜雪千年;1435552538;2551630267;MUSIC_362043523;2382579732;122979246;362043523;0;0;MV_0;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"89754\",\"refrain_start\":\"58461\",\"tips_intercept\":\"0\"},\"score100\":\"47\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"},{\"AARTIST\":\"Jason\",\"FALBUM\":\"\",\"FARTIST\":\"张杰\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:48.75Mb;level:p,bitrate:192,format:ogg,size:5.24Mb;level:h,bitrate:100,format:ogg,size:2.54Mb;level:p,bitrate:320,format:mp3,size:8.91Mb;level:s,bitrate:48,format:aac,size:1.35Mb;level:h,bitrate:128,format:mp3,size:3.56Mb\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.27Mb;level:bcms,bitrate:22000,format:mgg,size:18.33Mb;level:zply,bitrate:20900,format:mflac,size:153.55Mb;level:zpga501,bitrate:20501,format:mflac,size:64.1Mb;level:zpga201,bitrate:20201,format:mflac,size:25.02Mb;level:zpga714,bitrate:24000,format:mgg,size:28.77Mb;level:ff,bitrate:2000,format:flac,size:48.75Mb;level:p,bitrate:192,format:ogg,size:5.24Mb;level:h,bitrate:100,format:ogg,size:2.54Mb;level:p,bitrate:320,format:mp3,size:8.91Mb;level:h,bitrate:128,format:mp3,size:3.56Mb;level:s,bitrate:48,format:aac,size:1.35Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"是龙\",\"albumid\":\"47761089\",\"albumpic\":\"http://img3.kuwo.cn/star/albumcover/120/s4s47/17/3345313089.jpg\",\"artist\":\"张杰\",\"artistPic\":\"http://img4.kuwo.cn/star/starheads/120/76/9/646457804.jpg\",\"artistid\":\"680\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"collect_num\":\"1\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"233\",\"firstrecordtime\":\"2024-02-22 10:04:57\",\"formats\":\"AAC48|ALFLAC|MP3128|MP3H|OGG192|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|DTSXZP|\",\"fpay\":\"1\",\"hasmv\":\"0\",\"id\":\"343346236\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2796133137\",\"mp3sig2\":\"4155928199\",\"mp4sig1\":\"0\",\"mp4sig2\":\"0\",\"musicPic\":\"\",\"musicattachinfoid\":\"343346236\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"name\":\"是龙\",\"nationid\":\"0\",\"nsig1\":\"3263279691\",\"nsig2\":\"4117080179\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"overseas_pay\":\"16711935\",\"params\":\"是龙;张杰;是龙;3263279691;4117080179;MUSIC_343346236;2796133137;4155928199;343346236;0;0;MV_0;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"91869\",\"refrain_start\":\"64765\",\"tips_intercept\":\"0\"},\"score100\":\"48\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"}],\"pic\":\"http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_150.jpg\",\"playnum\":97383,\"pn\":0,\"result\":\"ok\",\"rn\":1000,\"sharenum\":6,\"songtime\":1767221084,\"state\":0,\"tag\":\"古风,华语\",\"tagid\":\"127,37\",\"title\":\"开口惊艳✨一秒会爱上的古风嗓\",\"total\":34,\"type\":\"\",\"uid\":224567894,\"uname\":\"kw2433614258\",\"validtotal\":0}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "kw_496876346",
+      "name": "思君朝与暮",
+      "singer": "刘宇",
+      "source": "kw",
+      "interval": "03:28",
+      "meta": {
+       "songId": "496876346",
+       "albumName": "听雨",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.18Mb"
+        },
+        {
+         "type": "320k",
+         "size": "7.94Mb"
+        },
+        {
+         "type": "flac",
+         "size": "24.94Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "24.94MB"
+        },
+        "320k": {
+         "size": "7.94MB"
+        },
+        "128k": {
+         "size": "3.18MB"
+        }
+       },
+       "albumId": "75184723"
+      }
+     },
+     {
+      "id": "kw_362043523",
+      "name": "霜雪千年",
+      "singer": "邓寓君(等什么君)",
+      "source": "kw",
+      "interval": "04:08",
+      "meta": {
+       "songId": "362043523",
+       "albumName": "霜雪千年",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.8Mb"
+        },
+        {
+         "type": "320k",
+         "size": "9.49Mb"
+        },
+        {
+         "type": "flac",
+         "size": "53.56Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "53.56MB"
+        },
+        "320k": {
+         "size": "9.49MB"
+        },
+        "128k": {
+         "size": "3.8MB"
+        }
+       },
+       "albumId": "50561150"
+      }
+     },
+     {
+      "id": "kw_343346236",
+      "name": "是龙",
+      "singer": "张杰",
+      "source": "kw",
+      "interval": "03:53",
+      "meta": {
+       "songId": "343346236",
+       "albumName": "是龙",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.56Mb"
+        },
+        {
+         "type": "320k",
+         "size": "8.91Mb"
+        },
+        {
+         "type": "flac",
+         "size": "48.75Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "48.75MB"
+        },
+        "320k": {
+         "size": "8.91MB"
+        },
+        "128k": {
+         "size": "3.56MB"
+        }
+       },
+       "albumId": "47761089"
+      }
+     }
+    ],
+    "total": 34,
+    "page": 1,
+    "limit": 1000,
+    "source": "kw",
+    "info": {
+     "name": "开口惊艳✨一秒会爱上的古风嗓",
+     "img": "http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_150.jpg",
+     "desc": "今天集妹为大家带来了一些开口跪的神仙古风嗓盘点！！<br><br>有些歌手的音色实在太独特，仿佛他张口的那一瞬间，像小石子吸引进了漩涡～让人觉得不是在听歌曲，而是在听他本身，是有幸叩开他的宇宙，倾听他通过不同声调散发而出的一切起承转合，和集妹一起沉浸在神仙们构建的古风音乐世界里吧～",
+     "author": "kw2433614258",
+     "playCount": "9.7万"
+    }
+   }
+  },
+  {
+   "name": "detail-id",
+   "op": "songlist.getDetail",
+   "args": [
+    "3677881091",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://nplserver.kuwo.cn/pl.svc?op=getlistinfo&pid=3677881091&pn=0&rn=1000&encode=utf8&keyset=pl2012&identity=kuwo&pcmp4=1&vipver=MUSIC_9.0.5.0_W1&newver=1",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/html; charset=utf-8"
+      },
+      "url": "http://nplserver.kuwo.cn/pl.svc?op=getlistinfo&pid=3677881091&pn=0&rn=1000&encode=utf8&keyset=pl2012&identity=kuwo&pcmp4=1&vipver=MUSIC_9.0.5.0_W1&newver=1",
+      "encoding": "utf8",
+      "body": "{\"abstime\":1767221082,\"ctime\":1767221082,\"id\":3677881091,\"info\":\"今天集妹为大家带来了一些开口跪的神仙古风嗓盘点！！<br><br>有些歌手的音色实在太独特，仿佛他张口的那一瞬间，像小石子吸引进了漩涡～让人觉得不是在听歌曲，而是在听他本身，是有幸叩开他的宇宙，倾听他通过不同声调散发而出的一切起承转合，和集妹一起沉浸在神仙们构建的古风音乐世界里吧～\",\"ispub\":true,\"musiclist\":[{\"AARTIST\":\"\",\"FALBUM\":\"\",\"FARTIST\":\"刘宇\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:24.94Mb;level:p,bitrate:192,format:ogg,size:4.89Mb;level:p,bitrate:300,format:ogg,size:8.43Mb;level:h,bitrate:100,format:ogg,size:2.38Mb;level:p,bitrate:320,format:mp3,size:7.94Mb;level:s,bitrate:48,format:aac,size:1.21Mb;level:h,bitrate:128,format:mp3,size:3.18Mb\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:5.59Mb;level:bcms,bitrate:22000,format:mgg,size:17.53Mb;level:zply,bitrate:20900,format:mflac,size:137.6Mb;level:zpga501,bitrate:20501,format:mflac,size:57.73Mb;level:zpga201,bitrate:20201,format:mflac,size:22.26Mb;level:zpga714,bitrate:24000,format:mgg,size:27.81Mb;level:ff,bitrate:2000,format:flac,size:24.94Mb;level:p,bitrate:192,format:ogg,size:4.89Mb;level:p,bitrate:300,format:ogg,size:8.43Mb;level:h,bitrate:100,format:ogg,size:2.38Mb;level:p,bitrate:320,format:mp3,size:7.94Mb;level:h,bitrate:128,format:mp3,size:3.18Mb;level:s,bitrate:48,format:aac,size:1.21Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"听雨\",\"albumid\":\"75184723\",\"albumpic\":\"http://img2.kuwo.cn/star/albumcover/120/s4s96/39/2722725914.jpg\",\"artist\":\"刘宇\",\"artistPic\":\"http://img2.kuwo.cn/star/starheads/120/s3s87/47/2256451648.jpg\",\"artistid\":\"3308461\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":0,\"cache_status\":\"1\",\"collect_num\":\"0\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"208\",\"firstrecordtime\":\"2025-09-04 18:55:37\",\"formats\":\"AAC48|ALFLAC|MP3128|MP3H|OGG192|OGG96|OGGH|WMA128|WMA96|ZPLY|ZPGA201|ZPGA501|BCMS|ZPGA714|DTSX|EXMP4|EXMP4BD|EXMP4HV|EXMP4L|EXMP4UL|EXMV500|EXMV700ZP|\",\"fpay\":\"1\",\"hasmv\":\"1\",\"id\":\"496876346\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2082627701\",\"mp3sig2\":\"2670561610\",\"mp4sig1\":\"3307804966\",\"mp4sig2\":\"2422640791\",\"musicPic\":\"\",\"musicattachinfoid\":\"496876346\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"1\",\"download\":\"1\",\"play\":\"1\",\"vid\":\"18010995\"},\"name\":\"思君朝与暮\",\"nationid\":\"0\",\"nsig1\":\"580759988\",\"nsig2\":\"1871646572\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffff17ffffffffffffffbfffff7fffffffffffffdfffffffbfffff\",\"overseas_pay\":\"16711935\",\"params\":\"思君朝与暮;刘宇;听雨;580759988;1871646572;MUSIC_496876346;2082627701;2670561610;496876346;3402829928;1949189227;MV_6189488;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"11111\",\"overseas_nplay\":\"11111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"95845\",\"refrain_start\":\"66285\",\"tips_intercept\":\"0\"},\"score100\":\"41\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"},{\"AARTIST\":\"\",\"FALBUM\":\"\",\"FARTIST\":\"邓寓君(等什么君)\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:53.56Mb;level:p,bitrate:192,format:ogg,size:5.73Mb;level:h,bitrate:100,format:ogg,size:2.83Mb;level:p,bitrate:320,format:mp3,size:9.49Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:h,bitrate:128,format:mp3,size:3.8Mb\",\"N_MINFO\":\"level:bcms,bitrate:22000,format:mgg,size:21.19Mb;level:zply,bitrate:20900,format:mflac,size:170.88Mb;level:ff,bitrate:2000,format:flac,size:53.56Mb;level:p,bitrate:192,format:ogg,size:5.73Mb;level:h,bitrate:100,format:ogg,size:2.83Mb;level:ac4,bitrate:11000,format:mp4,size:7.63Mb;level:dd4,bitrate:11500,format:mp4,size:13.3Mb;level:dd6,bitrate:11600,format:mp4,size:18.99Mb;level:dd7,bitrate:11700,format:mp4,size:22.81Mb;level:p,bitrate:320,format:mp3,size:9.49Mb;level:h,bitrate:128,format:mp3,size:3.8Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"霜雪千年\",\"albumid\":\"50561150\",\"albumpic\":\"http://img1.kuwo.cn/star/albumcover/120/s4s53/68/336253330.jpg\",\"artist\":\"邓寓君(等什么君)\",\"artistPic\":\"http://img3.kuwo.cn/star/starheads/120/29/68/208515757.jpg\",\"artistid\":\"3190540\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"collect_num\":\"0\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"248\",\"firstrecordtime\":\"2024-04-12 18:22:27\",\"formats\":\"AAC48|AC4256|ALFLAC|DDJOC448|DDJOC640|DDJOC768|MP3128|MP3H|OGG192|OGG96|WMA128|WMA96|ZPLY|BCMSZP|\",\"fpay\":\"1\",\"hasmv\":\"0\",\"id\":\"362043523\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2382579732\",\"mp3sig2\":\"122979246\",\"mp4sig1\":\"0\",\"mp4sig2\":\"0\",\"musicPic\":\"\",\"musicattachinfoid\":\"362043523\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"name\":\"霜雪千年\",\"nationid\":\"0\",\"nsig1\":\"1435552538\",\"nsig2\":\"2551630267\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"overseas_pay\":\"16711935\",\"params\":\"霜雪千年;邓寓君(等什么君);霜雪千年;1435552538;2551630267;MUSIC_362043523;2382579732;122979246;362043523;0;0;MV_0;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"89754\",\"refrain_start\":\"58461\",\"tips_intercept\":\"0\"},\"score100\":\"47\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"},{\"AARTIST\":\"Jason\",\"FALBUM\":\"\",\"FARTIST\":\"张杰\",\"FSONGMNAME\":\"\",\"FSONGNAME\":\"\",\"MINFO\":\"level:ff,bitrate:2000,format:flac,size:48.75Mb;level:p,bitrate:192,format:ogg,size:5.24Mb;level:h,bitrate:100,format:ogg,size:2.54Mb;level:p,bitrate:320,format:mp3,size:8.91Mb;level:s,bitrate:48,format:aac,size:1.35Mb;level:h,bitrate:128,format:mp3,size:3.56Mb\",\"N_MINFO\":\"level:dtsx,bitrate:25000,format:mmp4,size:6.27Mb;level:bcms,bitrate:22000,format:mgg,size:18.33Mb;level:zply,bitrate:20900,format:mflac,size:153.55Mb;level:zpga501,bitrate:20501,format:mflac,size:64.1Mb;level:zpga201,bitrate:20201,format:mflac,size:25.02Mb;level:zpga714,bitrate:24000,format:mgg,size:28.77Mb;level:ff,bitrate:2000,format:flac,size:48.75Mb;level:p,bitrate:192,format:ogg,size:5.24Mb;level:h,bitrate:100,format:ogg,size:2.54Mb;level:p,bitrate:320,format:mp3,size:8.91Mb;level:h,bitrate:128,format:mp3,size:3.56Mb;level:s,bitrate:48,format:aac,size:1.35Mb;level:zp,bitrate:20000,format:zp,size:zpMb\",\"TMEMINFO\":\"\",\"ad_subtype\":\"\",\"ad_type\":\"\",\"album\":\"是龙\",\"albumid\":\"47761089\",\"albumpic\":\"http://img2.kuwo.cn/star/albumcover/120/s4s47/17/3345313089.jpg\",\"artist\":\"张杰\",\"artistPic\":\"http://img2.kuwo.cn/star/starheads/120/76/9/646457804.jpg\",\"artistid\":\"680\",\"audiobookpayinfo\":{\"download\":\"0\",\"play\":\"0\"},\"barrage\":\"0\",\"bitSwitch\":16384,\"cache_status\":\"1\",\"collect_num\":\"1\",\"content_type\":\"0\",\"copyright\":\"0\",\"displayalbumname\":\"\",\"displayartistname\":\"\",\"displaysongname\":\"\",\"duration\":\"233\",\"firstrecordtime\":\"2024-02-22 10:04:57\",\"formats\":\"AAC48|ALFLAC|MP3128|MP3H|OGG192|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|DTSXZP|\",\"fpay\":\"1\",\"hasmv\":\"0\",\"id\":\"343346236\",\"isRedSong\":0,\"is_point\":\"0\",\"isbatch\":\"1\",\"isdownload\":\"0\",\"isshow\":\"1\",\"isshowtype\":\"0\",\"isstar\":\"0\",\"mp3sig1\":\"2796133137\",\"mp3sig2\":\"4155928199\",\"mp4sig1\":\"0\",\"mp4sig2\":\"0\",\"musicPic\":\"\",\"musicattachinfoid\":\"343346236\",\"muti_ver\":\"0\",\"mvpayinfo\":{\"down\":\"0\",\"download\":\"0\",\"play\":\"0\",\"vid\":\"0\"},\"name\":\"是龙\",\"nationid\":\"0\",\"nsig1\":\"3263279691\",\"nsig2\":\"4117080179\",\"online\":\"1\",\"opay\":\"0\",\"overseas_copyright\":\"7ffffffffffffffffffffffffffffffffffffffffffffffffffffff\",\"overseas_pay\":\"16711935\",\"params\":\"是龙;张杰;是龙;3263279691;4117080179;MUSIC_343346236;2796133137;4155928199;343346236;0;0;MV_0;0\",\"pay\":\"16711935\",\"payInfo\":{\"cannotDownload\":\"0\",\"cannotOnlinePlay\":\"0\",\"down\":\"1111\",\"download\":\"1111\",\"extendAttr\":0,\"feeType\":{\"album\":\"0\",\"bookvip\":\"0\",\"song\":\"1\",\"vip\":\"1\"},\"limitfree\":\"0\",\"listen_fragment\":\"1\",\"local_encrypt\":\"1\",\"ndown\":\"111111111111\",\"nplay\":\"111111111111\",\"overseas_ndown\":\"111111111111\",\"overseas_nplay\":\"111111111111\",\"paytagindex\":{\"AR501\":8,\"DB\":7,\"F\":3,\"H\":1,\"HR\":4,\"L\":0,\"S\":2,\"ZP\":6,\"ZPGA201\":9,\"ZPGA501\":10,\"ZPLY\":11},\"paytype\":3,\"play\":\"1111\",\"refrain_end\":\"91869\",\"refrain_start\":\"64765\",\"tips_intercept\":\"0\"},\"score100\":\"48\",\"spPrivilege\":\"0\",\"subsStrategy\":\"0\",\"subsText\":\"\",\"terminalOnline\":\"\",\"tme_musician_adtype\":\"0\",\"tpay\":\"1\"}],\"pic\":\"http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_150.jpg\",\"playnum\":97383,\"pn\":0,\"result\":\"ok\",\"rn\":1000,\"sharenum\":6,\"songtime\":1767221084,\"state\":0,\"tag\":\"古风,华语\",\"tagid\":\"127,37\",\"title\":\"开口惊艳✨一秒会爱上的古风嗓\",\"total\":34,\"type\":\"\",\"uid\":224567894,\"uname\":\"kw2433614258\",\"validtotal\":0}"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "kw_496876346",
+      "name": "思君朝与暮",
+      "singer": "刘宇",
+      "source": "kw",
+      "interval": "03:28",
+      "meta": {
+       "songId": "496876346",
+       "albumName": "听雨",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.18Mb"
+        },
+        {
+         "type": "320k",
+         "size": "7.94Mb"
+        },
+        {
+         "type": "flac",
+         "size": "24.94Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "24.94MB"
+        },
+        "320k": {
+         "size": "7.94MB"
+        },
+        "128k": {
+         "size": "3.18MB"
+        }
+       },
+       "albumId": "75184723"
+      }
+     },
+     {
+      "id": "kw_362043523",
+      "name": "霜雪千年",
+      "singer": "邓寓君(等什么君)",
+      "source": "kw",
+      "interval": "04:08",
+      "meta": {
+       "songId": "362043523",
+       "albumName": "霜雪千年",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.8Mb"
+        },
+        {
+         "type": "320k",
+         "size": "9.49Mb"
+        },
+        {
+         "type": "flac",
+         "size": "53.56Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "53.56MB"
+        },
+        "320k": {
+         "size": "9.49MB"
+        },
+        "128k": {
+         "size": "3.8MB"
+        }
+       },
+       "albumId": "50561150"
+      }
+     },
+     {
+      "id": "kw_343346236",
+      "name": "是龙",
+      "singer": "张杰",
+      "source": "kw",
+      "interval": "03:53",
+      "meta": {
+       "songId": "343346236",
+       "albumName": "是龙",
+       "picUrl": null,
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": "3.56Mb"
+        },
+        {
+         "type": "320k",
+         "size": "8.91Mb"
+        },
+        {
+         "type": "flac",
+         "size": "48.75Mb"
+        }
+       ],
+       "_qualitys": {
+        "flac": {
+         "size": "48.75MB"
+        },
+        "320k": {
+         "size": "8.91MB"
+        },
+        "128k": {
+         "size": "3.56MB"
+        }
+       },
+       "albumId": "47761089"
+      }
+     }
+    ],
+    "total": 34,
+    "page": 1,
+    "limit": 1000,
+    "source": "kw",
+    "info": {
+     "name": "开口惊艳✨一秒会爱上的古风嗓",
+     "img": "http://img1.kuwo.cn/star/userpl2015/94/22/1767221082260_224567894_150.jpg",
+     "desc": "今天集妹为大家带来了一些开口跪的神仙古风嗓盘点！！<br><br>有些歌手的音色实在太独特，仿佛他张口的那一瞬间，像小石子吸引进了漩涡～让人觉得不是在听歌曲，而是在听他本身，是有幸叩开他的宇宙，倾听他通过不同声调散发而出的一切起承转合，和集妹一起沉浸在神仙们构建的古风音乐世界里吧～",
+     "author": "kw2433614258",
+     "playCount": "9.7万"
+    }
+   }
+  },
+  {
+   "name": "detail-album",
+   "op": "songlist.getDetail",
+   "args": [
+    "digest-13__9665399",
+    1
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://search.kuwo.cn/r.s?pn=0&rn=1000&stype=albuminfo&albumid=9665399&show_copyright_off=0&encoding=utf&vipver=MUSIC_9.1.0",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/javascript; charset=utf-8"
+      },
+      "url": "http://search.kuwo.cn/r.s?pn=0&rn=1000&stype=albuminfo&albumid=9665399&show_copyright_off=0&encoding=utf&vipver=MUSIC_9.1.0",
+      "encoding": "utf8",
+      "body": "{'aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','albumid':'9665399','artist':'陈奕迅','artistid':'47','artistpic':'http://img2.kuwo.cn/star/starheads/120/37/26/3816222178.jpg','company':'Cinepoly&nbsp;Records&nbsp;Co.&nbsp;Ltd.','content_type':'0','falbum':'','fartist':'陈奕迅','finished':'0','hts_img':'https://img3.kuwo.cn/star/albumcover/240/s4s66/70/1259603879.jpg','id':'9665399','img':'http://img4.sycdn.kuwo.cn/star/albumcover/240/s4s66/70/1259603879.jpg','info':'无论你在富士山下或狮子山下\\n都应该拥有一张\\n陈奕迅06年全新压轴大碟《What&apos;s&nbsp;Going&nbsp;On…?》\\n\\n陈奕迅自从于2005年回归乐坛后，一直追求质素的慢工出细货而见称，因此令广东碟《U&nbsp;87》、《Life&nbsp;Continues》及国语碟《怎么&nbsp;样》均广受欢迎。万众期待已久的2006年Eason年度大碟粤语唱片《What&apos;s&nbsp;Going&nbsp;On…?》终于上市。\\n\\n率先派台推介歌《裙下之臣》乃歌颂女人之作，出自Alex&nbsp;San及黄伟文手笔，又一首继《夕阳无限好》后大热之选；至于感人之歌《富士山下》则是大碟的点题之作，正如一句“无论你在富士山下或狮子山下，都应该拥有一张……”，而歌者悲哀情怀在歌词中表露无遗。另外，慢版《不如不见》和主打之一《白玫瑰》也是值得留意之作。\\n\\n大碟的命名为《What&apos;s&nbsp;Going&nbsp;On...?》，除了腑心自问外，还对社会及世界提出问题，希望乐迷正视，意义深长。唱片封套以50、60年代的景物为背景，部分歌曲亦带有那个年代的情怀。','lang':'粤语','musiclist':[{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:30.25Mb;level:p,bitrate:192,format:ogg,size:5.57Mb;level:p,bitrate:300,format:ogg,size:9.65Mb;level:h,bitrate:100,format:ogg,size:2.8Mb;level:p,bitrate:320,format:mp3,size:10.09Mb;level:s,bitrate:48,format:aac,size:1.52Mb;level:h,bitrate:128,format:mp3,size:4.04Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:7.11Mb;level:bcms,bitrate:22000,format:mgg,size:19.87Mb;level:zply,bitrate:20900,format:mflac,size:177.38Mb;level:zpga501,bitrate:20501,format:mflac,size:75.95Mb;level:zpga201,bitrate:20201,format:mflac,size:29.82Mb;level:zpga714,bitrate:24000,format:mgg,size:31.89Mb;level:ff,bitrate:2000,format:flac,size:30.25Mb;level:p,bitrate:192,format:ogg,size:5.57Mb;level:p,bitrate:300,format:ogg,size:9.65Mb;level:h,bitrate:100,format:ogg,size:2.8Mb;level:p,bitrate:320,format:mp3,size:10.09Mb;level:h,bitrate:128,format:mp3,size:4.04Mb;level:s,bitrate:48,format:aac,size:1.52Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':18432,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'264','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'1','id':'22808568','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'22808568','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'裙下之臣','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'裙下之臣;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;974773419;3102303291;MUSIC_22808568;1011035510;3007807038;MP3_22808568;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'93288','refrain_start':'64239','tips_intercept':'0'},'pic120':'http://img1.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'44','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'1','score100':'28','songname':'裙下之臣','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'1','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:25.42Mb;level:p,bitrate:192,format:ogg,size:4.37Mb;level:p,bitrate:300,format:ogg,size:7.87Mb;level:h,bitrate:100,format:ogg,size:2.21Mb;level:p,bitrate:320,format:mp3,size:8.12Mb;level:s,bitrate:48,format:aac,size:1.22Mb;level:h,bitrate:128,format:mp3,size:3.25Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:5.71Mb;level:bcms,bitrate:22000,format:mgg,size:18.18Mb;level:zply,bitrate:20900,format:mflac,size:150.29Mb;level:zpga501,bitrate:20501,format:mflac,size:65.92Mb;level:zpga201,bitrate:20201,format:mflac,size:25.23Mb;level:zpga714,bitrate:24000,format:mgg,size:26.05Mb;level:ff,bitrate:2000,format:flac,size:25.42Mb;level:p,bitrate:192,format:ogg,size:4.37Mb;level:p,bitrate:300,format:ogg,size:7.87Mb;level:h,bitrate:100,format:ogg,size:2.21Mb;level:p,bitrate:320,format:mp3,size:8.12Mb;level:h,bitrate:128,format:mp3,size:3.25Mb;level:s,bitrate:48,format:aac,size:1.22Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':0,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'212','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA714|ZPGA501|BCMS|ZPLY|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'0','id':'28423289','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'28423289','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'最后的嬉皮士','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'最后的嬉皮士;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;1706171083;824359178;MUSIC_28423289;2028647971;2633219399;MP3_28423289;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'58755','refrain_start':'35715','tips_intercept':'0'},'pic120':'http://img3.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'13','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'0','score100':'20','songname':'最后的嬉皮士','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'2','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:42.69Mb;level:p,bitrate:192,format:ogg,size:4.69Mb;level:p,bitrate:300,format:ogg,size:8.35Mb;level:h,bitrate:100,format:ogg,size:2.46Mb;level:p,bitrate:320,format:mp3,size:9.17Mb;level:s,bitrate:48,format:aac,size:1.38Mb;level:h,bitrate:128,format:mp3,size:3.67Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:6.46Mb;level:bcms,bitrate:22000,format:mgg,size:18.55Mb;level:zply,bitrate:20900,format:mflac,size:147.05Mb;level:zpga501,bitrate:20501,format:mflac,size:61.19Mb;level:zpga201,bitrate:20201,format:mflac,size:23.52Mb;level:zpga714,bitrate:24000,format:mgg,size:29.01Mb;level:ff,bitrate:2000,format:flac,size:42.69Mb;level:p,bitrate:192,format:ogg,size:4.69Mb;level:p,bitrate:300,format:ogg,size:8.35Mb;level:h,bitrate:100,format:ogg,size:2.46Mb;level:p,bitrate:320,format:mp3,size:9.17Mb;level:h,bitrate:128,format:mp3,size:3.67Mb;level:s,bitrate:48,format:aac,size:1.38Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':18432,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'240','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPLY|ZPGA714|BCMS|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'2','id':'22805201','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'22805201','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'白玫瑰','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'白玫瑰;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;209671130;543351545;MUSIC_22805201;4131185194;4029053844;MP3_22805201;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'78414','refrain_start':'44530','tips_intercept':'0'},'pic120':'http://img1.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'503','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'2','score100':'45','songname':'白玫瑰','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'3','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:30.16Mb;level:p,bitrate:192,format:ogg,size:5.99Mb;level:p,bitrate:300,format:ogg,size:10.32Mb;level:h,bitrate:100,format:ogg,size:2.95Mb;level:p,bitrate:320,format:mp3,size:10.47Mb;level:s,bitrate:48,format:aac,size:1.58Mb;level:h,bitrate:128,format:mp3,size:4.19Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:7.38Mb;level:bcms,bitrate:22000,format:mgg,size:21.45Mb;level:zply,bitrate:20900,format:mflac,size:179.78Mb;level:zpga501,bitrate:20501,format:mflac,size:75.8Mb;level:zpga201,bitrate:20201,format:mflac,size:29.35Mb;level:zpga714,bitrate:24000,format:mgg,size:34.77Mb;level:ff,bitrate:2000,format:flac,size:30.16Mb;level:p,bitrate:192,format:ogg,size:5.99Mb;level:p,bitrate:300,format:ogg,size:10.32Mb;level:h,bitrate:100,format:ogg,size:2.95Mb;level:p,bitrate:320,format:mp3,size:10.47Mb;level:h,bitrate:128,format:mp3,size:4.19Mb;level:s,bitrate:48,format:aac,size:1.58Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':0,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'274','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'1','id':'67341703','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'67341703','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'黑择明','nationid':'0','online':'1','opay':'0','originalsongtype':'0','overseas_copyright':'1','overseas_pay':'16711935','param':'黑择明;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;3727373875;2770348160;MUSIC_67341703;2252951164;3991620123;MP3_67341703;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'78475','refrain_start':'51345','tips_intercept':'0'},'pic120':'http://img4.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'11','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'1','score100':'20','songname':'黑择明','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'4','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.29Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:h,bitrate:128,format:mp3,size:3.96Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:6.96Mb;level:bcms,bitrate:22000,format:mgg,size:20.64Mb;level:zply,bitrate:20900,format:mflac,size:160.49Mb;level:zpga501,bitrate:20501,format:mflac,size:68.32Mb;level:zpga201,bitrate:20201,format:mflac,size:26.42Mb;level:zpga714,bitrate:24000,format:mgg,size:31.43Mb;level:ff,bitrate:2000,format:flac,size:26.62Mb;level:p,bitrate:192,format:ogg,size:5.29Mb;level:h,bitrate:100,format:ogg,size:2.74Mb;level:p,bitrate:320,format:mp3,size:9.89Mb;level:h,bitrate:128,format:mp3,size:3.96Mb;level:s,bitrate:48,format:aac,size:1.49Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':0,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'259','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG192|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|DTSX','fpay':'1','fsongname':'','hot':'3','id':'28423286','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'28423286','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'富士山下','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'富士山下;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;867010147;1539342025;MUSIC_28423286;350489139;973796469;MP3_28423286;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'101672','refrain_start':'58597','tips_intercept':'0'},'pic120':'http://img2.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'8785','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'3','score100':'66','songname':'富士山下','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'5','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:19.02Mb;level:h,bitrate:100,format:ogg,size:2.46Mb;level:p,bitrate:320,format:mp3,size:9.53Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:h,bitrate:128,format:mp3,size:3.81Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:6.71Mb;level:bcms,bitrate:22000,format:mgg,size:18.2Mb;level:zply,bitrate:20900,format:mflac,size:143.79Mb;level:zpga501,bitrate:20501,format:mflac,size:51.08Mb;level:zpga201,bitrate:20201,format:mflac,size:19.57Mb;level:zpga714,bitrate:24000,format:mgg,size:29.39Mb;level:ff,bitrate:2000,format:flac,size:19.02Mb;level:h,bitrate:100,format:ogg,size:2.46Mb;level:p,bitrate:320,format:mp3,size:9.53Mb;level:h,bitrate:128,format:mp3,size:3.81Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':0,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'249','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|DTSX','fpay':'1','fsongname':'','hot':'2','id':'198749806','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'198749806','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'不如不见','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'不如不见;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;577210504;2207974440;MUSIC_198749806;3167633908;4007597320;MP3_198749806;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'120724','refrain_start':'67345','tips_intercept':'0'},'pic120':'http://img4.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'209','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'2','score100':'39','songname':'不如不见','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'6','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':'2010-02-25&nbsp;00:00:00'},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:29.81Mb;level:p,bitrate:192,format:ogg,size:5.41Mb;level:p,bitrate:300,format:ogg,size:9.53Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.57Mb;level:s,bitrate:48,format:aac,size:1.44Mb;level:h,bitrate:128,format:mp3,size:3.83Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:6.74Mb;level:bcms,bitrate:22000,format:mgg,size:20.63Mb;level:zply,bitrate:20900,format:mflac,size:176.09Mb;level:zpga501,bitrate:20501,format:mflac,size:76.09Mb;level:zpga201,bitrate:20201,format:mflac,size:29.65Mb;level:zpga714,bitrate:24000,format:mgg,size:31.11Mb;level:ff,bitrate:2000,format:flac,size:29.81Mb;level:p,bitrate:192,format:ogg,size:5.41Mb;level:p,bitrate:300,format:ogg,size:9.53Mb;level:h,bitrate:100,format:ogg,size:2.76Mb;level:p,bitrate:320,format:mp3,size:9.57Mb;level:h,bitrate:128,format:mp3,size:3.83Mb;level:s,bitrate:48,format:aac,size:1.44Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':2048,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'250','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA714|ZPLY|ZPGA501|BCMS|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'1','id':'8033343','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'8033343','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'心深伤透','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'心深伤透;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;1273033368;4281452620;MUSIC_8033343;3736220805;3603577980;MP3_8033343;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'87212','refrain_start':'65620','tips_intercept':'0'},'pic120':'http://img4.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'12','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'1','score100':'20','songname':'心深伤透','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'7','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:22.67Mb;level:p,bitrate:192,format:ogg,size:4.98Mb;level:p,bitrate:300,format:ogg,size:9.33Mb;level:h,bitrate:100,format:ogg,size:2.58Mb;level:p,bitrate:320,format:mp3,size:9.62Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:h,bitrate:128,format:mp3,size:3.85Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:6.77Mb;level:bcms,bitrate:22000,format:mgg,size:20.26Mb;level:zply,bitrate:20900,format:mflac,size:147.91Mb;level:zpga501,bitrate:20501,format:mflac,size:61.19Mb;level:zpga201,bitrate:20201,format:mflac,size:23.55Mb;level:zpga714,bitrate:24000,format:mgg,size:30.51Mb;level:ff,bitrate:2000,format:flac,size:22.67Mb;level:p,bitrate:192,format:ogg,size:4.98Mb;level:p,bitrate:300,format:ogg,size:9.33Mb;level:h,bitrate:100,format:ogg,size:2.58Mb;level:p,bitrate:320,format:mp3,size:9.62Mb;level:h,bitrate:128,format:mp3,size:3.85Mb;level:s,bitrate:48,format:aac,size:1.45Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':18432,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'252','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'0','id':'22849678','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'22849678','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'解药','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'解药;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;2315965607;451397348;MUSIC_22849678;739961798;3409665279;MP3_22849678;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'152252','refrain_start':'119331','tips_intercept':'0'},'pic120':'http://img4.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'12','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'0','score100':'20','songname':'解药','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'8','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:26.82Mb;level:p,bitrate:192,format:ogg,size:5.17Mb;level:p,bitrate:300,format:ogg,size:9.42Mb;level:h,bitrate:100,format:ogg,size:2.59Mb;level:p,bitrate:320,format:mp3,size:9.37Mb;level:s,bitrate:48,format:aac,size:1.42Mb;level:h,bitrate:128,format:mp3,size:3.75Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:6.6Mb;level:bcms,bitrate:22000,format:mgg,size:20.34Mb;level:zply,bitrate:20900,format:mflac,size:174.59Mb;level:zpga501,bitrate:20501,format:mflac,size:68.19Mb;level:zpga201,bitrate:20201,format:mflac,size:26.56Mb;level:zpga714,bitrate:24000,format:mgg,size:30.37Mb;level:ff,bitrate:2000,format:flac,size:26.82Mb;level:p,bitrate:192,format:ogg,size:5.17Mb;level:p,bitrate:300,format:ogg,size:9.42Mb;level:h,bitrate:100,format:ogg,size:2.59Mb;level:p,bitrate:320,format:mp3,size:9.37Mb;level:h,bitrate:128,format:mp3,size:3.75Mb;level:s,bitrate:48,format:aac,size:1.42Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':0,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'245','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPGA714|ZPLY|BCMS|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'1','id':'28423282','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'28423282','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'天公地道','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'天公地道;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;2062941580;4040641970;MUSIC_28423282;3723888191;308296493;MP3_28423282;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'88246','refrain_start':'60544','tips_intercept':'0'},'pic120':'http://img2.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'28','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'1','score100':'25','songname':'天公地道','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'9','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':'2010-02-25&nbsp;00:00:00'},{'CanSetRing':'1','CanSetRingback':'1','FLAG':'','KMARK':'0','MINFO':'level:ff,bitrate:2000,format:flac,size:29.12Mb;level:p,bitrate:192,format:ogg,size:5.65Mb;level:p,bitrate:300,format:ogg,size:9.93Mb;level:h,bitrate:100,format:ogg,size:2.86Mb;level:p,bitrate:320,format:mp3,size:10.54Mb;level:s,bitrate:48,format:aac,size:1.61Mb;level:h,bitrate:128,format:mp3,size:4.21Mb','MVFLAG':'0','MVQUALITY':'','N_MINFO':'level:dtsx,bitrate:25000,format:mmp4,size:7.42Mb;level:bcms,bitrate:22000,format:mgg,size:21.43Mb;level:zply,bitrate:20900,format:mflac,size:178.51Mb;level:zpga501,bitrate:20501,format:mflac,size:74.23Mb;level:zpga201,bitrate:20201,format:mflac,size:28.95Mb;level:zpga714,bitrate:24000,format:mgg,size:33.4Mb;level:ff,bitrate:2000,format:flac,size:29.12Mb;level:p,bitrate:192,format:ogg,size:5.65Mb;level:p,bitrate:300,format:ogg,size:9.93Mb;level:h,bitrate:100,format:ogg,size:2.86Mb;level:p,bitrate:320,format:mp3,size:10.54Mb;level:h,bitrate:128,format:mp3,size:4.21Mb;level:s,bitrate:48,format:aac,size:1.61Mb;level:zp,bitrate:20000,format:zp,size:zpMb','TMEMINFO':'','aartist':'Eason&nbsp;Chan','ad_subtype':'','ad_type':'','album':'What&apos;s&nbsp;Going&nbsp;On...?','albumId':9665399,'allartistid':'47','artist':'陈奕迅','artistid':'47','audio_id':'','audiobookpayinfo':{'download':'0','play':'0'},'barrage':'0','bitSwitch':18432,'cache_status':'1','cartype':'','content_type':'0','copyright':'0','duration':'276','falbum':'','fartist':'陈奕迅','float_adid':'','format':'wma','formats':'AAC48|ALFLAC|MP3128|MP3H|OGG96|WMA128|WMA96|ZPGA201|ZPGA501|ZPLY|ZPGA714|BCMS|OGG192|OGGH|DTSX','fpay':'1','fsongname':'','hot':'3','id':'22803337','img':'','iot_info':'A_10,B_10,D_10,F_10,G_10,H_10','isRedSong':0,'is_point':'0','isbatch':'1','isdownload':'0','isshowtype':'0','mp4sig1':'0','mp4sig2':'0','musicrid':'22803337','muti_ver':'0','mvpayinfo':{'down':'0','download':'0','play':'0','vid':'0'},'name':'粤语残片','nationid':'0','online':'1','opay':'0','originalsongtype':'1','overseas_copyright':'1','overseas_pay':'16711935','param':'粤语残片;陈奕迅;What&apos;s&nbsp;Going&nbsp;On...?;2017394784;3802530610;MUSIC_22803337;3552907613;3511606107;MP3_22803337;0;0;MKV_0;0','pay':'16711935','payInfo':{'cannotDownload':'0','cannotOnlinePlay':'0','down':'1111','download':'1111','extendAttr':0,'feeType':{'album':'0','bookvip':'0','song':'1','vip':'1'},'limitfree':'0','listen_fragment':'1','local_encrypt':'1','ndown':'111111111111','nplay':'111111111111','overseas_ndown':'111111111111','overseas_nplay':'111111111111','paytagindex':{'AR501':8,'DB':7,'F':3,'H':1,'HR':4,'L':0,'S':2,'ZP':6,'ZPGA201':9,'ZPGA501':10,'ZPLY':11},'paytype':3,'play':'1111','refrain_end':'115617','refrain_start':'85249','tips_intercept':'0'},'pic120':'http://img3.kuwo.cn/star/albumcover/120/s4s66/70/1259603879.jpg','pic_label':'','playcnt':'1186','rdts':'1136044800','releasedate':'2006-01-01','res':'','score':'3','score100':'51','songname':'粤语残片','spPrivilege':'0','subsStrategy':'0','subsText':'','subtitle':'','svip_preview':'0','terminal':'1,2,3,4,5,9,10,20','terminalOnline':'','tme_musician_adtype':'0','tpay':'1','track':'10','uploader':'','uptime':'','web_albumpic_short':'120/s4s66/70/1259603879.jpg','web_artistpic_short':'120/37/26/3816222178.jpg','web_timingonline':''}],'name':'What&apos;s&nbsp;Going&nbsp;On...?','pay':'0','pic':'120/s4s66/70/1259603879.jpg','pub':'2006-11-23','skipEnd':'0','skipStart':'0','songnum':'10','sort_policy':'3','spPrivilege':'0','svip_preview':'0','tag':[{'cat1':'经典怀旧','cat2':'粤语经典','type':'Category'},{'cat1':'70后','cat2':'70后','type':'Category'},{'cat1':'80后','cat2':'80后','type':'Category'},{'cat1':'中国流行','cat2':'中国流行','type':'Category'},{'cat1':'卡拉OK','cat2':'点唱排行','type':'Category'},{'cat1':'卡拉OK','cat2':'男声K歌','type':'Category'},{'cat1':'流行Pop','cat2':'流行Pop','type':'Genre'}],'title':'','vip':'0'}\n"
+     }
+    }
+   ],
+   "expected": {
+    "list": [
+     {
+      "id": "kw_22808568",
+      "name": "裙下之臣",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "22808568",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_28423289",
+      "name": "最后的嬉皮士",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "28423289",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_22805201",
+      "name": "白玫瑰",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "22805201",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_67341703",
+      "name": "黑择明",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "67341703",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_28423286",
+      "name": "富士山下",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "28423286",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_198749806",
+      "name": "不如不见",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "198749806",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_8033343",
+      "name": "心深伤透",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "8033343",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_22849678",
+      "name": "解药",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "22849678",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_28423282",
+      "name": "天公地道",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "28423282",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     },
+     {
+      "id": "kw_22803337",
+      "name": "粤语残片",
+      "singer": "陈奕迅",
+      "source": "kw",
+      "interval": null,
+      "meta": {
+       "songId": "22803337",
+       "albumName": "What's Going On...?",
+       "qualitys": [
+        {
+         "type": "128k",
+         "size": null
+        },
+        {
+         "type": "320k",
+         "size": null
+        },
+        {
+         "type": "flac",
+         "size": null
+        }
+       ],
+       "_qualitys": {
+        "128k": {
+         "size": null
+        },
+        "320k": {
+         "size": null
+        },
+        "flac": {
+         "size": null
+        }
+       },
+       "albumId": "9665399"
+      }
+     }
+    ],
+    "total": 10,
+    "page": 1,
+    "limit": 1000,
+    "source": "kw",
+    "info": {
+     "name": "What's Going On...?",
+     "img": "http://img4.sycdn.kuwo.cn/star/albumcover/240/s4s66/70/1259603879.jpg",
+     "desc": "无论你在富士山下或狮子山下\n都应该拥有一张\n陈奕迅06年全新压轴大碟《What's Going On…?》\n\n陈奕迅自从于2005年回归乐坛后，一直追求质素的慢工出细货而见称，因此令广东碟《U 87》、《Life Continues》及国语碟《怎么 样》均广受欢迎。万众期待已久的2006年Eason年度大碟粤语唱片《What's Going On…?》终于上市。\n\n率先派台推介歌《裙下之臣》乃歌颂女人之作，出自Alex San及黄伟文手笔，又一首继《夕阳无限好》后大热之选；至于感人之歌《富士山下》则是大碟的点题之作，正如一句“无论你在富士山下或狮子山下，都应该拥有一张……”，而歌者悲哀情怀在歌词中表露无遗。另外，慢版《不如不见》和主打之一《白玫瑰》也是值得留意之作。\n\n大碟的命名为《What's Going On...?》，除了腑心自问外，还对社会及世界提出问题，希望乐迷正视，意义深长。唱片封套以50、60年代的景物为背景，部分歌曲亦带有那个年代的情怀。",
+     "author": "陈奕迅"
+    }
+   }
+  },
+  {
+   "name": "hot",
+   "op": "hotSearch",
+   "args": [],
+   "requests": [
+    {
+     "method": "get",
+     "url": "http://hotword.kuwo.cn/hotword.s?prod=kwplayer_ar_9.3.0.1&corp=kuwo&newver=2&vipver=9.3.0.1&source=kwplayer_ar_9.3.0.1_40.apk&p2p=1&notrace=0&uid=0&plat=kwplayer_ar&rformat=json&encoding=utf8&tabid=1",
+     "headers": {
+      "user-agent": "Dalvik/2.1.0 (Linux; U; Android 9;)",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/javascript; charset=utf-8"
+      },
+      "url": "http://hotword.kuwo.cn/hotword.s?prod=kwplayer_ar_9.3.0.1&corp=kuwo&newver=2&vipver=9.3.0.1&source=kwplayer_ar_9.3.0.1_40.apk&p2p=1&notrace=0&uid=0&plat=kwplayer_ar&rformat=json&encoding=utf8&tabid=1",
+      "encoding": "utf8",
+      "body": "{\"status\":\"ok\",\"tagvalue\":[{\"key\":\"无奈的思绪\",\"describe\":\"\",\"type\":\"3\",\"skiptype\":\"107\",\"skipurl\":\"\",\"popularity\":\"5811993\"},{\"key\":\"若遗憾真能被时间冲淡\",\"describe\":\"\",\"type\":\"3\",\"skiptype\":\"107\",\"skipurl\":\"\",\"popularity\":\"5029832\"},{\"key\":\"慌啥子嘛\",\"describe\":\"\",\"type\":\"3\",\"skiptype\":\"107\",\"skipurl\":\"\",\"popularity\":\"4214001\"}]}"
+     }
+    }
+   ],
+   "expected": [
+    "无奈的思绪",
+    "若遗憾真能被时间冲淡",
+    "慌啥子嘛"
+   ]
+  },
+  {
+   "name": "tip",
+   "op": "tipSearch",
+   "args": [
+    "周杰伦"
+   ],
+   "requests": [
+    {
+     "method": "get",
+     "url": "https://tips.kuwo.cn/t.s?corp=kuwo&newver=3&p2p=1&notrace=0&c=mbox&w=%E5%91%A8%E6%9D%B0%E4%BC%A6&encoding=utf8&rformat=json",
+     "headers": {
+      "user-agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+      "accept": "application/json"
+     },
+     "body": null,
+     "binary": false,
+     "response": {
+      "statusCode": 200,
+      "statusMessage": "OK",
+      "headers": {
+       "content-type": "text/plain; charset=utf-8"
+      },
+      "url": "https://tips.kuwo.cn/t.s?corp=kuwo&newver=3&p2p=1&notrace=0&c=mbox&w=%E5%91%A8%E6%9D%B0%E4%BC%A6&encoding=utf8&rformat=json",
+      "encoding": "utf8",
+      "body": "{\"STATUS\":\"OK\",\"HITNUM\":20,\"DIRECTINFO\":{\"content\":[{\"interestpage\":{\"HIT\":\"1\",\"abslist\":[{\"AARTIST\":\"\",\"ArtistRadioShow\":\"0\",\"DC_TARGETID\":\"336\",\"DC_TARGETTYPE\":\"artist\",\"FARTIST\":\"\",\"aid\":\"0\",\"albumnum\":\"45\",\"artist\":\"\",\"artist_loginid\":\"0\",\"artist_type\":\"0\",\"color\":\"[#FFDBE8FA,#FF798BAB]\",\"content_type\":\"0\",\"digest\":\"\",\"entrance\":\"Search_Interest\",\"hts_pic\":\"https://img4.kuwo.cn/star/starheads/240/s4s56/58/291211030.jpg\",\"id\":\"336\",\"intro\":\"周杰伦（Jay Chou），1979年1月18日出生于台湾省新北市，华语流行男歌手、演员、词曲创作人、MV及电影导演、编剧及制作人。2000年被吴宗宪发掘，发行首张个人专辑《Jay》。 2001年发行专辑《范特西》。2002年在中国、新加坡、马来西亚、美国等地举办首场个人世界巡回演唱会。 2003年登上美国《时代周刊》亚洲版封面人物。 周杰伦的音乐融合中西方元素，风格多变，四次获得世界音乐大奖最畅销亚洲艺人。凭借专辑《Jay》、《范特西》、《叶惠美》及《跨时代》四次获得金曲奖\\\"最佳国语专辑\\\"奖，并凭借《魔杰座》、《跨时代》获得第20届和第22届金曲奖“最佳国语男歌手”奖； 2005年开始涉足影视，以电影《头文字D》获第42届台湾电影金马奖及第25届香港电影金像奖“最佳新人”奖。 2006年起连续三年获得世界音乐大奖中国区最畅销艺人奖。 2007年自立门户，成立JVR（杰威尔）有限公司，自编自导自演的电影《不能说的秘密》获得第44届台湾电影金马奖“年度台湾杰出电影”奖。 2008年凭借歌曲《青花瓷》获得第19届金曲奖最佳作曲人奖。 2009年入选美国CNN亚洲极具影响力人物；同年凭借专辑《魔杰座》获得第20届金曲奖最佳国语男歌手奖。 2010年入选美国《Fast Company》评出的“全球百大创意人物”。 2011年凭借专辑《跨时代》再度获得金曲奖最佳国语男歌手奖，并且第4次获得金曲奖最佳国语专辑奖；同年主演好莱坞电影《青蜂侠》。 2012年登福布斯中国名人榜榜首。 2013年自编自导自演第二部电影《天台爱情》取得了不俗的票房与口碑。 2014年加盟好莱坞电影《惊天魔盗团2》；同年发行华语乐坛首张数字音乐专辑《哎呦，不错哦》。 娱乐圈外，周杰伦在2011年跨界担任华硕（ASUS）笔电外观设计师并入股香港文化传信集团。2012在中国内地开设真爱范特西连锁KTV。 除了力拼自己的事业，周杰伦还热心公益慈善活动，多次向内地灾区捐款并与众多艺人募款新建希望小学。 2014年获QQ音乐年度盛典“港台最受欢迎男歌手”及压轴大奖“最佳全能艺人”。 2015年担任《中国好声音 第四季》导师。 2016年发行演唱会专辑《周杰伦魔天伦世界巡回演唱会》；同年推出专辑《周杰伦的床边故事》。 2017年，确认加盟原创专业音乐节目《中国新歌声第二季》。 2019年起举行“嘉年华”世界巡回演唱会。\\n基本资料\\n外文名：Jay Chou\\n别名：周董、President Chou\\n国籍：中国\\n出生地：台湾省新北市\\n职业：音乐人、制作人、导演、企业家等\\n出生日期：1979年1月18日（农历腊月二十）\\n代表作品：《龙卷风》、《菊花台》、《青花瓷》、《晴天》\\n主要成就：四届世界音乐大奖最畅销亚洲艺人、中华区8次年度销量冠军（最多）、悉尼演唱会票房美国公告牌第二、美国CNN亚洲最具影响力人物、2012年福布斯中国名人榜第一、MTV日本录影带奖亚洲杰出艺人、两届MTV亚洲大奖最受欢迎艺人、连续7年IFPI十大销量国语唱片、华语乐坛十年领袖人物、华语乐坛十年最佳男歌手、中国十大青年领袖、MTV亚洲大奖最受欢迎男歌手、美国MTV电影最佳新人提名、世界十大鬼才音乐人之一、QQ音乐年度盛典最佳全能艺人\\n从艺历程\\n1997年9月，周杰伦在母亲的鼓励下报名参加了台北星光电视台的娱乐节目《超级新人王》，并在节目中邀人演唱了自己创作的歌曲《梦有翅膀》。当主持人吴宗宪看到这首歌曲的曲谱后，就邀请周杰伦到阿尔发音乐公司担任音乐助理。\\n1998年，咻比嘟哗餐厅驻唱。\\n1999年12月，吴宗宪与周杰伦约定十天时间，如果能写出50首歌，帮他从中选出10首出唱片。周杰伦马上创作，十天时间，周杰伦拿出了五十首歌，每一首都写得漂漂亮亮，谱得工工整整。\\n2000年11月，发行首张个人专辑《Jay》，并包办全部歌曲的作曲、和声编写以及监制工作。其中主打歌曲《星晴》获得第24届十大中文金曲优秀国语歌曲金奖。\\n2001年 ，发行专辑《范特西》，逐步奠定周杰伦华语乐坛领军地位。\\n2002年，参演个人首部电视剧《星情花园》；7月，发行专辑《八度空间》，除了包办专辑中所有歌曲的作曲外，他还担任专辑的制作人；同年，获得第1届MTV日本音乐录影带大奖亚洲最杰出艺人奖、第2届全球华语歌曲排行榜最受欢迎创作歌手、第9届新加坡金曲奖亚太最受推崇男歌手等奖项。\\n2002年4月，个人欧洲版EP－《双截棍（欧版EP）》在欧洲发行。\\n2003年2月，成为美国《时代周刊》亚洲版的封面人物”，该杂志赞许他为“新一代的亚洲音乐天王”。周杰伦是继王菲、张惠妹之后，第3位出现在著名的《时代》杂志封面的华人歌手，也是唯一的一位华人男歌手。；7月16日，周杰伦专辑《叶惠美》中的主打歌曲《以父之名》在超过50家电台首播，并有8亿人收听，而主打歌首播的当日也被这些电台定为“周杰伦日”；7月31日，发行专辑《叶惠美》，他不仅包办了所有歌曲的作曲，还担任专辑的制作人和造型师，该专辑于次年获得第15届金曲奖最佳流行音乐演唱专辑奖、第4届全球华语歌曲排行榜颁奖典礼年度最受欢迎专辑等奖项。专辑主打歌曲《东风破》是周杰伦具有代表性的中国风作品之一，而他亦凭借这首歌曲获得第四届华语音乐传媒大奖最佳作曲人奖。\\n2004年1月21日，首次登上央视春晚舞台，并演唱歌曲《龙拳》；3月，在第4届音乐风云榜中，获得台湾地区最受欢迎男歌手、年度风云大奖、年度港台及海外华人最佳制作人等奖项；8月，发行融合Hip-hop、R&B、古典音乐等曲风的专辑《七里香》，周杰伦也凭借这张专辑获得第16届世界音乐大奖中国区最畅销艺人奖，而专辑同名主打歌《七里香》则获得第27届十大中文金曲优秀流行国语歌曲奖金奖、第5届全球华语歌曲排行榜年度25大金曲等奖项；同年，根据世界最权威的国际唱片业协会(IFPI)数据，周杰伦唱片年度销量世界排名42，成为21世纪唯一进世界前50名的华人歌手。周杰伦也首次获得世界音乐大奖大中华区最畅销艺人。\\n2005年1月11日，在第11届全球华语榜中榜颁奖盛典中，获得港台最佳男歌手、港台最受欢迎男歌手、港台最佳创作歌手等奖项；4月，凭借专辑《七里香》入围第16届台湾金曲奖最佳作曲人奖、最佳国语男演唱人奖、最佳流行音乐演唱专辑奖；6月23日，首次担任男主角的电影《头文字D》上映，并凭借该片获得第42届台湾电影金马奖最佳新演员奖、第25届香港电影金像奖最佳新人奖；11月，发行专辑《十一月的萧邦》，并包办了专辑中所有歌曲的作曲以及专辑的造型设计。\\n2006年2006年1月20日，发行EP《霍元甲》，主打歌《霍元甲》是李连杰主演的同名电影的主题曲；9月，发行专辑《依然范特西》，该专辑延续了周杰伦以往的音乐风格，并融合了中国风、RAP等曲风，其中与费玉清合唱的中国风歌曲《千里之外》获得第13届全球华语音乐榜中榜年度最佳歌曲奖、第29届十大中文金曲全国最受欢迎中文歌曲奖等奖项； 该专辑发行后以5.34%的销售份额位列台湾五大唱片排行榜第一位，并获得中华音乐人交流协会年度十大优良专辑、IFPI香港唱片销量大奖最高销量国语唱片等奖项；12月，发行EP《黄金甲》；12月14日，周杰伦主演的古装动作片《满城尽带黄金甲》在中国内地上映，并凭借该片获得第16届上海影评人奖最佳男演员；同年，获得世界音乐大奖中国区最畅销艺人奖。\\n2007年2月，首度担任导演并自导自演爱情片《不能说的秘密》，该片上映后获得第44届台湾电影金马奖年度台湾杰出电影、第27届香港电影金像奖最佳亚洲电影提名等奖项；4月，成立杰威尔音乐有限公司；6月，凭借单曲《霍元甲》获得第18届台湾金曲奖最佳单曲制作人奖；11月2日，发行专辑《我很忙》，并在专辑中首次尝试美式乡村风格；而周杰伦也于次年凭借专辑中的中国风歌曲《青花瓷》获得第19届台湾金曲奖最佳作曲人奖以及最佳年度歌曲奖；同年，周杰伦完成“THEONE”、“无与伦比”两次世界巡回演唱会，先后在美国康州、内华达州、加拿大、日本东京、新加坡、马来西亚、泰国、香港、台湾、大陆各地区举办多场次个人演唱会。\\n2008年1月10日，周杰伦自导自演的爱情文艺片《不能说的秘密》在韩国上映；2月16日，在日本武道馆连开两场演唱会，成为继邓丽君、王菲之后第三位在武道馆开唱的华人歌手；7月，凭借专辑《不能说的秘密电影原声带》获得第19届金曲奖演奏类最佳专辑制作人奖；10月15日，发行专辑《魔杰座》，该专辑融合了嘻哈、民谣等曲风，发行一星期在亚洲的销量突破100万张；11月，凭借专辑《我很忙》第四次获得世界音乐大奖中国区最畅销艺人奖，并成为首位连续三届获得该奖项的华人歌手；同年，主演爱情喜剧片《大灌篮》。并于当年，成为了继艺人王力宏、张惠妹、金城武、F4后，美国新闻网第5位CNNTalkAsia采访的对象。\\n2008年5·12汶川地震，周杰伦捐款总额超过4200万人民币，全台湾艺人最多，并将个人演唱会改为赈灾演唱会，亲自弹奏《蜗牛》等励志歌曲，高喊“汶川加油！”；同年，美国《FastCompany》杂志评选“全球百大创意人”，他与LadyGaga、jay-z成为“唯三”入榜歌手，同时也是唯一亚洲歌手。\\n2009年6月，在第20届台湾金曲奖颁奖典礼上获得年度最佳歌曲奖、年度最佳音乐录影带、年度最佳国语男歌手三个奖项；7月，周杰伦澳洲巡演，悉尼演唱会票房空降美国公告牌（Billboard）第二，力压世界R＆B天后碧昂斯，成为当年全球单场演唱会票房收入第二的好成绩，也打破了华人在澳洲开唱票房最高纪录；同年，美国CNN评选亚洲最有影响力的25位人物，周杰伦入围并被形容为 “非凡艺人”；\\n2009年，周杰伦完成第三次“2007—2009世界巡回演唱会”，已先后在美国洛杉矶、拉斯维加斯、康涅狄格州、加拿大多伦多、温哥华、澳大利亚、日本东京、新加坡、马来西亚、泰国、香港、澳门、台湾、大陆各地区举办多场个人演唱会。\\n2010年5月18日，发行专辑《跨时代》，并包办专辑中全部歌曲的作曲和制作；该专辑于次年获得第22届台湾金曲奖最佳国语专辑奖、中国原创音乐流行榜最优秀专辑等奖项，而周杰伦也凭借该专辑获得金曲奖最佳国语男歌手奖；6月，入选美国杂志《Fast Company》评出的“全球百大创意人物”，并且成为首位入榜的华人男歌手；8月，在一项名为“全球歌曲下载量最高歌手”（2008年年初至2010年8月10日）的调查中，周杰伦的歌曲下载量排名全球第三；12月，编号为257248的小行星被命名为“周杰伦星”，而周杰伦也创作了以这颗小行星为题材的歌曲《爱的飞行日记》；12月30日，美国古柏第奴(Cupertino)市长黄少雄，为纪念周杰伦对华人音乐的贡献， 将订本世纪第一个十年最后一天为古柏蒂奴市的“周杰伦日”；同年，执导科幻剧《熊猫人》，并为该剧创作了《熊猫人》、《爱情引力》等歌曲。\\n2011年，周杰伦以《青蜂侠》进军好莱坞，美国知名电影网站“screencrave”评选出十大最值得期待的新秀演员。将以《青蜂侠》进军海外市场的周杰伦，成为西方媒体眼中的“潜力股”，不仅顺利跻身十强，还成为榜单上唯一一名亚洲演员代表。2月，周杰伦与NBA篮球巨星科比代言雪碧广告，周杰伦创作主题曲《天地一斗》与科比合拍MV，于2011年2月21日 在美国加州洛杉矶首发。歌曲的下载收入将全部捐赠给中国希望工程（已筹得超过200万善款）。4月21日，美国《时代周刊》评选了“全球年度最具影响力人物100强”，周杰伦位列第二名；5月13日，入围第22届台湾金曲奖最佳专辑制作人奖、最佳年度歌曲、最佳作曲人奖等奖项；11月11日，发行专辑《惊叹号！》；该专辑融合了重金属摇滚、嘻哈、R&B、jazz等音乐风格，并首次引入电子舞曲。\\n2012年5月，位列福布斯中国名人榜第一名；9月22日，在新加坡F1赛道举办演唱会，成为首位在F1演出的华人歌手；12月28日，发行专辑《十二新作》，该专辑包括了中国风、RAP、蓝调、R&B、Jazz等曲风，主打歌曲《红尘客栈》获得第13届全球华语歌曲排行榜二十大金曲、第36届香港十大中文金曲优秀流行国语歌曲银奖等奖项；同年，周杰伦亲自前往他所捐助的湖南省汨罗市智峰乡希望小学考察善款落实情况，与孩子们互动，亲自弹奏《稻香》励志歌曲，和同学们一起打篮球。\\n2013年5月17日 “魔天伦”世界巡回演唱会在上海奔驰文化中心启动。6月1日周杰伦配音《十万个冷笑话》第9、10集太乙真人；7月11日，周杰伦信主后首部自导自演的新片《天台》首映。周导所属的台北新生命小组教会Jesus Fashion舞团于7月10日 在《天台》首映会上演“天台歌武秀”，吸引媒体与民众注意。该片也受大陆名导张艺谋好评。\\n2014年12月10日，发行首张个人数字音乐专辑《哎呦，不错哦》，成为首位发行数字音乐专辑的华人歌手；该专辑发行后获得第二届QQ音乐年度盛典“年度畅销数字专辑”奖，专辑中的歌曲《鞋子特大号》获得第5届全球流行音乐金榜年度二十大金曲奖。\\n2015年，加盟第四季《中国好声音》担任导师。\\n2016年1月6日，与派伟俊合唱《功夫熊猫3》电影全球主题曲；5月，周杰伦发行演唱会专辑《周杰伦魔天伦世界巡回演唱会》；6月1日，为电影《惊天魔盗团2》创作的主题曲《Now You See Me》发布；6月24日，发行融合古典、摇滚、嘻哈等曲风的数字专辑《周杰伦的床边故事》；同日，参演的好莱坞电影《惊天魔盗团2》在中国内地上映；同年，举行“地表最强”世界巡回演唱会；7月15日起，担任浙江卫视音乐评论节目《中国新歌声》的导师；12月23日起，由周杰伦自编自导的文艺片《不能说的秘密》而改编的同名音乐剧在北京天桥艺术中心举行全球首演，该音乐剧的作曲、作词、原著故事均由周杰伦完成。\\n2017年1月6日，周杰伦监制的爱情电影《一万公里的约定》在中国内地上映；1月13日，在江苏卫视推出的科学类真人秀节目《最强大脑第四季》中担任嘉宾；6月4日，获得Hito年度最佳男歌手；随后，加盟原创专业音乐节目《中国新歌声第二季》。8月9日，其专辑《周杰伦的床边故事》获得“2017华语金曲奖”颁发的“年度最佳国语专辑”奖。\\n2018年1月6日，在新加坡举行“地表最强2世界巡回演唱会”的首场演出；1月18日，发行其个人作词、作曲的单曲《等你下课》，该曲由周杰伦与杨瑞代共同演唱；2月15日，在中央电视台春节联欢晚会上，周杰伦与蔡威泽表演魔术与歌曲《告白气球》。该节目在2018年央视春晚节目收视率TOP10榜单中位列第一位 。\\n2019年2月9日，在美国拉斯维加斯举行个人演唱会；7月24日，宣布“嘉年华”世界巡回演唱会于10月启动，该演唱会是周杰伦庆祝出道20周年的演唱会；9月16日晚11点，发行单曲《说好不哭》，该歌曲由方文山作词，周杰伦、陈信宏共同演唱；10月17日，在上海举行“嘉年华”世界巡回演唱会的首场演出；11月1日，发行“地表最强”世界巡回演唱会Live专辑 。12月11日，周杰伦为电影《天火》献唱主题曲《我是如此相信》。\\n2020年2月24日，由周杰伦作曲、方文山作词、张学友演唱的抗击疫情公益歌曲《等风雨经过》发布；3月21日，在浙江卫视全球户外生活文化实境秀节目《周游记》中担任发起人。5月11日，参与由人民日报客户端、国家人文历史等联合发起的“致敬白衣天使”线上音乐会。6月，发行单曲《Mojito》。\\n2021年1月29日，获得中国歌曲TOP排行榜最佳男歌手奖；2月12日，以“云录制”形式在2021年中央广播电视总台春节联欢晚会演唱歌曲《Mojito》；5月12日，凭借单曲《Mojito》入围第32届台湾金曲奖最佳单曲制作人奖。\\n2022年5月20日、21日，周杰伦“奇迹现场重映计划”线上视频演唱会（魔天伦演唱会、地表最强演唱会）在QQ音乐、酷狗音乐、酷我音乐、微信视频号等平台播出。6月19日晚，周杰伦新专辑前导纪录片发布，并且官宣新专辑将于7月15日发行。7月1日，周杰伦在INS宣布，他的最新专辑《最伟大的作品》将于7月6日中午12点首播。\\n荣誉记录\\n【音乐奖项】\\n2021 第32届台湾金曲奖最佳单曲制作人奖 Mojito（提名）\\n2021 中国歌曲TOP排行榜最佳男歌手奖\\n2018 2018华人歌曲音乐盛典年度最受欢迎男歌手\\n2017 “2017华语金曲奖致敬香港回归20周年颁奖盛典”“年度最佳国语专辑” 周杰伦的床边故事 （获奖）\\n2016 第3届QQ音乐年度盛典 QQ音乐年度巅峰人气歌手 （获奖）\\n2016 第3届QQ音乐年度盛典 年度最具影响力演唱会 （获奖）\\n2016 第3届QQ音乐年度盛典 年度音乐全能艺人 （获奖）\\n2015 第19届全球华语榜中榜 华语乐坛跨时代实力创作人 （获奖）\\n2015 第2届QQ音乐年度盛典 最佳全能艺人 （获奖）\\n2015 第2届QQ音乐年度盛典 年度最畅销数字专辑 （获奖）\\n2015 第19届全球华语榜中榜 亚洲影响力最受欢迎全能艺人 （获奖）\\n2014 第一届 QQ音乐年度盛典港台最受欢迎男歌手 （获奖）\\n2014 第八届 无线音乐盛典咪咕汇年度最佳人气王 周杰伦 （获奖）\\n2014 第一届 QQ音乐年度盛典最佳影视原声带 《天台》电影原声带 （获奖）\\n2014 第一届 QQ音乐年度盛典最佳全能艺人 （获奖）\\n2014 第36届 香港十大中文金曲 优秀流行国语歌曲奖（银奖） 《红尘客栈》 （获奖）\\n2014 第八届 无线音乐盛典咪咕汇年度最畅销十大金曲奖 《红尘客栈》 （获奖）\\n2013 第7届 中国移动无线音乐咪咕汇 年度最佳歌手 十二新作 （获奖）\\n2013 第7届 中国移动无线音乐咪咕汇 年度最畅销专辑 十二新作 （获奖）\\n2012 第8届 中国金唱片奖 数字音乐演员 （获奖）\\n2012 HITO流行音乐奖 年度华语歌曲 水手怕水 （获奖） ）\\n2012 第11届雪碧中国原创音乐流行榜优秀合唱歌曲 天地一斗 （获奖）\\n2012 第11届雪碧中国原创音乐流行榜 港台地区歌曲 惊叹号 （获奖）\\n2012 HITO最受欢迎全球华语歌手 （获奖）\\n2012 第11届雪碧中国原创音乐流行榜优秀专辑 惊叹号 （获奖）\\n2011 Music Radio中国TOP排行榜 港台地区年度最佳歌手 （获奖）\\n2011 第17届 Channel V第17届全球华语榜中榜 12530无线音乐年度奖 （获奖）\\n2011 北京流行音乐中歌榜 年度最佳歌手 （获奖）\\n2011 兔年春晚我最喜爱的春节联欢晚会评选 歌舞类三等奖 兰亭序 （获奖）\\n2011 第22届 台湾金曲奖 年度最佳国语歌手 年度最佳国语专辑 跨时代 （获奖）\\n2011 加拿大、美国电台 推崇奖 （获奖）\\n2011 新加坡E乐大赏 E乐最佳歌手 E乐最佳作词 雨下一整晚 （获奖）\\n2011 中华音乐人交流协会 年度10大优良专辑、年度10大优良歌曲 跨时代,阿爸 （获奖）\\n2011 香港IFPI 国语流行音乐最受欢迎音像 跨时代 （获奖）\\n2011 雪碧中国原创音乐流行榜 港台地区歌曲 超人不会飞 （获奖）\\n2011 全球流行音乐金榜 年度最佳专辑 跨时代 （获奖）\\n2011 第5届 中国移动无线音乐咪咕汇 人气歌手 畅销歌曲 烟花易冷 （获奖）\\n2010 第16届 Channel V第16届全球华语榜中榜 12530无线音乐年度奖 （获奖）\\n2010 第10届 全球华语歌曲排行榜 年度20大歌曲 超人不会飞 （获奖）\\n2010 北京流行音乐中歌榜 港台地区年度最佳专辑 （获奖）\\n2010 雪碧中国原创音乐流行榜 港台地区歌曲 说好的幸福呢 （获奖）\\n2010 音乐飙榜 年度最佳专辑 华语年度歌曲 超人不会飞 （获奖）\\n2010 新加坡金曲奖 年度专辑 跨时代 （获奖）\\n2009 第7届 Music Radio中国TOP排行榜 中国TOP30歌曲 （获奖）\\n2009 北京流行音乐中歌榜 年度最受欢迎歌手 年度最佳创作歌手 年度最佳制作人 魔杰座) （获奖）\\n2009 雪碧榜中国原创音乐流行榜 港台地区歌曲 稻香 （获奖）\\n2009 中华音乐人交流协会 年度10大专辑 魔杰座 （获奖）\\n2009 中华音乐人交流协会年度10大单曲 （获奖）\\n2009 港台地区优秀专辑 魔杰座 （获奖）\\n2008 HITO流行音乐奖 HITO创作歌手 HITO亚洲传媒歌手 HITO年度10大歌曲 不能说的秘密) （获奖）\\n2008 MTV百大歌曲排行榜 百大歌曲前10强 不能说的秘密 （获奖）\\n2008 雪碧中国原创音乐流行榜 港台地区歌曲 菊花台 （获奖）\\n2008 第2届 中国移动无线音乐咪咕汇 年度最高销量歌手 年度畅销季度歌曲 迷迭香 （获奖）\\n2008 第19届 台湾金曲奖 最佳歌曲 我很忙 （获奖）\\n2008 第6届 Music Radio中国TOP排行榜 年度最佳唱片 年度畅销歌手 年度最佳创作歌手 （获奖）\\n2007 中华音乐人交流协会 年度10大优良专辑 依然范特西 （获奖）\\n2007 第44届 台湾金马奖 年度台湾杰出电影 不能说的秘密 （获奖）\\n2007 第18届 台湾金曲奖 最佳制作人 霍元甲 （获奖）\\n2007 第26届 香港金像奖 最佳原创电影歌曲 菊花台 （获奖）\\n2007 第7届 蒙牛酸酸乳音乐风云榜 最佳歌曲 千里之外 （获奖）\\n2007 第10届 上海电影节 魅力中国最受欢迎华人影星 （获奖）\\n2006 香港IFPI 10大销量国语唱片 11月的萧邦 （获奖）\\n2006 第12届 Channel V第12届全球华语榜中榜 最佳歌手 最受欢迎歌手 最佳创作歌手 最受欢迎音乐录影带 （获奖）\\n2006 第8届 CCTV MTV音乐盛典 亚太地区杰出艺人奖 （获奖）\\n2006 第25届 香港金像奖 最佳新人 头文字D （获奖）\\n2006 第1届 华众曲宠TVBS华语金曲榜 最佳专辑 11月的萧邦 （获奖）\\n2006 第6届 事音乐风云榜 三地连颁华语地区最佳歌手 三地连颁华语地区最佳专辑 11月的萧邦 （获奖）\\n2006 中华音乐人交流协会 年度10大优良专辑 11月的萧邦 （获奖）\\n2006 HITO流行音乐奖 最受欢迎歌手 HITO10大华语歌曲 夜曲 （获奖）\\n2005 第16届 台湾金曲奖 （获奖）\\n2005 第12届 中国歌曲排行榜 年度最受欢迎歌手 年度最受欢迎歌曲 七里香 （获奖）\\n2005 中华音乐人交流协会 年度10大优良专辑 七里香 （获奖）\\n2005 第12届 东方风云榜颁奖盛典 华语乐坛最受欢迎歌手 （获奖）\\n2005 ETFM联播网公主与战士票选活动 娱乐圈最佳战士代表 （获奖）\\n2005 第11届 10大电视广告 最受欢迎明星电视广告 （获奖）\\n2005 MTV亚洲音乐奖 港台地区最受欢迎歌手 （获奖）\\n2005 香港IFPI 10大销量国语唱片 七里香 （获奖）\\n2005 HITO流行音乐奖 HITO最佳歌手 HITO10大最爱DJ专辑 HITO创作歌手 七里香 （获奖）\\n2005 第5届 全球华语歌曲排行榜 港台地区杰出艺人 年度25大歌曲 七里香 （获奖）\\n2005 中华音乐人年度10大专辑和单曲 年度10大专辑 七里香 （获奖）\\n2005 第3届 Music Radio中国TOP排行榜 年度歌曲 七里香 （获奖）\\n2005 上海F1赛车场 中国赛车运动推广贡献奖 （获奖）\\n2005 Channel V第11届全球华语榜中榜 最佳歌手 最受欢迎歌手 最佳歌曲 七里香 （获奖）\\n2005 新城劲爆颁奖典礼新城劲爆创作专辑 11月的萧邦 （获奖）\\n2005 香港电台10大中文金曲 10大歌曲 七里香 （获奖）\\n2005 MTV华语地区 年度10大男女歌手 （获奖）\\n2005 第5届 百事音乐风云榜 港台地区最受欢迎歌手 港台地区10大歌曲 （获奖）\\n2004 第15届 台湾金曲奖 最佳流行音乐演唱专辑 叶惠美 （获奖）\\n2004 第11届 届中国歌曲排行榜 港台地区最受欢迎歌手 港台地区最受欢迎歌曲 东风破 （获奖）\\n2004 MusicIn中国TOP排行榜 台港地区年度歌曲 东风破 （获奖）\\n2004 第3届 日本MTV音乐录影带奖 入围最佳BUZZASIA港台艺人 （获奖）\\n2004 第4届 全球华语歌曲排行榜 最受欢迎歌手 最受欢迎创作歌手 （获奖）\\n2004 莱卡Channel Young风尚颁奖典礼 风尚音乐成就奖 （获奖）\\n2004 第4届 华语音乐传媒奖 10大国语唱片 叶惠美 （获奖）\\n2004 第4届 百事音乐风云榜 港台地区最受欢迎歌手 港台地区最佳制作人 港台地区最佳专辑 叶惠美) （获奖）\\n2004 幽浮劲碟排行榜 《七里香》销量、播歌、票选总成绩冠军 七里香 （获奖）\\n2004 第10届 0大电视广告 最受欢迎明星电视广告 One 2 Free （获奖）\\n2004 新城国语力颁奖典礼 新城国语力亚洲创作歌手 （获奖）\\n2004 HITO流行音乐奖 HITO亚洲传媒推荐专辑 HITO华语歌曲 HITO最受欢迎歌手 HITO歌手 （获奖）\\n2004 新加坡金曲奖 最受欢迎歌手 最佳专辑制作人 叶惠美 （获奖）\\n2004 香港商业电台叱咤乐坛流行榜 叱咤乐坛制作人金奖 （获奖）\\n2004 MTV亚洲音乐奖 港台地区最受欢迎歌手 （获奖）\\n2004 中华音乐人交流协会 10大优良专辑 叶惠美 （获奖）\\n2004 香港IFPI 10大销量国语唱片 叶惠美、寻找周杰伦EP （获奖）\\n2004 香港TVB8 最佳作曲 七里香 （获奖）\\n2003 MTV音乐电台 港台地区最佳歌手 （获奖）\\n2003 第3届 中国音乐风云榜暨10大金曲颁奖典礼 年度风云人物 最佳制作人 （获奖）\\n2003 第3届 华语流行音乐传媒奖 （获奖）\\n2003 第9届 Channel V第9届全球华语音乐榜中榜 最佳创作歌手 （获奖）\\n2003 香港商业电台叱咤乐坛流行榜 叱咤乐坛制作人银奖 （获奖）\\n2003 第9届 10大电视广告 最受欢迎明星电视广告 （获奖）\\n2003 HITO流行音乐奖 HITO歌手 HITO华语歌曲 暗号 （获奖）\\n2003 MuchIn中国TOP排行榜 年度最佳专辑 年度最佳创作10大金曲 （获奖）\\n2003 第3届 全球华语歌曲排行榜 最受欢迎歌手 （获奖）\\n2003 新城电台颁奖典礼 亚洲创作歌手 亚洲歌手 （获奖）\\n2003 香港IFPI 10大销量国语唱片 八度空间 （获奖）\\n2003 香港10大劲歌金曲 最受欢迎华语歌曲金奖 （获奖）\\n2003 第2届 MTV亚洲音乐颁奖典礼 港台地区最受欢迎歌手 （获奖）\\n2003 G-Music风云榜白金音乐奖 白金专辑 八度空间 （获奖）\\n2003 第14届 台湾金曲奖 （获奖）\\n2003 新加坡金曲奖 年度畅销歌手 （获奖）\\n2003 香港电台10大中文金曲 年度最高销量歌手 （获奖）\\n2002 第13届 台湾金曲奖 最佳流行音乐演唱专辑: 范特西 （获奖）\\n2002 第8届 Channel V第8届全球华语音乐榜中榜 TOP 20 Hits （获奖）\\n2002 第2届 全球华语歌曲排行榜 最佳专辑 最佳制作人 最佳创作歌手 （获奖）\\n2002 第2届 MTV封神榜音乐奖台北流行音乐节 20大人气歌手 （获奖）\\n2002 第1届 MTV日本音乐录影带奖 （获奖）\\n2002 新加坡金曲奖 亚太地区最受推崇歌手 年度最佳畅销专辑 （获奖）\\n2002 香港商业电台叱咤乐坛流行榜 叱咤乐坛生力军歌手金奖 （获奖）\\n2002 香港电台10大中文金曲 最有前途新人金奖 （获奖）\\n2002 香港10大劲歌金曲 最受欢迎华语歌曲金奖 开不了口 （获奖）\\n2002 新城劲爆颁奖典礼 新城劲爆华语歌曲 星晴 （获奖）\\n2002 中华音乐人交流协会 年度十大专辑 范特西 （获奖）\\n2002 香港IFPI 10大销量国语唱片 （获奖）\\n2002 马来西亚金曲奖 10大歌曲 爱在西元前 （获奖）\\n2002 香港TVB8 最佳作曲 开不了口 （获奖）\\n2001 第12届 台湾金曲奖 最佳流行音乐演唱专辑 Jay （获奖）\\n2001 第1届 MTV风神榜音乐奖台北流行音乐节 10大人气歌手 新加坡金曲 最佳新人 （获奖）\\n2001 第1届 全球华语歌曲排行榜 港台地区歌曲 星晴 （获奖）\\n2001 第1届 金曲红人颁奖典礼 10大华语歌曲 黑色幽默 （获奖）\\n2001 中华音乐人交流协会 年度10大歌曲 香港TVB8 年度歌曲 星晴 （获奖）\\n【电影奖项】\\n2013 第56届 亚太影展最佳原创电影音乐 天台爱情 （获奖）\\n2011 第20届 美国MTV电影奖最佳新人奖提名 青蜂侠 （提名）\\n2011 第48届台湾电影金马奖 最佳原创电影歌曲 阿爸（阿爸） （提名）\\n2010 第3届 《手机报电影爱好者》金π奖 读者最喜爱的男演员 （获奖）\\n2008 第45届 台湾电影金马奖最佳原创电影歌曲提名 周大侠 （获奖）\\n2008 第27届香港电影金像奖 最佳亚洲电影 不能说的秘密 （提名）\\n2008 第29届大众电影百花奖 最佳男配角 满城尽带黄金甲 （提名）\\n2007 第26届 香港电影金像奖入围最佳男配角 满城尽带黄金甲 （提名）\\n2007 第16届上海影评人奖 最佳男演员 满城尽带黄金甲 （获奖）\\n2007 第26届香港电影金像奖 最佳原创电影歌曲 菊花台（满城尽带黄金甲） （获奖）\\n2007 第26届香港电影金像奖 最佳原创电影歌曲 霍元甲（霍元甲） （提名）\\n2007 第44届 台湾电影金马奖杰出电影 不能说的秘密 （获奖）\\n2007 第44届 台湾电影金马奖最佳视觉 不能说的秘密 （获奖）\\n2007 第44届 台湾电影金马奖最佳原创电影歌曲 不能说的秘密 （获奖）\\n2006 第25届香港电影金像奖 最佳原创电影歌曲 漂移（头文字D） （提名）\\n2006 第42届台湾电影金马奖 最佳原创电影歌曲 漂移（头文字D） （提名）\\n2006 第42届 台湾电影金马奖最佳新人 头文字D （获奖）\\n2006 第25届 香港电影金像奖最佳新人 头文字D （获奖）\",\"isstar\":\"0\",\"mvnum\":\"436\",\"name\":\"周杰伦\",\"newtagname\":\"歌手\",\"pageurl\":\"\",\"pay\":\"\",\"pcresid\":\"\",\"pcrestype\":\"\",\"pic\":\"http://img4.kuwo.cn/star/starheads/240/s4s56/58/291211030.jpg\",\"playcnt\":\"2138047\",\"playcnt_t\":\"2138047\",\"publish\":\"\",\"radioid\":\"-232\",\"radioname\":\"周杰伦电台\",\"songnum\":\"1709\",\"startype\":\"歌手\",\"type\":\"artist\"}]}}]},\"WORDITEMS\":[{\"RELWORD\":\"周杰伦\",\"TAG_TYPE\":9,\"TAG_IMG\":\"https://kwimg4.kuwo.cn/star/upload/11/36/1615884731714_.png\",\"SNUM\":81921200,\"RNUM\":1000,\"RESOURCE_TYPE\":1},{\"RELWORD\":\"周杰伦全部歌曲\",\"SNUM\":6178900,\"RNUM\":1000,\"RESOURCE_TYPE\":1},{\"RELWORD\":\"周杰伦 太阳之子\",\"SNUM\":1029900,\"RNUM\":1000,\"RESOURCE_TYPE\":3}]}"
+     }
+    }
+   ],
+   "expected": [
+    "周杰伦",
+    "周杰伦全部歌曲",
+    "周杰伦 太阳之子"
+   ]
+  }
+ ]
+}
