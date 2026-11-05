@@ -176,7 +176,8 @@ function buildRequest(url, { method = 'get', headers = {}, form, body, binary })
   const merged = { ...DEFAULT_HEADERS, accept: 'application/json' };
   for (const [k, v] of Object.entries(headers)) {
     if (k === '624868746c') continue;
-    merged[k.toLowerCase()] = v;
+    // lx 个别平台把头写成数字（kg 的 'KG-RC': 1），真正发出去时都是字符串
+    merged[k.toLowerCase()] = String(v);
   }
   const hasContentType = headers['Content-Type'] !== undefined || headers['content-type'] !== undefined;
   let finalBody = body;
@@ -221,7 +222,7 @@ function shrinkText(text, limit) {
 
 /**
  * 跑一个 lx 调用并录下所有请求。
- * - mock(req)：返回 { statusCode?, body, headers? } 就不走网络；歌词等不适合进 git 的内容用它造假数据
+ * - mock(req)：返回 { statusCode?, body, headers?, url? } 就不走网络；歌词等不适合进 git 的内容用它造假数据
  * - shrink(text, req)：自定义截短，比如先解密再截再加密；默认按 JSON 截到 trim 个元素
  */
 export async function record(fn, { mock, shrink, trim = 3 } = {}) {
@@ -231,7 +232,8 @@ export async function record(fn, { mock, shrink, trim = 3 } = {}) {
     let resp;
     const mocked = mock?.(req);
     if (mocked) {
-      resp = { statusCode: mocked.statusCode ?? 200, statusMessage: 'OK', headers: mocked.headers ?? {}, url, body: mocked.body };
+      // mocked.url：模拟跳转后的最终地址（短链）
+      resp = { statusCode: mocked.statusCode ?? 200, statusMessage: 'OK', headers: mocked.headers ?? {}, url: mocked.url ?? url, body: mocked.body };
     } else {
       const r = await fetch(url, { method: req.method.toUpperCase(), headers: req.headers, body: req.body ?? undefined, redirect: 'follow' });
       const headers = {};
