@@ -2,7 +2,40 @@
 
 给接手的 agent 看：现在做到哪了、哪些验证过、下一步做什么。每完成一项就更新这份文件。
 
-更新于 2026-11-05（第五次）。分支 `claude/stoic-poincare-00d4bf`。
+更新于 2026-11-06（第六次）。分支 `claude/pull-latest-changes-ba5ab1`。
+
+**先看 §0**：这一次接上了真机，主线（导入音源 → 搜歌 → 取链 → Media3 出声）已经在手机上跑通，§0 是当天停下时的状态和明天的待办。
+
+## 0. 当前状态（2026-11-06 停在这里）
+
+### 0.1 开发环境（已就绪，全在 WSL 里）
+
+- JDK 17（apt）、Android SDK 在 `~/Android/Sdk`（platform 37.0、build-tools 37.0.0、NDK 27.1.12297006），`ANDROID_HOME`、PATH 写在 `~/.bashrc`。Gradle 代理在 `~/.gradle/gradle.properties`（127.0.0.1:7890）。
+- 手机：Redmi Note 12 Turbo（Android 15，HyperOS 3.0），**无线 adb `192.168.1.2:5555`**。手机重启后 tcpip 模式会丢，要让用户在"无线调试"里重新配对。
+- 先起 adb server 再用：`(nohup ~/Android/Sdk/platform-tools/adb server nodaemon >/dev/null 2>&1 &)`，否则 adb 自启的守护进程会卡住命令。
+- `.local/bin/dev.sh`（不进 git）：`tap/swipe/text/key/shot/ui` 每次都先确认 Radioport 在前台，不在就不动手（手机是用户自己在用的）。`install`、`start`、`stop`、`url <deep link>`、`log`、`clearlog`。
+- 打包：`CI=1 npx expo prebuild -p android --clean`，然后 `cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a`（只编 arm64，增量 30 秒到 3 分钟）。`adb install` 时小米会弹"继续安装"，要用户点。
+- Gradle 偶尔 TLS 握手失败（`Remote host terminated the handshake`）：`./gradlew --stop` 再来。
+- 音源脚本在 `.local/sources/qdy-latest.js`（全豆要 v9.3）。
+
+### 0.2 真机上已经验证的
+
+- 加密自检 23/23；曲库 SDK 搜索、热搜、榜单、歌单广场都有数据。
+- 音源：音源页"从链接导入"→ 初始化成功（18ms），五个平台 128k/320k/flac。开发页"音源自检"：kw、kg、tx、wy 取链成功，mg 在手机上 SSL 握手失败（Node 里正常，是那个接口和手机网络的问题，见 0.3）。
+- Media3（`radioport://dev-player`）：固定 mp3 出声；前台服务 `PlaybackService` 在；媒体会话 PLAYING，上一首/下一首/拖动/播放暂停四个动作都开放；`cmd media_session dispatch next` 能切歌（JS 收到 remote 事件）。
+- **主线**：首页"最近播放"点歌 → 走音源取链 → Media3 出声，媒体会话元数据正确，进度在走，播完自动下一首。
+- 真机上修掉的问题：release 禁止明文 HTTP（kw 搜索失败）、`Pressable` 样式放错层（热搜只剩编号）、榜单卡片百分比宽度算不出来、`springTo` 回调不是 worklet（打开面板闪退）、worklet 默认参数引用外部变量（点 mini 条闪退）。
+
+### 0.3 明天先做（按优先级）
+
+1. **歌词页上滑打不开**：播放页里上滑（从封面区、慢滑、motionevent 都试过）`lyricsOpen` 不动；左右滑切歌也没反应，但点按钮、拖进度条都正常。先查 `Player.tsx` 的 `playerPan`：`onUpdate` 里 `playerOpen.value < 0.98 && drag.value === 'none'` 时直接 return，怀疑 `playerOpen` 停在 0.98 以下（弹簧收尾阈值），或者外层 `pointerEvents` 动画样式挡住了手势。可以在 onUpdate 里打日志看 `playerOpen.value`。
+2. **一首播完后停在暂停**：凌晨这次 4:06/4:07 停住，状态是 PAUSED，没切下一首。原生 `PlayerHost.kt:199` 有 `STATE_ENDED -> player.seekToDefaultPosition()`，和 `ended` 事件、JS 的 `advance(1, true)` 的先后要查；也可能是 `loaded.id` 对不上被丢掉了（`player.ts` 的 `onEngineEvent`）。
+3. **锁屏后台播放**：还没真正测过（充电时常亮挡住了熄屏）。要拔线、手动锁屏，听 5 首以上，看自动切歌是否在后台正常（取链 → load 全在后台），参见 rp-playerjs 报告里的风险：Media3 在 ended 状态会掉前台服务。
+4. **新改的封面没上真机看过**：`src/store/covers.ts`（列表行逐个补封面）、`src/store/board-covers.ts`（榜单用榜首歌的封面）、我喜欢等空歌单借最近播放的封面。用户觉得"一个大字"的兜底很丑，这一版去掉了大字。
+5. **mini 条透明度**：底下的列表文字透得太多。DESIGN 要求 `surface` 80% + 小面积模糊，现在只有 80% 底色没有模糊；可以用 Skia `BackdropBlur`，或者把 `floating` 调到更不透明。
+6. **默认音源平台**：用户说网易云质量最好，搜索页默认已改成 wy（发现页本来就是）。
+7. 设置页、音源切换和删除、会话恢复（杀掉重开）、深浅色截图都还没在真机上过。
+8. mg 取链失败：手机上 `music.haitangw.cc` SSL 握手被关，可能是手机走的网络/代理不同；不是我们的代码问题，必要时让音源换源兜底。
 
 ## 1. 已完成
 
@@ -47,7 +80,7 @@
 - 播放：`src/store/player.ts` 走真实流程（记最近播放 → 取链和换源 → 歌词 → 封面）。歌曲按 id 存在 `src/store/songs.ts` 里，队列和面板只存 id。
 - `design/sample-data.json` 只给 HTML 示例用了，App 里不再读它。
 
-**还没有播放器，手机上也跑不了音源**（§4 第 1 条，§5 的 QuickJS 沙箱）。所以现在点播放是"模拟播放"：歌曲、封面、歌词都是真的，进度按时长走，没有声音，播放页的读数行会写"模拟播放"。播放器接好后只改 `player.ts` 里的 `startEngine`，音源运行时接好后只改 `services.ts` 里的 `currentUrlSource`。
+~~模拟播放~~：已经去掉。2026-11-06 起播放走 Media3（`modules/radioport-player`），取链走手机上的 QuickJS 沙箱（`modules/lx-native` 的 `SourceSandbox.kt`），见 §0。
 
 ## 2. 没有验证过的（都需要真机）
 
@@ -147,12 +180,14 @@ adb shell am start -a android.intent.action.VIEW -d radioport://dev-sdk
 - [x] M1 曲库 SDK 的 Node 部分：五个平台、换源匹配
 - [x] 取链流程（PRD §5）：`src/core/music/online.ts`
 - [x] `src/platform/`：RN 版 platform（没上真机）
-- [ ] `modules/lx-native`：加密、压缩已写（没编译）；**QuickJS 沙箱还没写**，要实现 `src/core/source/sandbox.ts` 的 `SourceSandbox`，协议对照 `tests/source/protocol.test.ts`
-- [ ] `modules/` Media3 播放模块（§4 第 1 条）
+- [x] `modules/lx-native`：加密、压缩、QuickJS 沙箱（wrapper 3.2.3）、后台可用的原生定时器；真机上导入真实音源成功
+- [x] `modules/radioport-player`：Media3 1.11.1，MediaSessionService、通知栏和锁屏控制、按 cacheKey 的音频缓存
+- [x] 播放接入（`store/player.ts`）、会话恢复、失败策略、设置页（F8 最小集）、音源管理（F1）
+- [ ] 真机：锁屏后台播放、自动切歌、会话恢复、设置持久化（§0.3）
 - [x] 界面接真实数据（没上真机；还缺的部分见 §4 第 13 条）
 - [ ] 真机：M0、M1 的验收（§3.2、§3.4），界面手感调整（§2）
 
-**下一步建议**：Kotlin 的两块（QuickJS 沙箱、Media3）最好在能编译、能连手机的那台电脑上做，边写边验证。写好后分别替换 `services.ts` 的 `currentUrlSource` 和 `player.ts` 的 `startEngine`，就能真正"搜歌 → 取链 → 播放"。
+**下一步建议**：按 §0.3 的顺序修；每修一项都打 release 包装到手机上截图确认。
 
 ### 5.1 曲库 SDK 的维护
 
