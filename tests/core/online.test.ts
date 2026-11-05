@@ -115,6 +115,18 @@ describe('取链', () => {
     expect(calls).toEqual(['url kw 1 flac', 'url kw 1 flac']);
   });
 
+  it('refresh 时换源也跳过候选歌曲的缓存（播放失败后刷新链接，PRD F4）', async () => {
+    const { online, cache, calls } = setup({ urls: { kg: (q) => `http://kg/new/${q}` }, candidates: [song('kg', '4')] });
+    cache.cacheSet('url', 'kw_1_flac', 'http://kw/expired');
+    cache.cacheSet('url', '4_H4_320k', 'http://kg/expired');
+    const r = await online.getMusicUrl(ORIGINAL, { refresh: true });
+    expect(r).toMatchObject({ url: 'http://kg/new/320k', fromCache: false });
+    expect(calls).toEqual(['url kw 1 flac', 'find', 'url kg 4 320k']);
+    // 新链接写回缓存，覆盖过期的
+    expect(cache.map.get('url:4_H4_320k')).toBe('http://kg/new/320k');
+    expect(cache.map.get('url:kw_1_320k')).toBe('http://kg/new/320k');
+  });
+
   it('指定音质时不再挑选', async () => {
     const { online } = setup({ urls: { kw: (q) => `http://kw/${q}` } });
     expect((await online.getMusicUrl(ORIGINAL, { quality: '128k' })).quality).toBe('128k');
