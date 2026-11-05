@@ -14,6 +14,7 @@
   "dependencies": {
     "@shopify/flash-list": "2.3.2",
     "@shopify/react-native-skia": "2.14.0",
+    "buffer": "^6.0.3",
     "expo": "~58.0.23",
     "expo-constants": "~58.0.15",
     "expo-font": "~58.0.11",
@@ -23,6 +24,7 @@
     "expo-sqlite": "~58.0.15",
     "expo-status-bar": "~58.0.4",
     "expo-system-ui": "~58.0.7",
+    "pako": "^2.2.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
@@ -39,12 +41,15 @@
   "devDependencies": {
     "@jest/globals": "^30.5.2",
     "@types/jest": "30.0.0",
+    "@types/node": "^26.6.6",
+    "@types/pako": "^2.0.4",
     "@types/react": "~19.3.0",
     "babel-preset-expo": "~58.0.0",
     "eslint": "^9",
     "eslint-config-expo": "~58.0.4",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.14",
+    "quickjs-emscripten": "^0.32.0",
     "typescript": "~6.0.3"
   }
 }
