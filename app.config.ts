@@ -1,0 +1,60 @@
+import type { ExpoConfig } from 'expo/config';
+
+// 只出 Android APK。原生配置都写在这里，不手改 android/（由 expo prebuild 生成）。
+const config: ExpoConfig = {
+  name: 'Radioport',
+  slug: 'radioport',
+  scheme: 'radioport',
+  version: '0.1.0',
+  orientation: 'portrait',
+  platforms: ['android'],
+  icon: './assets/images/icon.png',
+  // 深浅色跟随系统，由 src/ui/theme 决定实际用哪套
+  userInterfaceStyle: 'automatic',
+  backgroundColor: '#0b0b0c',
+  android: {
+    package: 'com.elmtran.radioport',
+    adaptiveIcon: {
+      backgroundColor: '#0b0b0c',
+      foregroundImage: './assets/images/android-icon-foreground.png',
+      backgroundImage: './assets/images/android-icon-background.png',
+      monochromeImage: './assets/images/android-icon-monochrome.png',
+    },
+    predictiveBackGestureEnabled: false,
+  },
+  plugins: [
+    'expo-router',
+    'expo-image',
+    'expo-sqlite',
+    [
+      'expo-font',
+      {
+        // Android 上用对象写法指定 family 名，样式里直接写这个名字（见 src/ui/tokens/typography.ts）
+        android: {
+          fonts: [
+            {
+              fontFamily: 'LXGWWenKaiScreen',
+              fontDefinitions: [{ path: './assets/fonts/LXGWWenKaiScreen.ttf', weight: 400 }],
+            },
+            {
+              fontFamily: 'SourceSerif4',
+              fontDefinitions: [
+                { path: './assets/fonts/SourceSerif4-Regular.ttf', weight: 400 },
+                { path: './assets/fonts/SourceSerif4-It.ttf', weight: 400, style: 'italic' },
+              ],
+            },
+            {
+              fontFamily: 'JetBrainsMono',
+              fontDefinitions: [{ path: './assets/fonts/JetBrainsMono-Regular.ttf', weight: 400 }],
+            },
+          ],
+        },
+      },
+    ],
+  ],
+  experiments: {
+    typedRoutes: true,
+  },
+};
+
+export default config;

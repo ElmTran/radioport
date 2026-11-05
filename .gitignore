@@ -28,3 +28,8 @@ ios/
 # misc
 .DS_Store
 *.log
+
+# metro / ts
+.metro-health-check*
+*.tsbuildinfo
+.kotlin/
