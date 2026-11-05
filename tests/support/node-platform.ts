@@ -88,8 +88,9 @@ export function createNodePlatform(overrides: Partial<Platform> = {}): Platform 
     http: { request },
     crypto: nodeCryptoImpl,
     zip: {
-      inflate: (d) => new Uint8Array(zlib.inflateSync(d)),
-      inflateRaw: (d) => new Uint8Array(zlib.inflateRawSync(d)),
+      // Z_SYNC_FLUSH：数据末尾残缺时返回已解出的部分，不报错（见 platform.ts 的 Zip）
+      inflate: (d) => new Uint8Array(zlib.inflateSync(d, { finishFlush: zlib.constants.Z_SYNC_FLUSH })),
+      inflateRaw: (d) => new Uint8Array(zlib.inflateRawSync(d, { finishFlush: zlib.constants.Z_SYNC_FLUSH })),
       deflateRaw: (d) => new Uint8Array(zlib.deflateRawSync(d)),
       gunzip: (d) => new Uint8Array(zlib.gunzipSync(d)),
     },

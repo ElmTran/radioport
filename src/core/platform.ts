@@ -76,6 +76,10 @@ export type Crypto = {
 
 // ---------------------------------------------------------------- 压缩
 
+/**
+ * inflate 和 inflateRaw 能容忍末尾残缺的数据，返回已经解出来的部分（和 lx 用的 pako 一样）：
+ * 平台偶尔给出截断的歌词，宁可显示前面的部分也不要整首失败。
+ */
 export type Zip = {
   inflate(data: Uint8Array): Uint8Array;
   inflateRaw(data: Uint8Array): Uint8Array;

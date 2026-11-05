@@ -97,7 +97,10 @@ class LxNativeModule : Module() {
   private fun digest(alg: String, text: String): String =
     MessageDigest.getInstance(alg).digest(text.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
 
-  /** raw 为 false 时是带 zlib 头的数据（Node 的 inflateSync），true 时是裸 deflate（inflateRawSync） */
+  /**
+   * raw 为 false 时是带 zlib 头的数据（Node 的 inflateSync），true 时是裸 deflate（inflateRawSync）。
+   * 数据末尾残缺时返回已经解出来的部分，不报错（见 src/core/platform.ts 的 Zip）。
+   */
   private fun inflate(data: ByteArray, raw: Boolean): ByteArray {
     val inflater = Inflater(raw)
     try {
@@ -106,7 +109,10 @@ class LxNativeModule : Module() {
       val buf = ByteArray(8192)
       while (!inflater.finished()) {
         val n = inflater.inflate(buf)
-        if (n == 0 && (inflater.needsInput() || inflater.needsDictionary())) error("压缩数据不完整")
+        if (n == 0) {
+          if (inflater.needsDictionary()) error("压缩数据需要字典")
+          if (inflater.needsInput()) break
+        }
         out.write(buf, 0, n)
       }
       return out.toByteArray()

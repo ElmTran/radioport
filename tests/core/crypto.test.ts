@@ -2,6 +2,8 @@
  * platform.crypto 和沙箱原生函数的语义测试。期望值来自 openssl（tests/fixtures/gen-crypto.mjs），
  * Kotlin 版（modules/lx-native）也要对照同一份 crypto.json。
  */
+import zlib from 'node:zlib';
+
 import { describe, expect, it } from '@jest/globals';
 
 import { AesMode, RsaPadding } from '@/core/platform';
@@ -9,7 +11,26 @@ import { createNativeUtils } from '@/core/source/native-utils';
 import { base64ToBytes, bytesToBase64, bytesToHex, hexToBytes, utf8 } from '@/core/util/bytes';
 
 import fixtures from '../fixtures/crypto.json';
-import { nodeCryptoImpl } from '../support/node-platform';
+import { createNodePlatform, nodeCryptoImpl } from '../support/node-platform';
+
+describe('platform.zip（Node 实现）', () => {
+  const zip = createNodePlatform().zip;
+  const text = '第一句\n第二句\n'.repeat(40);
+  const full = new Uint8Array(zlib.deflateSync(Buffer.from(text)));
+
+  it('完整数据正常解压', () => {
+    expect(utf8.decode(zip.inflate(full))).toBe(text);
+    expect(utf8.decode(zip.inflateRaw(zip.deflateRaw(utf8.encode(text))))).toBe(text);
+  });
+
+  it('末尾残缺时返回已经解出的部分，不报错', () => {
+    // 去掉末尾的 adler32 校验：内容其实是完整的
+    expect(utf8.decode(zip.inflate(full.subarray(0, full.length - 4)))).toBe(text);
+    const raw = zip.deflateRaw(utf8.encode(text));
+    const partial = utf8.decode(zip.inflateRaw(raw.subarray(0, raw.length - 2)));
+    expect(text.startsWith(partial.replace(/�+$/, ''))).toBe(true);
+  });
+});
 
 describe('bytes 工具', () => {
   it('base64 往返，和 Node Buffer 一致', () => {
