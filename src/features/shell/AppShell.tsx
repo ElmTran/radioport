@@ -12,6 +12,7 @@ import { LibraryPage } from '@/features/library/LibraryPage';
 import { Player } from '@/features/player/Player';
 import { SearchPage } from '@/features/search/SearchPage';
 import { SourcesPage } from '@/features/sources/SourcesPage';
+import { SourcesLayer } from '@/features/sources/SourcesLayer';
 import { useProgressClock } from '@/store/progress';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
@@ -87,6 +88,7 @@ export function AppShell() {
       </Animated.View>
       <Player />
       <Sheets />
+      <SourcesLayer />
       <Toast />
     </View>
   );
