@@ -1,0 +1,91 @@
+/**
+ * platform.ts 的 RN 实现（TECH.md §3）。启动时调用一次 setPlatform(createRnPlatform())。
+ *
+ * - 网络：RN 的 fetch
+ * - 加密、压缩：modules/lx-native（Kotlin），语义和 Node 版一致，期望值见 tests/fixtures/crypto.json
+ * - 存储：MMKV
+ * - 定时器：JS 的 setTimeout。播放服务在后台时 JS 线程是否还会按时触发，要在真机上确认
+ *
+ * 没有真机验证过。
+ */
+import Constants from 'expo-constants';
+import { createMMKV } from 'react-native-mmkv';
+
+import LxNative from '../../modules/lx-native';
+import { TimeoutError, type Crypto, type HttpRequest, type HttpResponse, type Platform, type Zip } from '@/core/platform';
+import { base64ToBytes, bytesToBase64 } from '@/core/util/bytes';
+
+async function request(req: HttpRequest): Promise<HttpResponse> {
+  if (req.body instanceof Uint8Array) throw new Error('暂不支持二进制请求体');
+  const ac = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    ac.abort();
+  }, req.timeout);
+  const onAbort = () => ac.abort();
+  req.signal?.addEventListener('abort', onAbort);
+  try {
+    const resp = await fetch(req.url, {
+      method: (req.method ?? 'get').toUpperCase(),
+      headers: req.headers,
+      body: req.body,
+      signal: ac.signal,
+    });
+    const headers: Record<string, string> = {};
+    resp.headers.forEach((v, k) => {
+      headers[k.toLowerCase()] = v;
+    });
+    const body = req.binary ? new Uint8Array(await resp.arrayBuffer()) : await resp.text();
+    return { statusCode: resp.status, statusMessage: resp.statusText, headers, body, url: resp.url || req.url };
+  } catch (e) {
+    if (timedOut) throw new TimeoutError();
+    throw e;
+  } finally {
+    clearTimeout(timer);
+    req.signal?.removeEventListener('abort', onAbort);
+  }
+}
+
+const crypto: Crypto = {
+  aesEncrypt: (data, key, iv, mode) => LxNative.aesEncrypt(data, key, iv, mode),
+  aesDecrypt: (data, key, iv, mode) => LxNative.aesDecrypt(data, key, iv, mode),
+  rsaEncrypt: (data, key, padding) => LxNative.rsaEncrypt(data, key, padding),
+  md5: (text) => LxNative.md5(text),
+  sha1: (text) => LxNative.sha1(text),
+};
+
+const viaBase64 =
+  (fn: (b64: string) => string) =>
+  (data: Uint8Array): Uint8Array =>
+    base64ToBytes(fn(bytesToBase64(data)));
+
+const zip: Zip = {
+  inflate: viaBase64(LxNative.inflate),
+  inflateRaw: viaBase64(LxNative.inflateRaw),
+  deflateRaw: viaBase64(LxNative.deflateRaw),
+  gunzip: viaBase64(LxNative.gunzip),
+};
+
+export function createRnPlatform(): Platform {
+  const kv = createMMKV({ id: 'radioport' });
+  return {
+    http: { request },
+    crypto,
+    zip,
+    storage: {
+      get: (k) => kv.getString(k),
+      set: (k, v) => kv.set(k, v),
+      delete: (k) => void kv.remove(k),
+    },
+    timer: {
+      setTimeout: (fn, ms) => setTimeout(fn, ms),
+      clearTimeout: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
+    },
+    appVersion: Constants.expoConfig?.version ?? '0.0.0',
+    log: (level, ...args) => {
+      if (level === 'debug' && !__DEV__) return;
+      console[level === 'debug' ? 'log' : level](...args);
+    },
+  };
+}
