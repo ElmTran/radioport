@@ -1,10 +1,13 @@
 /**
- * 播放核心的纯逻辑（PRD §4 F4、§5）：音质选择、队列、播放模式、失败策略。
- * 不依赖任何平台，在 Node 里测试。真实播放器（track-player 或 Media3）只负责执行这里算出的结果。
+ * 播放核心的纯逻辑（PRD §4 F4、§5）：音质选择、队列、播放模式、切歌、失败策略、会话恢复。
+ * 不依赖任何平台，在 Node 里测试。store/player.ts 按这里算出的结果驱动原生播放器（src/player）。
  */
 
 export type Quality = '128k' | '320k' | 'flac' | 'flac24bit';
 export type PlayMode = 'list-loop' | 'single-loop' | 'random' | 'sequence';
+
+/** 播放模式按这个顺序切换 */
+export const PLAY_MODES: readonly PlayMode[] = ['list-loop', 'single-loop', 'random', 'sequence'];
 
 /** 从高到低尝试的音质（lx 的 TRY_QUALITYS_LIST） */
 export const TRY_QUALITIES: readonly Quality[] = ['flac24bit', 'flac', '320k'];
@@ -103,45 +106,220 @@ export function move<T>(q: Queue<T>, from: number, to: number): Queue<T> {
   return { items, index, played: [] };
 }
 
+
+// -------------------------------------------------------------------- 切歌
+
+/**
+ * 按"上一首"时，当前这首已经播了超过这么久，就回到开头而不是切到上一首（和多数播放器一致）。
+ * 通知栏、锁屏、耳机的"上一首"也一样。
+ */
+export const PREV_RESTARTS_AFTER_MS = 3000;
+
+export type Step<T> =
+  /** 换到 queue.index 这一首；queue.played 是更新后的随机播放历史 */
+  | { kind: 'play'; queue: Queue<T> }
+  /** 当前这首从头播 */
+  | { kind: 'restart' }
+  /** 停下（顺序播放播完了最后一首） */
+  | { kind: 'stop' }
+  /** 什么都不做（顺序播放时在最后一首按了下一首） */
+  | { kind: 'none' };
+
+export type StepOptions = {
+  /** true：播完自然切换（播放器的 ended 事件）；false：用户按了上一首 / 下一首（含通知栏、耳机） */
+  auto: boolean;
+  /** 当前播放位置，决定"上一首"是不是回到开头 */
+  positionMs?: number;
+  /** 随机模式下预先抽好的下一首（见 peekNext），这样界面能提前显示它的封面 */
+  upNext?: number | null;
+  random?: () => number;
+};
+
+/**
+ * 切到哪一首：
+ * - 单曲循环：播完从头再播；手动切歌照常前进
+ * - 上一首：当前位置超过 PREV_RESTARTS_AFTER_MS 时从头播
+ * - 顺序播放：播完最后一首停下；在最后一首手动按下一首什么都不做
+ * - 随机：下一首用预先抽好的 upNext；上一首回到播放历史里的那首
+ * - 算出来还是当前这首（比如队列只有一首）：从头播
+ */
+export function step<T>(q: Queue<T>, mode: PlayMode, dir: 1 | -1, opts: StepOptions): Step<T> {
+  const n = q.items.length;
+  if (n === 0) return { kind: 'stop' };
+  if (opts.auto && mode === 'single-loop') return { kind: 'restart' };
+  if (dir === -1 && !opts.auto && (opts.positionMs ?? 0) > PREV_RESTARTS_AFTER_MS) return { kind: 'restart' };
+
+  const pre = opts.upNext;
+  const usePre = dir === 1 && mode === 'random' && pre != null && pre >= 0 && pre < n && pre !== q.index;
+  const to = usePre ? pre : nextIndex(q, mode, dir, opts.auto, opts.random);
+  if (to === null) return { kind: 'stop' };
+  if (to === q.index) return mode === 'sequence' && dir === 1 ? { kind: 'none' } : { kind: 'restart' };
+  return { kind: 'play', queue: moveTo(q, to, mode, dir) };
+}
+
+/**
+ * 手动按下一首会切到哪一首，界面用来提前显示相邻的封面。随机模式下每次调用重新抽，
+ * 调用方把结果存下来，切歌时作为 upNext 传给 step。没有下一首（顺序播放的最后一首、队列只有一首）时返回 null。
+ */
+export function peekNext<T>(q: Queue<T>, mode: PlayMode, random: () => number = Math.random): number | null {
+  const to = nextIndex(q, mode, 1, false, random);
+  return to === null || to === q.index ? null : to;
+}
+
+/** 手动按上一首会切到哪一首。随机模式下没有播放历史时无法预知，返回 null */
+export function peekPrev<T>(q: Queue<T>, mode: PlayMode): number | null {
+  if (mode === 'random') return q.played[q.played.length - 1] ?? null;
+  const to = nextIndex(q, mode, -1, false);
+  return to === null || to === q.index ? null : to;
+}
+
+// -------------------------------------------------------------------- 音频缓存
+
+/**
+ * 一首歌在某个音质下的缓存 key：播放器的音频缓存和取链的链接缓存（core/music/online.ts）都用它。
+ * 链接每次取都不一样，所以不能按 URL 缓存。
+ */
+export function trackCacheKey(songId: string, quality: Quality): string {
+  return `${songId}_${quality}`;
+}
+
+/**
+ * 取链之前先看有没有已经缓存好的音质，有就直接播，不用等音源。
+ * - 有音源时：只看按 PRD §5 第 1 步会选的那个音质（和取链选的一样）
+ * - 没有音源时（没导入、还在初始化）：从首选音质往下，歌曲有的音质都看一遍
+ */
+export function cachedQualities(
+  preferred: Quality,
+  songQualities: Partial<Record<Quality, unknown>>,
+  sourceQualities: readonly string[] | undefined,
+): Quality[] {
+  if (sourceQualities) return [pickQuality(preferred, songQualities, sourceQualities)];
+  const start = TRY_QUALITIES.indexOf(preferred);
+  const higher = start < 0 ? [] : TRY_QUALITIES.slice(start).filter((q) => songQualities[q]);
+  return [...higher, '128k'];
+}
+
 // -------------------------------------------------------------------- 失败策略
 
 /**
- * PRD F4 失败处理：先刷新链接重试一次 → 换源 → 还不行就跳到下一首并提示原因。
- * 连续失败 3 首后停止播放。
+ * PRD F4 失败处理。两种失败：
+ * - url：取链失败。core/music/online.ts 已经试过当前音源和换源，所以直接跳过；
+ * - playback：播放器播不了（多半是链接过期，403/404）。先绕过链接缓存重新取一次
+ *   （音源取不到时 online.ts 会自动换源），重新取到的还是播不了，再跳过。
+ * 连续失败 3 首后停止；音源说"请求过多"时立即停止，不再跳。
  */
-export type FailureStep = 'refresh' | 'fallback' | 'skip' | 'stop';
+export type FailureCause = 'url' | 'playback';
+export type FailureStep = 'refresh' | 'skip' | 'stop';
 
 export type FailureState = {
-  /** 当前这首已经尝试过的步骤 */
-  tried: FailureStep[];
+  /** 当前这首是否已经刷新过链接 */
+  refreshed: boolean;
   /** 连续失败的歌曲数 */
   consecutive: number;
+};
+
+export type FailureDecision = {
+  step: FailureStep;
+  state: FailureState;
+  /** stop 的原因 */
+  why?: 'too-many-requests' | 'too-many-failures';
 };
 
 export const MAX_CONSECUTIVE_FAILURES = 3;
 
 export function initialFailure(): FailureState {
-  return { tried: [], consecutive: 0 };
+  return { refreshed: false, consecutive: 0 };
 }
 
-/**
- * 当前这首播放失败后下一步做什么。
- * - allowFallback：设置里是否允许自动换源
- * - tooManyRequests：音源报"请求过多"时不换源（PRD §5 第 4 步）
- */
-export function onFailure(s: FailureState, opts: { allowFallback: boolean; tooManyRequests?: boolean }): { step: FailureStep; state: FailureState } {
-  if (!s.tried.includes('refresh')) {
-    return { step: 'refresh', state: { ...s, tried: [...s.tried, 'refresh'] } };
-  }
-  if (opts.allowFallback && !opts.tooManyRequests && !s.tried.includes('fallback')) {
-    return { step: 'fallback', state: { ...s, tried: [...s.tried, 'fallback'] } };
-  }
+export function onFailure(s: FailureState, opts: { cause: FailureCause; tooManyRequests?: boolean }): FailureDecision {
+  if (opts.tooManyRequests) return { step: 'stop', state: initialFailure(), why: 'too-many-requests' };
+  if (opts.cause === 'playback' && !s.refreshed) return { step: 'refresh', state: { ...s, refreshed: true } };
   const consecutive = s.consecutive + 1;
-  if (consecutive >= MAX_CONSECUTIVE_FAILURES) return { step: 'stop', state: { tried: [], consecutive } };
-  return { step: 'skip', state: { tried: [], consecutive } };
+  if (consecutive >= MAX_CONSECUTIVE_FAILURES) return { step: 'stop', state: initialFailure(), why: 'too-many-failures' };
+  return { step: 'skip', state: { refreshed: false, consecutive } };
 }
 
-/** 一首歌开始正常播放后，清零连续失败计数 */
+/** 一首歌开始正常出声后，清零连续失败计数 */
 export function onPlaying(): FailureState {
   return initialFailure();
+}
+
+// -------------------------------------------------------------------- 会话恢复
+
+/**
+ * 重启 App 后恢复上次的队列、当前歌曲和进度（PRD F4），不自动播放。
+ *
+ * 队列和"播到哪"分开存：队列可能上千首，只在变化时写；位置每隔几秒写一次。
+ * 队列里存完整的歌曲对象（界面的歌曲表只在内存里），交给音源时还要用到 meta 里的字段。
+ */
+export const SESSION_VERSION = 1;
+
+export type SessionState = {
+  /** 当前歌曲的 id，用来核对 index 有没有错位 */
+  id: string;
+  index: number;
+  mode: PlayMode;
+  positionMs: number;
+  /** 0 表示不知道 */
+  durationMs: number;
+};
+
+export type Session<T> = { items: T[]; name: string; index: number; mode: PlayMode; positionMs: number; durationMs: number };
+
+export function serializeQueue<T>(name: string, items: readonly T[]): string {
+  return JSON.stringify({ v: SESSION_VERSION, name, items });
+}
+
+export function serializeState(s: SessionState): string {
+  return JSON.stringify({
+    v: SESSION_VERSION,
+    id: s.id,
+    index: s.index,
+    mode: s.mode,
+    positionMs: Math.max(0, Math.round(s.positionMs)),
+    durationMs: Math.max(0, Math.round(s.durationMs)),
+  });
+}
+
+function parseJson(raw: string | undefined): Record<string, unknown> | null {
+  if (!raw) return null;
+  try {
+    const v: unknown = JSON.parse(raw);
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+const finite = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : 0);
+
+/**
+ * 读回会话。队列坏了或是空的返回 null；位置记录坏了就从队列第一首的开头开始。
+ * 当前歌曲按 id 找回（index 对不上时以 id 为准）；找不到这首歌时进度归零。
+ */
+export function parseSession<T extends { id: string }>(
+  queueRaw: string | undefined,
+  stateRaw: string | undefined,
+  isItem: (x: unknown) => x is T,
+): Session<T> | null {
+  const q = parseJson(queueRaw);
+  if (!q || q.v !== SESSION_VERSION || !Array.isArray(q.items)) return null;
+  const items = q.items.filter(isItem);
+  if (!items.length) return null;
+  const name = typeof q.name === 'string' ? q.name : '';
+
+  const st = parseJson(stateRaw);
+  const empty: Session<T> = { items, name, index: 0, mode: 'list-loop', positionMs: 0, durationMs: 0 };
+  if (!st || st.v !== SESSION_VERSION) return empty;
+
+  const mode = PLAY_MODES.includes(st.mode as PlayMode) ? (st.mode as PlayMode) : 'list-loop';
+  const saved = typeof st.index === 'number' && Number.isInteger(st.index) ? st.index : 0;
+  const id = typeof st.id === 'string' ? st.id : null;
+  let index = items[saved]?.id === id ? saved : id === null ? -1 : items.findIndex((x) => x.id === id);
+  const found = index >= 0;
+  if (!found) index = clampIndex(saved, items.length);
+
+  const durationMs = found ? finite(st.durationMs) : 0;
+  const position = found ? finite(st.positionMs) : 0;
+  return { items, name, index, mode, positionMs: durationMs ? Math.min(position, durationMs) : position, durationMs };
 }
