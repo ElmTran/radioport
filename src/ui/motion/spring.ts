@@ -19,8 +19,16 @@ export function springTo(
   onDone?: (finished: boolean) => void,
 ): void {
   'worklet';
+  // 包装回调必须也是 worklet：springTo 常在 JS 线程（useEffect）里调用，普通箭头函数会变成
+  // 远程函数，动画结束时 UI 线程同步调用它会让 App 直接崩溃（真机上打开面板就闪退）
+  const done = onDone
+    ? (f?: boolean) => {
+        'worklet';
+        onDone(!!f);
+      }
+    : undefined;
   if (reduced) {
-    sv.value = withTiming(target, { duration: 0 }, onDone ? (f) => onDone(!!f) : undefined);
+    sv.value = withTiming(target, { duration: 0 }, done);
     return;
   }
   sv.value = withSpring(
@@ -33,6 +41,6 @@ export function springTo(
       // 示例里收尾阈值约 0.0008，Reanimated 用相对能量，取一个同量级的值
       energyThreshold: 6e-9,
     },
-    onDone ? (f) => onDone(!!f) : undefined,
+    done,
   );
 }
