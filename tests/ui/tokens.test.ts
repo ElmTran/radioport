@@ -1,6 +1,8 @@
 /**
  * tokens 的一致性检查：值和 DESIGN.md §7 对得上，弹簧不回弹，深浅两套键一致。
  */
+import { describe, expect, it } from '@jest/globals';
+
 import { dampingRatio, palettes, photoFade, release, spring } from '@/ui/tokens';
 
 describe('colors', () => {
