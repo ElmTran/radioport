@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import { getPlatform } from '@/core/platform';
 import { engine } from '@/player/engine';
-import { CACHE_LIMITS, DEFAULT_SETTINGS, parseSettings, playbackSettings, useSettings } from '@/store/settings';
+import { CACHE_LIMITS, DEFAULT_SETTINGS, formatBytes, parseSettings, playbackSettings, useSettings } from '@/store/settings';
 
 // RN 版 platform 要原生模块，这里换成 Node 版
 jest.mock('@/platform', () => ({
@@ -59,5 +59,18 @@ describe('useSettings', () => {
     expect(limit).not.toHaveBeenCalled();
     useSettings.getState().update({ cacheLimit: CACHE_LIMITS[3] });
     expect(limit).toHaveBeenCalledWith(CACHE_LIMITS[3]);
+  });
+});
+
+describe('formatBytes', () => {
+  const MB = 1024 * 1024;
+  it('MB 取整，1 GB 以上一位小数，整数 GB 不带小数', () => {
+    expect(formatBytes(0)).toBe('0 MB');
+    expect(formatBytes(NaN)).toBe('0 MB');
+    expect(formatBytes(1000)).toBe('1 MB');
+    expect(formatBytes(300.4 * MB)).toBe('300 MB');
+    expect(formatBytes(1024 * MB)).toBe('1 GB');
+    expect(formatBytes(1536 * MB)).toBe('1.5 GB');
+    expect(CACHE_LIMITS.map(formatBytes)).toEqual(['256 MB', '512 MB', '1 GB', '2 GB', '4 GB']);
   });
 });

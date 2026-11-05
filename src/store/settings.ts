@@ -89,3 +89,13 @@ export const playbackSettings: OnlineSettings = {
     return useSettings.getState().allowFallback;
   },
 };
+
+/** 缓存大小的显示：MB 取整，1 GB 以上保留一位小数 */
+export function formatBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 MB';
+  if (bytes >= 1024 * MB) {
+    const gb = bytes / (1024 * MB);
+    return `${Number.isInteger(gb) ? gb : gb.toFixed(1)} GB`;
+  }
+  return `${Math.max(1, Math.round(bytes / MB))} MB`;
+}

@@ -25,7 +25,8 @@ export type Pushed =
   | { kind: 'playlist'; id: string }
   | { kind: 'songlist'; item: SonglistItem }
   | { kind: 'board'; source: OnlineSource; board: Board }
-  | { kind: 'sources' };
+  | { kind: 'sources' }
+  | { kind: 'settings' };
 
 export type StackEntry = { key: number; page: Pushed; closing: boolean };
 

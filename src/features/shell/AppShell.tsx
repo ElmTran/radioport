@@ -11,8 +11,9 @@ import { DiscoverPage } from '@/features/discover/DiscoverPage';
 import { LibraryPage } from '@/features/library/LibraryPage';
 import { Player } from '@/features/player/Player';
 import { SearchPage } from '@/features/search/SearchPage';
+import { SettingsPage } from '@/features/settings/SettingsPage';
 import { SourcesPage } from '@/features/sources/SourcesPage';
-import { useProgressClock } from '@/store/progress';
+import { usePlayerRuntime } from '@/store/player';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { choreography, layout } from '@/ui/tokens';
@@ -30,7 +31,7 @@ export function AppShell() {
   const { reducedMotion } = useTheme();
   const stack = useShell((s) => s.stack);
   const push = useShell((s) => s.push);
-  useProgressClock();
+  usePlayerRuntime();
 
   // 底部留出 mini 条的位置
   const bottomInset = insets.bottom + layout.mini.bottom + layout.mini.height + 40;
@@ -75,7 +76,7 @@ export function AppShell() {
         <Animated.View style={[styles.fill, intro]}>
           <TabPager
             top={insets.top}
-            onOpenSources={() => push({ kind: 'sources' })}
+            onOpenSettings={() => push({ kind: 'settings' })}
             pages={[
               <LibraryPage key="lib" bottomInset={bottomInset} />,
               <DiscoverPage key="dis" bottomInset={bottomInset} />,
@@ -113,7 +114,13 @@ function StackLayer({ entry, bottomInset }: { entry: StackEntry; bottomInset: nu
     <>
       <UnderDim progress={progress} />
       <PushPage progress={progress} closing={entry.closing} onClosed={onClosed}>
-        {page.kind === 'sources' ? <SourcesPage bottomInset={bottomInset} /> : <PlaylistDetail page={page} bottomInset={bottomInset} />}
+        {page.kind === 'sources' ? (
+          <SourcesPage bottomInset={bottomInset} />
+        ) : page.kind === 'settings' ? (
+          <SettingsPage bottomInset={bottomInset} />
+        ) : (
+          <PlaylistDetail page={page} bottomInset={bottomInset} />
+        )}
       </PushPage>
     </>
   );
