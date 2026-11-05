@@ -26,6 +26,7 @@ function search(keyword: string, page: number, limit: number = DEFAULT_LIMIT): P
           source: 'kw',
           songmid: info.MUSICRID.replace('MUSIC_', ''),
           albumId: decodeName(info.ALBUMID || ''),
+          // lx 这里给的是数字 0；我们的时长类型是 string | null，未知统一用 null
           interval: Number.isNaN(seconds) ? null : formatPlayTime(seconds),
           albumName: info.ALBUM ? decodeName(info.ALBUM) : '',
           img: null,
