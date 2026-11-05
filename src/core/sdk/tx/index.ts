@@ -52,7 +52,7 @@ async function search(keyword: string, page: number, limit: number = DEFAULT_LIM
         },
       });
       const req = body?.['music.search.SearchCgiService'] ?? body?.req;
-      if (!req || !isZero(body.code) || !isZero(req.code)) throw new BadResponseError('搜索失败');
+      if (!req || !isZero(body.code) || !isZero(req.code)) throw new BadResponseError(`搜索失败（code=${body?.code}，req.code=${req?.code}）`);
       return req.data;
     },
     { attempts: 6 },
