@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.elmtran.radioport'
+version = '0.1.0'
+
+// Media3 最新稳定版（Google Maven）。要求 compileSdk >= 36、kotlin-stdlib 2.2.10
+def media3Version = '1.11.1'
+
+android {
+  namespace "expo.modules.radioportplayer"
+  defaultConfig {
+    versionCode 1
+    versionName '0.1.0'
+  }
+}
+
+dependencies {
+  implementation "androidx.media3:media3-exoplayer:$media3Version"
+  implementation "androidx.media3:media3-session:$media3Version"
+  implementation "androidx.media3:media3-datasource:$media3Version"
+  implementation "androidx.media3:media3-database:$media3Version"
+  implementation "androidx.media3:media3-common:$media3Version"
+}

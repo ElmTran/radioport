@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  合并进 App 的清单。
+  POST_NOTIFICATIONS 不需要：媒体会话的通知不受 Android 13 通知权限限制
+  （https://developer.android.com/develop/ui/views/notifications/notification-permission#exemptions-media-sessions）。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+  <application>
+    <!-- exported：系统界面、蓝牙等外部控制器要能绑定到会话 -->
+    <service
+      android:name="expo.modules.radioportplayer.PlaybackService"
+      android:exported="true"
+      android:foregroundServiceType="mediaPlayback">
+      <intent-filter>
+        <action android:name="androidx.media3.session.MediaSessionService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>
