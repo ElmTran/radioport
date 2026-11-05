@@ -179,6 +179,28 @@ export class Library {
       .map((r) => JSON.parse(r.json) as SongRecord);
   }
 
+  /** 歌单的前几首，给歌单卡片挑封面用。不用把整个歌单读出来 */
+  songsPreview(playlistId: string, limit: number): SongRecord[] {
+    return this.db
+      .all<{ json: string }>(
+        `SELECT s.json FROM playlist_song ps JOIN song s ON s.id = ps.song_id
+         WHERE ps.playlist_id = ? ORDER BY ps.position LIMIT ?`,
+        [playlistId, limit],
+      )
+      .map((r) => JSON.parse(r.json) as SongRecord);
+  }
+
+  /** 歌单里每首歌的时长文字（mm:ss，可能为空），算总时长用。只取 interval 字段，不解析整首歌 */
+  intervals(playlistId: string): (string | null)[] {
+    return this.db
+      .all<{ interval: string | null }>(
+        `SELECT json_extract(s.json, '$.interval') AS interval FROM playlist_song ps JOIN song s ON s.id = ps.song_id
+         WHERE ps.playlist_id = ? ORDER BY ps.position`,
+        [playlistId],
+      )
+      .map((r) => r.interval);
+  }
+
   /** 列表内搜索：歌名或歌手包含关键字（不区分大小写） */
   searchIn(playlistId: string, keyword: string): SongRecord[] {
     const k = `%${keyword.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;

@@ -106,6 +106,18 @@ describe('歌曲', () => {
   });
 });
 
+describe('歌单卡片用的轻量查询', () => {
+  it('前几首和每首的时长，按歌单顺序；不影响其他歌单', () => {
+    lib.addSongs(LOVE_ID, [song('1'), { ...song('2'), interval: null }, { ...song('3'), interval: '04:10' }]);
+    lib.createPlaylist({ id: 'x', name: 'X' });
+    lib.addSongs('x', [song('9')]);
+    lib.reorderSongs(LOVE_ID, ['3', '1', '2']);
+    expect(lib.songsPreview(LOVE_ID, 2).map((s) => s.id)).toEqual(['3', '1']);
+    expect(lib.intervals(LOVE_ID)).toEqual(['04:10', '03:00', null]);
+    expect(lib.intervals('不存在')).toEqual([]);
+  });
+});
+
 describe('最近播放', () => {
   it('按时间倒序，重复播放只更新时间', () => {
     lib.recordPlay(song('kw_1'));
