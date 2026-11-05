@@ -4,22 +4,53 @@
  * - 网络：RN 的 fetch
  * - 加密、压缩：modules/lx-native（Kotlin），语义和 Node 版一致，期望值见 tests/fixtures/crypto.json
  * - 存储：MMKV
- * - 定时器：JS 的 setTimeout。播放服务在后台时 JS 线程是否还会按时触发，要在真机上确认
- *
- * 没有真机验证过。
+ * - 定时器：modules/lx-native 的原生定时器（见下面的 bgTimer）
  */
 import Constants from 'expo-constants';
 import { createMMKV } from 'react-native-mmkv';
 
 import LxNative from '../../modules/lx-native';
-import { setPlatform, TimeoutError, type Crypto, type HttpRequest, type HttpResponse, type Platform, type Zip } from '@/core/platform';
+import { setPlatform, TimeoutError, type Crypto, type HttpRequest, type HttpResponse, type Platform, type Timer, type Zip } from '@/core/platform';
 import { base64ToBytes, bytesToBase64 } from '@/core/util/bytes';
+
+/**
+ * 后台也能按时触发的定时器。RN 的 setTimeout 由 JavaTimerManager 在每帧的 Choreographer 回调里检查，
+ * App 退到后台（onHostPause）后帧回调就停了，定时器要等回到前台才触发：
+ * 锁屏播放时音源的 20 秒超时、请求超时都会失效。这里改用原生主线程 Handler 计时，到期发 onTimer 事件。
+ */
+const bgCallbacks = new Map<number, () => void>();
+let bgNextId = 1;
+let bgListening = false;
+
+const bgTimer: Timer = {
+  setTimeout(fn, ms) {
+    if (!bgListening) {
+      bgListening = true;
+      LxNative.addListener('onTimer', ({ id }) => {
+        const cb = bgCallbacks.get(id);
+        if (!cb) return;
+        bgCallbacks.delete(id);
+        cb();
+      });
+    }
+    const id = bgNextId;
+    // 原生那边是 Int
+    bgNextId = bgNextId >= 0x7fffffff ? 1 : bgNextId + 1;
+    bgCallbacks.set(id, fn);
+    LxNative.timerStart(id, Math.max(0, ms));
+    return id;
+  },
+  clearTimeout(handle) {
+    if (typeof handle !== 'number' || !bgCallbacks.delete(handle)) return;
+    LxNative.timerClear(handle);
+  },
+};
 
 async function request(req: HttpRequest): Promise<HttpResponse> {
   if (req.body instanceof Uint8Array) throw new Error('暂不支持二进制请求体');
   const ac = new AbortController();
   let timedOut = false;
-  const timer = setTimeout(() => {
+  const timer = bgTimer.setTimeout(() => {
     timedOut = true;
     ac.abort();
   }, req.timeout);
@@ -42,7 +73,7 @@ async function request(req: HttpRequest): Promise<HttpResponse> {
     if (timedOut) throw new TimeoutError();
     throw e;
   } finally {
-    clearTimeout(timer);
+    bgTimer.clearTimeout(timer);
     req.signal?.removeEventListener('abort', onAbort);
   }
 }
@@ -78,10 +109,7 @@ export function createRnPlatform(): Platform {
       set: (k, v) => kv.set(k, v),
       delete: (k) => void kv.remove(k),
     },
-    timer: {
-      setTimeout: (fn, ms) => setTimeout(fn, ms),
-      clearTimeout: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),
-    },
+    timer: bgTimer,
     appVersion: Constants.expoConfig?.version ?? '0.0.0',
     log: (level, ...args) => {
       if (level === 'debug' && !__DEV__) return;
