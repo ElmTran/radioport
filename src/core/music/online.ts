@@ -49,6 +49,8 @@ export type FetchOptions = {
   refresh?: boolean;
   /** 开始换源时调用；candidate 为 undefined 表示正在搜索其他平台。界面用来显示"正在换源" */
   onFallback?: (candidate?: MusicInfoOnline) => void;
+  /** true 时只试原平台，失败不换源（列表里批量补封面用，免得每行都去其他平台搜一遍） */
+  noFallback?: boolean;
 };
 
 /** 结果来自哪首歌：换源成功时 music 是其他平台的那首，界面据此提示"已从酷狗获取" */
@@ -271,6 +273,7 @@ export class OnlineMusic {
     try {
       result = { url: await this.fetchPic(music), music, fromCache: false };
     } catch (err) {
+      if (opts.noFallback) throw err;
       result = await this.fallback(music, err, opts, {
         attempt: async (candidate) => {
           if (candidate.meta.picUrl && !opts.refresh) return { url: candidate.meta.picUrl, music: candidate, fromCache: true };

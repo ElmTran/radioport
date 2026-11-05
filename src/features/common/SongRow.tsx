@@ -1,10 +1,12 @@
 /**
  * 歌曲行（S1、S2、S3 共用）：小封面、文楷歌名、歌手，右侧时长或正在播放竖条。
  */
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { MusicInfo } from '@/core/types/music';
 import { usePlayer, QUALITY_LABEL } from '@/store/player';
+import { requestCover } from '@/store/covers';
 import { bestQuality, useCoverUrl } from '@/store/songs';
 import { Cover, Hairline, Icon, NowPlayingBars, Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
@@ -26,6 +28,10 @@ export function SongRow({ song, sub, padded = true, showQuality, last, onPress, 
   const isCurrent = usePlayer((s) => s.state !== 'idle' && s.queue[s.index] === song.id);
   const playing = usePlayer((s) => s.state === 'playing');
   const cover = useCoverUrl(song);
+  // 行出现时排队补封面；requestCover 对同一首只取一次，重复调用没关系
+  useEffect(() => {
+    if (!cover) requestCover(song);
+  }, [song, cover]);
   const quality = showQuality ? bestQuality(song) : null;
   const interval = song.interval && song.interval !== '--/--' ? song.interval : '--:--';
 
