@@ -51,6 +51,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
   const insets = useSafeAreaInsets();
   const { colors, scheme, reducedMotion } = useTheme();
   const setExpanded = useShell((s) => s.setPlayerExpanded);
+  const expanded = useShell((s) => s.playerExpanded);
   const openSheet = useShell((s) => s.openSheet);
   const skip = usePlayer((s) => s.skip);
 
@@ -98,9 +99,12 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     scheduleOnRN(setExpanded, false);
   };
 
+  // 两个手势都要按状态开关，只靠子视图的 pointerEvents 拦不住：RNGH 在子视图不接触摸时
+  // 仍然会记录检测层自己的手势。全屏的 playerPan 一激活就取消下层的滚动，整个 App 都滑不动
   // ---------------------------------------------------------------- 手势：mini 条
   const miniTravel = release.openPlayer.travel;
   const miniPan = usePanGesture({
+    enabled: !expanded,
     minDistance: release.slop,
     onBegin: (e) => {
       'worklet';
@@ -157,6 +161,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
   // 必须写在手势前面：worklet 创建时就捕获外部变量，写在后面捕获到的是 undefined
   const lyrTravel = release.lyrics.travel;
   const playerPan = usePanGesture({
+    enabled: expanded,
     minDistance: release.slop,
     onBegin: (e) => {
       'worklet';
