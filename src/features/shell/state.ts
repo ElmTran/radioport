@@ -32,6 +32,7 @@ export type Pushed =
   | { kind: 'playlist'; id: string }
   | { kind: 'songlist'; item: SonglistItem }
   | { kind: 'board'; source: OnlineSource; board: Board }
+  | { kind: 'recent' }
   | { kind: 'sources' }
   | { kind: 'settings' };
 

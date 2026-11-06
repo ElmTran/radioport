@@ -23,8 +23,9 @@ type Props = {
 };
 
 export function Cover({ uri, seed, glyph, style, imageStyle, rounded, glyphSize, onLoad }: Props) {
-  const [failed, setFailed] = useState(false);
-  const showFallback = !uri || failed;
+  // 记住是哪个地址失败了，不是"失败过"：虚拟列表复用组件时，下一首歌的封面不能跟着显示兜底
+  const [failedUri, setFailedUri] = useState<string | null>(null);
+  const showFallback = !uri || failedUri === uri;
   const [c1, c2, angle] = fallbackColors(seed);
 
   return (
@@ -48,7 +49,7 @@ export function Cover({ uri, seed, glyph, style, imageStyle, rounded, glyphSize,
           contentFit="cover"
           transition={duration.move}
           recyclingKey={uri}
-          onError={() => setFailed(true)}
+          onError={() => setFailedUri(uri)}
           onLoad={(e) => onLoad?.({ width: e.source.width, height: e.source.height })}
         />
       )}

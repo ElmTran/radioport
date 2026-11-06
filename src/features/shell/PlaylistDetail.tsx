@@ -2,22 +2,25 @@
  * 歌单详情（S1 的二级页，也用于发现页的歌单和榜单）：
  * 顶部 420 高的大图渐变到背景，压上大号文楷标题；向上滚时顶栏淡入。
  *
- * 三种来源：本地歌单（SQLite）、在线歌单和榜单（曲库 SDK，滚动到底加载下一页）。
+ * 四种来源：本地歌单（SQLite）、最近播放、在线歌单和榜单（曲库 SDK，滚动到底加载下一页）。
  * 在线的可以"收藏"，存成本地歌单（PRD F6）。
+ *
+ * 列表用 FlashList（TECH.md §5）：歌单可以有上千首，全部渲染出来打开就要卡一下。
  */
-import { useEffect, useRef, useState } from 'react';
+import { FlashList, type FlashListRef } from '@shopify/flash-list';
+import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import Animated, { interpolate, useAnimatedRef, useAnimatedStyle, useScrollOffset } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { scheduleOnRN } from 'react-native-worklets';
 
+import { HISTORY_LIMIT } from '@/core/data/library';
 import type { MusicInfo, MusicInfoOnline } from '@/core/types/music';
 import { platformName } from '@/features/common/PlatformTabs';
 import { SongRow } from '@/features/common/SongRow';
 import { PagedStatus, Status } from '@/features/common/Status';
 import { usePlaylistCover } from '@/features/library/util';
 import { usePaged, type PagedHandle } from '@/store/async';
-import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, usePlaylists, usePlaylistSongs } from '@/store/library';
+import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, useHistory, usePlaylists, usePlaylistSongs } from '@/store/library';
 import { usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
 import { remember } from '@/store/songs';
@@ -49,7 +52,8 @@ function useDetail(page: DetailPage): Model {
   const localId = page.kind === 'playlist' ? page.id : null;
   const playlists = usePlaylists();
   const localSongs = usePlaylistSongs(localId);
-  const localCover = usePlaylistCover(localId ?? '', localSongs.slice(0, 8));
+  const recent = useHistory(page.kind === 'recent' ? HISTORY_LIMIT : 0);
+  const localCover = usePlaylistCover(localId ?? page.kind, (page.kind === 'recent' ? recent : localSongs).slice(0, 8));
 
   const key = page.kind === 'songlist' ? `songlist:${page.item.source}:${page.item.id}` : page.kind === 'board' ? `board:${page.source}:${page.board.bangid}` : null;
   const paged = usePaged(
@@ -71,6 +75,16 @@ function useDetail(page: DetailPage): Model {
       cover: localCover,
       songs: localSongs,
       localId: page.id,
+    };
+  }
+
+  if (page.kind === 'recent') {
+    return {
+      title: '最近播放',
+      kicker: '自动记录',
+      meta: `${recent.length} 首 · 最多保留 ${HISTORY_LIMIT} 首`,
+      cover: localCover,
+      songs: recent,
     };
   }
 
@@ -110,6 +124,12 @@ function useDetail(page: DetailPage): Model {
   };
 }
 
+function emptyText(page: DetailPage): string {
+  if (page.kind === 'recent') return '还没有播放记录';
+  if (page.kind === 'playlist' && isLove(page.id)) return '还没有喜欢的歌。点播放页右上角的心，或者在歌曲的「更多」里添加。';
+  return '歌单里还没有歌';
+}
+
 export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottomInset: number }) {
   const model = useDetail(page);
   const { height } = useWindowDimensions();
@@ -119,20 +139,9 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
   const openSheet = useShell((s) => s.openSheet);
   const playList = usePlayer((s) => s.playList);
   const [saving, setSaving] = useState(false);
-  const scrollY = useSharedValue(0);
-
-  // 在线列表滚动到离底部不到一屏时加载下一页
-  const loadMoreRef = useRef(model.paged?.loadMore);
-  useEffect(() => {
-    loadMoreRef.current = model.paged?.loadMore;
-  });
-  const nearEnd = useSharedValue(false);
-  const onScroll = useAnimatedScrollHandler((e) => {
-    scrollY.set(e.contentOffset.y);
-    const near = e.contentOffset.y + e.layoutMeasurement.height * 2 >= e.contentSize.height;
-    if (near && !nearEnd.value) scheduleOnRN(() => loadMoreRef.current?.());
-    nearEnd.set(near);
-  });
+  // 直接从原生滚动视图读偏移：FlashList 自己要用 onScroll，worklet 处理器传不进去
+  const listRef = useAnimatedRef<FlashListRef<MusicInfo>>();
+  const scrollY = useScrollOffset(listRef as never);
 
   const barBg = useAnimatedStyle(() => ({ opacity: interpolate(scrollY.value, [200, 300], [0, 1], 'clamp') }));
   const barTitle = useAnimatedStyle(() => ({ opacity: interpolate(scrollY.value, [260, 320], [0, 1], 'clamp') }));
@@ -149,61 +158,70 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
 
   return (
     <View style={styles.fill}>
-      <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: bottomInset }}>
-        <View>
-          <ParallaxCover
-            uri={model.cover}
-            seed={model.title}
-            glyph={model.title}
-            glyphSize={300}
-            scrollY={scrollY}
-            viewportHeight={height}
-            contentY={0}
-            style={{ height: layout.detailHero }}
+      <FlashList
+        ref={listRef}
+        data={songs}
+        keyExtractor={(s) => s.id}
+        renderItem={({ item, index }) => (
+          <SongRow
+            song={item}
+            last={index === songs.length - 1}
+            onPress={() => playList(songs, index, model.title)}
+            onMore={() => openSheet({ kind: 'song', songId: item.id, playlistId: model.localId })}
           />
-          <PhotoFade edge="top" height={120} />
-          <PhotoFade edge="bottom" height={layout.detailHero * 0.62} />
-        </View>
-        <View style={styles.head}>
-          <Kicker>{model.kicker}</Kicker>
-          <Text variant="detailTitle" ink="inkStrong" numberOfLines={3}>
-            {model.title}
-          </Text>
-          {model.meta ? (
-            <Text variant="meta" ink="inkFaint" numberOfLines={1}>
-              {model.meta}
-            </Text>
-          ) : null}
-          <View style={styles.actions}>
-            <Pressable
-              onPress={() => songs.length && playList(songs, 0, model.title)}
-              style={[styles.pill, { borderColor: colors.hairStrong }, !songs.length && styles.disabled]}
-              accessibilityState={{ disabled: !songs.length }}
-            >
-              <Icon name="play" size={15} />
-              <Text variant="ui" ink="inkStrong">
-                播放全部
+        )}
+        onEndReached={() => paged?.loadMore()}
+        onEndReachedThreshold={1}
+        contentContainerStyle={{ paddingBottom: bottomInset }}
+        ListHeaderComponent={
+          <>
+            <View>
+              <ParallaxCover
+                uri={model.cover}
+                seed={model.title}
+                glyph={model.title}
+                glyphSize={300}
+                scrollY={scrollY}
+                viewportHeight={height}
+                contentY={0}
+                style={{ height: layout.detailHero }}
+              />
+              <PhotoFade edge="top" height={120} />
+              <PhotoFade edge="bottom" height={layout.detailHero * 0.62} />
+            </View>
+            <View style={styles.head}>
+              <Kicker>{model.kicker}</Kicker>
+              <Text variant="detailTitle" ink="inkStrong" numberOfLines={3}>
+                {model.title}
               </Text>
-            </Pressable>
-            {onSave ? (
-              <Pressable onPress={onSave} style={[styles.pill, styles.ghost, { borderColor: colors.hairStrong }]}>
-                <Text variant="ui" ink="inkMuted">
-                  {saving ? '正在收藏…' : '收藏'}
+              {model.meta ? (
+                <Text variant="meta" ink="inkFaint" numberOfLines={1}>
+                  {model.meta}
                 </Text>
-              </Pressable>
-            ) : null}
-          </View>
-        </View>
-        <View style={styles.list}>
-          {songs.map((s, i) => (
-            <SongRow
-              key={s.id}
-              song={s}
-              last={i === songs.length - 1}
-              onPress={() => playList(songs, i, model.title)}
-              onMore={() => openSheet({ kind: 'song', songId: s.id, playlistId: model.localId })}
-            />
-          ))}
+              ) : null}
+              <View style={styles.actions}>
+                <Pressable
+                  onPress={() => songs.length && playList(songs, 0, model.title)}
+                  style={[styles.pill, { borderColor: colors.hairStrong }, !songs.length && styles.disabled]}
+                  accessibilityState={{ disabled: !songs.length }}
+                >
+                  <Icon name="play" size={15} />
+                  <Text variant="ui" ink="inkStrong">
+                    播放全部
+                  </Text>
+                </Pressable>
+                {onSave ? (
+                  <Pressable onPress={onSave} style={[styles.pill, styles.ghost, { borderColor: colors.hairStrong }]}>
+                    <Text variant="ui" ink="inkMuted">
+                      {saving ? '正在收藏…' : '收藏'}
+                    </Text>
+                  </Pressable>
+                ) : null}
+              </View>
+            </View>
+          </>
+        }
+        ListFooterComponent={
           <View style={styles.status}>
             {paged ? (
               <PagedStatus
@@ -216,11 +234,11 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
                 emptyText="这个列表里没有歌"
               />
             ) : !songs.length ? (
-              <Status text={model.localId && isLove(model.localId) ? '还没有喜欢的歌。点播放页右上角的心，或者在歌曲的「更多」里添加。' : '歌单里还没有歌'} />
+              <Status text={emptyText(page)} />
             ) : null}
           </View>
-        </View>
-      </Animated.ScrollView>
+        }
+      />
 
       <View style={[styles.bar, { height: insets.top + layout.headerHeight, paddingTop: insets.top }]} pointerEvents="box-none">
         <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }, barBg]}>
@@ -261,7 +279,6 @@ const styles = StyleSheet.create({
   },
   ghost: { paddingLeft: space.l },
   disabled: { opacity: 0.4 },
-  list: { marginTop: 6 },
   status: { paddingHorizontal: layout.pagePad },
   bar: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },
   barLine: { position: 'absolute', left: 0, right: 0, bottom: 0 },

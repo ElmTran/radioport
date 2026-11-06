@@ -18,7 +18,7 @@ import { icon, layout, space } from '@/ui/tokens';
 import { openLibraryDialog } from './actions';
 import { usePlaylistCover } from './util';
 
-/** 首页只列最近播放的前几首，完整的 500 首以后做成单独的页面 */
+/** 首页只列最近播放的前几首，完整的列表点"全部"进去看 */
 const RECENT_SHOWN = 10;
 
 /** 空歌单从最近播放的前几首里挑封面 */
@@ -97,9 +97,13 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
         <View style={styles.section}>
           <View style={styles.secHead}>
             <Kicker>最近播放</Kicker>
-            <Text variant="meta" ink="inkFaint">
-              500 首以内
-            </Text>
+            {recent.length ? (
+              <Pressable onPress={() => push({ kind: 'recent' })} hitSlop={space.m} accessibilityRole="button" accessibilityLabel="全部最近播放">
+                <Text variant="uiSmall" ink="inkMuted">
+                  全部
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
           {recent.length ? (
             recent.map((s, i) => {
