@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getPlatform } from '@/core/platform';
 import { QUALITIES } from '@/core/types/music';
+import { importLxFile } from '@/features/library/actions';
 import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
 import { QUALITY_LABEL, usePlayer } from '@/store/player';
@@ -91,6 +92,16 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
 
         <Section title="音源">
           <Row label="音源管理" hint="导入、切换音源，查看支持的平台和音质" onPress={() => push({ kind: 'sources' })}>
+            <Icon name="right" size={icon.small} ink="inkFaint" />
+          </Row>
+        </Section>
+
+        <Section title="数据">
+          <Row
+            label="导入 LX 数据"
+            hint="选 LX 导出的 .lxmc 或 .json 文件。「我的收藏」并入我喜欢，试听列表变成普通歌单"
+            onPress={() => void importLxFile()}
+          >
             <Icon name="right" size={icon.small} ink="inkFaint" />
           </Row>
         </Section>

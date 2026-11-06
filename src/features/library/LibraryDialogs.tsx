@@ -10,10 +10,12 @@ import { useShell } from '@/features/shell/state';
 import { addToPlaylist, createPlaylist, deletePlaylist, moveToPlaylist, removeFromPlaylist, renamePlaylist } from '@/store/library';
 import { usePlayer } from '@/store/player';
 
-import { useLibraryDialog, type LibraryDialog } from './actions';
+import { finishLxImport, useLibraryDialog, type LibraryDialog } from './actions';
 
 /** 太长的名字在歌单墙上也放不下 */
 const NAME_MAX = 40;
+/** 冲突提示里最多列几个歌单名 */
+const CONFLICT_NAMES_SHOWN = 3;
 
 export function LibraryDialogs() {
   const dialog = useLibraryDialog((s) => s.dialog);
@@ -31,6 +33,8 @@ export function LibraryDialogs() {
         <Delete dialog={dialog} />
       ) : dialog.kind === 'remove-songs' ? (
         <RemoveSongs dialog={dialog} />
+      ) : dialog.kind === 'import-conflict' ? (
+        <ImportConflict dialog={dialog} />
       ) : (
         <OpenList dialog={dialog} />
       )}
@@ -105,6 +109,31 @@ function RemoveSongs({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'remov
       <DialogActions>
         <DialogButton label="取消" onPress={close} />
         <DialogButton label="移除" primary onPress={confirm} />
+      </DialogActions>
+    </>
+  );
+}
+
+function ImportConflict({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'import-conflict' }> }) {
+  const close = useLibraryDialog((s) => s.close);
+  const { result, names } = dialog;
+  const shown = names.slice(0, CONFLICT_NAMES_SHOWN).map((n) => `「${n}」`).join('、');
+  const rest = names.length > CONFLICT_NAMES_SHOWN ? ` 等 ${names.length} 个歌单` : '';
+  const finish = (mode: 'merge' | 'replace') => () => {
+    close();
+    finishLxImport(result, mode);
+  };
+  return (
+    <>
+      <DialogHead kicker="导入 LX 数据" title="有歌单已经存在" />
+      <DialogText>
+        {shown}
+        {rest}已经导入过。合并只添加没有的歌，覆盖会换成备份里的内容。「我喜欢」总是合并。
+      </DialogText>
+      <DialogActions>
+        <DialogButton label="取消" onPress={close} />
+        <DialogButton label="覆盖" onPress={finish('replace')} />
+        <DialogButton label="合并" primary onPress={finish('merge')} />
       </DialogActions>
     </>
   );

@@ -8,6 +8,8 @@ import { useMemo } from 'react';
 import { create } from 'zustand';
 
 import { LOVE_ID, movedPlaylistOrder, type Library, type Playlist } from '@/core/data/library';
+import { applyImport, findConflicts, type ConflictMode } from '@/core/import/apply';
+import type { ImportedList, ImportResult } from '@/core/import/lx';
 import type { MusicInfo, MusicInfoOnline, OnlineSource } from '@/core/types/music';
 
 import { library } from './services';
@@ -134,6 +136,14 @@ export function toggleLove(song: MusicInfo): boolean {
     lib.addSongs(LOVE_ID, [song]);
     return true;
   });
+}
+
+/** PRD F7：备份里和已有歌单冲突的那些 */
+export const importConflicts = (r: ImportResult): ImportedList[] => findConflicts(r, library());
+
+/** PRD F7：把解析好的 LX 数据写进歌单库 */
+export function importLxLists(r: ImportResult, mode: ConflictMode): { lists: number; songs: number } {
+  return mutate('playlists', (lib) => applyImport(lib, r, mode));
 }
 
 /** 收藏时最多拉多少首，免得超大歌单一次请求太久 */
