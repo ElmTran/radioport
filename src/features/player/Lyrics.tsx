@@ -34,10 +34,15 @@ const ease = Easing.bezier(...curve);
 
 export function Lyrics({ visible, height }: { visible: SharedValue<number>; height: number }) {
   const lyric = usePlayer((s) => s.lyric);
-  const wrap = useAnimatedStyle(() => ({ opacity: visible.value, transform: [{ translateY: (1 - visible.value) * 60 }] }));
+  // 歌词收起时只是透明，还盖在封面上：不关掉触摸的话，点屏幕中间会点到看不见的歌词行，跳进度
+  const wrap = useAnimatedStyle(() => ({
+    opacity: visible.value,
+    transform: [{ translateY: (1 - visible.value) * 60 }],
+    pointerEvents: visible.value > 0.5 ? 'box-none' : 'none',
+  }));
 
   return (
-    <Animated.View style={[styles.wrap, { height }, wrap]} pointerEvents="box-none">
+    <Animated.View style={[styles.wrap, { height }, wrap]}>
       {lyric?.status === 'ready' ? (
         <Column key={lyric.songId} lines={lyric.lines} height={height} />
       ) : (
