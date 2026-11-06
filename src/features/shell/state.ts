@@ -5,7 +5,7 @@
 import { create } from 'zustand';
 import { makeMutable } from 'react-native-reanimated';
 
-import type { Board, SonglistItem } from '@/core/sdk/types';
+import type { Board, SonglistItem, SonglistTag } from '@/core/sdk/types';
 import type { MusicInfo, OnlineSource } from '@/core/types/music';
 
 /** 顶部 tab 的页位置：0 我的 · 1 发现 · 2 搜索，拖动时是小数 */
@@ -27,6 +27,8 @@ export type Sheet =
   | { kind: 'playlist'; id: string }
   /** 选一个歌单放这些歌；带 moveFrom 就是从那个歌单移动过去 */
   | { kind: 'pick'; songs: MusicInfo[]; moveFrom?: string; onDone?: () => void }
+  /** 歌单广场选分类。current 为 null 表示全部分类 */
+  | { kind: 'tags'; source: OnlineSource; current: string | null; onPick: (tag: SonglistTag | null) => void }
   | null;
 export type Pushed =
   | { kind: 'playlist'; id: string }

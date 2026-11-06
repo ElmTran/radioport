@@ -7,16 +7,17 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import type { Board, SonglistItem } from '@/core/sdk/types';
+import type { Board, SonglistItem, SonglistTag } from '@/core/sdk/types';
 import type { OnlineSource } from '@/core/types/music';
 import { platformName, PlatformTabs } from '@/features/common/PlatformTabs';
 import { PagedStatus, Status } from '@/features/common/Status';
+import { openLibraryDialog } from '@/features/library/actions';
 import { TAB_DISCOVER, useShell } from '@/features/shell/state';
 import { useAsync, usePaged } from '@/store/async';
 import { useBoardCover } from '@/store/board-covers';
 import { sdk } from '@/store/services';
-import { Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
-import { layout, photo, radius, space } from '@/ui/tokens';
+import { Icon, Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
+import { icon, layout, photo, radius, space } from '@/ui/tokens';
 
 const RATIOS = [1, 4 / 5, 5 / 4, 1, 3 / 4, 1];
 /** 榜单默认只露出前几个，其余点"全部"展开 */
@@ -31,7 +32,9 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
   const [plat, setPlat] = useState<OnlineSource>('wy');
   const [allBoards, setAllBoards] = useState(false);
   const [sortIndex, setSortIndex] = useState(0);
+  const [tag, setTag] = useState<SonglistTag | null>(null);
   const push = useShell((s) => s.push);
+  const openSheet = useShell((s) => s.openSheet);
   const visited = useShell((s) => s.visited.includes(TAB_DISCOVER));
   const scrollY = useSharedValue(0);
   const [ys, setYs] = useState<Record<string, number>>({});
@@ -46,8 +49,8 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
 
   const boards = useAsync(visited ? `boards:${plat}` : null, () => provider.leaderboard.getBoards(), { cache: true });
   const lists = usePaged(
-    visited && sort ? `songlists:${plat}:${sort.id}` : null,
-    (page) => provider.songlist.getList(sort?.id ?? '', null, page),
+    visited && sort ? `songlists:${plat}:${sort.id}:${tag?.id ?? ''}` : null,
+    (page) => provider.songlist.getList(sort?.id ?? '', tag?.id ?? null, page),
     (l) => l.id,
   );
 
@@ -76,6 +79,7 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
           onChange={(p) => {
             setPlat(p);
             setSortIndex(0);
+            setTag(null);
             setAllBoards(false);
           }}
         />
@@ -114,13 +118,28 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
         <View style={styles.section} onLayout={at('masonry')}>
           <View style={styles.secHead}>
             <Kicker>歌单广场</Kicker>
-            {sorts.length > 1 ? (
-              <Pressable onPress={() => setSortIndex((i) => (i + 1) % sorts.length)} accessibilityLabel="切换排序">
-                <Text variant="uiSmall" ink="inkMuted">
-                  {sort?.name} · 全部分类
+            <View style={styles.filters}>
+              {sorts.length > 1 ? (
+                <Pressable onPress={() => setSortIndex((i) => (i + 1) % sorts.length)} hitSlop={space.s} accessibilityRole="button" accessibilityLabel="切换排序">
+                  <Text variant="uiSmall" ink="inkMuted">
+                    {sort?.name}
+                  </Text>
+                </Pressable>
+              ) : null}
+              <Pressable
+                onPress={() => openSheet({ kind: 'tags', source: plat, current: tag?.id ?? null, onPick: setTag })}
+                hitSlop={space.s}
+                accessibilityRole="button"
+                accessibilityLabel="选择分类"
+              >
+                <Text variant="uiSmall" ink={tag ? 'accent' : 'inkMuted'} numberOfLines={1}>
+                  {tag?.name ?? '全部分类'}
                 </Text>
               </Pressable>
-            ) : null}
+              <Pressable onPress={() => openLibraryDialog({ kind: 'open-list', fallback: plat })} hitSlop={space.s} accessibilityRole="button" accessibilityLabel="用链接打开歌单">
+                <Icon name="link" size={icon.small} ink="inkMuted" />
+              </Pressable>
+            </View>
           </View>
           <View style={styles.masonry}>
             {cols.map((col, c) => (
@@ -207,6 +226,7 @@ function BoardCard({
 const styles = StyleSheet.create({
   inner: { paddingHorizontal: layout.pagePad, paddingTop: 6 },
   secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.s },
+  filters: { flexDirection: 'row', alignItems: 'center', gap: space.l, flexShrink: 1 },
   boards: { flexDirection: 'row', flexWrap: 'wrap', gap: layout.wall.columnGap },
   board: { overflow: 'hidden', borderRadius: radius.none },
   boardSrc: { position: 'absolute', left: 10, top: 10 },

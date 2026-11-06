@@ -8,16 +8,20 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import type { MusicInfo } from '@/core/types/music';
+import type { SonglistTag } from '@/core/sdk/types';
+import type { MusicInfo, OnlineSource } from '@/core/types/music';
+import { Status } from '@/features/common/Status';
 import { openLibraryDialog, refetchSavedList } from '@/features/library/actions';
 import { addToPlaylist, isLove, movePlaylist, moveToPlaylist, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
+import { useAsync } from '@/store/async';
 import { MODE_LABEL, usePlayer } from '@/store/player';
+import { sdk } from '@/store/services';
 import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, Hairline, Icon, Pressable, Text, type IconName } from '@/ui/components';
 import { clamp, perMs, progressVelocity, settleOpen } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
-import { layout, radius, release, space } from '@/ui/tokens';
+import { hairline, layout, radius, release, space } from '@/ui/tokens';
 
 import { useShell } from './state';
 
@@ -32,7 +36,7 @@ export function Sheets() {
     <SheetFrame
       key={sheet.kind === 'song' ? `song-${sheet.songId}-${sheet.playlistId ?? ''}` : sheet.kind === 'playlist' ? `playlist-${sheet.id}` : sheet.kind}
       closing={closing}
-      tall={sheet.kind === 'queue'}
+      tall={sheet.kind === 'queue' || sheet.kind === 'tags'}
       onRequestClose={() => openSheet(null)}
       onClosed={clearSheet}
     >
@@ -42,8 +46,10 @@ export function Sheets() {
         <SongActions songId={sheet.songId} playlistId={sheet.playlistId} />
       ) : sheet.kind === 'playlist' ? (
         <PlaylistActions id={sheet.id} />
-      ) : (
+      ) : sheet.kind === 'pick' ? (
         <PickPlaylist songs={sheet.songs} moveFrom={sheet.moveFrom} onDone={sheet.onDone} />
+      ) : (
+        <TagPicker source={sheet.source} current={sheet.current} onPick={sheet.onPick} />
       )}
     </SheetFrame>
   );
@@ -345,6 +351,58 @@ function PickPlaylist({ songs, moveFrom, onDone }: { songs: MusicInfo[]; moveFro
   );
 }
 
+/** 歌单广场的分类（PRD F3）。热门在前，其余按平台给的分组 */
+function TagPicker({ source, current, onPick }: { source: OnlineSource; current: string | null; onPick: (tag: SonglistTag | null) => void }) {
+  const openSheet = useShell((s) => s.openSheet);
+  const { colors } = useTheme();
+  const tags = useAsync(`tags:${source}`, () => sdk(source).songlist.getTags(), { cache: true });
+  const pick = (tag: SonglistTag | null) => () => {
+    onPick(tag);
+    openSheet(null);
+  };
+  const groups = tags.data ? [{ name: '热门', list: tags.data.hotTags }, ...tags.data.tags].filter((g) => g.list.length) : [];
+  return (
+    <View style={styles.flex}>
+      <View style={[styles.qHead, { borderBottomColor: colors.hair }]}>
+        <Text variant="sheetTitle" ink="inkStrong">
+          选择分类
+        </Text>
+      </View>
+      <ScrollView contentContainerStyle={styles.qList}>
+        <View style={styles.tagSection}>
+          <View style={styles.tagGroup}>
+            <TagChip label="全部分类" on={current === null} onPress={pick(null)} />
+          </View>
+        </View>
+        {tags.loading ? <Status text="正在加载分类" busy /> : tags.error ? <Status text={`分类加载失败：${tags.error}`} onRetry={tags.retry} /> : null}
+        {groups.map((g) => (
+          <View key={g.name} style={styles.tagSection}>
+            <Text variant="kicker" ink="inkFaint">
+              {g.name}
+            </Text>
+            <View style={styles.tagGroup}>
+              {g.list.map((t) => (
+                <TagChip key={`${g.name}-${t.id}`} label={t.name} on={t.id === current} onPress={pick(t)} />
+              ))}
+            </View>
+          </View>
+        ))}
+      </ScrollView>
+    </View>
+  );
+}
+
+function TagChip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
+  const { colors } = useTheme();
+  return (
+    <Pressable onPress={onPress} style={[styles.chip, { borderColor: on ? colors.accent : colors.hairStrong }]} accessibilityRole="button" accessibilityState={{ selected: on }}>
+      <Text variant="ui" ink={on ? 'accent' : 'inkMuted'} numberOfLines={1}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
 function ActionRow({ icon, filled, label, hint, zh, onPress }: { icon: IconName; filled?: boolean; label: string; hint?: string; zh?: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress}>
@@ -389,5 +447,8 @@ const styles = StyleSheet.create({
   act: { paddingTop: 26, paddingBottom: 30 },
   actList: { maxHeight: 360 },
   actTitle: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad, paddingBottom: 14, borderBottomWidth: 1 },
+  tagSection: { gap: space.s, paddingHorizontal: layout.pagePad, marginTop: space.l },
+  tagGroup: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
+  chip: { height: space.xxl + space.xs, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: hairline, borderRadius: radius.pill },
   actRow: { height: 54, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad },
 });

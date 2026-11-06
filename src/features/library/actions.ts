@@ -15,7 +15,9 @@ export type LibraryDialog =
   /** 新建歌单。带 songs 时建好后把歌放进去；再带 moveFrom 就是从那个歌单移动过来 */
   | { kind: 'create'; songs?: MusicInfo[]; moveFrom?: string; onDone?: () => void }
   | { kind: 'rename'; id: string; name: string }
-  | { kind: 'delete'; id: string; name: string; count: number };
+  | { kind: 'delete'; id: string; name: string; count: number }
+  /** 粘贴链接或 ID 打开歌单；识别不出平台时用 fallback */
+  | { kind: 'open-list'; fallback: OnlineSource };
 
 type DialogStore = {
   dialog: LibraryDialog | null;

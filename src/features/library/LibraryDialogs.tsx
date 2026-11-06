@@ -3,7 +3,9 @@
  */
 import { useState } from 'react';
 
+import { parseListInput } from '@/core/music/list-link';
 import { DialogActions, DialogButton, DialogFrame, DialogHead, DialogInput, DialogText } from '@/features/common/Dialog';
+import { platformName } from '@/features/common/PlatformTabs';
 import { useShell } from '@/features/shell/state';
 import { addToPlaylist, createPlaylist, deletePlaylist, moveToPlaylist, renamePlaylist } from '@/store/library';
 import { usePlayer } from '@/store/player';
@@ -21,7 +23,15 @@ export function LibraryDialogs() {
   if (!dialog) return null;
   return (
     <DialogFrame key={dialog.kind} closing={closing} onRequestClose={close} onClosed={clear}>
-      {dialog.kind === 'create' ? <Create dialog={dialog} /> : dialog.kind === 'rename' ? <Rename dialog={dialog} /> : <Delete dialog={dialog} />}
+      {dialog.kind === 'create' ? (
+        <Create dialog={dialog} />
+      ) : dialog.kind === 'rename' ? (
+        <Rename dialog={dialog} />
+      ) : dialog.kind === 'delete' ? (
+        <Delete dialog={dialog} />
+      ) : (
+        <OpenList dialog={dialog} />
+      )}
     </DialogFrame>
   );
 }
@@ -74,6 +84,30 @@ function Create({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'create' }>
 
 function Rename({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'rename' }> }) {
   return <NameForm kicker="重命名歌单" title={`「${dialog.name}」`} initial={dialog.name} confirm="保存" onSubmit={(name) => renamePlaylist(dialog.id, name)} />;
+}
+
+function OpenList({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'open-list' }> }) {
+  const close = useLibraryDialog((s) => s.close);
+  const push = useShell((s) => s.push);
+  const [text, setText] = useState('');
+  const parsed = parseListInput(text, dialog.fallback);
+  const submit = () => {
+    if (!parsed) return;
+    close();
+    // 名字和封面等详情页取到以后再换上；打不开也在详情页报错，可以重试
+    push({ kind: 'songlist', item: { id: parsed.id, name: '歌单', author: '', img: null, desc: null, source: parsed.source } });
+  };
+  return (
+    <>
+      <DialogHead kicker="打开歌单" title="粘贴歌单链接或 ID" />
+      <DialogText>可以直接粘贴 App 分享出来的那段话。认不出平台时按{platformName(dialog.fallback)}打开。</DialogText>
+      <DialogInput value={text} onChangeText={setText} onSubmitEditing={submit} autoCapitalize="none" placeholder="https://…" />
+      <DialogActions>
+        <DialogButton label="取消" onPress={close} />
+        <DialogButton label={parsed ? `打开${platformName(parsed.source)}歌单` : '打开'} primary disabled={!parsed} onPress={submit} />
+      </DialogActions>
+    </>
+  );
 }
 
 function Delete({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'delete' }> }) {
