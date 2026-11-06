@@ -9,7 +9,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { MusicInfo } from '@/core/types/music';
-import { addToPlaylist, isLove, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
+import { openLibraryDialog, refetchSavedList } from '@/features/library/actions';
+import { addToPlaylist, isLove, movePlaylist, moveToPlaylist, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
 import { MODE_LABEL, usePlayer } from '@/store/player';
 import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, Hairline, Icon, Pressable, Text, type IconName } from '@/ui/components';
@@ -29,13 +30,21 @@ export function Sheets() {
   if (!sheet) return null;
   return (
     <SheetFrame
-      key={sheet.kind === 'song' ? `song-${sheet.songId}-${sheet.playlistId ?? ''}` : 'queue'}
+      key={sheet.kind === 'song' ? `song-${sheet.songId}-${sheet.playlistId ?? ''}` : sheet.kind === 'playlist' ? `playlist-${sheet.id}` : sheet.kind}
       closing={closing}
       tall={sheet.kind === 'queue'}
       onRequestClose={() => openSheet(null)}
       onClosed={clearSheet}
     >
-      {sheet.kind === 'queue' ? <Queue /> : <SongActions songId={sheet.songId} playlistId={sheet.playlistId} />}
+      {sheet.kind === 'queue' ? (
+        <Queue />
+      ) : sheet.kind === 'song' ? (
+        <SongActions songId={sheet.songId} playlistId={sheet.playlistId} />
+      ) : sheet.kind === 'playlist' ? (
+        <PlaylistActions id={sheet.id} />
+      ) : (
+        <PickPlaylist songs={sheet.songs} moveFrom={sheet.moveFrom} onDone={sheet.onDone} />
+      )}
     </SheetFrame>
   );
 }
@@ -245,9 +254,92 @@ function SongActions({ songId, playlistId }: { songId: string; playlistId?: stri
             })}
           />
         ) : null}
+        {playlistId && others.length ? <ActionRow icon="right" label="移动到其他歌单" onPress={() => openSheet({ kind: 'pick', songs: [s], moveFrom: playlistId })} /> : null}
         {others.map((p) => (
           <ActionRow key={p.id} icon="queue" label={p.name} zh hint={`${p.count} 首`} onPress={done(addTo(p.id, p.name))} />
         ))}
+        <ActionRow icon="plus" label="新建歌单并添加" onPress={done(() => openLibraryDialog({ kind: 'create', songs: [s] }))} />
+      </ScrollView>
+    </View>
+  );
+}
+
+/** 歌单详情右上角的操作。"我喜欢"不能改名和删除，也不参与排序，没有这个面板 */
+function PlaylistActions({ id }: { id: string }) {
+  const openSheet = useShell((s) => s.openSheet);
+  const playlists = usePlaylists();
+  const { colors } = useTheme();
+  const pl = playlists.find((p) => p.id === id);
+  if (!pl) return null;
+  // 第 0 个是"我喜欢"，它固定在第一位
+  const at = playlists.indexOf(pl);
+  const close = (fn: () => void) => () => {
+    fn();
+    openSheet(null);
+  };
+  return (
+    <View style={styles.act}>
+      <View style={[styles.actTitle, { borderBottomColor: colors.hair }]}>
+        <View style={styles.flex}>
+          <Text variant="song" ink="inkStrong" numberOfLines={1}>
+            {pl.name}
+          </Text>
+          <Text variant="uiSmall" ink="inkMuted" numberOfLines={1}>
+            {pl.count} 首
+          </Text>
+        </View>
+      </View>
+      <ScrollView style={styles.actList}>
+        <ActionRow icon="edit" label="重命名" onPress={close(() => openLibraryDialog({ kind: 'rename', id, name: pl.name }))} />
+        {/* 排序时面板不关：常常要连着挪几位 */}
+        {at > 1 ? <ActionRow icon="up" label="在歌单墙上前移一位" onPress={() => movePlaylist(id, -1)} /> : null}
+        {at < playlists.length - 1 ? <ActionRow icon="down" label="在歌单墙上后移一位" onPress={() => movePlaylist(id, 1)} /> : null}
+        {pl.source && pl.sourceListId ? <ActionRow icon="refresh" label="从平台重新拉取" onPress={close(() => void refetchSavedList(pl))} /> : null}
+        <ActionRow icon="trash" label="删除歌单" onPress={close(() => openLibraryDialog({ kind: 'delete', id, name: pl.name, count: pl.count }))} />
+      </ScrollView>
+    </View>
+  );
+}
+
+/** 选一个歌单放这些歌：多选批量操作、单首移动共用 */
+function PickPlaylist({ songs, moveFrom, onDone }: { songs: MusicInfo[]; moveFrom?: string; onDone?: () => void }) {
+  const openSheet = useShell((s) => s.openSheet);
+  const showToast = usePlayer((s) => s.showToast);
+  const playlists = usePlaylists();
+  const { colors } = useTheme();
+  const verb = moveFrom ? '移动' : '添加';
+  const pick = (id: string, name: string) => () => {
+    if (moveFrom) {
+      moveToPlaylist(moveFrom, id, songs);
+      showToast(`已移动 ${songs.length} 首到「${name}」`);
+    } else {
+      const added = addToPlaylist(id, songs);
+      showToast(added ? `已添加 ${added} 首到「${name}」` : `「${name}」里已经有这些歌了`);
+    }
+    onDone?.();
+    openSheet(null);
+  };
+  return (
+    <View style={styles.act}>
+      <View style={[styles.actTitle, { borderBottomColor: colors.hair }]}>
+        <Text variant="song" ink="inkStrong" numberOfLines={1} style={styles.flex}>
+          {verb} {songs.length} 首到
+        </Text>
+      </View>
+      <ScrollView style={styles.actList}>
+        {playlists
+          .filter((p) => p.id !== moveFrom)
+          .map((p) => (
+            <ActionRow key={p.id} icon={isLove(p.id) ? 'heart' : 'queue'} label={p.name} zh hint={`${p.count} 首`} onPress={pick(p.id, p.name)} />
+          ))}
+        <ActionRow
+          icon="plus"
+          label="新建歌单"
+          onPress={() => {
+            openLibraryDialog({ kind: 'create', songs, moveFrom, onDone });
+            openSheet(null);
+          }}
+        />
       </ScrollView>
     </View>
   );

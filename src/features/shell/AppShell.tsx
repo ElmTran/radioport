@@ -9,6 +9,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DiscoverPage } from '@/features/discover/DiscoverPage';
+import { LibraryDialogs } from '@/features/library/LibraryDialogs';
 import { LibraryPage } from '@/features/library/LibraryPage';
 import { Player } from '@/features/player/Player';
 import { SearchPage } from '@/features/search/SearchPage';
@@ -95,6 +96,7 @@ export function AppShell() {
       <Player blurTarget={blurTarget} />
       <Sheets />
       <SourcesLayer />
+      <LibraryDialogs />
       <Toast />
     </View>
   );

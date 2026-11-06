@@ -79,6 +79,22 @@ export function migrate(db: SqlDriver): number {
 
 // -------------------------------------------------------------------- 类型
 
+/**
+ * 歌单往前或往后挪一位之后的顺序（交给 reorderPlaylists）。"我喜欢"固定在第一个，不参与。
+ * 已经到头、或者是"我喜欢"时返回 null。
+ */
+export function movedPlaylistOrder(ids: string[], id: string, delta: -1 | 1): string[] | null {
+  if (id === LOVE_ID) return null;
+  const rest = ids.filter((x) => x !== LOVE_ID);
+  const i = rest.indexOf(id);
+  const j = i + delta;
+  if (i < 0 || j < 0 || j >= rest.length) return null;
+  const next = rest.slice();
+  next[i] = rest[j] as string;
+  next[j] = id;
+  return next;
+}
+
 export type SongRecord = { id: string; source: string; name: string; singer: string } & Record<string, unknown>;
 
 export type Playlist = {

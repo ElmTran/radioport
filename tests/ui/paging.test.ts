@@ -1,8 +1,32 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { appendPage, canLoadMore, emptyPaged, failPage } from '@/store/paging';
+import { appendPage, canLoadMore, collectPages, emptyPaged, failPage } from '@/store/paging';
 
 const key = (s: string) => s;
+
+describe('collectPages', () => {
+  const pages = (all: string[][], total: number) => async (page: number) => ({ list: all[page - 1] ?? [], total, limit: 2 });
+
+  it('读到 total 为止', async () => {
+    await expect(collectPages(pages([['a', 'b'], ['c']], 3), 100, key)).resolves.toEqual(['a', 'b', 'c']);
+  });
+
+  it('不超过 maxItems', async () => {
+    await expect(collectPages(pages([['a', 'b'], ['c', 'd'], ['e']], 5), 3, key)).resolves.toEqual(['a', 'b', 'c']);
+  });
+
+  it('平台一直返回同一页时会停下，不会无限翻页', async () => {
+    await expect(collectPages(async () => ({ list: ['a', 'b'], total: 0, limit: 2 }), 100, key)).resolves.toEqual(['a', 'b']);
+  });
+
+  it('某一页失败时整个失败', async () => {
+    const f = async (page: number) => {
+      if (page === 2) throw new Error('网络错误');
+      return { list: ['a', 'b'], total: 4, limit: 2 };
+    };
+    await expect(collectPages(f, 100, key)).rejects.toThrow('网络错误');
+  });
+});
 
 describe('分页合并', () => {
   it('按页追加，按 total 判断到底', () => {

@@ -17,7 +17,7 @@ import { SongRow } from '@/features/common/SongRow';
 import { PagedStatus, Status } from '@/features/common/Status';
 import { usePlaylistCover } from '@/features/library/util';
 import { usePaged, type PagedHandle } from '@/store/async';
-import { intervalSeconds, isLove, saveOnlineList, usePlaylists, usePlaylistSongs } from '@/store/library';
+import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, usePlaylists, usePlaylistSongs } from '@/store/library';
 import { usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
 import { remember } from '@/store/songs';
@@ -28,9 +28,6 @@ import { layout, radius, space } from '@/ui/tokens';
 import { useShell, type Pushed } from './state';
 
 export type DetailPage = Exclude<Pushed, { kind: 'sources' } | { kind: 'settings' }>;
-
-/** 收藏时最多拉多少首，免得超大歌单一次请求太久 */
-const SAVE_LIMIT = 2000;
 
 type Model = {
   title: string;
@@ -109,7 +106,7 @@ function useDetail(page: DetailPage): Model {
     cover: first?.meta.picUrl ?? null,
     songs: paged.items,
     paged,
-    save: save(page.source, `board_${page.board.bangid}`, `${platformName(page.source)}${page.board.name}`),
+    save: save(page.source, boardListId(page.board.bangid), `${platformName(page.source)}${page.board.name}`),
   };
 }
 
@@ -237,6 +234,11 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
             {model.title}
           </Text>
         </Animated.View>
+        {model.localId && !isLove(model.localId) ? (
+          <Pressable onPress={() => openSheet({ kind: 'playlist', id: model.localId as string })} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="歌单操作">
+            <Icon name="more" size={20} />
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );

@@ -6,7 +6,7 @@ import { create } from 'zustand';
 import { makeMutable } from 'react-native-reanimated';
 
 import type { Board, SonglistItem } from '@/core/sdk/types';
-import type { OnlineSource } from '@/core/types/music';
+import type { MusicInfo, OnlineSource } from '@/core/types/music';
 
 /** 顶部 tab 的页位置：0 我的 · 1 发现 · 2 搜索，拖动时是小数 */
 export const pagerValue = makeMutable(0);
@@ -20,7 +20,14 @@ export const lyricsOpen = makeMutable(0);
 export const miniThumbRect = makeMutable({ x: 22, y: 764, width: 44, height: 44 });
 
 /** playlistId：从本地歌单里打开时给出，面板里多一个"从歌单移除" */
-export type Sheet = { kind: 'queue' } | { kind: 'song'; songId: string; playlistId?: string } | null;
+export type Sheet =
+  | { kind: 'queue' }
+  | { kind: 'song'; songId: string; playlistId?: string }
+  /** 歌单操作：重命名、排序、重新拉取、删除 */
+  | { kind: 'playlist'; id: string }
+  /** 选一个歌单放这些歌；带 moveFrom 就是从那个歌单移动过去 */
+  | { kind: 'pick'; songs: MusicInfo[]; moveFrom?: string; onDone?: () => void }
+  | null;
 export type Pushed =
   | { kind: 'playlist'; id: string }
   | { kind: 'songlist'; item: SonglistItem }

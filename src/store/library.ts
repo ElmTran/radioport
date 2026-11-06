@@ -7,7 +7,7 @@
 import { useMemo } from 'react';
 import { create } from 'zustand';
 
-import { LOVE_ID, type Library, type Playlist } from '@/core/data/library';
+import { LOVE_ID, movedPlaylistOrder, type Library, type Playlist } from '@/core/data/library';
 import type { MusicInfo, MusicInfoOnline, OnlineSource } from '@/core/types/music';
 
 import { library } from './services';
@@ -85,7 +85,38 @@ export function removeFromPlaylist(playlistId: string, songIds: string[]): void 
   mutate('playlists', (lib) => lib.removeSongs(playlistId, songIds));
 }
 
+/** 把歌从一个歌单移到另一个（目标里已有的不重复） */
+export function moveToPlaylist(from: string, to: string, songs: MusicInfo[]): void {
+  mutate('playlists', (lib) => {
+    // moveSongs 从来源歌单里取歌，所以这里只传 id
+    lib.moveSongs(from, to, songs.map((s) => s.id));
+  });
+}
+
 export const isLove = (playlistId: string): boolean => playlistId === LOVE_ID;
+
+/** 新建歌单，返回 id。自建歌单的 id 随机生成（PRD §6） */
+export function createPlaylist(name: string): string {
+  const id = `user_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+  mutate('playlists', (lib) => lib.createPlaylist({ id, name }));
+  return id;
+}
+
+export function renamePlaylist(id: string, name: string): void {
+  mutate('playlists', (lib) => lib.renamePlaylist(id, name));
+}
+
+export function deletePlaylist(id: string): void {
+  mutate('playlists', (lib) => lib.deletePlaylist(id));
+}
+
+/** 歌单往前或往后挪一位。已经到头时什么也不做 */
+export function movePlaylist(id: string, delta: -1 | 1): void {
+  mutate('playlists', (lib) => {
+    const next = movedPlaylistOrder(lib.playlists().map((p) => p.id), id, delta);
+    if (next) lib.reorderPlaylists(next);
+  });
+}
 
 /** 这首歌在不在"我喜欢"里 */
 export function useIsLoved(songId: string | undefined): boolean {
@@ -104,6 +135,15 @@ export function toggleLove(song: MusicInfo): boolean {
     return true;
   });
 }
+
+/** 收藏时最多拉多少首，免得超大歌单一次请求太久 */
+export const SAVE_LIMIT = 2000;
+
+const BOARD_PREFIX = 'board_';
+/** 榜单收藏后的 sourceListId */
+export const boardListId = (bangid: string): string => `${BOARD_PREFIX}${bangid}`;
+/** 从 sourceListId 取回榜单的 bangid；不是榜单时返回 null */
+export const boardIdOf = (listId: string): string | null => (listId.startsWith(BOARD_PREFIX) ? listId.slice(BOARD_PREFIX.length) : null);
 
 /**
  * 收藏在线歌单（PRD F6：保存为本地副本）。同一个歌单再收藏一次就是重新拉取，整体替换。

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from '@jest/globals';
 
-import { HISTORY_LIMIT, Library, LOVE_ID, migrate, MIGRATIONS, type SongRecord } from '@/core/data/library';
+import { HISTORY_LIMIT, Library, LOVE_ID, migrate, MIGRATIONS, movedPlaylistOrder, type SongRecord } from '@/core/data/library';
 
 import { memoryDriver } from '../support/node-sqlite';
 
@@ -54,6 +54,22 @@ describe('歌单', () => {
     lib.deletePlaylist('a');
     expect(lib.playlists().map((p) => p.id)).toEqual([LOVE_ID]);
     expect(lib.songs('a')).toEqual([]);
+  });
+});
+
+describe('movedPlaylistOrder', () => {
+  const ids = [LOVE_ID, 'a', 'b', 'c'];
+
+  it('前后挪一位，结果不含"我喜欢"', () => {
+    expect(movedPlaylistOrder(ids, 'b', -1)).toEqual(['b', 'a', 'c']);
+    expect(movedPlaylistOrder(ids, 'b', 1)).toEqual(['a', 'c', 'b']);
+  });
+
+  it('到头了、不存在、或者是"我喜欢"时返回 null', () => {
+    expect(movedPlaylistOrder(ids, 'a', -1)).toBeNull();
+    expect(movedPlaylistOrder(ids, 'c', 1)).toBeNull();
+    expect(movedPlaylistOrder(ids, 'x', 1)).toBeNull();
+    expect(movedPlaylistOrder(ids, LOVE_ID, 1)).toBeNull();
   });
 });
 

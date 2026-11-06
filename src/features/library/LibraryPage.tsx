@@ -12,9 +12,10 @@ import { useShell } from '@/features/shell/state';
 import { useHistory, usePlaylists, usePlaylistSummary } from '@/store/library';
 import { usePlayer } from '@/store/player';
 import { albumOf } from '@/store/songs';
-import { Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
-import { layout, space } from '@/ui/tokens';
+import { Icon, Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
+import { icon, layout, space } from '@/ui/tokens';
 
+import { openLibraryDialog } from './actions';
 import { usePlaylistCover } from './util';
 
 /** 首页只列最近播放的前几首，完整的 500 首以后做成单独的页面 */
@@ -48,9 +49,14 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
       <View style={styles.inner}>
         <View style={styles.top}>
           <Kicker>歌单 · {playlists.length}</Kicker>
-          <Text variant="meta" ink="inkFaint">
-            {count} 首
-          </Text>
+          <View style={styles.topEnd}>
+            <Text variant="meta" ink="inkFaint">
+              {count} 首
+            </Text>
+            <Pressable onPress={() => openLibraryDialog({ kind: 'create' })} hitSlop={space.m} accessibilityRole="button" accessibilityLabel="新建歌单">
+              <Icon name="plus" size={icon.small} ink="inkMuted" />
+            </Pressable>
+          </View>
         </View>
 
         {love ? (
@@ -84,7 +90,7 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
           </View>
         ) : (
           <Text variant="ui" ink="inkFaint" style={styles.hint}>
-            在发现页打开一个歌单，点「收藏」就会出现在这里。
+            点右上角的 + 新建歌单；在发现页打开一个歌单点「收藏」，也会出现在这里。
           </Text>
         )}
 
@@ -166,7 +172,8 @@ function Tile({
 
 const styles = StyleSheet.create({
   inner: { paddingHorizontal: layout.pagePad, paddingTop: 6 },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 10, marginBottom: 14 },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, marginBottom: 14 },
+  topEnd: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',

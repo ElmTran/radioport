@@ -47,5 +47,15 @@ export function failPage<T>(s: Paged<T>, error: unknown): Paged<T> {
   return { ...s, loading: false, error: error instanceof Error ? error.message : String(error) };
 }
 
+/** 把一个分页接口读完，最多 maxItems 条（收藏歌单、重新拉取时用） */
+export async function collectPages<T>(fetchPage: (page: number) => Promise<PageResult<T>>, maxItems: number, keyOf: (t: T) => string): Promise<T[]> {
+  let s = emptyPaged<T>(false);
+  while (!s.done && s.items.length < maxItems) {
+    const page = s.page + 1;
+    s = appendPage(s, page, await fetchPage(page), keyOf);
+  }
+  return s.items.slice(0, maxItems);
+}
+
 /** 能不能再加载下一页 */
 export const canLoadMore = <T>(s: Paged<T>): boolean => !s.loading && !s.done && !s.error;
