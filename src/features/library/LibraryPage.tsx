@@ -22,7 +22,9 @@ import { EMPTY_COVER_FROM, usePlaylistCover } from './util';
 const RECENT_SHOWN = 10;
 
 export function LibraryPage({ bottomInset }: { bottomInset: number }) {
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  // 按屏幕算宽度：用 flexGrow 的话单数时最后一张会撑满整行
+  const cellWidth = (width - layout.pagePad * 2 - layout.wall.columnGap) / 2;
   const scrollY = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.value = e.contentOffset.y;
@@ -73,7 +75,7 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
         {rest.length ? (
           <View style={styles.grid} onLayout={at('grid')}>
             {rest.map((p, i) => (
-              <View key={p.id} style={styles.cell} onLayout={at(p.id)}>
+              <View key={p.id} style={{ width: cellWidth }} onLayout={at(p.id)}>
                 <Tile
                   playlist={p}
                   no={i + 2}
@@ -181,7 +183,6 @@ const styles = StyleSheet.create({
     rowGap: layout.wall.rowGap,
     marginTop: 30,
   },
-  cell: { width: '48%', flexGrow: 1 },
   cap: { gap: 3, paddingTop: 10, paddingHorizontal: 1 },
   hint: { marginTop: space.xl },
   section: { marginTop: space.xxxl },
