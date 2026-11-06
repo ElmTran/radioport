@@ -77,6 +77,21 @@ export function settleSwipe(
   return 0;
 }
 
+export type PlayerDrag = 'lyr' | 'swipe' | 'close';
+
+/**
+ * 播放页的拖动方向：上拉看歌词、左右切歌、下拉收起。歌词打开时只认竖向（上下都是拖歌词）。
+ * dx、dy 是手指相对按下点的位移（px）。返回 null 表示这次还定不下来，等下一个事件。
+ */
+export function playerDragKind(dx: number, dy: number, lyricsShown: boolean): PlayerDrag | null {
+  'worklet';
+  if (dx === 0 && dy === 0) return null;
+  const horizontal = Math.abs(dx) > Math.abs(dy);
+  if (lyricsShown) return horizontal ? null : 'lyr';
+  if (horizontal) return 'swipe';
+  return dy < 0 ? 'lyr' : 'close';
+}
+
 /**
  * tab 翻页：按速度投射一段时间后的位置，取最近的页，并限制最多翻一页。
  * value 为当前页位置（可以是小数），vPagesPerSecond 为页/秒。

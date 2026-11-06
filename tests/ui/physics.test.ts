@@ -4,6 +4,7 @@ import {
   lateFade,
   parallaxOffset,
   perMs,
+  playerDragKind,
   progressVelocity,
   rubber,
   settleOpen,
@@ -12,6 +13,32 @@ import {
   sharedElementFrame,
 } from '@/ui/motion/physics';
 import { release } from '@/ui/tokens';
+
+describe('playerDragKind', () => {
+  it('封面状态：上滑看歌词，左右切歌，下拉收起', () => {
+    expect(playerDragKind(0, -12, false)).toBe('lyr');
+    expect(playerDragKind(-12, 0, false)).toBe('swipe');
+    expect(playerDragKind(12, 0, false)).toBe('swipe');
+    expect(playerDragKind(0, 12, false)).toBe('close');
+  });
+
+  it('按位移大的方向判定，斜着滑也一样', () => {
+    expect(playerDragKind(-20, -6, false)).toBe('swipe');
+    expect(playerDragKind(6, -20, false)).toBe('lyr');
+    expect(playerDragKind(6, 20, false)).toBe('close');
+  });
+
+  it('没有位移时定不下来，不能落到下拉收起', () => {
+    expect(playerDragKind(0, 0, false)).toBeNull();
+    expect(playerDragKind(0, 0, true)).toBeNull();
+  });
+
+  it('歌词打开时：上下都是拖歌词，横向继续等', () => {
+    expect(playerDragKind(0, -12, true)).toBe('lyr');
+    expect(playerDragKind(0, 12, true)).toBe('lyr');
+    expect(playerDragKind(-20, 3, true)).toBeNull();
+  });
+});
 
 describe('settleOpen', () => {
   const { velocity, position } = release.openPlayer;

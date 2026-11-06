@@ -34,7 +34,7 @@ import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong, useNeighbor, typ
 import { durationMs, formatTime, positionMs, progressOf } from '@/store/progress';
 import { albumOf, useCoverUrl } from '@/store/songs';
 import { Aperture, Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Text } from '@/ui/components';
-import { clamp, lateFade, perMs, progressVelocity, settleOpen, settleSwipe } from '@/ui/motion/physics';
+import { clamp, lateFade, perMs, playerDragKind, progressVelocity, settleOpen, settleSwipe } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { choreography, curve, fontFamily, layout, photo, radius, release, space, type } from '@/ui/tokens';
@@ -58,6 +58,9 @@ export function Player() {
   const miniX = useSharedValue(0);
   const drag = useSharedValue<'none' | 'open' | 'close' | 'lyr' | 'swipe'>('none');
   const start = useSharedValue(0);
+  // 手指按下的位置，用来判方向。不能用 translation：它在手势激活时清零，激活后第一个事件总是 (0, 0)
+  const downX = useSharedValue(0);
+  const downY = useSharedValue(0);
 
   // 相邻两首（和真正会切到的一致，随机模式下是预先抽好的那首）。没有时滑动切歌弹回原位
   const prevSong = useNeighbor(-1);
@@ -98,15 +101,18 @@ export function Player() {
   const miniTravel = release.openPlayer.travel;
   const miniPan = usePanGesture({
     minDistance: release.slop,
-    onBegin: () => {
+    onBegin: (e) => {
       'worklet';
       drag.set('none');
+      downX.set(e.x);
+      downY.set(e.y);
     },
     onUpdate: (e) => {
       'worklet';
       if (drag.value === 'none') {
-        const horizontal = Math.abs(e.translationX) > Math.abs(e.translationY);
-        if (!horizontal && e.translationY < 0) {
+        const dy = e.y - downY.value;
+        const horizontal = Math.abs(e.x - downX.value) > Math.abs(dy);
+        if (!horizontal && dy < 0) {
           drag.set('open');
           cancelAnimation(playerOpen);
         } else if (horizontal) {
@@ -147,33 +153,31 @@ export function Player() {
   const miniGesture = useExclusiveGestures(miniPan, miniTap);
 
   // ---------------------------------------------------------------- 手势：播放页
+  // 必须写在手势前面：worklet 创建时就捕获外部变量，写在后面捕获到的是 undefined
+  const lyrTravel = release.lyrics.travel;
   const playerPan = usePanGesture({
     minDistance: release.slop,
-    onBegin: () => {
+    onBegin: (e) => {
       'worklet';
       drag.set('none');
+      downX.set(e.x);
+      downY.set(e.y);
     },
     onUpdate: (e) => {
       'worklet';
       if (playerOpen.value < 0.98 && drag.value === 'none') return;
       if (drag.value === 'none') {
-        const horizontal = Math.abs(e.translationX) > Math.abs(e.translationY);
-        if (lyricsOpen.value > 0.5) {
-          if (horizontal) return;
-          drag.set('lyr');
+        const kind = playerDragKind(e.x - downX.value, e.y - downY.value, lyricsOpen.value > 0.5);
+        if (!kind) return;
+        drag.set(kind);
+        if (kind === 'lyr') {
           start.set(lyricsOpen.value);
-        } else if (horizontal) {
-          drag.set('swipe');
+        } else if (kind === 'swipe') {
           cancelAnimation(swipeX);
           start.set(swipeX.value);
-        } else if (e.translationY < 0) {
-          drag.set('lyr');
-          start.set(lyricsOpen.value);
-        } else {
-          drag.set('close');
         }
       }
-      if (drag.value === 'lyr') lyricsOpen.set(clamp(start.value - e.translationY / lyr_travel, 0, 1));
+      if (drag.value === 'lyr') lyricsOpen.set(clamp(start.value - e.translationY / lyrTravel, 0, 1));
       else if (drag.value === 'swipe') swipeX.set(start.value + e.translationX);
       else if (drag.value === 'close') playerOpen.set(clamp(1 - e.translationY / release.closePlayer.travel, 0, 1));
     },
@@ -183,7 +187,7 @@ export function Player() {
       const vy = perMs(e.velocityY);
       if (drag.value === 'lyr') {
         const toLyrics = settleOpen(-vy, lyricsOpen.value, release.lyrics.velocity, release.lyrics.position);
-        springTo(lyricsOpen, toLyrics ? 1 : 0, progressVelocity(vy, lyr_travel, -1), reducedMotion);
+        springTo(lyricsOpen, toLyrics ? 1 : 0, progressVelocity(vy, lyrTravel, -1), reducedMotion);
       } else if (drag.value === 'swipe') {
         const settled = settleSwipe(swipeX.value, vx);
         const dir = (settled === 1 && !canNext.value) || (settled === -1 && !canPrev.value) ? 0 : settled;
@@ -202,7 +206,6 @@ export function Player() {
       drag.set('none');
     },
   });
-  const lyr_travel = release.lyrics.travel;
 
   // ---------------------------------------------------------------- 共享元素：当前封面
   const coverBox = useAnimatedStyle(() => {
