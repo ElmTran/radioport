@@ -8,17 +8,19 @@
  * 列表用 FlashList（TECH.md §5）：歌单可以有上千首，全部渲染出来打开就要卡一下。
  */
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
-import { useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { BackHandler, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { interpolate, useAnimatedRef, useAnimatedStyle, useScrollOffset } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { HISTORY_LIMIT } from '@/core/data/library';
+import { filterSongs } from '@/core/music/filter';
 import type { SonglistInfo } from '@/core/sdk/types';
 import type { MusicInfo, MusicInfoOnline } from '@/core/types/music';
 import { platformName } from '@/features/common/PlatformTabs';
 import { SongRow } from '@/features/common/SongRow';
 import { PagedStatus, Status } from '@/features/common/Status';
+import { openLibraryDialog } from '@/features/library/actions';
 import { usePlaylistCover } from '@/features/library/util';
 import { usePaged, type PagedHandle } from '@/store/async';
 import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, useHistory, usePlaylists, usePlaylistSongs } from '@/store/library';
@@ -27,7 +29,7 @@ import { sdk } from '@/store/services';
 import { remember } from '@/store/songs';
 import { Hairline, Icon, Kicker, ParallaxCover, PhotoFade, Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
-import { layout, radius, space } from '@/ui/tokens';
+import { fontFamily, fontSize, hairline, icon, layout, radius, space } from '@/ui/tokens';
 
 import { useShell, type Pushed } from './state';
 
@@ -160,8 +162,35 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
   const barBg = useAnimatedStyle(() => ({ opacity: interpolate(scrollY.value, [200, 300], [0, 1], 'clamp') }));
   const barTitle = useAnimatedStyle(() => ({ opacity: interpolate(scrollY.value, [260, 320], [0, 1], 'clamp') }));
 
-  const { songs, paged } = model;
+  const { songs, paged, localId } = model;
   const save = model.save;
+
+  // 列表内搜索（PRD F6）：本地的列表才有，在线的只加载了一部分，搜不全。null 表示没打开
+  const [query, setQuery] = useState<string | null>(null);
+  const rows = useMemo(() => (query === null ? songs : filterSongs(songs, query)), [songs, query]);
+  // 多选（PRD F6）：null 表示不在多选状态
+  const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
+  const selecting = picked !== null;
+  const searching = query !== null;
+  const pickedSongs = picked ? rows.filter((s) => picked.has(s.id)) : [];
+  const togglePicked = (id: string) =>
+    setPicked((p) => {
+      const next = new Set(p);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  // 返回键先退出多选和搜索
+  useEffect(() => {
+    if (!selecting && !searching) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (selecting) setPicked(null);
+      else setQuery(null);
+      return true;
+    });
+    return () => sub.remove();
+  }, [selecting, searching]);
+
   const onSave = save
     ? () => {
         if (saving) return;
@@ -174,14 +203,17 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
     <View style={styles.fill}>
       <FlashList
         ref={listRef}
-        data={songs}
+        data={rows}
+        extraData={picked}
         keyExtractor={(s) => s.id}
+        keyboardShouldPersistTaps="handled"
         renderItem={({ item, index }) => (
           <SongRow
             song={item}
-            last={index === songs.length - 1}
-            onPress={() => playList(songs, index, model.title)}
-            onMore={() => openSheet({ kind: 'song', songId: item.id, playlistId: model.localId })}
+            last={index === rows.length - 1}
+            checked={picked ? picked.has(item.id) : undefined}
+            onPress={() => (selecting ? togglePicked(item.id) : playList(rows, index, model.title))}
+            onMore={() => openSheet({ kind: 'song', songId: item.id, playlistId: localId })}
           />
         )}
         onEndReached={() => paged?.loadMore()}
@@ -236,7 +268,48 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
                     </Text>
                   </Pressable>
                 ) : null}
+                {localId && songs.length ? (
+                  <Pressable
+                    onPress={() => setPicked(selecting ? null : new Set())}
+                    style={[styles.pill, styles.ghost, { borderColor: selecting ? colors.accent : colors.hairStrong }]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: selecting }}
+                  >
+                    <Text variant="ui" ink={selecting ? 'accent' : 'inkMuted'}>
+                      多选
+                    </Text>
+                  </Pressable>
+                ) : null}
+                {!paged && songs.length ? (
+                  <Pressable
+                    onPress={() => setQuery(searching ? null : '')}
+                    style={[styles.pill, styles.square, { borderColor: searching ? colors.accent : colors.hairStrong }]}
+                    accessibilityRole="button"
+                    accessibilityLabel="在列表里搜索"
+                    accessibilityState={{ selected: searching }}
+                  >
+                    <Icon name="search" size={icon.small} ink={searching ? 'accent' : 'inkMuted'} />
+                  </Pressable>
+                ) : null}
               </View>
+              {searching ? (
+                <View style={[styles.search, { borderBottomColor: colors.hairStrong }]}>
+                  <TextInput
+                    value={query}
+                    onChangeText={setQuery}
+                    autoFocus
+                    autoCorrect={false}
+                    placeholder="搜索歌名、歌手、专辑"
+                    placeholderTextColor={colors.inkFaint}
+                    selectionColor={colors.accent}
+                    returnKeyType="search"
+                    style={[styles.searchInput, { color: colors.inkStrong }]}
+                  />
+                  <Text variant="meta" ink="inkFaint">
+                    {rows.length} 首
+                  </Text>
+                </View>
+              ) : null}
             </View>
           </>
         }
@@ -254,6 +327,8 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
               />
             ) : !songs.length ? (
               <Status text={emptyText(page)} />
+            ) : !rows.length ? (
+              <Status text="没有找到" />
             ) : null}
           </View>
         }
@@ -271,13 +346,42 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
             {model.title}
           </Text>
         </Animated.View>
-        {model.localId && !isLove(model.localId) ? (
-          <Pressable onPress={() => openSheet({ kind: 'playlist', id: model.localId as string })} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="歌单操作">
+        {localId && !isLove(localId) ? (
+          <Pressable onPress={() => openSheet({ kind: 'playlist', id: localId })} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="歌单操作">
             <Icon name="more" size={20} />
           </Pressable>
         ) : null}
       </View>
+
+      {picked && localId ? (
+        <View style={[styles.selectBar, { bottom: insets.bottom + layout.mini.bottom + layout.mini.height + space.s, backgroundColor: colors.surface, borderColor: colors.hairStrong }]}>
+          <Text variant="meta" ink="inkFaint">
+            已选 {pickedSongs.length} 首
+          </Text>
+          <View style={styles.selectActions}>
+            <SelectAction label={pickedSongs.length === rows.length ? '全不选' : '全选'} onPress={() => setPicked(pickedSongs.length === rows.length ? new Set() : new Set(rows.map((s) => s.id)))} />
+            <SelectAction label="添加到" disabled={!pickedSongs.length} onPress={() => openSheet({ kind: 'pick', songs: pickedSongs, onDone: () => setPicked(null) })} />
+            <SelectAction label="移动到" disabled={!pickedSongs.length} onPress={() => openSheet({ kind: 'pick', songs: pickedSongs, moveFrom: localId, onDone: () => setPicked(null) })} />
+            <SelectAction
+              label="移除"
+              disabled={!pickedSongs.length}
+              onPress={() => openLibraryDialog({ kind: 'remove-songs', playlistId: localId, songIds: pickedSongs.map((s) => s.id), onDone: () => setPicked(null) })}
+            />
+            <SelectAction label="完成" strong onPress={() => setPicked(null)} />
+          </View>
+        </View>
+      ) : null}
     </View>
+  );
+}
+
+function SelectAction({ label, disabled, strong, onPress }: { label: string; disabled?: boolean; strong?: boolean; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} disabled={disabled} style={styles.selectAction} accessibilityRole="button" accessibilityState={{ disabled: !!disabled }}>
+      <Text variant="ui" ink={disabled ? 'inkFaint' : strong ? 'inkStrong' : 'inkMuted'}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -298,6 +402,19 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   ghost: { paddingLeft: space.l },
+  square: { width: 38, paddingLeft: 0, paddingRight: 0, justifyContent: 'center' },
+  search: { flexDirection: 'row', alignItems: 'center', gap: space.m, marginTop: space.m, borderBottomWidth: hairline },
+  searchInput: { flex: 1, fontFamily: fontFamily.zh, fontSize: fontSize.body, paddingVertical: space.s, paddingHorizontal: 0 },
+  selectBar: {
+    position: 'absolute',
+    left: layout.mini.inset,
+    right: layout.mini.inset,
+    paddingHorizontal: space.m,
+    paddingTop: space.s,
+    borderWidth: hairline,
+  },
+  selectActions: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  selectAction: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
   disabled: { opacity: 0.4 },
   status: { paddingHorizontal: layout.pagePad },
   bar: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },

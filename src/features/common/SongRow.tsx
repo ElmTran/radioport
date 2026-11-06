@@ -19,11 +19,13 @@ type Props = {
   padded?: boolean;
   showQuality?: boolean;
   last?: boolean;
+  /** 多选时有值：右边换成勾选框，点整行就是勾选 */
+  checked?: boolean;
   onPress: () => void;
   onMore?: () => void;
 };
 
-export function SongRow({ song, sub, padded = true, showQuality, last, onPress, onMore }: Props) {
+export function SongRow({ song, sub, padded = true, showQuality, last, checked, onPress, onMore }: Props) {
   const { colors } = useTheme();
   const isCurrent = usePlayer((s) => s.state !== 'idle' && s.queue[s.index] === song.id);
   const playing = usePlayer((s) => s.state === 'playing');
@@ -36,7 +38,12 @@ export function SongRow({ song, sub, padded = true, showQuality, last, onPress, 
   const interval = song.interval && song.interval !== '--/--' ? song.interval : '--:--';
 
   return (
-    <Pressable onPress={onPress} onLongPress={onMore} accessibilityLabel={`${song.name}，${song.singer}`}>
+    <Pressable
+      onPress={onPress}
+      onLongPress={checked === undefined ? onMore : undefined}
+      accessibilityLabel={`${song.name}，${song.singer}`}
+      accessibilityState={checked === undefined ? undefined : { checked }}
+    >
       <View style={[styles.row, padded && styles.padded]}>
         <Cover uri={cover} seed={song.name} style={[styles.cover, { backgroundColor: colors.surface }]} rounded />
         <View style={styles.text}>
@@ -47,31 +54,37 @@ export function SongRow({ song, sub, padded = true, showQuality, last, onPress, 
             {sub ?? song.singer}
           </Text>
         </View>
-        <View style={styles.end}>
-          {isCurrent ? (
-            <NowPlayingBars active={playing} />
-          ) : quality ? (
-            <View style={styles.stack}>
-              <View style={[styles.q, { borderColor: colors.hairStrong }]}>
-                <Text variant="number" ink="inkMuted">
-                  {QUALITY_LABEL[quality] ?? quality}
+        {checked !== undefined ? (
+          <View style={[styles.check, { borderColor: checked ? colors.accent : colors.hairStrong, backgroundColor: checked ? colors.accent : undefined }]}>
+            {checked ? <Icon name="check" size={14} color={colors.bg} /> : null}
+          </View>
+        ) : (
+          <View style={styles.end}>
+            {isCurrent ? (
+              <NowPlayingBars active={playing} />
+            ) : quality ? (
+              <View style={styles.stack}>
+                <View style={[styles.q, { borderColor: colors.hairStrong }]}>
+                  <Text variant="number" ink="inkMuted">
+                    {QUALITY_LABEL[quality] ?? quality}
+                  </Text>
+                </View>
+                <Text variant="duration" ink="inkFaint">
+                  {interval}
                 </Text>
               </View>
+            ) : (
               <Text variant="duration" ink="inkFaint">
                 {interval}
               </Text>
-            </View>
-          ) : (
-            <Text variant="duration" ink="inkFaint">
-              {interval}
-            </Text>
-          )}
-          {onMore ? (
-            <Pressable onPress={onMore} style={styles.more} accessibilityLabel="更多">
-              <Icon name="more" size={18} ink="inkFaint" />
-            </Pressable>
-          ) : null}
-        </View>
+            )}
+            {onMore ? (
+              <Pressable onPress={onMore} style={styles.more} accessibilityLabel="更多">
+                <Icon name="more" size={18} ink="inkFaint" />
+              </Pressable>
+            ) : null}
+          </View>
+        )}
       </View>
       {last ? null : <Hairline style={padded ? styles.linePadded : styles.line} />}
     </Pressable>
@@ -86,6 +99,7 @@ const styles = StyleSheet.create({
   end: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   stack: { alignItems: 'flex-end', gap: 6 },
   q: { borderWidth: 1, borderRadius: radius.thumb, paddingHorizontal: 5, paddingTop: 3, paddingBottom: 2 },
+  check: { width: 22, height: 22, borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   more: { width: 32, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: -space.s },
   line: { marginLeft: layout.rowCover + layout.rowGap },
   linePadded: { marginLeft: layout.pagePad + layout.rowCover + layout.rowGap, marginRight: layout.pagePad },

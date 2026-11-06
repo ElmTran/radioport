@@ -7,7 +7,7 @@ import { parseListInput } from '@/core/music/list-link';
 import { DialogActions, DialogButton, DialogFrame, DialogHead, DialogInput, DialogText } from '@/features/common/Dialog';
 import { platformName } from '@/features/common/PlatformTabs';
 import { useShell } from '@/features/shell/state';
-import { addToPlaylist, createPlaylist, deletePlaylist, moveToPlaylist, renamePlaylist } from '@/store/library';
+import { addToPlaylist, createPlaylist, deletePlaylist, moveToPlaylist, removeFromPlaylist, renamePlaylist } from '@/store/library';
 import { usePlayer } from '@/store/player';
 
 import { useLibraryDialog, type LibraryDialog } from './actions';
@@ -29,6 +29,8 @@ export function LibraryDialogs() {
         <Rename dialog={dialog} />
       ) : dialog.kind === 'delete' ? (
         <Delete dialog={dialog} />
+      ) : dialog.kind === 'remove-songs' ? (
+        <RemoveSongs dialog={dialog} />
       ) : (
         <OpenList dialog={dialog} />
       )}
@@ -84,6 +86,28 @@ function Create({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'create' }>
 
 function Rename({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'rename' }> }) {
   return <NameForm kicker="重命名歌单" title={`「${dialog.name}」`} initial={dialog.name} confirm="保存" onSubmit={(name) => renamePlaylist(dialog.id, name)} />;
+}
+
+function RemoveSongs({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'remove-songs' }> }) {
+  const close = useLibraryDialog((s) => s.close);
+  const showToast = usePlayer((s) => s.showToast);
+  const n = dialog.songIds.length;
+  const confirm = () => {
+    removeFromPlaylist(dialog.playlistId, dialog.songIds);
+    close();
+    dialog.onDone?.();
+    showToast(`已从歌单移除 ${n} 首`);
+  };
+  return (
+    <>
+      <DialogHead kicker="移除歌曲" title={`移除 ${n} 首歌？`} />
+      <DialogText>只是从这个歌单移除，不影响其他歌单和最近播放。</DialogText>
+      <DialogActions>
+        <DialogButton label="取消" onPress={close} />
+        <DialogButton label="移除" primary onPress={confirm} />
+      </DialogActions>
+    </>
+  );
 }
 
 function OpenList({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'open-list' }> }) {

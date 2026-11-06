@@ -16,6 +16,8 @@ export type LibraryDialog =
   | { kind: 'create'; songs?: MusicInfo[]; moveFrom?: string; onDone?: () => void }
   | { kind: 'rename'; id: string; name: string }
   | { kind: 'delete'; id: string; name: string; count: number }
+  /** 多选后从歌单批量移除 */
+  | { kind: 'remove-songs'; playlistId: string; songIds: string[]; onDone?: () => void }
   /** 粘贴链接或 ID 打开歌单；识别不出平台时用 fallback */
   | { kind: 'open-list'; fallback: OnlineSource };
 
