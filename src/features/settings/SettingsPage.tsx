@@ -154,6 +154,22 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
           >
             <Toggle on={settings.reduceMotion} />
           </Row>
+          <Row
+            label="歌词翻译"
+            hint="歌曲有翻译时，显示在每行歌词下面"
+            onPress={() => settings.update({ lyricTranslation: !settings.lyricTranslation })}
+            switchOn={settings.lyricTranslation}
+          >
+            <Toggle on={settings.lyricTranslation} />
+          </Row>
+          <Row
+            label="歌词罗马音"
+            hint="歌曲有罗马音时显示。和翻译都有时，优先显示翻译"
+            onPress={() => settings.update({ lyricRoman: !settings.lyricRoman })}
+            switchOn={settings.lyricRoman}
+          >
+            <Toggle on={settings.lyricRoman} />
+          </Row>
         </Section>
 
         <Section title="后台播放">

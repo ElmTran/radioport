@@ -31,12 +31,12 @@ describe('parseSettings', () => {
   });
 
   it('原样读回', () => {
-    const s = { quality: 'flac', allowFallback: false, cacheLimit: CACHE_LIMITS[0], theme: 'dark', reduceMotion: true };
+    const s = { quality: 'flac', allowFallback: false, cacheLimit: CACHE_LIMITS[0], theme: 'dark', reduceMotion: true, lyricTranslation: false, lyricRoman: false };
     expect(parseSettings(JSON.stringify(s))).toEqual(s);
   });
 
   it('某一项不认识时只有这一项回到默认值', () => {
-    const raw = JSON.stringify({ quality: '999k', allowFallback: 'yes', cacheLimit: 123, theme: 'sepia', reduceMotion: true });
+    const raw = JSON.stringify({ quality: '999k', allowFallback: 'yes', cacheLimit: 123, theme: 'sepia', reduceMotion: true, lyricTranslation: 'no', lyricRoman: 1 });
     expect(parseSettings(raw)).toEqual({ ...DEFAULT_SETTINGS, reduceMotion: true });
   });
 

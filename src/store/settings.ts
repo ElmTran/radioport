@@ -30,6 +30,10 @@ export type Settings = {
   theme: ThemePreference;
   /** App 内的减少动效。系统的"移除动画"另算，见 ui/theme.tsx */
   reduceMotion: boolean;
+  /** 歌词显示翻译（PRD F5） */
+  lyricTranslation: boolean;
+  /** 歌词显示罗马音（PRD F5）。和翻译都打开、都有内容时显示翻译，一行放不下两个 */
+  lyricRoman: boolean;
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -38,6 +42,8 @@ export const DEFAULT_SETTINGS: Settings = {
   cacheLimit: 1024 * MB,
   theme: 'system',
   reduceMotion: false,
+  lyricTranslation: true,
+  lyricRoman: true,
 };
 
 const THEMES: readonly ThemePreference[] = ['dark', 'light', 'system'];
@@ -59,6 +65,8 @@ export function parseSettings(raw: string | undefined): Settings {
     cacheLimit: CACHE_LIMITS.includes(v.cacheLimit as (typeof CACHE_LIMITS)[number]) ? (v.cacheLimit as number) : d.cacheLimit,
     theme: THEMES.includes(v.theme as ThemePreference) ? (v.theme as ThemePreference) : d.theme,
     reduceMotion: typeof v.reduceMotion === 'boolean' ? v.reduceMotion : d.reduceMotion,
+    lyricTranslation: typeof v.lyricTranslation === 'boolean' ? v.lyricTranslation : d.lyricTranslation,
+    lyricRoman: typeof v.lyricRoman === 'boolean' ? v.lyricRoman : d.lyricRoman,
   };
 }
 
