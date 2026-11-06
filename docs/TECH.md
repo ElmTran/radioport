@@ -16,6 +16,7 @@
 | 路由 | Expo Router | 播放页是全局浮层，不是路由页面 |
 | 动画 | Reanimated 4 + react-native-gesture-handler | |
 | 图形 | @shopify/react-native-skia | 噪点、模糊背景、波形、着色器 |
+| 悬浮条模糊 | expo-blur | 只用在 mini 条。Skia 的 `BackdropBlur` 只能模糊同一个 Canvas 里的内容，模糊不了底下的 RN 视图 |
 | 列表 | @shopify/flash-list | |
 | 图片 | expo-image | 磁盘缓存，切换时交叉淡化 |
 | 播放 | react-native-track-player（底层 ExoPlayer） | M0 先验证它在新架构下能后台播放。不行就在 `modules/` 用 Media3 写一个本地原生模块，接口保持一样 |

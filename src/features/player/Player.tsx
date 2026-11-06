@@ -10,7 +10,7 @@
  * I4 切歌：封面跟手平移，内层图片反向 0.4 倍形成视差；文字块 0.3 倍跟随并淡出。
  * 上拉歌词：封面淡出并放大 6%，背景换成模糊封面。
  */
-import { useEffect } from 'react';
+import { useEffect, type ComponentRef, type RefObject } from 'react';
 import { StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
 import Animated, {
@@ -26,6 +26,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
+import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 
 import { lyricsOpen, miniThumbRect, playerOpen, useShell } from '@/features/shell/state';
@@ -44,11 +45,11 @@ import { Lyrics } from './Lyrics';
 const { expand, swipe, lyrics: lyr, kenBurns } = choreography;
 const { mini: MINI, player: P } = layout;
 
-export function Player() {
+export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<typeof View> | null> }) {
   const song = useCurrentSong();
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const { colors, reducedMotion } = useTheme();
+  const { colors, scheme, reducedMotion } = useTheme();
   const setExpanded = useShell((s) => s.setPlayerExpanded);
   const openSheet = useShell((s) => s.openSheet);
   const skip = usePlayer((s) => s.skip);
@@ -406,12 +407,24 @@ export function Player() {
         <Animated.View
           style={[
             styles.mini,
-            { bottom: miniBottom, backgroundColor: colors.floating, borderColor: colors.hairStrong },
+            { bottom: miniBottom, borderColor: colors.hairStrong },
             miniStyle,
           ]}
           accessibilityRole="button"
           accessibilityLabel="展开播放页"
         >
+          {/* Android 12 以下退回半透明（TECH.md §5）。floating 叠在模糊上面，底色仍然只听 token */}
+          <BlurView
+            blurTarget={blurTarget}
+            blurMethod="dimezisBlurViewSdk31Plus"
+            intensity={MINI.blur.intensity}
+            blurReductionFactor={MINI.blur.reduction}
+            tint={scheme === 'dark' ? 'dark' : 'light'}
+            pointerEvents="none"
+            style={[StyleSheet.absoluteFill, styles.miniBlur]}
+          >
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.floating }]} />
+          </BlurView>
           <Animated.View
             style={[styles.miniThumb, { backgroundColor: colors.surface }, miniThumbVisible]}
             onLayout={(e) => {
@@ -852,6 +865,7 @@ const styles = StyleSheet.create({
     paddingLeft: 9,
     paddingRight: space.s,
   },
+  miniBlur: { borderRadius: radius.pill, overflow: 'hidden' },
   miniThumb: { width: MINI.thumb, height: MINI.thumb, borderRadius: radius.thumb, overflow: 'hidden' },
   miniTextWrap: { flex: 1, minWidth: 0, height: '100%', justifyContent: 'center', gap: 2 },
   miniBar: { position: 'absolute', left: 0, right: 4, bottom: 10, height: 1, overflow: 'hidden' },

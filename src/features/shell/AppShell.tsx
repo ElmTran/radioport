@@ -2,8 +2,9 @@
  * App 主体：顶部 tab 三页 + 推入页栈 + 播放页 + 底部面板 + 提示条。
  * 层级从下到上：页面 → 推入页 → 播放页（含 mini 条）→ 面板 → 提示条。
  */
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef, type ComponentRef } from 'react';
 import { BackHandler, StyleSheet, View } from 'react-native';
+import { BlurTargetView } from 'expo-blur';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -33,6 +34,8 @@ export function AppShell() {
   const stack = useShell((s) => s.stack);
   const push = useShell((s) => s.push);
   usePlayerRuntime();
+  // mini 条模糊的是它底下的页面：Android 上要先把被模糊的内容包进 BlurTargetView
+  const blurTarget = useRef<ComponentRef<typeof View> | null>(null);
 
   // 底部留出 mini 条的位置
   const bottomInset = insets.bottom + layout.mini.bottom + layout.mini.height + 40;
@@ -73,21 +76,23 @@ export function AppShell() {
 
   return (
     <View style={styles.fill}>
-      <Animated.View style={[styles.fill, under]}>
-        <Animated.View style={[styles.fill, intro]}>
-          <TabPager
-            top={insets.top}
-            onOpenSettings={() => push({ kind: 'settings' })}
-            pages={[
-              <LibraryPage key="lib" bottomInset={bottomInset} />,
-              <DiscoverPage key="dis" bottomInset={bottomInset} />,
-              <SearchPage key="sea" bottomInset={bottomInset} />,
-            ]}
-          />
+      <BlurTargetView ref={blurTarget} style={styles.fill}>
+        <Animated.View style={[styles.fill, under]}>
+          <Animated.View style={[styles.fill, intro]}>
+            <TabPager
+              top={insets.top}
+              onOpenSettings={() => push({ kind: 'settings' })}
+              pages={[
+                <LibraryPage key="lib" bottomInset={bottomInset} />,
+                <DiscoverPage key="dis" bottomInset={bottomInset} />,
+                <SearchPage key="sea" bottomInset={bottomInset} />,
+              ]}
+            />
+          </Animated.View>
+          <Stack stack={stack} bottomInset={bottomInset} />
         </Animated.View>
-        <Stack stack={stack} bottomInset={bottomInset} />
-      </Animated.View>
-      <Player />
+      </BlurTargetView>
+      <Player blurTarget={blurTarget} />
       <Sheets />
       <SourcesLayer />
       <Toast />
