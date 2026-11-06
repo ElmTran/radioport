@@ -12,7 +12,7 @@
  */
 import { useEffect, type ComponentRef, type RefObject } from 'react';
 import { StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
-import { GestureDetector, useExclusiveGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -149,13 +149,11 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       drag.set('none');
     },
   });
-  const miniTap = useTapGesture({
-    onDeactivate: () => {
-      'worklet';
-      open(0);
-    },
-  });
-  const miniGesture = useExclusiveGestures(miniPan, miniTap);
+  // 点按用 Pressable，不用 Tap 手势：Tap 和条上的按钮会同时触发，点暂停时播放页也会打开
+  const expandFromTap = () => {
+    springTo(playerOpen, 1, 0, reducedMotion);
+    setExpanded(true);
+  };
 
   // ---------------------------------------------------------------- 手势：播放页
   // 必须写在手势前面：worklet 创建时就捕获外部变量，写在后面捕获到的是 undefined
@@ -408,15 +406,13 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       </GestureDetector>
 
       {/* mini 播放条 */}
-      <GestureDetector gesture={miniGesture}>
+      <GestureDetector gesture={miniPan}>
         <Animated.View
           style={[
             styles.mini,
             { bottom: miniBottom, borderColor: colors.hairStrong },
             miniStyle,
           ]}
-          accessibilityRole="button"
-          accessibilityLabel="展开播放页"
         >
           {/* Android 12 以下退回半透明（TECH.md §5）。floating 叠在模糊上面，底色仍然只听 token */}
           <BlurView
@@ -430,7 +426,12 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
           >
             <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.floating }]} />
           </BlurView>
+          {/* 垫在最下面：缩略图和文字不接触摸，点到它们就是点到这里；按钮在上面，互不干扰 */}
+          <Pressable style={StyleSheet.absoluteFill} onPress={expandFromTap} accessibilityRole="button" accessibilityLabel="展开播放页">
+            <View />
+          </Pressable>
           <Animated.View
+            pointerEvents="none"
             style={[styles.miniThumb, { backgroundColor: colors.surface }, miniThumbVisible]}
             onLayout={(e) => {
               // mini 条是绝对定位的，缩略图在屏幕上的位置可以直接算出来
@@ -440,7 +441,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
           >
             <Cover uri={cover} seed={song.name} style={StyleSheet.absoluteFill} />
           </Animated.View>
-          <View style={styles.miniTextWrap}>
+          <View style={styles.miniTextWrap} pointerEvents="none">
             <Animated.View style={miniText}>
               <Text variant="miniSong" ink="inkStrong" numberOfLines={1}>
                 {song.name}
