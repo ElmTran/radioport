@@ -418,7 +418,8 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
           <BlurView
             blurTarget={blurTarget}
             blurMethod="dimezisBlurViewSdk31Plus"
-            intensity={MINI.blur.intensity}
+            // 播放页盖住 mini 条时关掉：模糊每帧都要重算，看不见的时候不该花这个钱
+            intensity={expanded ? 0 : MINI.blur.intensity}
             blurReductionFactor={MINI.blur.reduction}
             tint={scheme === 'dark' ? 'dark' : 'light'}
             pointerEvents="none"
