@@ -3,7 +3,7 @@
  * 输入时不会被键盘挡住，操作失败的提示条也不会盖住它。
  */
 import { useEffect, type ReactNode } from 'react';
-import { BackHandler, Pressable as RNPressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { BackHandler, Keyboard, Pressable as RNPressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -24,6 +24,11 @@ export function DialogFrame({ children, closing, onRequestClose, onClosed }: { c
       if (done && closing) scheduleOnRN(onClosed);
     });
   }, [closing, v, reducedMotion, onClosed]);
+
+  // 输入框卸载时 Android 不会自己收键盘，留着会挡住下面的 mini 条和列表
+  useEffect(() => {
+    if (closing) Keyboard.dismiss();
+  }, [closing]);
 
   // 返回键先关对话框（后注册的先收到）
   useEffect(() => {
