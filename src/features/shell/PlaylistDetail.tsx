@@ -9,7 +9,7 @@
  */
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useEffect, useMemo, useState } from 'react';
-import { BackHandler, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { BackHandler, Keyboard, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { interpolate, useAnimatedRef, useAnimatedStyle, useScrollOffset } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -208,12 +208,21 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
         extraData={picked}
         keyExtractor={(s) => s.id}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         renderItem={({ item, index }) => (
           <SongRow
             song={item}
             last={index === rows.length - 1}
             checked={picked ? picked.has(item.id) : undefined}
-            onPress={() => (selecting ? togglePicked(item.id) : playList(rows, index, model.title))}
+            onPress={() => {
+              if (selecting) {
+                togglePicked(item.id);
+                return;
+              }
+              // 搜索时键盘会挡住 mini 条，点歌就是搜完了
+              Keyboard.dismiss();
+              playList(rows, index, model.title);
+            }}
             onMore={() => openSheet({ kind: 'song', songId: item.id, playlistId: localId })}
           />
         )}
