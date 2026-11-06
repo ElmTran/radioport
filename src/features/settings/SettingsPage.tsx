@@ -198,6 +198,8 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         </Section>
       </ScrollView>
 
+      {/* 内容滚上去时不能和状态栏、返回键叠在一起 */}
+      <View pointerEvents="none" style={[styles.topFill, { height: insets.top + layout.headerHeight, backgroundColor: colors.bg }]} />
       <View style={[styles.bar, { top: insets.top }]}>
         <Pressable onPress={pop} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="返回">
           <Icon name="left" />
@@ -310,6 +312,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pillBelow: { alignSelf: 'flex-start', marginTop: space.m },
+  topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
   bar: { position: 'absolute', left: space.m, height: layout.headerHeight, justifyContent: 'center' },
   round: { width: space.xxxl, height: space.xxxl, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
 });
