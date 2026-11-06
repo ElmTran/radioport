@@ -75,12 +75,17 @@ export const choreography = {
     miniDelay: 480,
     miniRise: 24,
   },
-  /** I3 展开：下层缩小到 1 - underScale；文字在进度 uiStart 之后才淡入 */
-  expand: { underScale: 0.05, uiStart: 0.55 },
+  /**
+   * I3 展开：下层缩小到 1 - underScale；文字在进度 uiStart 之后才淡入；
+   * mini 唱片是圆的，长不成方形的整屏封面，在进度 thumbFade 之前和封面交叉淡化
+   */
+  expand: { underScale: 0.05, uiStart: 0.55, thumbFade: 0.08 },
   /** I4 切歌：内层图片反向视差、文字跟随比例 */
   swipe: { imageParallax: 0.4, textFollow: 0.3 },
   /** 上拉歌词：封面放大比例、上移距离 */
   lyrics: { coverZoom: 0.06, coverLift: 36, lyricRise: 60 },
+  /** mini 条的唱片：转一圈的时长（真实黑胶 1.8 秒一圈，太快，看着晕） */
+  disc: { period: 12000 },
   /** Ken Burns：放大到 1 + zoom，平移范围（占边长比例），单程时长 */
   kenBurns: { zoom: 0.1, pan: 0.024, period: 26000 },
   /** 列表视差：裁切框上下各留 overscan，按离视口中心的比例反向平移 */

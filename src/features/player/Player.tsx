@@ -38,11 +38,11 @@ import { Aperture, Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Text } fro
 import { clamp, lateFade, perMs, playerDragKind, progressVelocity, settleOpen, settleSwipe } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
-import { choreography, curve, fontFamily, layout, photo, radius, release, space, type } from '@/ui/tokens';
+import { choreography, curve, fontFamily, hairline, layout, photo, radius, release, space, type } from '@/ui/tokens';
 
 import { Lyrics } from './Lyrics';
 
-const { expand, swipe, lyrics: lyr, kenBurns } = choreography;
+const { expand, swipe, lyrics: lyr, kenBurns, disc } = choreography;
 const { mini: MINI, player: P } = layout;
 
 export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<typeof View> | null> }) {
@@ -222,7 +222,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     const y = t.y + (0 - t.y) * p;
     const k = 1 + lyr.coverZoom * q;
     return {
-      opacity: p < 0.0005 ? 0 : 1 - q,
+      opacity: clamp(p / expand.thumbFade, 0, 1) * (1 - q),
       width: W,
       height: H,
       transform: [
@@ -310,7 +310,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     opacity: 1 - Math.min(1, Math.abs(miniX.value) / 140),
     transform: [{ translateX: miniX.value }],
   }));
-  const miniThumbVisible = useAnimatedStyle(() => ({ opacity: playerOpen.value > 0.0005 ? 0 : 1 }));
+  const miniThumbVisible = useAnimatedStyle(() => ({ opacity: 1 - clamp(playerOpen.value / expand.thumbFade, 0, 1) }));
 
   const cover = useCoverUrl(song);
 
@@ -439,7 +439,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
               miniThumbRect.set({ x: MINI.inset + 1 + x, y: H - miniBottom - MINI.height + 1 + y, width, height });
             }}
           >
-            <Cover uri={cover} seed={song.name} style={StyleSheet.absoluteFill} />
+            <MiniDisc uri={cover} seed={song.name} visible={!expanded} />
           </Animated.View>
           <View style={styles.miniTextWrap} pointerEvents="none">
             <Animated.View style={miniText}>
@@ -461,6 +461,33 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
 }
 
 // -------------------------------------------------------------------- 子组件
+
+/** mini 条的唱片：封面切圆，播放时匀速转，暂停时停在当前角度。中心孔和唱纹不跟着转 */
+function MiniDisc({ uri, seed, visible }: { uri: string | null | undefined; seed: string; visible: boolean }) {
+  const { colors, reducedMotion } = useTheme();
+  const playing = usePlayer((s) => s.state === 'playing');
+  const spinning = playing && visible && !reducedMotion;
+  const angle = useSharedValue(0);
+
+  useEffect(() => {
+    if (!spinning) return;
+    const from = angle.value % 360;
+    angle.set(withRepeat(withTiming(from + 360, { duration: disc.period, easing: Easing.linear }), -1, false));
+    return () => cancelAnimation(angle);
+  }, [spinning, angle]);
+
+  const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${angle.value}deg` }] }));
+
+  return (
+    <>
+      <Animated.View style={[StyleSheet.absoluteFill, spin]}>
+        <Cover uri={uri} seed={seed} style={StyleSheet.absoluteFill} />
+      </Animated.View>
+      <View style={[styles.discGroove, { borderColor: colors.hairStrong }]} />
+      <View style={[styles.discHole, { backgroundColor: colors.bg, borderColor: colors.hairStrong }]} />
+    </>
+  );
+}
 
 function Neighbor({
   song,
@@ -872,7 +899,25 @@ const styles = StyleSheet.create({
     paddingRight: space.s,
   },
   miniBlur: { borderRadius: radius.pill, overflow: 'hidden' },
-  miniThumb: { width: MINI.thumb, height: MINI.thumb, borderRadius: radius.thumb, overflow: 'hidden' },
+  miniThumb: { width: MINI.thumb, height: MINI.thumb, borderRadius: radius.pill, overflow: 'hidden' },
+  discGroove: {
+    position: 'absolute',
+    left: (MINI.thumb - MINI.discGroove) / 2,
+    top: (MINI.thumb - MINI.discGroove) / 2,
+    width: MINI.discGroove,
+    height: MINI.discGroove,
+    borderRadius: radius.pill,
+    borderWidth: hairline,
+  },
+  discHole: {
+    position: 'absolute',
+    left: (MINI.thumb - MINI.discHole) / 2,
+    top: (MINI.thumb - MINI.discHole) / 2,
+    width: MINI.discHole,
+    height: MINI.discHole,
+    borderRadius: radius.pill,
+    borderWidth: hairline,
+  },
   miniTextWrap: { flex: 1, minWidth: 0, height: '100%', justifyContent: 'center', gap: 2 },
   miniBar: { position: 'absolute', left: 0, right: 4, bottom: 10, height: 1, overflow: 'hidden' },
   miniBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },

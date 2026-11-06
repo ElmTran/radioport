@@ -32,6 +32,9 @@ export const layout = {
     inset: 12,
     bottom: 26,
     thumb: 44,
+    /** 唱片中心孔的直径、最内圈唱纹的直径 */
+    discHole: 8,
+    discGroove: 24,
     /**
      * 模糊（DESIGN.md §7.4）。expo-blur 的 intensity 同时决定模糊半径和底色的透明度：
      * 半径 = intensity / reduction，这里约 18，和示例一致；intensity 压低，让底色基本只来自 floating。
