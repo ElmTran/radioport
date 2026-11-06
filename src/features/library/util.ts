@@ -2,6 +2,9 @@ import type { MusicInfo } from '@/core/types/music';
 import { coverOf, useCovers } from '@/store/songs';
 import { seedHash } from '@/ui/components';
 
+/** 空歌单从最近播放的前几首里挑封面 */
+export const EMPTY_COVER_FROM = 6;
+
 /**
  * 歌单封面：在前几首里挑一首有封面的。按歌单 id 固定起点，同一个歌单每次挑到的一样；
  * 都没有封面时返回 null，由 Cover 用歌单名生成渐变。

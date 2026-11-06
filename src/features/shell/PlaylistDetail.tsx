@@ -21,7 +21,7 @@ import { platformName } from '@/features/common/PlatformTabs';
 import { SongRow } from '@/features/common/SongRow';
 import { PagedStatus, Status } from '@/features/common/Status';
 import { openLibraryDialog } from '@/features/library/actions';
-import { usePlaylistCover } from '@/features/library/util';
+import { EMPTY_COVER_FROM, usePlaylistCover } from '@/features/library/util';
 import { usePaged, type PagedHandle } from '@/store/async';
 import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, useHistory, usePlaylists, usePlaylistSongs } from '@/store/library';
 import { usePlayer } from '@/store/player';
@@ -57,8 +57,9 @@ function useDetail(page: DetailPage): Model {
   const localId = page.kind === 'playlist' ? page.id : null;
   const playlists = usePlaylists();
   const localSongs = usePlaylistSongs(localId);
-  const recent = useHistory(page.kind === 'recent' ? HISTORY_LIMIT : 0);
-  const localCover = usePlaylistCover(localId ?? page.kind, (page.kind === 'recent' ? recent : localSongs).slice(0, 8));
+  // 空歌单和歌单墙上一样，借最近播放的封面
+  const recent = useHistory(page.kind === 'recent' ? HISTORY_LIMIT : EMPTY_COVER_FROM);
+  const localCover = usePlaylistCover(localId ?? page.kind, (page.kind === 'recent' || !localSongs.length ? recent : localSongs).slice(0, 8));
 
   const key = page.kind === 'songlist' ? `songlist:${page.item.source}:${page.item.id}` : page.kind === 'board' ? `board:${page.source}:${page.board.bangid}` : null;
   // 歌单的详情（名字、封面、简介）。发现页已经带了大部分，用链接打开时全靠它
@@ -225,8 +226,6 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
               <ParallaxCover
                 uri={model.cover}
                 seed={model.title}
-                glyph={model.title}
-                glyphSize={300}
                 scrollY={scrollY}
                 viewportHeight={height}
                 contentY={0}

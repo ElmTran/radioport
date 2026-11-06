@@ -149,8 +149,6 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
                     <ParallaxCover
                       uri={l.img}
                       seed={l.name}
-                      glyph={l.name}
-                      glyphSize={120}
                       scrollY={scrollY}
                       viewportHeight={height}
                       contentY={(ys.masonry ?? 0) + j * 220}
@@ -203,7 +201,7 @@ function BoardCard({
   const cover = useBoardCover(source, board);
   return (
     <Pressable onPress={onPress} style={[styles.board, size]} accessibilityLabel={board.name}>
-      <ParallaxCover uri={cover} seed={`${source}-${board.name}`} glyph="" {...parallax} style={StyleSheet.absoluteFill} />
+      <ParallaxCover uri={cover} seed={`${source}-${board.name}`} {...parallax} style={StyleSheet.absoluteFill} />
       <View
         pointerEvents="none"
         style={[

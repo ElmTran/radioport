@@ -16,8 +16,6 @@ const { overscan } = choreography.listParallax;
 type Props = {
   uri?: string | null;
   seed: string;
-  glyph?: string;
-  glyphSize?: number;
   /** 所在滚动容器的 scrollY */
   scrollY: SharedValue<number>;
   viewportHeight: number;
@@ -26,7 +24,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-export function ParallaxCover({ uri, seed, glyph, glyphSize, scrollY, viewportHeight, contentY, style }: Props) {
+export function ParallaxCover({ uri, seed, scrollY, viewportHeight, contentY, style }: Props) {
   const { colors, reducedMotion } = useTheme();
   const [h, setH] = useState(0);
 
@@ -39,7 +37,7 @@ export function ParallaxCover({ uri, seed, glyph, glyphSize, scrollY, viewportHe
   return (
     <View style={[styles.clip, { backgroundColor: colors.surface }, style]} onLayout={(e) => setH(e.nativeEvent.layout.height)}>
       <Animated.View style={[styles.inner, shift]}>
-        <Cover uri={uri} seed={seed} glyph={glyph} glyphSize={glyphSize} style={StyleSheet.absoluteFill} />
+        <Cover uri={uri} seed={seed} style={StyleSheet.absoluteFill} />
       </Animated.View>
     </View>
   );

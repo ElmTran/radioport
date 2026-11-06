@@ -16,13 +16,10 @@ import { Icon, Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
 import { icon, layout, space } from '@/ui/tokens';
 
 import { openLibraryDialog } from './actions';
-import { usePlaylistCover } from './util';
+import { EMPTY_COVER_FROM, usePlaylistCover } from './util';
 
 /** 首页只列最近播放的前几首，完整的列表点"全部"进去看 */
 const RECENT_SHOWN = 10;
-
-/** 空歌单从最近播放的前几首里挑封面 */
-const EMPTY_COVER_FROM = 6;
 
 export function LibraryPage({ bottomInset }: { bottomInset: number }) {
   const { height } = useWindowDimensions();
@@ -147,7 +144,7 @@ function Tile({
   contentY: number;
 }) {
   const { cover, minutes } = usePlaylistSummary(playlist.id);
-  // 空歌单没有歌可挑封面：用最近播放里的一首，比一个大字好看
+  // 空歌单没有歌可挑封面：用最近播放里的一首，比只有渐变好看
   const recent = useHistory(EMPTY_COVER_FROM);
   const uri = usePlaylistCover(playlist.id, cover.length ? cover : recent);
   return (
@@ -155,7 +152,6 @@ function Tile({
       <ParallaxCover
         uri={uri}
         seed={playlist.name}
-        glyph=""
         style={{ aspectRatio: hero ? layout.wall.heroAspect : 1 }}
         {...parallax}
       />

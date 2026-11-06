@@ -524,7 +524,7 @@ function Neighbor({
   return (
     <Animated.View style={[styles.side, { width: W, height: H, backgroundColor: colors.surface }, style]}>
       <Animated.View style={[styles.par, { left: (W - H) / 2, width: H, height: H }, inner]}>
-        <Cover uri={cover} seed={song.name} glyph={song.name} style={StyleSheet.absoluteFill} />
+        <Cover uri={cover} seed={song.name} style={StyleSheet.absoluteFill} />
       </Animated.View>
     </Animated.View>
   );
@@ -558,7 +558,7 @@ function KenBurns({ song }: { song: MusicInfo }) {
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, style]}>
-      <Cover uri={cover} seed={song.name} glyph={song.name} glyphSize={340} style={StyleSheet.absoluteFill} />
+      <Cover uri={cover} seed={song.name} style={StyleSheet.absoluteFill} />
     </Animated.View>
   );
 }
