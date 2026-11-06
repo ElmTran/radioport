@@ -87,9 +87,11 @@ type Props = {
   ink?: keyof Pick<Palette, 'inkStrong' | 'ink' | 'inkMuted' | 'inkFaint' | 'accent'>;
   /** 直接指定颜色，比如压在照片上的 photo.onPhoto */
   color?: string;
+  /** 实心（比如已经喜欢的心） */
+  filled?: boolean;
 };
 
-export function Icon({ name, size = iconToken.size, ink = 'inkStrong', color }: Props) {
+export function Icon({ name, size = iconToken.size, ink = 'inkStrong', color, filled }: Props) {
   const { colors } = useTheme();
   const stroke = color ?? colors[ink];
   const d: readonly string[] = name in paths ? paths[name as keyof typeof paths] : [];
@@ -98,7 +100,7 @@ export function Icon({ name, size = iconToken.size, ink = 'inkStrong', color }: 
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={filled ? stroke : 'none'}
       stroke={stroke}
       strokeWidth={iconToken.stroke}
       strokeLinecap="round"

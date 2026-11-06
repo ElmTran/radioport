@@ -70,6 +70,14 @@ describe('歌曲', () => {
     expect(lib.playlists()[0]?.count).toBe(3);
   });
 
+  it('hasSong 跟着添加和移除变化', () => {
+    lib.addSongs(LOVE_ID, [song('kw_1')]);
+    expect(lib.hasSong(LOVE_ID, 'kw_1')).toBe(true);
+    expect(lib.hasSong(LOVE_ID, 'kw_2')).toBe(false);
+    lib.removeSongs(LOVE_ID, ['kw_1']);
+    expect(lib.hasSong(LOVE_ID, 'kw_1')).toBe(false);
+  });
+
   it('插到最前面', () => {
     lib.addSongs(LOVE_ID, [song('kw_1'), song('kw_2')]);
     lib.addSongs(LOVE_ID, [song('kw_3'), song('kw_4')], 'start');

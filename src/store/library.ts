@@ -87,6 +87,24 @@ export function removeFromPlaylist(playlistId: string, songIds: string[]): void 
 
 export const isLove = (playlistId: string): boolean => playlistId === LOVE_ID;
 
+/** 这首歌在不在"我喜欢"里 */
+export function useIsLoved(songId: string | undefined): boolean {
+  const v = useVersion((s) => s.playlists);
+  return useMemo(() => (void v, songId ? library().hasSong(LOVE_ID, songId) : false), [v, songId]);
+}
+
+/** 喜欢 / 取消喜欢。返回操作之后的状态 */
+export function toggleLove(song: MusicInfo): boolean {
+  return mutate('playlists', (lib) => {
+    if (lib.hasSong(LOVE_ID, song.id)) {
+      lib.removeSongs(LOVE_ID, [song.id]);
+      return false;
+    }
+    lib.addSongs(LOVE_ID, [song]);
+    return true;
+  });
+}
+
 /**
  * 收藏在线歌单（PRD F6：保存为本地副本）。同一个歌单再收藏一次就是重新拉取，整体替换。
  * 返回 'created' 或 'updated'。

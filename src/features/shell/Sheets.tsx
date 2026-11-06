@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { MusicInfo } from '@/core/types/music';
-import { addToPlaylist, isLove, removeFromPlaylist, usePlaylists } from '@/store/library';
+import { addToPlaylist, isLove, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
 import { MODE_LABEL, usePlayer } from '@/store/player';
 import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, Hairline, Icon, Pressable, Text, type IconName } from '@/ui/components';
@@ -197,6 +197,7 @@ function SongActions({ songId, playlistId }: { songId: string; playlistId?: stri
   const showToast = usePlayer((st) => st.showToast);
   const openSheet = useShell((st) => st.openSheet);
   const playlists = usePlaylists();
+  const loved = useIsLoved(songId);
   const { colors } = useTheme();
   if (!s) return null;
   const done = (fn: () => void) => () => {
@@ -226,7 +227,14 @@ function SongActions({ songId, playlistId }: { songId: string; playlistId?: stri
       </View>
       <ScrollView style={styles.actList}>
         <ActionRow icon="plus" label="下一首播放" onPress={done(() => playNext(s))} />
-        {love && playlistId !== love.id ? <ActionRow icon="heart" label="添加到我喜欢" onPress={done(addTo(love.id, love.name))} /> : null}
+        {love && playlistId !== love.id ? (
+          <ActionRow
+            icon="heart"
+            filled={loved}
+            label={loved ? '从我喜欢移除' : '添加到我喜欢'}
+            onPress={done(() => showToast(toggleLove(s) ? '已添加到「我喜欢」' : '已从「我喜欢」移除'))}
+          />
+        ) : null}
         {playlistId ? (
           <ActionRow
             icon="x"
@@ -245,11 +253,11 @@ function SongActions({ songId, playlistId }: { songId: string; playlistId?: stri
   );
 }
 
-function ActionRow({ icon, label, hint, zh, onPress }: { icon: IconName; label: string; hint?: string; zh?: boolean; onPress: () => void }) {
+function ActionRow({ icon, filled, label, hint, zh, onPress }: { icon: IconName; filled?: boolean; label: string; hint?: string; zh?: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress}>
       <View style={styles.actRow}>
-        <Icon name={icon} size={19} ink="inkMuted" />
+        <Icon name={icon} size={19} ink={filled ? 'accent' : 'inkMuted'} filled={filled} />
         <Text variant={zh ? 'song' : 'body'} ink="ink" style={styles.flex}>
           {label}
         </Text>

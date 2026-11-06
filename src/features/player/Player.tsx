@@ -31,6 +31,7 @@ import { Image } from 'expo-image';
 
 import { lyricsOpen, miniThumbRect, playerOpen, useShell } from '@/features/shell/state';
 import type { MusicInfo } from '@/core/types/music';
+import { toggleLove, useIsLoved } from '@/store/library';
 import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong, useNeighbor, type LoadPhase } from '@/store/player';
 import { durationMs, formatTime, positionMs, progressOf } from '@/store/progress';
 import { albumOf, useCoverUrl } from '@/store/songs';
@@ -350,9 +351,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
                 正在播放 · {usePlayer.getState().queueName}
               </Text>
             </Animated.View>
-            <Pressable onPress={() => openSheet({ kind: 'queue' })} style={styles.icon} accessibilityLabel="播放队列">
-              <Icon name="queue" />
-            </Pressable>
+            <LoveButton song={song} />
           </Animated.View>
           <Animated.View style={[styles.compact, { top: insets.top + 6 }, compact]} pointerEvents="none">
             <Cover uri={cover} seed={song.name} style={styles.compactCover} rounded />
@@ -462,6 +461,22 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
 }
 
 // -------------------------------------------------------------------- 子组件
+
+/** 喜欢：放在右上角，封面和歌词两种状态下都够得着 */
+function LoveButton({ song }: { song: MusicInfo }) {
+  const loved = useIsLoved(song.id);
+  return (
+    <Pressable
+      onPress={() => toggleLove(song)}
+      style={styles.icon}
+      accessibilityRole="button"
+      accessibilityState={{ selected: loved }}
+      accessibilityLabel={loved ? '取消喜欢' : '喜欢'}
+    >
+      <Icon name="heart" ink={loved ? 'accent' : 'inkStrong'} filled={loved} />
+    </Pressable>
+  );
+}
 
 /** mini 条的唱片：封面切圆，播放时匀速转，暂停时停在当前角度。中心孔和唱纹不跟着转 */
 function MiniDisc({ uri, seed, visible }: { uri: string | null | undefined; seed: string; visible: boolean }) {

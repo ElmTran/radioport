@@ -219,7 +219,7 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
                 emptyText="这个列表里没有歌"
               />
             ) : !songs.length ? (
-              <Status text={model.localId && isLove(model.localId) ? '还没有喜欢的歌。在歌曲的「更多」里可以添加。' : '歌单里还没有歌'} />
+              <Status text={model.localId && isLove(model.localId) ? '还没有喜欢的歌。点播放页右上角的心，或者在歌曲的「更多」里添加。' : '歌单里还没有歌'} />
             ) : null}
           </View>
         </View>

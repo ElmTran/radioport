@@ -202,6 +202,11 @@ export class Library {
   }
 
   /** 列表内搜索：歌名或歌手包含关键字（不区分大小写） */
+  /** 这首歌在不在这个歌单里（播放页的"喜欢"状态） */
+  hasSong(playlistId: string, songId: string): boolean {
+    return !!this.db.get<{ x: number }>('SELECT 1 AS x FROM playlist_song WHERE playlist_id = ? AND song_id = ?', [playlistId, songId]);
+  }
+
   searchIn(playlistId: string, keyword: string): SongRecord[] {
     const k = `%${keyword.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
     return this.db
