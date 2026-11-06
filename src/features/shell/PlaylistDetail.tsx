@@ -14,6 +14,7 @@ import Animated, { interpolate, useAnimatedRef, useAnimatedStyle, useScrollOffse
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { HISTORY_LIMIT } from '@/core/data/library';
+import type { SonglistInfo } from '@/core/sdk/types';
 import type { MusicInfo, MusicInfoOnline } from '@/core/types/music';
 import { platformName } from '@/features/common/PlatformTabs';
 import { SongRow } from '@/features/common/SongRow';
@@ -36,6 +37,8 @@ type Model = {
   title: string;
   kicker: string;
   meta: string;
+  /** 简介（PRD F3） */
+  desc?: string | null;
   cover: string | null;
   songs: MusicInfo[];
   /** 本地歌单的 id；面板里据此显示"从歌单移除" */
@@ -56,11 +59,19 @@ function useDetail(page: DetailPage): Model {
   const localCover = usePlaylistCover(localId ?? page.kind, (page.kind === 'recent' ? recent : localSongs).slice(0, 8));
 
   const key = page.kind === 'songlist' ? `songlist:${page.item.source}:${page.item.id}` : page.kind === 'board' ? `board:${page.source}:${page.board.bangid}` : null;
+  // 歌单的详情（名字、封面、简介）。发现页已经带了大部分，用链接打开时全靠它
+  const [detail, setDetail] = useState<{ key: string | null; info: SonglistInfo } | null>(null);
+  const info = detail?.key === key ? detail.info : null;
   const paged = usePaged(
     key,
     async (n) => {
-      const r = page.kind === 'songlist' ? await sdk(page.item.source).songlist.getDetail(page.item.id, n) : page.kind === 'board' ? await sdk(page.source).leaderboard.getList(page.board.bangid, n) : null;
-      if (!r) throw new Error('不是在线列表');
+      if (page.kind === 'songlist') {
+        const r = await sdk(page.item.source).songlist.getDetail(page.item.id, n);
+        if (n === 1) setDetail({ key, info: r.info });
+        return { ...r, list: remember(r.list) };
+      }
+      if (page.kind !== 'board') throw new Error('不是在线列表');
+      const r = await sdk(page.source).leaderboard.getList(page.board.bangid, n);
       return { ...r, list: remember(r.list) };
     },
     (m) => m.id,
@@ -101,14 +112,17 @@ function useDetail(page: DetailPage): Model {
   if (page.kind === 'songlist') {
     const { item } = page;
     const total = paged.total || item.total;
+    const title = info?.name || item.name;
+    const playCount = info?.playCount || item.playCount;
     return {
-      title: item.name,
+      title,
       kicker: `${platformName(item.source)} · 歌单`,
-      meta: [item.playCount ? `${item.playCount} 次播放` : null, total ? `${total} 首` : null, item.author || null].filter(Boolean).join(' · '),
-      cover: item.img,
+      meta: [playCount ? `${playCount} 次播放` : null, total ? `${total} 首` : null, info?.author || item.author || null].filter(Boolean).join(' · '),
+      desc: info?.desc || item.desc,
+      cover: info?.img || item.img,
       songs: paged.items,
       paged,
-      save: save(item.source, item.id, item.name),
+      save: save(item.source, item.id, title),
     };
   }
 
@@ -199,6 +213,11 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
                   {model.meta}
                 </Text>
               ) : null}
+              {model.desc ? (
+                <Text variant="uiSmall" ink="inkMuted" numberOfLines={3} style={styles.desc}>
+                  {model.desc}
+                </Text>
+              ) : null}
               <View style={styles.actions}>
                 <Pressable
                   onPress={() => songs.length && playList(songs, 0, model.title)}
@@ -266,6 +285,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1 },
   head: { marginTop: -132, paddingHorizontal: layout.pagePad, paddingBottom: 10, gap: 6 },
+  desc: { marginTop: space.xs },
   actions: { flexDirection: 'row', gap: 10, marginTop: 14 },
   pill: {
     flexDirection: 'row',
