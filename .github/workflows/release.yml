@@ -60,7 +60,7 @@ jobs:
 
       # 版本和 node_modules/react-native/gradle/libs.versions.toml 一致，升级 RN 后跟着改
       - name: Install Android SDK packages
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006" > /dev/null
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" > /dev/null
 
       - run: npm ci
 
