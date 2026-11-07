@@ -18,7 +18,7 @@ import { usePlayer } from '@/store/player';
 import { GlassFill, Icon, Pressable, Text, useGlassFrame, type IconName } from '@/ui/components';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
-import { choreography, hairline, radius, space } from '@/ui/tokens';
+import { choreography, hairline, radius, space, type } from '@/ui/tokens';
 
 const { flip } = choreography.depth;
 
@@ -97,12 +97,14 @@ export function CardBack({
 }) {
   const { colors } = useTheme();
   const frame = useGlassFrame({ radius: radius.card, shadow: 'card' });
+  // 简介只放得下几行就放几行：卡片大小不一（歌单广场的方图很小），半行露在按钮上面很难看
+  const [descLines, setDescLines] = useState(0);
   return (
     <View style={[StyleSheet.absoluteFill, frame]}>
       <GlassFill radius={radius.card} backdrop={backdrop ?? null} />
       <View style={[styles.body, compact && styles.bodyCompact]}>
         <View style={styles.text}>
-          <Text variant={compact ? 'ui' : 'song'} ink="inkStrong" numberOfLines={compact ? 1 : 2}>
+          <Text variant={compact ? 'ui' : 'song'} ink="inkStrong" numberOfLines={1}>
             {title}
           </Text>
           {meta && !compact ? (
@@ -111,9 +113,13 @@ export function CardBack({
             </Text>
           ) : null}
           {desc && !compact ? (
-            <Text variant="uiSmall" ink="inkMuted" numberOfLines={5} style={styles.desc}>
-              {desc}
-            </Text>
+            <View style={styles.desc} onLayout={(e) => setDescLines(Math.floor(e.nativeEvent.layout.height / type.uiSmall.lineHeight))}>
+              {descLines > 0 ? (
+                <Text variant="uiSmall" ink="inkMuted" numberOfLines={descLines}>
+                  {desc}
+                </Text>
+              ) : null}
+            </View>
           ) : null}
         </View>
         <View style={styles.actions}>
@@ -157,8 +163,8 @@ export async function playFrom(load: () => MusicInfo[] | Promise<MusicInfo[]>, n
 const styles = StyleSheet.create({
   body: { flex: 1, padding: space.m, justifyContent: 'space-between', overflow: 'hidden' },
   bodyCompact: { paddingVertical: space.s },
-  text: { flexShrink: 1, gap: 3, overflow: 'hidden' },
-  desc: { marginTop: space.xs, flexShrink: 1 },
+  text: { flex: 1, gap: 3, overflow: 'hidden' },
+  desc: { flex: 1, marginTop: space.xs },
   actions: { flexDirection: 'row', gap: space.s, marginTop: space.s },
   pill: {
     flexDirection: 'row',

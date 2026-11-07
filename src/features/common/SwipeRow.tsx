@@ -71,8 +71,9 @@ export function SwipeRow({ loved, onLike, onRemove, enabled = true, children }: 
       'worklet';
       const vx = perMs(e.velocityX);
       const dx = x.value;
-      const like = dx <= -distance || (vx < -velocity && dx < -distance / 3);
-      const drop = canRemove && (dx >= distance || (vx > velocity && dx > distance / 3));
+      // 被系统或别的手势打断（canceled）时只弹回，不算数
+      const like = !e.canceled && (dx <= -distance || (vx < -velocity && dx < -distance / 3));
+      const drop = !e.canceled && canRemove && (dx >= distance || (vx > velocity && dx > distance / 3));
       armed.set(0);
       springTo(x, 0, e.velocityX, reducedMotion);
       if (like) scheduleOnRN(onLike);
@@ -81,16 +82,21 @@ export function SwipeRow({ loved, onLike, onRemove, enabled = true, children }: 
   });
 
   const row = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  // 跟着拖动距离淡入、长大；过了阈值再在里层放大一点。两层分开：withTiming 返回的是动画对象，不能拿来乘
   const likeStyle = useAnimatedStyle(() => {
     const p = clamp(-x.value / distance, 0, 1);
-    const k = withTiming(armed.value === -1 ? ARMED_SCALE : 1, { duration: duration.press });
-    return { opacity: p, transform: [{ scale: (0.7 + 0.3 * p) * k }] };
+    return { opacity: p, transform: [{ scale: 0.7 + 0.3 * p }] };
   });
+  const likeArmed = useAnimatedStyle(() => ({
+    transform: [{ scale: withTiming(armed.value === -1 ? ARMED_SCALE : 1, { duration: duration.press }) }],
+  }));
   const removeStyle = useAnimatedStyle(() => {
     const p = clamp(x.value / distance, 0, 1);
-    const k = withTiming(armed.value === 1 ? ARMED_SCALE : 1, { duration: duration.press });
-    return { opacity: p, transform: [{ scale: (0.7 + 0.3 * p) * k }] };
+    return { opacity: p, transform: [{ scale: 0.7 + 0.3 * p }] };
   });
+  const removeArmed = useAnimatedStyle(() => ({
+    transform: [{ scale: withTiming(armed.value === 1 ? ARMED_SCALE : 1, { duration: duration.press }) }],
+  }));
 
   return (
     <GestureDetector gesture={pan}>
@@ -98,17 +104,21 @@ export function SwipeRow({ loved, onLike, onRemove, enabled = true, children }: 
         <View style={StyleSheet.absoluteFill} pointerEvents="none">
           {canRemove ? (
             <Animated.View style={[styles.act, styles.left, removeStyle]}>
-              <Icon name="trash" size={20} ink="inkStrong" />
-              <Text variant="uiSmall" ink="inkMuted">
-                移除
-              </Text>
+              <Animated.View style={[styles.actInner, removeArmed]}>
+                <Icon name="trash" size={20} ink="inkStrong" />
+                <Text variant="uiSmall" ink="inkMuted">
+                  移除
+                </Text>
+              </Animated.View>
             </Animated.View>
           ) : null}
           <Animated.View style={[styles.act, styles.right, likeStyle]}>
-            <Text variant="uiSmall" ink="inkMuted">
-              {loved ? '取消喜欢' : '喜欢'}
-            </Text>
-            <Icon name="heart" size={20} ink={loved ? 'inkStrong' : 'accent'} filled={!loved} />
+            <Animated.View style={[styles.actInner, likeArmed]}>
+              <Text variant="uiSmall" ink="inkMuted">
+                {loved ? '取消喜欢' : '喜欢'}
+              </Text>
+              <Icon name="heart" size={20} ink={loved ? 'inkStrong' : 'accent'} filled={!loved} />
+            </Animated.View>
           </Animated.View>
         </View>
         {/* 行要有底色，不然没滑开时就能看见底下的图标 */}
@@ -119,7 +129,8 @@ export function SwipeRow({ loved, onLike, onRemove, enabled = true, children }: 
 }
 
 const styles = StyleSheet.create({
-  act: { position: 'absolute', top: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', gap: space.s },
+  act: { position: 'absolute', top: 0, bottom: 0, justifyContent: 'center' },
+  actInner: { flexDirection: 'row', alignItems: 'center', gap: space.s },
   left: { left: layout.pagePad },
   right: { right: layout.pagePad },
 });
