@@ -17,6 +17,7 @@ import { SettingsPage } from '@/features/settings/SettingsPage';
 import { SourcesPage } from '@/features/sources/SourcesPage';
 import { SourcesLayer } from '@/features/sources/SourcesLayer';
 import { usePlayerRuntime } from '@/store/player';
+import { BlurTargetProvider } from '@/ui/components';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { choreography, layout } from '@/ui/tokens';
@@ -76,29 +77,31 @@ export function AppShell() {
   }, [reducedMotion]);
 
   return (
-    <View style={styles.fill}>
-      <BlurTargetView ref={blurTarget} style={styles.fill}>
-        <Animated.View style={[styles.fill, under]}>
-          <Animated.View style={[styles.fill, intro]}>
-            <TabPager
-              top={insets.top}
-              onOpenSettings={() => push({ kind: 'settings' })}
-              pages={[
-                <LibraryPage key="lib" bottomInset={bottomInset} />,
-                <DiscoverPage key="dis" bottomInset={bottomInset} />,
-                <SearchPage key="sea" bottomInset={bottomInset} />,
-              ]}
-            />
+    <BlurTargetProvider target={blurTarget}>
+      <View style={styles.fill}>
+        <BlurTargetView ref={blurTarget} style={styles.fill}>
+          <Animated.View style={[styles.fill, under]}>
+            <Animated.View style={[styles.fill, intro]}>
+              <TabPager
+                top={insets.top}
+                onOpenSettings={() => push({ kind: 'settings' })}
+                pages={[
+                  <LibraryPage key="lib" bottomInset={bottomInset} />,
+                  <DiscoverPage key="dis" bottomInset={bottomInset} />,
+                  <SearchPage key="sea" bottomInset={bottomInset} />,
+                ]}
+              />
+            </Animated.View>
+            <Stack stack={stack} bottomInset={bottomInset} />
           </Animated.View>
-          <Stack stack={stack} bottomInset={bottomInset} />
-        </Animated.View>
-      </BlurTargetView>
-      <Player blurTarget={blurTarget} />
-      <Sheets />
-      <SourcesLayer />
-      <LibraryDialogs />
-      <Toast />
-    </View>
+        </BlurTargetView>
+        <Player blurTarget={blurTarget} />
+        <Sheets />
+        <SourcesLayer />
+        <LibraryDialogs />
+        <Toast />
+      </View>
+    </BlurTargetProvider>
   );
 }
 

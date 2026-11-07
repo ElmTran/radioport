@@ -41,6 +41,11 @@ export const layout = {
      */
     blur: { intensity: 30, reduction: 1.6 },
   },
+  /**
+   * 磨砂玻璃（面板、对话框、提示条）：模糊半径 = intensity / reduction，约 30，比 mini 条更“磨”。
+   * backdropRadius 是盖在播放页上时，一次性模糊封面用的半径。
+   */
+  glass: { intensity: 48, reduction: 1.6, backdropRadius: 40 },
   /** 播放页里各块到屏幕底部的距离 */
   player: {
     infoBottom: 196,
@@ -63,9 +68,20 @@ export const layout = {
   lowResCover: 400,
 } as const;
 
+/**
+ * 圆角（2026-11-07 用户决定：全直角太硬，改成稍微圆角）。
+ * 整屏的封面和歌单详情顶部大图仍然是 0：它们贴着屏幕边。
+ */
 export const radius = {
   none: 0,
-  thumb: 2,
+  /** 音质标记这类小框 */
+  badge: 4,
+  /** 列表里的小封面 */
+  thumb: 6,
+  /** 歌单墙、榜单、歌单广场的封面卡片，设置分组 */
+  card: 14,
+  /** 底部面板的上沿、对话框 */
+  panel: 22,
   pill: 999,
 } as const;
 

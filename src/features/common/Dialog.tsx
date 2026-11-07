@@ -8,7 +8,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { Aperture, Kicker, Pressable, Text } from '@/ui/components';
+import { Aperture, GlassFill, Kicker, Pressable, Text, useGlassFrame } from '@/ui/components';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { hairline, layout, radius, space, type } from '@/ui/tokens';
@@ -17,6 +17,7 @@ export function DialogFrame({ children, closing, onRequestClose, onClosed }: { c
   const insets = useSafeAreaInsets();
   const { colors, reducedMotion } = useTheme();
   const v = useSharedValue(0);
+  const frame = useGlassFrame();
 
   useEffect(() => {
     springTo(v, closing ? 0 : 1, 0, reducedMotion, undefined, (done) => {
@@ -49,8 +50,9 @@ export function DialogFrame({ children, closing, onRequestClose, onClosed }: { c
         <RNPressable style={StyleSheet.absoluteFill} onPress={onRequestClose} accessibilityLabel="关闭" />
       </Animated.View>
       <Animated.View
-        style={[styles.card, { top: insets.top + layout.headerHeight, backgroundColor: colors.surface, borderColor: colors.hairStrong }, card]}
+        style={[styles.card, frame, { top: insets.top + layout.headerHeight }, card]}
       >
+        <GlassFill />
         {children}
       </Animated.View>
     </View>
@@ -126,7 +128,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.pagePad - layout.mini.inset,
     paddingTop: space.xl,
     paddingBottom: space.m,
-    borderWidth: hairline,
   },
   title: dialogStyles.title,
   para: dialogStyles.para,

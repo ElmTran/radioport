@@ -29,6 +29,18 @@ export type Palette = {
   pauseDim: number;
   /** 噪点层透明度 */
   grain: number;
+  /** 页面里的卡片（设置分组、音源条目）：比背景亮一点的半透明底 */
+  card: string;
+  /** 卡片和玻璃层的描边，比 hair 更淡 */
+  cardEdge: string;
+  /** 磨砂玻璃（面板、对话框、提示条）叠在模糊上面的底色 */
+  glass: string;
+  /** 玻璃和卡片顶部的一道反光，从这个颜色渐变到透明 */
+  sheen: string;
+  /** 卡片阴影（boxShadow 写法） */
+  shadowCard: string;
+  /** 悬浮层阴影：mini 条、面板、对话框 */
+  shadowFloat: string;
 };
 
 export const palettes: Record<ColorScheme, Palette> = {
@@ -49,6 +61,12 @@ export const palettes: Record<ColorScheme, Palette> = {
     bgRgb: [11, 11, 12],
     pauseDim: 0.22,
     grain: 0.035,
+    card: 'rgba(236, 232, 225, 0.045)',
+    cardEdge: 'rgba(236, 232, 225, 0.08)',
+    glass: 'rgba(24, 23, 22, 0.62)',
+    sheen: 'rgba(255, 255, 255, 0.07)',
+    shadowCard: '0px 10px 28px -8px rgba(0, 0, 0, 0.7)',
+    shadowFloat: '0px 18px 44px -10px rgba(0, 0, 0, 0.75)',
   },
   light: {
     bg: '#f5f8fc',
@@ -67,6 +85,12 @@ export const palettes: Record<ColorScheme, Palette> = {
     bgRgb: [245, 248, 252],
     pauseDim: 0.1,
     grain: 0.03,
+    card: 'rgba(255, 255, 255, 0.74)',
+    cardEdge: 'rgba(18, 18, 18, 0.06)',
+    glass: 'rgba(255, 255, 255, 0.66)',
+    sheen: 'rgba(255, 255, 255, 0.7)',
+    shadowCard: '0px 10px 26px -10px rgba(40, 52, 70, 0.22)',
+    shadowFloat: '0px 18px 44px -12px rgba(40, 52, 70, 0.3)',
   },
 };
 

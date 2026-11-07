@@ -13,7 +13,7 @@ import type { SourceEntry, SourceState } from '@/core/source/manager';
 import { PLATFORMS } from '@/features/common/PlatformTabs';
 import { QUALITY_LABEL, usePlayer } from '@/store/player';
 import { errorText, retrySource, setActiveSource, setSourceUpdateAlert, startSources, useSources } from '@/store/sources';
-import { Aperture, Hairline, Icon, Kicker, Pressable, Text, type IconName } from '@/ui/components';
+import { Aperture, Card, Icon, Kicker, Pressable, RoundButton, Text, type IconName } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, layout, radius, space } from '@/ui/tokens';
 
@@ -61,7 +61,7 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
           </Text>
         </View>
 
-        <View style={[styles.list, { borderTopColor: colors.hairStrong }]}>
+        <View style={styles.list}>
           {loaded && !list.length ? (
             <Text variant="ui" ink="inkFaint" style={styles.empty}>
               还没有导入音源。没有音源时可以搜索、看歌词，但取不到播放链接。
@@ -74,8 +74,11 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
 
         <View style={styles.imports}>
           <Kicker style={styles.importsTitle}>导入</Kicker>
-          <ImportRow icon="file" label="从本地文件导入" hint=".js" busy={picking} onPress={pickFile} />
-          <ImportRow icon="link" label="从链接导入" hint="URL" onPress={() => openDialog({ kind: 'url' })} />
+          <Card style={styles.card}>
+            <ImportRow icon="file" label="从本地文件导入" hint=".js" busy={picking} onPress={pickFile} />
+            <View style={[styles.sep, { backgroundColor: colors.hair }]} />
+            <ImportRow icon="link" label="从链接导入" hint="URL" onPress={() => openDialog({ kind: 'url' })} />
+          </Card>
         </View>
         <Text variant="uiSmall" ink="inkFaint" style={styles.foot}>
           兼容 LX Music 自定义源（API 2.0.0）。脚本开头需要带 @name、@version 等信息注释；导入后在独立的沙箱里初始化，切换音源时旧的会被停止，失败时会在这里写明原因。
@@ -85,9 +88,7 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
       {/* 内容滚上去时不能和状态栏、返回键叠在一起 */}
       <View pointerEvents="none" style={[styles.topFill, { height: insets.top + layout.headerHeight, backgroundColor: colors.bg }]} />
       <View style={[styles.bar, { top: insets.top }]}>
-        <Pressable onPress={pop} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="返回">
-          <Icon name="left" size={20} />
-        </Pressable>
+        <RoundButton icon="left" onPress={pop} label="返回" />
       </View>
     </View>
   );
@@ -139,7 +140,7 @@ function SourceRow({ entry, state, active, onRemove }: { entry: SourceEntry; sta
   const meta = [info.author || '未知作者', stateLabel(state, active)].join(' · ');
 
   return (
-    <View>
+    <Card style={styles.card}>
       <Pressable onPress={select} accessibilityRole="radio" accessibilityState={{ selected: active }} accessibilityLabel={`${info.name}，${stateLabel(state, active)}`}>
         <View style={styles.src}>
           <View style={[styles.radio, { borderColor: active ? colors.accent : colors.hairStrong }]}>
@@ -195,8 +196,7 @@ function SourceRow({ entry, state, active, onRemove }: { entry: SourceEntry; sta
         <View style={styles.flex} />
         <Tool icon="trash" label="删除" onPress={onRemove} />
       </View>
-      <Hairline />
-    </View>
+    </Card>
   );
 }
 
@@ -273,7 +273,6 @@ function ImportRow({ icon, label, hint, busy, onPress }: { icon: 'file' | 'link'
           {hint}
         </Text>
       </View>
-      <Hairline />
     </Pressable>
   );
 }
@@ -289,7 +288,9 @@ const styles = StyleSheet.create({
   head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
   titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginVertical: 10 },
   lede: { lineHeight: 23 },
-  list: { marginTop: 26, marginHorizontal: layout.pagePad, borderTopWidth: hairline },
+  list: { marginTop: 26, marginHorizontal: layout.pagePad, gap: space.m },
+  card: { paddingHorizontal: space.l },
+  sep: { height: hairline },
   empty: { paddingVertical: 18, lineHeight: 21 },
   src: { flexDirection: 'row', gap: space.l, paddingTop: 18, paddingBottom: space.m },
   radio: { width: RADIO, height: RADIO, marginTop: 5, borderRadius: radius.pill, borderWidth: hairline, alignItems: 'center', justifyContent: 'center' },
@@ -322,5 +323,4 @@ const styles = StyleSheet.create({
   foot: { marginTop: 18, marginHorizontal: layout.pagePad, lineHeight: 20 },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
   bar: { position: 'absolute', left: 14, height: layout.headerHeight, justifyContent: 'center' },
-  round: { width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
 });

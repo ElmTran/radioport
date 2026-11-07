@@ -8,7 +8,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePlayer } from '@/store/player';
-import { Text } from '@/ui/components';
+import { GlassFill, Text, useGlassFrame } from '@/ui/components';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { radius, space } from '@/ui/tokens';
@@ -19,6 +19,7 @@ export function Toast() {
   const toast = usePlayer((s) => s.toast);
   const insets = useSafeAreaInsets();
   const { colors, reducedMotion } = useTheme();
+  const frame = useGlassFrame({ radius: radius.pill });
   const v = useSharedValue(0);
 
   useEffect(() => {
@@ -41,7 +42,8 @@ export function Toast() {
   return (
     <View pointerEvents="box-none" style={[styles.wrap, { top: insets.top + space.s }]}>
       <GestureDetector gesture={pan}>
-        <Animated.View style={[styles.toast, { backgroundColor: colors.floating, borderColor: colors.hairStrong }, style]}>
+        <Animated.View style={[styles.toast, frame, style]}>
+          <GlassFill radius={radius.pill} />
           <View style={[styles.dot, { backgroundColor: colors.accent }]} />
           <Text variant="ui" ink="inkStrong" numberOfLines={1}>
             {toast.text}
@@ -67,8 +69,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 14,
     paddingRight: space.l,
-    borderRadius: radius.pill,
-    borderWidth: 1,
   },
   dot: { width: 6, height: 6, borderRadius: radius.pill },
   sub: { flexShrink: 1, letterSpacing: 1 },

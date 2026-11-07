@@ -409,7 +409,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
         <Animated.View
           style={[
             styles.mini,
-            { bottom: miniBottom, borderColor: colors.hairStrong },
+            { bottom: miniBottom, borderColor: colors.hairStrong, boxShadow: colors.shadowFloat },
             miniStyle,
           ]}
         >
@@ -798,7 +798,15 @@ function PlayButton({ size, compact }: { size: number; compact?: boolean }) {
       style={[
         styles.play,
         { width: size, height: size },
-        !compact && { borderWidth: 1, borderColor: colors.hairStrong, borderRadius: radius.pill },
+        // 播放页的大播放键：微微凸起的一枚圆片（卡片底 + 顶部反光 + 阴影），mini 条上的不加
+        !compact && {
+          borderWidth: hairline,
+          borderColor: colors.hairStrong,
+          borderRadius: radius.pill,
+          backgroundColor: colors.card,
+          experimental_backgroundImage: `linear-gradient(180deg, ${colors.sheen}, transparent 55%)`,
+          boxShadow: colors.shadowCard,
+        },
       ]}
     >
       <Layer on={state === 'paused'}>

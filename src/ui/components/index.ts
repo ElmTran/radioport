@@ -1,5 +1,6 @@
 export { Aperture } from './Aperture';
 export { Cover, seedHash } from './Cover';
+export { BlurTargetProvider, Card, GlassFill, RoundButton, useGlassFrame } from './Glass';
 export { Grain } from './Grain';
 export { Hairline } from './Hairline';
 export { Icon, type IconName } from './Icon';

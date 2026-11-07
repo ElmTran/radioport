@@ -155,6 +155,7 @@ function Tile({
         uri={uri}
         seed={playlist.name}
         style={{ aspectRatio: hero ? layout.wall.heroAspect : 1 }}
+        card
         {...parallax}
       />
       <View style={styles.cap}>

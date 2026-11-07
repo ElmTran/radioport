@@ -27,7 +27,7 @@ import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, useHi
 import { usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
 import { remember } from '@/store/songs';
-import { Hairline, Icon, Kicker, ParallaxCover, PhotoFade, Pressable, Text } from '@/ui/components';
+import { GlassFill, Hairline, Icon, Kicker, ParallaxCover, PhotoFade, Pressable, RoundButton, Text, useGlassFrame } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { fontFamily, fontSize, hairline, icon, layout, radius, space } from '@/ui/tokens';
 
@@ -152,6 +152,7 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
+  const selectFrame = useGlassFrame({ radius: radius.panel });
   const pop = useShell((s) => s.pop);
   const openSheet = useShell((s) => s.openSheet);
   const playList = usePlayer((s) => s.playList);
@@ -346,23 +347,20 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
         <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }, barBg]}>
           <Hairline style={styles.barLine} />
         </Animated.View>
-        <Pressable onPress={pop} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="返回">
-          <Icon name="left" size={20} />
-        </Pressable>
+        <RoundButton icon="left" onPress={pop} label="返回" />
         <Animated.View style={[styles.flex, barTitle]} pointerEvents="none">
           <Text variant="song" ink="inkStrong" numberOfLines={1}>
             {model.title}
           </Text>
         </Animated.View>
         {localId && !isLove(localId) ? (
-          <Pressable onPress={() => openSheet({ kind: 'playlist', id: localId })} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="歌单操作">
-            <Icon name="more" size={20} />
-          </Pressable>
+          <RoundButton icon="more" onPress={() => openSheet({ kind: 'playlist', id: localId })} label="歌单操作" />
         ) : null}
       </View>
 
       {picked && localId ? (
-        <View style={[styles.selectBar, { bottom: insets.bottom + layout.mini.bottom + layout.mini.height + space.s, backgroundColor: colors.surface, borderColor: colors.hairStrong }]}>
+        <View style={[styles.selectBar, selectFrame, { bottom: insets.bottom + layout.mini.bottom + layout.mini.height + space.s }]}>
+          <GlassFill radius={radius.panel} mode="flat" />
           <Text variant="meta" ink="inkFaint">
             已选 {pickedSongs.length} 首
           </Text>
@@ -419,7 +417,6 @@ const styles = StyleSheet.create({
     right: layout.mini.inset,
     paddingHorizontal: space.m,
     paddingTop: space.s,
-    borderWidth: hairline,
   },
   selectActions: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   selectAction: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
@@ -427,5 +424,4 @@ const styles = StyleSheet.create({
   status: { paddingHorizontal: layout.pagePad },
   bar: { position: 'absolute', left: 0, right: 0, top: 0, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14 },
   barLine: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-  round: { width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
 });

@@ -14,10 +14,10 @@ import { Status } from '@/features/common/Status';
 import { openLibraryDialog, refetchSavedList } from '@/features/library/actions';
 import { addToPlaylist, isLove, movePlaylist, moveToPlaylist, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
 import { useAsync } from '@/store/async';
-import { MODE_LABEL, usePlayer } from '@/store/player';
+import { MODE_LABEL, useCurrentSong, usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
 import { albumOf, getSong, useCoverUrl } from '@/store/songs';
-import { Cover, Hairline, Icon, Pressable, Text, type IconName } from '@/ui/components';
+import { Cover, GlassFill, Hairline, Icon, Pressable, Text, useGlassFrame, type IconName } from '@/ui/components';
 import { clamp, perMs, progressVelocity, settleOpen } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
@@ -73,6 +73,10 @@ function SheetFrame({
   const { colors, reducedMotion } = useTheme();
   const v = useSharedValue(0);
   const [h, setH] = useState(tall ? Math.min(612, H * 0.75) : 400);
+  const frame = useGlassFrame({ top: true });
+  // 盖在播放页上时，实时模糊只能模糊到播放页下面的页面，改用模糊过的当前封面当底
+  const overPlayer = useShell((s) => s.playerExpanded);
+  const cover = useCoverUrl(useCurrentSong());
 
   useEffect(() => {
     springTo(v, closing ? 0 : 1, 0, reducedMotion, undefined, (done) => {
@@ -112,11 +116,13 @@ function SheetFrame({
           onLayout={(e) => setH(e.nativeEvent.layout.height)}
           style={[
             styles.sheet,
-            { backgroundColor: colors.surface, borderTopColor: colors.hairStrong, paddingBottom: insets.bottom },
+            frame,
+            { paddingBottom: insets.bottom },
             tall && { height: Math.min(612, H * 0.75) + insets.bottom },
             panel,
           ]}
         >
+          <GlassFill top backdrop={overPlayer ? (cover ?? null) : undefined} />
           <View style={[styles.grab, { backgroundColor: colors.hairStrong }]} />
           {children}
         </Animated.View>
@@ -423,7 +429,7 @@ function ActionRow({ icon, filled, label, hint, zh, onPress }: { icon: IconName;
 
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
-  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopWidth: 1 },
+  sheet: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   grab: { position: 'absolute', alignSelf: 'center', top: 9, width: 36, height: 4, borderRadius: radius.pill },
   qHead: {
     flexDirection: 'row',

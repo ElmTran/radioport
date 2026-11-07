@@ -17,6 +17,7 @@ import { useAsync, usePaged } from '@/store/async';
 import { useBoardCover } from '@/store/board-covers';
 import { sdk } from '@/store/services';
 import { Icon, Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
+import { useTheme } from '@/ui/theme';
 import { icon, layout, photo, radius, space } from '@/ui/tokens';
 
 const RATIOS = [1, 4 / 5, 5 / 4, 1, 3 / 4, 1];
@@ -153,6 +154,7 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
                       viewportHeight={height}
                       contentY={(ys.masonry ?? 0) + j * 220}
                       style={{ aspectRatio: RATIOS[(c + j * 2) % RATIOS.length] ?? 1 }}
+                      card
                     />
                     <View style={styles.cap}>
                       <Text variant="body" ink="inkStrong" numberOfLines={2} style={styles.capTitle}>
@@ -199,8 +201,9 @@ function BoardCard({
   contentY: number;
 }) {
   const cover = useBoardCover(source, board);
+  const { colors } = useTheme();
   return (
-    <Pressable onPress={onPress} style={[styles.board, size]} accessibilityLabel={board.name}>
+    <Pressable onPress={onPress} style={[styles.board, { boxShadow: colors.shadowCard }, size]} accessibilityLabel={board.name}>
       <ParallaxCover uri={cover} seed={`${source}-${board.name}`} {...parallax} style={StyleSheet.absoluteFill} />
       <View
         pointerEvents="none"
@@ -226,7 +229,7 @@ const styles = StyleSheet.create({
   secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.s },
   filters: { flexDirection: 'row', alignItems: 'center', gap: space.l, flexShrink: 1 },
   boards: { flexDirection: 'row', flexWrap: 'wrap', gap: layout.wall.columnGap },
-  board: { overflow: 'hidden', borderRadius: radius.none },
+  board: { overflow: 'hidden', borderRadius: radius.card },
   boardSrc: { position: 'absolute', left: 10, top: 10 },
   boardName: { position: 'absolute', left: 10, right: 10, bottom: 9 },
   section: { marginTop: space.xxxl },

@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   text: { flex: 1, minWidth: 0, gap: 3 },
   end: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   stack: { alignItems: 'flex-end', gap: 6 },
-  q: { borderWidth: 1, borderRadius: radius.thumb, paddingHorizontal: 5, paddingTop: 3, paddingBottom: 2 },
+  q: { borderWidth: 1, borderRadius: radius.badge, paddingHorizontal: 5, paddingTop: 3, paddingBottom: 2 },
   check: { width: 22, height: 22, borderRadius: radius.pill, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   more: { width: 32, height: 40, alignItems: 'center', justifyContent: 'center', marginRight: -space.s },
   line: { marginLeft: layout.rowCover + layout.rowGap },

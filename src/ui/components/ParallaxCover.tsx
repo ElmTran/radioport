@@ -8,7 +8,7 @@ import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reani
 
 import { parallaxOffset } from '../motion/physics';
 import { useTheme } from '../theme';
-import { choreography } from '../tokens';
+import { choreography, radius } from '../tokens';
 import { Cover } from './Cover';
 
 const { overscan } = choreography.listParallax;
@@ -22,9 +22,11 @@ type Props = {
   /** 这个封面在滚动内容里的 y（由父级 onLayout 给出，内容坐标） */
   contentY: number;
   style?: StyleProp<ViewStyle>;
+  /** 封面卡片（歌单墙、榜单、歌单广场）：圆角 + 阴影 */
+  card?: boolean;
 };
 
-export function ParallaxCover({ uri, seed, scrollY, viewportHeight, contentY, style }: Props) {
+export function ParallaxCover({ uri, seed, scrollY, viewportHeight, contentY, style, card }: Props) {
   const { colors, reducedMotion } = useTheme();
   const [h, setH] = useState(0);
 
@@ -35,7 +37,7 @@ export function ParallaxCover({ uri, seed, scrollY, viewportHeight, contentY, st
   });
 
   return (
-    <View style={[styles.clip, { backgroundColor: colors.surface }, style]} onLayout={(e) => setH(e.nativeEvent.layout.height)}>
+    <View style={[styles.clip, { backgroundColor: colors.surface }, card && { borderRadius: radius.card, boxShadow: colors.shadowCard }, style]} onLayout={(e) => setH(e.nativeEvent.layout.height)}>
       <Animated.View style={[styles.inner, shift]}>
         <Cover uri={uri} seed={seed} style={StyleSheet.absoluteFill} />
       </Animated.View>

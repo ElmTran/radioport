@@ -4,7 +4,7 @@
  *
  * 没有"中文字体（文楷 / 宋体）"：宋体还没内嵌（DESIGN.md §7.2），见 store/settings.ts 顶部。
  */
-import { useEffect, useState, type ReactNode } from 'react';
+import { Children, Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,7 +16,7 @@ import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
 import { QUALITY_LABEL, usePlayer } from '@/store/player';
 import { CACHE_LIMITS, formatBytes, useSettings, type ThemePreference } from '@/store/settings';
-import { Hairline, Icon, Kicker, Pressable, Text } from '@/ui/components';
+import { Card, Icon, Kicker, Pressable, RoundButton, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, icon, layout, radius, space } from '@/ui/tokens';
 
@@ -201,9 +201,7 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
       {/* 内容滚上去时不能和状态栏、返回键叠在一起 */}
       <View pointerEvents="none" style={[styles.topFill, { height: insets.top + layout.headerHeight, backgroundColor: colors.bg }]} />
       <View style={[styles.bar, { top: insets.top }]}>
-        <Pressable onPress={pop} style={[styles.round, { backgroundColor: colors.floating }]} accessibilityLabel="返回">
-          <Icon name="left" />
-        </Pressable>
+        <RoundButton icon="left" onPress={pop} label="返回" />
       </View>
     </View>
   );
@@ -214,12 +212,21 @@ function appVersion(): string {
   return getPlatform().appVersion;
 }
 
+/** 一组设置：一张卡片，组内各行之间用发丝线隔开 */
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const { colors } = useTheme();
+  const items = Children.toArray(children);
   return (
     <View style={styles.section}>
       <Kicker style={styles.sectionTitle}>{title}</Kicker>
-      <View style={[styles.sectionBody, { borderTopColor: colors.hairStrong }]}>{children}</View>
+      <Card style={styles.sectionBody}>
+        {items.map((c, i) => (
+          <Fragment key={i}>
+            {i > 0 ? <View style={[styles.sep, { backgroundColor: colors.hair }]} /> : null}
+            {c}
+          </Fragment>
+        ))}
+      </Card>
     </View>
   );
 }
@@ -259,35 +266,27 @@ function Row({
       {children}
     </View>
   );
-  return (
-    <>
-      {onPress ? (
-        <Pressable
-          onPress={onPress}
-          accessibilityRole={switchOn === undefined ? 'button' : 'switch'}
-          accessibilityState={switchOn === undefined ? undefined : { checked: switchOn }}
-          accessibilityLabel={label}
-        >
-          {body}
-        </Pressable>
-      ) : (
-        body
-      )}
-      <Hairline />
-    </>
+  return onPress ? (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole={switchOn === undefined ? 'button' : 'switch'}
+      accessibilityState={switchOn === undefined ? undefined : { checked: switchOn }}
+      accessibilityLabel={label}
+    >
+      {body}
+    </Pressable>
+  ) : (
+    body
   );
 }
 
 /** 名称和说明在上，控件（单选、按钮）在下 */
 function ChoiceRow({ label, hint, children }: { label: string; hint?: string; children?: ReactNode }) {
   return (
-    <>
-      <View style={styles.block}>
-        <Label label={label} hint={hint} />
-        {children}
-      </View>
-      <Hairline />
-    </>
+    <View style={styles.block}>
+      <Label label={label} hint={hint} />
+      {children}
+    </View>
   );
 }
 
@@ -299,7 +298,8 @@ const styles = StyleSheet.create({
   lede: { marginTop: space.s },
   section: { marginTop: space.xxl, marginHorizontal: layout.pagePad },
   sectionTitle: { marginBottom: space.s },
-  sectionBody: { borderTopWidth: hairline },
+  sectionBody: { paddingHorizontal: space.l },
+  sep: { height: hairline },
   row: { minHeight: layout.rowHeight, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
   hint: { marginTop: space.xs },
   block: { paddingVertical: space.l },
@@ -314,5 +314,4 @@ const styles = StyleSheet.create({
   pillBelow: { alignSelf: 'flex-start', marginTop: space.m },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
   bar: { position: 'absolute', left: space.m, height: layout.headerHeight, justifyContent: 'center' },
-  round: { width: space.xxxl, height: space.xxxl, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
 });
