@@ -23,6 +23,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # 私有仓库的 runner 只有 2 核、7GB 左右内存。几个原生模块（Skia、Reanimated 等）一起编译时内存会爆，
+      # runner 直接被杀（“The operation was canceled”）。加 swap、腾出磁盘，并在下面限制并行数
+      - name: Make room on the runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/.ghcup
+          sudo fallocate -l 8G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 > /dev/null && sudo swapon /swapfile2
+          free -h
+          df -h /
+
       - name: Check the tag matches package.json
         run: |
           VERSION="$(node -p "require('./package.json').version")"
@@ -86,7 +95,7 @@ jobs:
           RADIOPORT_STORE_PASSWORD: ${{ secrets.RADIOPORT_STORE_PASSWORD }}
           RADIOPORT_KEY_ALIAS: ${{ secrets.RADIOPORT_KEY_ALIAS }}
           RADIOPORT_KEY_PASSWORD: ${{ secrets.RADIOPORT_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --max-workers=2 -Pkotlin.daemon.jvmargs=-Xmx1536m
 
       # 确认是发布密钥签的，不是退回了调试密钥
       - name: Verify the signature
