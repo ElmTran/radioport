@@ -1,0 +1,23 @@
+# 每次推到 main 或开 PR 时跑检查，问题在打 tag 发版之前就能看到
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx tsc --noEmit -p tests
+      - run: npm run lint
+      - run: npx jest --ci
