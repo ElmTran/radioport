@@ -7,7 +7,7 @@ import { parseListInput } from '@/core/music/list-link';
 import { DialogActions, DialogButton, DialogFrame, DialogHead, DialogInput, DialogText } from '@/features/common/Dialog';
 import { platformName } from '@/features/common/PlatformTabs';
 import { useShell } from '@/features/shell/state';
-import { addToPlaylist, createPlaylist, deletePlaylist, moveToPlaylist, removeFromPlaylist, renamePlaylist } from '@/store/library';
+import { addToPlaylist, createPlaylist, deletePlaylist, moveToPlaylist, removeFromHistory, removeFromPlaylist, renamePlaylist } from '@/store/library';
 import { usePlayer } from '@/store/player';
 
 import { finishLxImport, useLibraryDialog, type LibraryDialog } from './actions';
@@ -95,17 +95,20 @@ function Rename({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'rename' }>
 function RemoveSongs({ dialog }: { dialog: Extract<LibraryDialog, { kind: 'remove-songs' }> }) {
   const close = useLibraryDialog((s) => s.close);
   const showToast = usePlayer((s) => s.showToast);
-  const n = dialog.songIds.length;
+  const { playlistId, songIds, name } = dialog;
+  const n = songIds.length;
+  const what = name ? `「${name}」` : ` ${n} 首`;
   const confirm = () => {
-    removeFromPlaylist(dialog.playlistId, dialog.songIds);
+    if (playlistId === null) removeFromHistory(songIds);
+    else removeFromPlaylist(playlistId, songIds);
     close();
     dialog.onDone?.();
-    showToast(`已从歌单移除 ${n} 首`);
+    showToast(playlistId === null ? `已从最近播放移除${what}` : `已从歌单移除${what}`);
   };
   return (
     <>
-      <DialogHead kicker="移除歌曲" title={`移除 ${n} 首歌？`} />
-      <DialogText>只是从这个歌单移除，不影响其他歌单和最近播放。</DialogText>
+      <DialogHead kicker="移除歌曲" title={name ? `移除「${name}」？` : `移除 ${n} 首歌？`} />
+      <DialogText>{playlistId === null ? '只是从最近播放里移除，不影响歌单。' : '只是从这个歌单移除，不影响其他歌单和最近播放。'}</DialogText>
       <DialogActions>
         <DialogButton label="取消" onPress={close} />
         <DialogButton label="移除" primary onPress={confirm} />

@@ -150,6 +150,15 @@ describe('最近播放', () => {
     expect(lib.history().map((s) => s.id)).toEqual(['kw_1', 'kw_2']);
   });
 
+  it('可以删掉其中几首，不影响歌单', () => {
+    lib.recordPlay(song('kw_1'));
+    lib.recordPlay(song('kw_2'));
+    lib.addSongs(LOVE_ID, [song('kw_1')]);
+    lib.removeHistory(['kw_1']);
+    expect(lib.history().map((s) => s.id)).toEqual(['kw_2']);
+    expect(lib.songs(LOVE_ID).map((s) => s.id)).toEqual(['kw_1']);
+  });
+
   it(`只保留最近 ${HISTORY_LIMIT} 首`, () => {
     for (let i = 0; i < HISTORY_LIMIT + 5; i++) lib.recordPlay(song(`kw_${i}`));
     const h = lib.history(1000);

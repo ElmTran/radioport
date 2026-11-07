@@ -324,6 +324,13 @@ export class Library {
     });
   }
 
+  /** 从最近播放里删掉这几首（列表左滑移除） */
+  removeHistory(songIds: string[]): void {
+    this.db.transaction(() => {
+      for (const id of songIds) this.db.run('DELETE FROM history WHERE song_id = ?', [id]);
+    });
+  }
+
   history(limit = HISTORY_LIMIT): SongRecord[] {
     return this.db
       .all<{ json: string }>('SELECT s.json FROM history h JOIN song s ON s.id = h.song_id ORDER BY h.played_at DESC LIMIT ?', [limit])

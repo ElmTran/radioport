@@ -49,6 +49,11 @@ export const release = {
   swipeTrack: { velocity: 0.45, distance: 100, reverse: 0.2 },
   /** mini 条左右切歌 */
   miniSwipe: { velocity: 0.4, distance: 70, follow: 0.7, exit: 180 },
+  /**
+   * 列表行左右滑（左滑喜欢、右滑移除）：拖过 distance 像素算数，超过以后橡皮筋；
+   * 快甩时 velocity 以上、且至少拖了 distance 的 1/3 也算。屏幕左边 edge 像素不归行管，留给右滑返回
+   */
+  swipeRow: { distance: 72, velocity: 0.5, edge: 24 },
   /** 推入页右滑返回 */
   pushBack: { velocity: 0.4, position: 0.5 },
   /** 底部面板下拉关闭：进度低于 position 就关闭 */

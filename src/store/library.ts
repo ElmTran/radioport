@@ -79,6 +79,10 @@ export function recordPlay(song: MusicInfo): void {
 }
 
 /** 返回实际新增的数量（已经在歌单里的不会重复添加） */
+export function removeFromHistory(songIds: string[]): void {
+  mutate('history', (lib) => lib.removeHistory(songIds));
+}
+
 export function addToPlaylist(playlistId: string, songs: MusicInfo[]): number {
   return mutate('playlists', (lib) => lib.addSongs(playlistId, songs));
 }

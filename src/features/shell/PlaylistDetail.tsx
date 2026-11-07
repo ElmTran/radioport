@@ -19,11 +19,12 @@ import type { SonglistInfo } from '@/core/sdk/types';
 import type { MusicInfo, MusicInfoOnline } from '@/core/types/music';
 import { platformName } from '@/features/common/PlatformTabs';
 import { SongRow } from '@/features/common/SongRow';
+import { SwipeRow } from '@/features/common/SwipeRow';
 import { PagedStatus, Status } from '@/features/common/Status';
 import { openLibraryDialog } from '@/features/library/actions';
 import { EMPTY_COVER_FROM, usePlaylistCover } from '@/features/library/util';
 import { usePaged, type PagedHandle } from '@/store/async';
-import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, useHistory, usePlaylists, usePlaylistSongs } from '@/store/library';
+import { boardListId, intervalSeconds, isLove, saveOnlineList, SAVE_LIMIT, toggleLove, useHistory, useIsLoved, usePlaylists, usePlaylistSongs } from '@/store/library';
 import { usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
 import { remember } from '@/store/songs';
@@ -211,10 +212,15 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         renderItem={({ item, index }) => (
-          <SongRow
+          <DetailRow
             song={item}
             last={index === rows.length - 1}
             checked={picked ? picked.has(item.id) : undefined}
+            onRemove={
+              page.kind === 'playlist' || page.kind === 'recent'
+                ? () => openLibraryDialog({ kind: 'remove-songs', playlistId: localId ?? null, songIds: [item.id], name: item.name })
+                : undefined
+            }
             onPress={() => {
               if (selecting) {
                 togglePicked(item.id);
@@ -378,6 +384,21 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
         </View>
       ) : null}
     </View>
+  );
+}
+
+/** 歌单详情里的一行：可以左滑喜欢、右滑移除（多选时不滑） */
+function DetailRow({ onRemove, ...row }: Parameters<typeof SongRow>[0] & { onRemove?: () => void }) {
+  const { song } = row;
+  const loved = useIsLoved(song.id);
+  const like = () => {
+    const on = toggleLove(song);
+    usePlayer.getState().showToast(on ? '已添加到我喜欢' : '已取消喜欢', song.name);
+  };
+  return (
+    <SwipeRow loved={loved} onLike={like} onRemove={onRemove} enabled={row.checked === undefined}>
+      <SongRow {...row} />
+    </SwipeRow>
   );
 }
 

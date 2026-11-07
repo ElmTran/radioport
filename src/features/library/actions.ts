@@ -20,8 +20,11 @@ export type LibraryDialog =
   | { kind: 'create'; songs?: MusicInfo[]; moveFrom?: string; onDone?: () => void }
   | { kind: 'rename'; id: string; name: string }
   | { kind: 'delete'; id: string; name: string; count: number }
-  /** 多选后从歌单批量移除 */
-  | { kind: 'remove-songs'; playlistId: string; songIds: string[]; onDone?: () => void }
+  /**
+   * 从歌单移除（多选批量、或列表行右滑一首）。playlistId 为 null 时是从最近播放移除；
+   * name 是单首时的歌名，用在标题里
+   */
+  | { kind: 'remove-songs'; playlistId: string | null; songIds: string[]; name?: string; onDone?: () => void }
   /** 导入 LX 数据时，备份里有些歌单已经存在：让用户选覆盖或合并（PRD F7） */
   | { kind: 'import-conflict'; result: ImportResult; names: string[] }
   /** 粘贴链接或 ID 打开歌单；识别不出平台时用 fallback */

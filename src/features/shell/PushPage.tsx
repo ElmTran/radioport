@@ -1,9 +1,10 @@
 /**
  * 推入页（歌单详情、音源）：从右侧滑入，任意位置向右拖回，下层反向平移 0.28 倍并压暗（DESIGN.md §7.5）。
+ * 页面里能左右滑的列表行（SwipeRow）先认领手势：通过 PushGestureContext 拿到这里的 pan，挡住它。
  */
-import { useEffect, type ReactNode } from 'react';
+import { createContext, useEffect, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture, type PanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
@@ -20,6 +21,8 @@ type Props = {
   /** 外部请求关闭（比如返回键、返回按钮）时置为 true */
   closing: boolean;
 };
+
+export const PushGestureContext = createContext<PanGesture | null>(null);
 
 export function PushPage({ children, onClosed, progress, closing }: Props) {
   const { width } = useWindowDimensions();
@@ -54,7 +57,9 @@ export function PushPage({ children, onClosed, progress, closing }: Props) {
 
   return (
     <GestureDetector gesture={pan}>
-      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }, page]}>{children}</Animated.View>
+      <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }, page]}>
+        <PushGestureContext value={pan}>{children}</PushGestureContext>
+      </Animated.View>
     </GestureDetector>
   );
 }
