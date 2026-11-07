@@ -761,7 +761,13 @@ function SeekBar({ width }: { width: number }) {
     onFinalize: () => {
       'worklet';
       // 时长还不知道时没法换算成位置，不 seek
-      if (scrub.value >= 0 && durationMs.value > 0) scheduleOnRN(seek, scrub.value * durationMs.value);
+      if (scrub.value >= 0 && durationMs.value > 0) {
+        const target = scrub.value * durationMs.value;
+        // 先在 UI 线程把位置放到目标上：JS 那边的 seek 要过几帧才写回来，
+        // 这几帧里进度条会退回旧位置再跳过去，看着像闪了一下
+        positionMs.set(target);
+        scheduleOnRN(seek, target);
+      }
       scrub.set(-1);
     },
   });

@@ -226,6 +226,19 @@ describe('进度', () => {
     expect(progress.lastPosition()).toBe(180_000);
   });
 
+  it('拖动进度后，还在路上的旧进度事件不会把位置拽回去', async () => {
+    await playAt(0);
+    h.engine.emit({ type: 'progress', id: 'kw_1', positionMs: 10_000, durationMs: 180_000, bufferedMs: 0 });
+    store().seek(90_000);
+    h.engine.emit({ type: 'progress', id: 'kw_1', positionMs: 10_250, durationMs: 180_000, bufferedMs: 0 });
+    expect(progress.lastPosition()).toBe(90_000);
+    // 播放器跟上以后照常校正
+    h.engine.emit({ type: 'progress', id: 'kw_1', positionMs: 90_300, durationMs: 180_000, bufferedMs: 0 });
+    expect(progress.lastPosition()).toBe(90_300);
+    h.engine.emit({ type: 'progress', id: 'kw_1', positionMs: 10_500, durationMs: 180_000, bufferedMs: 0 });
+    expect(progress.lastPosition()).toBe(10_500);
+  });
+
   it('暂停、继续都走播放器；通知栏暂停（播放器自己停）也同步回来', async () => {
     await playAt(0);
     store().toggle();

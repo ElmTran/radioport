@@ -331,6 +331,7 @@ async function fetchAndLoad(song: MusicInfo, token: number, refresh: boolean): P
 
   const cacheKey = trackCacheKey(song.id, r.quality);
   loaded = { id: song.id, cacheKey };
+  seekGuard = null;
   set({ quality: r.quality, via: r.via, phase: { kind: 'buffer' } });
   if (r.via) {
     get().showToast(`已从${SOURCE_NAME[r.via] ?? r.via}获取`, `${SOURCE_NAME[song.source] ?? song.source}取链失败，已自动换源`);
@@ -497,6 +498,20 @@ function playbackReason(e: Extract<EngineEvent, { type: 'error' }>): string {
   return e.message || e.code;
 }
 
+/** seek 之后这段时间里，离目标太远的进度事件当作旧的丢掉；收到一个对得上的就解除 */
+const SEEK_GUARD_MS = 1500;
+const SEEK_NEAR_MS = 1500;
+let seekGuard: { target: number; until: number } | null = null;
+
+function staleAfterSeek(position: number): boolean {
+  if (!seekGuard) return false;
+  if (Date.now() > seekGuard.until || Math.abs(position - seekGuard.target) <= SEEK_NEAR_MS) {
+    seekGuard = null;
+    return false;
+  }
+  return true;
+}
+
 function onEngineEvent(e: EngineEvent): void {
   if (e.type === 'remote') {
     get().skip(e.action === 'next' ? 1 : -1);
@@ -505,6 +520,8 @@ function onEngineEvent(e: EngineEvent): void {
   if (!loaded || e.id !== loaded.id) return;
   switch (e.type) {
     case 'progress':
+      // seek 之前发出、还在路上的进度事件带着旧位置，会把进度条拽回去再跳回来
+      if (staleAfterSeek(e.positionMs)) return;
       syncProgress(e.positionMs, e.durationMs);
       if (Math.abs(e.positionMs - lastSavedPos) >= SAVE_EVERY_MS) saveState();
       return;
@@ -627,6 +644,7 @@ export const usePlayer = create<PlayerStore>(() => ({
   seek(ms) {
     const d = lastDuration();
     const target = Math.max(0, d > 0 ? Math.min(ms, d) : ms);
+    seekGuard = { target, until: Date.now() + SEEK_GUARD_MS };
     syncProgress(target);
     if (isLoaded()) call(() => engine.seekTo(Math.round(target)));
     if (pendingLoad) pendingLoad.seekTo = Math.round(target);
