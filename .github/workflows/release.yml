@@ -1,0 +1,110 @@
+# 发版：推一个 v* 的 tag（和 package.json 的 version 一致），编出签好名的 APK 发到 Releases。
+# 需要仓库的 Actions secrets：RADIOPORT_KEYSTORE_BASE64、RADIOPORT_STORE_PASSWORD、
+# RADIOPORT_KEY_ALIAS、RADIOPORT_KEY_PASSWORD（见 README 的“签名”）。
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: 1
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches package.json
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Check the signing secrets
+        env:
+          KEYSTORE: ${{ secrets.RADIOPORT_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RADIOPORT_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RADIOPORT_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RADIOPORT_KEY_PASSWORD }}
+        run: |
+          for name in KEYSTORE STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::secret RADIOPORT_$name is missing (KEYSTORE is RADIOPORT_KEYSTORE_BASE64)"
+              exit 1
+            fi
+          done
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # 版本和 node_modules/react-native/gradle/libs.versions.toml 一致，升级 RN 后跟着改
+      - name: Install Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006" > /dev/null
+
+      - run: npm ci
+
+      - name: Typecheck, lint and test
+        run: |
+          npx tsc --noEmit
+          npx tsc --noEmit -p tests
+          npm run lint
+          npx jest --ci
+
+      - run: npx expo prebuild -p android --clean
+
+      - name: Write the keystore
+        env:
+          KEYSTORE: ${{ secrets.RADIOPORT_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "RADIOPORT_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        working-directory: android
+        env:
+          RADIOPORT_STORE_PASSWORD: ${{ secrets.RADIOPORT_STORE_PASSWORD }}
+          RADIOPORT_KEY_ALIAS: ${{ secrets.RADIOPORT_KEY_ALIAS }}
+          RADIOPORT_KEY_PASSWORD: ${{ secrets.RADIOPORT_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+
+      # 确认是发布密钥签的，不是退回了调试密钥
+      - name: Verify the signature
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$APK" | tee certs.txt
+          if grep -q "CN=Android Debug" certs.txt; then
+            echo "::error::the APK is signed with the debug key"
+            exit 1
+          fi
+          OUT="radioport-v$VERSION.apk"
+          cp "$APK" "$OUT"
+          sha256sum "$OUT" > "$OUT.sha256"
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "radioport-v$VERSION.apk" "radioport-v$VERSION.apk.sha256" \
+            --title "Radioport $VERSION" --generate-notes --verify-tag
