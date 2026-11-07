@@ -42,6 +42,11 @@ export function usePlaylistSongs(id: string | null): MusicInfo[] {
   return useMemo(() => (void v, id ? asSongs(library().songs(id)) : []), [v, id]);
 }
 
+/** 不订阅的读法：按一下才要的时候用（卡片背面的“播放”） */
+export function playlistSongs(id: string): MusicInfo[] {
+  return asSongs(library().songs(id));
+}
+
 export function useHistory(limit: number): MusicInfo[] {
   const v = useVersion((s) => s.history);
   return useMemo(() => (void v, asSongs(library().history(limit))), [v, limit]);

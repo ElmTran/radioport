@@ -7,12 +7,13 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue, type SharedValue } from 'react-native-reanimated';
 
 import type { Playlist } from '@/core/data/library';
+import { CardBack, FlipCover, flipCard, playFrom, unflipCards, useIsFlipped } from '@/features/common/FlipCard';
 import { SongRow } from '@/features/common/SongRow';
 import { useShell } from '@/features/shell/state';
-import { useHistory, usePlaylists, usePlaylistSummary } from '@/store/library';
+import { playlistSongs, useHistory, usePlaylists, usePlaylistSummary } from '@/store/library';
 import { usePlayer } from '@/store/player';
 import { albumOf } from '@/store/songs';
-import { Icon, Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
+import { Icon, Kicker, ParallaxCover, Pressable, Text, TiltPressable } from '@/ui/components';
 import { icon, layout, space } from '@/ui/tokens';
 
 import { openLibraryDialog } from './actions';
@@ -44,7 +45,7 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
   const count = playlists.reduce((t, p) => t + p.count, 0);
 
   return (
-    <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: bottomInset }}>
+    <Animated.ScrollView onScroll={onScroll} onScrollBeginDrag={unflipCards} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: bottomInset }}>
       <View style={styles.inner}>
         <View style={styles.top}>
           <Kicker>歌单 · {playlists.length}</Kicker>
@@ -149,14 +150,36 @@ function Tile({
   // 空歌单没有歌可挑封面：用最近播放里的一首，比只有渐变好看
   const recent = useHistory(EMPTY_COVER_FROM);
   const uri = usePlaylistCover(playlist.id, cover.length ? cover : recent);
+  const flipped = useIsFlipped(playlist.id);
+  const meta = `${playlist.count} 首${minutes ? ` · ${minutes} 分钟` : ''}`;
   return (
-    <Pressable onPress={onPress} accessibilityLabel={playlist.name}>
-      <ParallaxCover
-        uri={uri}
-        seed={playlist.name}
+    <TiltPressable
+      onPress={flipped ? unflipCards : onPress}
+      onLongPress={() => flipCard(playlist.id)}
+      accessibilityLabel={playlist.name}
+    >
+      <FlipCover
+        id={playlist.id}
         style={{ aspectRatio: hero ? layout.wall.heroAspect : 1 }}
-        card
-        {...parallax}
+        front={<ParallaxCover uri={uri} seed={playlist.name} style={StyleSheet.absoluteFill} card {...parallax} />}
+        back={() => (
+          <CardBack
+            title={playlist.name}
+            meta={meta}
+            backdrop={uri}
+            actions={[
+              { icon: 'play', label: '播放', onPress: () => void playFrom(() => playlistSongs(playlist.id), playlist.name), disabled: !playlist.count },
+              {
+                icon: 'right',
+                label: '打开',
+                onPress: () => {
+                  unflipCards();
+                  onPress();
+                },
+              },
+            ]}
+          />
+        )}
       />
       <View style={styles.cap}>
         <Text variant="number" ink="inkFaint">
@@ -166,10 +189,10 @@ function Tile({
           {playlist.name}
         </Text>
         <Text variant="meta" ink="inkFaint" numberOfLines={1}>
-          {playlist.count} 首{minutes ? ` · ${minutes} 分钟` : ''}
+          {meta}
         </Text>
       </View>
-    </Pressable>
+    </TiltPressable>
   );
 }
 

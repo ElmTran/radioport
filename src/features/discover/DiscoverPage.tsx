@@ -9,6 +9,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import type { Board, SonglistItem, SonglistTag } from '@/core/sdk/types';
 import type { OnlineSource } from '@/core/types/music';
+import { CardBack, FlipCover, flipCard, playFrom, unflipCards, useIsFlipped } from '@/features/common/FlipCard';
 import { platformName, PlatformTabs } from '@/features/common/PlatformTabs';
 import { PagedStatus, Status } from '@/features/common/Status';
 import { openLibraryDialog } from '@/features/library/actions';
@@ -16,7 +17,8 @@ import { TAB_DISCOVER, useShell } from '@/features/shell/state';
 import { useAsync, usePaged } from '@/store/async';
 import { useBoardCover } from '@/store/board-covers';
 import { sdk } from '@/store/services';
-import { Icon, Kicker, ParallaxCover, Pressable, Text } from '@/ui/components';
+import { remember } from '@/store/songs';
+import { Icon, Kicker, ParallaxCover, Pressable, Text, TiltPressable } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { icon, layout, photo, radius, space } from '@/ui/tokens';
 
@@ -73,11 +75,12 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
   const shownBoards = allBoards ? (boards.data ?? []) : (boards.data ?? []).slice(0, BOARDS_SHOWN);
 
   return (
-    <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: bottomInset }}>
+    <Animated.ScrollView onScroll={onScroll} onScrollBeginDrag={unflipCards} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: bottomInset }}>
       <View style={styles.inner}>
         <PlatformTabs
           value={plat}
           onChange={(p) => {
+            unflipCards();
             setPlat(p);
             setSortIndex(0);
             setTag(null);
@@ -146,25 +149,15 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
             {cols.map((col, c) => (
               <View key={c} style={styles.col}>
                 {col.map((l, j) => (
-                  <Pressable key={l.id} onPress={() => push({ kind: 'songlist', item: l })} accessibilityLabel={l.name}>
-                    <ParallaxCover
-                      uri={l.img}
-                      seed={l.name}
-                      scrollY={scrollY}
-                      viewportHeight={height}
-                      contentY={(ys.masonry ?? 0) + j * 220}
-                      style={{ aspectRatio: RATIOS[(c + j * 2) % RATIOS.length] ?? 1 }}
-                      card
-                    />
-                    <View style={styles.cap}>
-                      <Text variant="body" ink="inkStrong" numberOfLines={2} style={styles.capTitle}>
-                        {l.name}
-                      </Text>
-                      <Text variant="meta" ink="inkFaint" numberOfLines={1}>
-                        {[l.playCount ? `${l.playCount} 次播放` : null, l.author || null].filter(Boolean).join(' · ') || platformName(l.source)}
-                      </Text>
-                    </View>
-                  </Pressable>
+                  <SonglistTile
+                    key={l.id}
+                    item={l}
+                    ratio={RATIOS[(c + j * 2) % RATIOS.length] ?? 1}
+                    onPress={() => push({ kind: 'songlist', item: l })}
+                    scrollY={scrollY}
+                    viewportHeight={height}
+                    contentY={(ys.masonry ?? 0) + j * 220}
+                  />
                 ))}
               </View>
             ))}
@@ -181,6 +174,58 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
         </View>
       </View>
     </Animated.ScrollView>
+  );
+}
+
+/** 歌单广场的一张：按住倾斜，长按翻到背面看简介、直接播放 */
+function SonglistTile({
+  item,
+  ratio,
+  onPress,
+  ...parallax
+}: {
+  item: SonglistItem;
+  ratio: number;
+  onPress: () => void;
+  scrollY: SharedValue<number>;
+  viewportHeight: number;
+  contentY: number;
+}) {
+  const id = `songlist:${item.source}:${item.id}`;
+  const flipped = useIsFlipped(id);
+  const meta = [item.playCount ? `${item.playCount} 次播放` : null, item.author || null].filter(Boolean).join(' · ') || platformName(item.source);
+  const open = () => {
+    unflipCards();
+    onPress();
+  };
+  return (
+    <TiltPressable onPress={flipped ? unflipCards : onPress} onLongPress={() => flipCard(id)} accessibilityLabel={item.name}>
+      <FlipCover
+        id={id}
+        style={{ aspectRatio: ratio }}
+        front={<ParallaxCover uri={item.img} seed={item.name} style={StyleSheet.absoluteFill} card {...parallax} />}
+        back={() => (
+          <CardBack
+            title={item.name}
+            meta={meta}
+            desc={item.desc}
+            backdrop={item.img}
+            actions={[
+              { icon: 'play', label: '播放', onPress: () => void playFrom(async () => remember((await sdk(item.source).songlist.getDetail(item.id, 1)).list), item.name) },
+              { icon: 'right', label: '打开', onPress: open },
+            ]}
+          />
+        )}
+      />
+      <View style={styles.cap}>
+        <Text variant="body" ink="inkStrong" numberOfLines={2} style={styles.capTitle}>
+          {item.name}
+        </Text>
+        <Text variant="meta" ink="inkFaint" numberOfLines={1}>
+          {meta}
+        </Text>
+      </View>
+    </TiltPressable>
   );
 }
 
@@ -202,8 +247,52 @@ function BoardCard({
 }) {
   const cover = useBoardCover(source, board);
   const { colors } = useTheme();
+  const id = `board:${source}:${board.bangid}`;
+  const flipped = useIsFlipped(id);
+  const name = `${platformName(source)}${board.name}`;
+  const open = () => {
+    unflipCards();
+    onPress();
+  };
   return (
-    <Pressable onPress={onPress} style={[styles.board, { boxShadow: colors.shadowCard }, size]} accessibilityLabel={board.name}>
+    <TiltPressable onPress={flipped ? unflipCards : onPress} onLongPress={() => flipCard(id)} style={size} accessibilityLabel={board.name}>
+      <FlipCover
+        id={id}
+        style={StyleSheet.absoluteFill}
+        front={<BoardFront source={source} board={board} cover={cover} shadow={colors.shadowCard} {...parallax} />}
+        back={() => (
+          <CardBack
+            compact
+            title={board.name}
+            backdrop={cover}
+            actions={[
+              { icon: 'play', label: '播放', onPress: () => void playFrom(async () => remember((await sdk(source).leaderboard.getList(board.bangid, 1)).list), name) },
+              { icon: 'right', label: '打开', onPress: open },
+            ]}
+          />
+        )}
+      />
+    </TiltPressable>
+  );
+}
+
+function BoardFront({
+  source,
+  board,
+  cover,
+  shadow,
+  ...parallax
+}: {
+  source: OnlineSource;
+  board: Board;
+  cover: string | null;
+  shadow: string;
+  scrollY: SharedValue<number>;
+  viewportHeight: number;
+  contentY: number;
+}) {
+  return (
+    <View style={[StyleSheet.absoluteFill, styles.board, { boxShadow: shadow }]}>
       <ParallaxCover uri={cover} seed={`${source}-${board.name}`} {...parallax} style={StyleSheet.absoluteFill} />
       <View
         pointerEvents="none"
@@ -220,7 +309,7 @@ function BoardCard({
       <Text variant="song" ink="onPhoto" style={styles.boardName} numberOfLines={1}>
         {board.name}
       </Text>
-    </Pressable>
+    </View>
   );
 }
 

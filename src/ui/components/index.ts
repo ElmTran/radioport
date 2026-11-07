@@ -9,3 +9,4 @@ export { PhotoFade } from './PhotoFade';
 export { ParallaxCover } from './ParallaxCover';
 export { Pressable } from './Pressable';
 export { Kicker, Text, type TextProps } from './Text';
+export { TiltPressable } from './TiltPressable';
