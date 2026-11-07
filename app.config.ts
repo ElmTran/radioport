@@ -23,6 +23,8 @@ const config: ExpoConfig = {
     predictiveBackGestureEnabled: false,
   },
   plugins: [
+    // 发布包用自己的密钥签名（.local/release/ 或 CI 的环境变量），见 plugins/with-release-signing.js
+    './plugins/with-release-signing',
     // 曲库接口（比如酷我搜索）和音源返回的播放链接有不少是 http，release 包默认禁止明文流量
     ['expo-build-properties', { android: { usesCleartextTraffic: true } }],
     // 启动图：Android 12 起系统一定会画，关不掉。不放图标，只有和 App 一样的底色（tokens 的 bg），
