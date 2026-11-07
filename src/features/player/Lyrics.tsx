@@ -4,6 +4,9 @@
  * 进度来自 shared value，当前行和逐字高亮都在 UI 线程算（TECH.md §5）。
  * 只有当前这一行拆成逐字的小块，其他行是整行文字：一首歌几十行、上千个字，
  * 每个字都挂一个跟着进度跑的动画样式会太重。换行时 React 只重渲染两行。
+ *
+ * 滚筒（2026-11-07）：各行贴在一个圆柱面上，当前行正对屏幕，上下的行按离中心的距离往后倒、变暗。
+ * 每行一个跟着滚动位置算的 transform（drumLine），减少动效时关掉。
  */
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -20,18 +23,20 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { lineAt, wordProgress, type LyricLine } from '@/core/lyric/parse';
+import { drumLine } from '@/ui/motion/physics';
 import { usePlayer } from '@/store/player';
 import { positionMs } from '@/store/progress';
 import { useSettings } from '@/store/settings';
 import { Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
-import { curve, duration, layout, spring } from '@/ui/tokens';
+import { choreography, curve, duration, layout, spring } from '@/ui/tokens';
 
 /** 每行高度固定，方便在 UI 线程直接算滚动位置。太长的行会被截断，要在真机上看效果再定 */
 const LINE_H = 68;
 /** 最后一行没有"下一行"，逐字均分时按这个时长算 */
 const LAST_LINE_MS = 5000;
 const ease = Easing.bezier(...curve);
+const { drum: DRUM } = choreography.depth;
 
 export function Lyrics({ visible, height }: { visible: SharedValue<number>; height: number }) {
   const lyric = usePlayer((s) => s.lyric);
@@ -76,17 +81,44 @@ function Column({ lines, height }: { lines: LyricLine[]; height: number }) {
   );
 
   const col = useAnimatedStyle(() => ({ transform: [{ translateY: scroll.value }] }));
+  const drum = { scroll, anchor, radius: height * DRUM.radius, off: reducedMotion };
 
   return (
     <Animated.View style={[styles.col, col]}>
       {lines.map((l, i) => (
-        <Line key={i} line={l} nextTime={lines[i + 1]?.time ?? l.time + LAST_LINE_MS} i={i} index={index} active={i === current} />
+        <Line key={i} line={l} nextTime={lines[i + 1]?.time ?? l.time + LAST_LINE_MS} i={i} index={index} active={i === current} drum={drum} />
       ))}
     </Animated.View>
   );
 }
 
-function Line({ line, nextTime, i, index, active }: { line: LyricLine; nextTime: number; i: number; index: SharedValue<number>; active: boolean }) {
+type Drum = { scroll: SharedValue<number>; anchor: number; radius: number; off: boolean };
+
+function Line({
+  line,
+  nextTime,
+  i,
+  index,
+  active,
+  drum,
+}: {
+  line: LyricLine;
+  nextTime: number;
+  i: number;
+  index: SharedValue<number>;
+  active: boolean;
+  drum: Drum;
+}) {
+  const { scroll, anchor, radius, off } = drum;
+  // 这一行在圆柱上的位置：中心离锚点（当前行停的位置）多远
+  const onDrum = useAnimatedStyle(() => {
+    if (off) return { opacity: 1, transform: [] };
+    const t = drumLine(scroll.value + i * LINE_H + LINE_H / 2 - anchor, radius, DRUM.perspective);
+    return {
+      opacity: t.fade,
+      transform: [{ perspective: DRUM.perspective }, { translateY: t.dy }, { rotateX: `${t.rx}deg` }, { scale: t.scale }],
+    };
+  });
   const style = useAnimatedStyle(() => {
     const on = index.value === i;
     return {
@@ -99,22 +131,24 @@ function Line({ line, nextTime, i, index, active }: { line: LyricLine; nextTime:
   const sub = (showTranslation ? line.translation : null) ?? (showRoman ? line.roman : null);
 
   return (
-    <Pressable onPress={() => usePlayer.getState().seek(line.time)} accessibilityLabel={line.text}>
-      <Animated.View style={[styles.line, style]}>
-        {active ? (
-          <Words line={line} nextTime={nextTime} />
-        ) : (
-          <Text variant="lyric" ink="inkStrong" numberOfLines={1}>
-            {line.text || ' '}
-          </Text>
-        )}
-        {sub ? (
-          <Text variant="uiSmall" ink="inkMuted" style={styles.tr} numberOfLines={1}>
-            {sub}
-          </Text>
-        ) : null}
-      </Animated.View>
-    </Pressable>
+    <Animated.View style={onDrum}>
+      <Pressable onPress={() => usePlayer.getState().seek(line.time)} accessibilityLabel={line.text}>
+        <Animated.View style={[styles.line, style]}>
+          {active ? (
+            <Words line={line} nextTime={nextTime} />
+          ) : (
+            <Text variant="lyric" ink="inkStrong" numberOfLines={1}>
+              {line.text || ' '}
+            </Text>
+          )}
+          {sub ? (
+            <Text variant="uiSmall" ink="inkMuted" style={styles.tr} numberOfLines={1}>
+              {sub}
+            </Text>
+          ) : null}
+        </Animated.View>
+      </Pressable>
+    </Animated.View>
   );
 }
 

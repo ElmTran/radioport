@@ -1,6 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
 import {
+  cubeFace,
+  drumLine,
   lateFade,
   parallaxOffset,
   perMs,
@@ -11,6 +13,7 @@ import {
   settlePage,
   settleSwipe,
   sharedElementFrame,
+  tiltToward,
 } from '@/ui/motion/physics';
 import { release } from '@/ui/tokens';
 
@@ -140,5 +143,52 @@ describe('共享元素', () => {
     expect(lateFade(0.5, 0.55)).toBe(0);
     expect(lateFade(1, 0.55)).toBe(1);
     expect(lateFade(0.775, 0.55)).toBeCloseTo(0.5);
+  });
+});
+
+describe('3D', () => {
+  it('按住哪边，哪边往里压', () => {
+    expect(tiltToward(100, 50, 100, 100, 8)).toEqual({ rx: -0, ry: 8 });
+    expect(tiltToward(0, 50, 100, 100, 8)).toEqual({ rx: -0, ry: -8 });
+    expect(tiltToward(50, 0, 100, 100, 8).rx).toBe(8);
+    expect(tiltToward(50, 100, 100, 100, 8).rx).toBe(-8);
+    expect(tiltToward(50, 50, 100, 100, 8)).toEqual({ rx: -0, ry: 0 });
+    // 手指滑到框外不超过最大角度；没量到尺寸时不倾斜
+    expect(tiltToward(300, -50, 100, 100, 8)).toEqual({ rx: 8, ry: 8 });
+    expect(tiltToward(10, 10, 0, 0, 8)).toEqual({ rx: 0, ry: 0 });
+  });
+
+  it('立方体：转开的面绕自己的中心转，位置和大小按真立方体投影算', () => {
+    const W = 400;
+    const P = 1200;
+    expect(cubeFace(0, W, P)).toEqual({ angle: 0, x: 0, scale: 1 });
+    const cur = cubeFace(-200, W, P);
+    const next = cubeFace(W - 200, W, P);
+    expect(cur.angle).toBeCloseTo(-45);
+    expect(next.angle).toBeCloseTo(45);
+    // 两个面对称地分在两边，一样远
+    expect(cur.x).toBeCloseTo(-next.x);
+    expect(cur.scale).toBeCloseTo(next.scale);
+    expect(cur.scale).toBeLessThan(1);
+    // 转到侧面时贴着左边缘，被推得更远
+    const gone = cubeFace(-W, W, P);
+    expect(gone.angle).toBeCloseTo(-90);
+    expect(gone.scale).toBeCloseTo(P / (P + W / 2));
+    expect(gone.x).toBeCloseTo((-W / 2) * gone.scale);
+    expect(cubeFace(-3 * W, W, P).angle).toBeCloseTo(-90);
+  });
+
+  it('滚筒：中心的行不转，越远转得越多、越暗，超过 90° 就看不见', () => {
+    expect(drumLine(0, 200, 900)).toEqual({ rx: -0, dy: 0, scale: 1, fade: 1 });
+    const below = drumLine(100, 200, 900);
+    expect(below.rx).toBeLessThan(0);
+    expect(below.dy).toBeLessThan(0); // 往中心收
+    expect(below.fade).toBeCloseTo(Math.cos(0.5));
+    expect(below.scale).toBeLessThan(1);
+    const above = drumLine(-100, 200, 900);
+    expect(above.rx).toBeCloseTo(-below.rx);
+    expect(above.dy).toBeCloseTo(-below.dy);
+    expect(drumLine(1000, 200, 900).rx).toBeCloseTo(-90);
+    expect(drumLine(1000, 200, 900).fade).toBeCloseTo(0);
   });
 });

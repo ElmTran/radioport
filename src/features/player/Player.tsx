@@ -7,7 +7,8 @@
  * - swipeX：左右切歌的位移（px）
  *
  * I3 展开：mini 的缩略图就是共享元素，连续长成整屏封面；文字在进度 55% 之后才淡入。
- * I4 切歌：封面跟手平移，内层图片反向 0.4 倍形成视差；文字块 0.3 倍跟随并淡出。
+ * I4 切歌：两张封面像立方体的两个面一样跟手转过去（2026-11-07 起，代替平移 + 视差）；文字块 0.3 倍跟随并淡出。
+ * 按住封面：图层朝手指那边倾斜几度，松手或开始拖动时回正。
  * 上拉歌词：封面淡出并放大 6%，背景换成模糊封面。
  */
 import { useEffect, type ComponentRef, type RefObject } from 'react';
@@ -36,14 +37,14 @@ import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong, useNeighbor, typ
 import { durationMs, formatTime, positionMs, progressOf } from '@/store/progress';
 import { albumOf, useCoverUrl } from '@/store/songs';
 import { Aperture, Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Text } from '@/ui/components';
-import { clamp, lateFade, perMs, playerDragKind, progressVelocity, settleOpen, settleSwipe } from '@/ui/motion/physics';
+import { clamp, cubeFace, lateFade, perMs, playerDragKind, progressVelocity, settleOpen, settleSwipe, tiltToward } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { choreography, curve, fontFamily, hairline, layout, photo, radius, release, space, type } from '@/ui/tokens';
 
 import { Lyrics } from './Lyrics';
 
-const { expand, swipe, lyrics: lyr, kenBurns, disc } = choreography;
+const { expand, swipe, lyrics: lyr, kenBurns, disc, depth } = choreography;
 const { mini: MINI, player: P } = layout;
 
 export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<typeof View> | null> }) {
@@ -64,6 +65,9 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
   // 手指按下的位置，用来判方向。不能用 translation：它在手势激活时清零，激活后第一个事件总是 (0, 0)
   const downX = useSharedValue(0);
   const downY = useSharedValue(0);
+  // 按住封面时的倾斜角（度）
+  const tiltX = useSharedValue(0);
+  const tiltY = useSharedValue(0);
 
   // 相邻两首（和真正会切到的一致，随机模式下是预先抽好的那首）。没有时滑动切歌弹回原位
   const prevSong = useNeighbor(-1);
@@ -159,6 +163,14 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
   // ---------------------------------------------------------------- 手势：播放页
   // 必须写在手势前面：worklet 创建时就捕获外部变量，写在后面捕获到的是 undefined
   const lyrTravel = release.lyrics.travel;
+  // 封面能按出倾斜的范围：顶栏以下、歌名区以上（下面是按钮，按它们时封面不该动）
+  const tiltTop = insets.top + layout.headerHeight;
+  const tiltBottom = H - P.infoBottom - insets.bottom;
+  const releaseTilt = () => {
+    'worklet';
+    springTo(tiltX, 0, 0, reducedMotion);
+    springTo(tiltY, 0, 0, reducedMotion);
+  };
   const playerPan = usePanGesture({
     enabled: expanded,
     minDistance: release.slop,
@@ -167,6 +179,11 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       drag.set('none');
       downX.set(e.x);
       downY.set(e.y);
+      if (!reducedMotion && playerOpen.value > 0.98 && lyricsOpen.value < 0.5 && e.y > tiltTop && e.y < tiltBottom) {
+        const t = tiltToward(e.x, e.y, W, H, depth.coverTilt.maxTilt);
+        springTo(tiltX, t.rx, 0, false);
+        springTo(tiltY, t.ry, 0, false);
+      }
     },
     onUpdate: (e) => {
       'worklet';
@@ -174,6 +191,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       if (drag.value === 'none') {
         const kind = playerDragKind(e.x - downX.value, e.y - downY.value, lyricsOpen.value > 0.5);
         if (!kind) return;
+        releaseTilt();
         drag.set(kind);
         if (kind === 'lyr') {
           start.set(lyricsOpen.value);
@@ -210,6 +228,10 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       }
       drag.set('none');
     },
+    onFinalize: () => {
+      'worklet';
+      releaseTilt();
+    },
   });
 
   // ---------------------------------------------------------------- 共享元素：当前封面
@@ -227,7 +249,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       width: W,
       height: H,
       transform: [
-        { translateX: x + swipeX.value + (w / 2) * (1 - k) },
+        { translateX: x + (w / 2) * (1 - k) },
         { translateY: y - lyr.coverLift * q + (h / 2) * (1 - k) },
         { scaleX: (w / W) * k },
         { scaleY: (h / H) * k },
@@ -236,7 +258,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       borderRadius: interpolate(p, [0, 0.2], [radius.thumb, 0], 'clamp'),
     };
   });
-  // 内层正方形：反向缩放保持比例，并承担切歌视差
+  // 内层正方形：反向缩放保持比例
   const coverInner = useAnimatedStyle(() => {
     const p = playerOpen.value;
     const t = miniThumbRect.value;
@@ -245,30 +267,42 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     const sx = w / W;
     const sy = h / H;
     const s = Math.max(w, h);
+    return { transform: [{ scaleX: s / (H * sx) }, { scaleY: s / (H * sy) }] };
+  });
+  // 按住时的倾斜：放大一点，盖住倾斜后露出来的边
+  const coverTilt = useAnimatedStyle(() => {
+    const { maxTilt, zoom, perspective } = depth.coverTilt;
+    const a = Math.max(Math.abs(tiltX.value), Math.abs(tiltY.value)) / maxTilt;
     return {
-      transform: [
-        { translateX: (-swipeX.value * swipe.imageParallax) / sx },
-        { scaleX: s / (H * sx) },
-        { scaleY: s / (H * sy) },
-      ],
+      transform: [{ perspective }, { rotateX: `${tiltX.value}deg` }, { rotateY: `${tiltY.value}deg` }, { scale: 1 + zoom * a }],
     };
   });
 
-  // 相邻两首：只在全屏、正在横拖时露出
-  const sideStyle = (k: -1 | 1) =>
+  // 立方体切歌：k = 0 是当前这首，-1、1 是相邻两首（只在全屏、正在横拖时露出）。减少动效时退回平移
+  const faceStyle = (k: -1 | 0 | 1) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useAnimatedStyle(() => {
-      const show = playerOpen.value > 0.999 && Math.abs(swipeX.value) > 0.5;
       const off = k * W + swipeX.value;
-      return { opacity: show ? 1 : 0, transform: [{ translateX: off }] };
+      const show = k === 0 || (playerOpen.value > 0.999 && Math.abs(swipeX.value) > 0.5);
+      if (reducedMotion) return { opacity: show ? 1 : 0, transform: [{ translateX: off }] };
+      const f = cubeFace(off, W, depth.cube.perspective);
+      return {
+        opacity: show ? 1 : 0,
+        transform: [{ perspective: depth.cube.perspective }, { translateX: f.x }, { rotateY: `${f.angle}deg` }, { scale: f.scale }],
+      };
     });
-  const prevStyle = sideStyle(-1);
-  const nextStyle = sideStyle(1);
-  const sideInner = (k: -1 | 1) =>
+  const curFace = faceStyle(0);
+  const prevStyle = faceStyle(-1);
+  const nextStyle = faceStyle(1);
+  // 转开的面压暗，像侧面照不到光
+  const faceShade = (k: -1 | 0 | 1) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    useAnimatedStyle(() => ({ transform: [{ translateX: -(k * W + swipeX.value) * swipe.imageParallax }] }));
-  const prevInner = sideInner(-1);
-  const nextInner = sideInner(1);
+    useAnimatedStyle(() => ({
+      opacity: reducedMotion ? 0 : Math.min(1, Math.abs(k * W + swipeX.value) / W) * depth.cube.shade,
+    }));
+  const curShade = faceShade(0);
+  const prevShade = faceShade(-1);
+  const nextShade = faceShade(1);
 
   // ---------------------------------------------------------------- 播放页其余层
   const playerLayer = useAnimatedStyle(() => ({
@@ -328,13 +362,18 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       <GestureDetector gesture={playerPan}>
         <Animated.View style={[StyleSheet.absoluteFill, playerLayer]}>
           <BlurBackdrop song={song} style={blur} />
-          <Neighbor song={prevSong} style={prevStyle} inner={prevInner} W={W} H={H} />
-          <Neighbor song={nextSong} style={nextStyle} inner={nextInner} W={W} H={H} />
-          <Animated.View style={[styles.slot, { backgroundColor: colors.surface }, coverBox]}>
-            <Animated.View style={[styles.par, { left: (W - H) / 2, width: H, height: H }, coverInner]}>
-              <KenBurns song={song} />
+          <Neighbor song={prevSong} style={prevStyle} shade={prevShade} W={W} H={H} />
+          <Neighbor song={nextSong} style={nextStyle} shade={nextShade} W={W} H={H} />
+          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, curFace]}>
+            <Animated.View style={[styles.slot, { backgroundColor: colors.surface }, coverBox]}>
+              <Animated.View style={[styles.par, { left: (W - H) / 2, width: H, height: H }, coverInner]}>
+                <Animated.View style={[StyleSheet.absoluteFill, coverTilt]}>
+                  <KenBurns song={song} />
+                </Animated.View>
+              </Animated.View>
+              <PauseDim />
+              <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.black, curShade]} />
             </Animated.View>
-            <PauseDim />
           </Animated.View>
           <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, shade]}>
             <PhotoFade edge="top" />
@@ -508,13 +547,13 @@ function MiniDisc({ uri, seed, visible }: { uri: string | null | undefined; seed
 function Neighbor({
   song,
   style,
-  inner,
+  shade,
   W,
   H,
 }: {
   song: MusicInfo | null;
   style: object;
-  inner: object;
+  shade: object;
   W: number;
   H: number;
 }) {
@@ -523,9 +562,10 @@ function Neighbor({
   if (!song) return null;
   return (
     <Animated.View style={[styles.side, { width: W, height: H, backgroundColor: colors.surface }, style]}>
-      <Animated.View style={[styles.par, { left: (W - H) / 2, width: H, height: H }, inner]}>
+      <View style={[styles.par, { left: (W - H) / 2, width: H, height: H }]}>
         <Cover uri={cover} seed={song.name} style={StyleSheet.absoluteFill} />
-      </Animated.View>
+      </View>
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.black, shade]} />
     </Animated.View>
   );
 }

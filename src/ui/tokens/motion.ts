@@ -85,8 +85,8 @@ export const choreography = {
    * mini 唱片是圆的，长不成方形的整屏封面，在进度 thumbFade 之前和封面交叉淡化
    */
   expand: { underScale: 0.05, uiStart: 0.55, thumbFade: 0.08 },
-  /** I4 切歌：内层图片反向视差、文字跟随比例 */
-  swipe: { imageParallax: 0.4, textFollow: 0.3 },
+  /** I4 切歌：文字跟随比例（封面的转法见 depth.cube） */
+  swipe: { textFollow: 0.3 },
   /** 上拉歌词：封面放大比例、上移距离 */
   lyrics: { coverZoom: 0.06, coverLift: 36, lyricRise: 60 },
   /** mini 条的唱片：转一圈的时长（真实黑胶 1.8 秒一圈，太快，看着晕） */
@@ -101,6 +101,22 @@ export const choreography = {
   bars: { from: 0.25, to: 1, periods: [900, 760, 1040], offsets: [0, -300, -620] },
   /** 取链中的光圈转一圈的时长、进度条光带扫一遍的时长 */
   loading: { aperture: 1600, scan: 1100, scanWidth: 72 },
+  /**
+   * 3D（2026-11-07 用户要的“炫酷的 3D 效果”）。都只用 transform 的 perspective 和 rotate，不用 WebGL。
+   * perspective 是视点到屏幕的距离（dp），越小透视越强。
+   */
+  depth: {
+    /** 按住封面卡片：朝手指那边倾斜，最多 maxTilt 度，同时缩小到 1 - press */
+    tilt: { maxTilt: 8, press: 0.03, perspective: 800 },
+    /** 按住播放页的大封面：图层倾斜，放大 zoom 盖住倾斜后露出的边 */
+    coverTilt: { maxTilt: 5, zoom: 0.05, perspective: 1200 },
+    /** 切歌：两张封面像立方体的两个面一样转过去，转开的面压暗到 shade */
+    cube: { perspective: 1200, shade: 0.5 },
+    /** 歌词滚筒：半径占歌词区高度的比例，离开中心的行转开、变暗 */
+    drum: { radius: 0.42, perspective: 900 },
+    /** 卡片长按翻面 */
+    flip: { perspective: 1000 },
+  },
 } as const;
 
 /** 减少动效：位移改为瞬时到位，只保留不超过这个时长的淡入淡出 */

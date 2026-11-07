@@ -136,3 +136,47 @@ export function lateFade(t: number, start: number): number {
   'worklet';
   return clamp((t - start) / (1 - start), 0, 1);
 }
+
+// ---------------------------------------------------------------- 3D（DESIGN.md §7.8）
+
+/**
+ * 按住时朝手指倾斜：按在右边，右边往里压（rotateY 为正）；按在上边，上边往里压（rotateX 为正）。
+ * x、y 是手指在元素里的位置，返回角度（度）。
+ */
+export function tiltToward(x: number, y: number, w: number, h: number, max: number): { rx: number; ry: number } {
+  'worklet';
+  if (w <= 0 || h <= 0) return { rx: 0, ry: 0 };
+  const nx = clamp(x / w, 0, 1) - 0.5;
+  const ny = clamp(y / h, 0, 1) - 0.5;
+  return { rx: -ny * 2 * max, ry: nx * 2 * max };
+}
+
+/**
+ * 立方体切歌：边长 W 的立方体绕竖直轴转，每个面平移 offset（当前面是 swipeX，下一首 W + swipeX，上一首 -W + swipeX）。
+ *
+ * Android 上 RN 把 transformOrigin 折进矩阵再拆成 View 的属性，深度方向的平移会丢（View 没有 z 平移），
+ * 所以不能“绕公共边转”。改成每个面绕自己的中心转 angle，再把中心放到真立方体投影的位置 x，
+ * 并按它离屏幕的远近缩放 scale 来代替推远。perspective 是视点距离（dp）。
+ */
+export function cubeFace(offset: number, width: number, perspective: number): { angle: number; x: number; scale: number } {
+  'worklet';
+  if (width <= 0) return { angle: 0, x: 0, scale: 1 };
+  const a = (clamp(offset / width, -1, 1) * Math.PI) / 2;
+  const half = width / 2;
+  const z = half * (Math.cos(a) - 1); // <= 0，往屏幕里
+  const scale = perspective / (perspective - z);
+  return { angle: (a * 180) / Math.PI, x: half * Math.sin(a) * scale, scale };
+}
+
+/**
+ * 歌词滚筒：离中心 d 像素的行在半径 r 的圆柱面上。返回绕 X 轴的角度（度，下面的行下沿往里倒为负）、
+ * 把行拉回圆柱投影位置要补的 translateY、代替推远的缩放，和随角度变暗的系数。转过 90° 的行看不见。
+ */
+export function drumLine(d: number, r: number, perspective: number): { rx: number; dy: number; scale: number; fade: number } {
+  'worklet';
+  if (r <= 0) return { rx: 0, dy: 0, scale: 1, fade: 1 };
+  const theta = clamp(d / r, -Math.PI / 2, Math.PI / 2);
+  // 同样没有 z 平移：越往圆柱后面的行越远，用缩放代替
+  const z = r * (Math.cos(theta) - 1);
+  return { rx: (-theta * 180) / Math.PI, dy: r * Math.sin(theta) - d, scale: perspective / (perspective - z), fade: Math.max(0, Math.cos(theta)) };
+}
