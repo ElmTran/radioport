@@ -7,7 +7,7 @@
  * - swipeX：左右切歌的位移（px）
  *
  * I3 展开：mini 的缩略图就是共享元素，连续长成整屏封面；文字在进度 55% 之后才淡入。
- * I4 切歌：交叉淡化（2026-11-07 用户试过立方体后改的）：当前封面跟手漂一点并淡出，
+ * I4 切歌：交叉淡化（2026-11-07 用户试过立方体后改的）：当前封面原地按拖动比例淡出，
  * 要切到的那首垫在下面，从微微放大落回原大；文字块 0.3 倍跟随并淡出。
  * 按住封面：图层朝手指那边倾斜几度，松手或开始拖动时回正。
  * 上拉歌词：封面淡出并放大 6%，背景换成模糊封面。
@@ -276,12 +276,9 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     };
   });
 
-  // 交叉淡化切歌。当前这首在上面，跟手漂一点、按拖动比例淡出；
+  // 交叉淡化切歌。当前这首在上面，原地按拖动比例淡出（不跟手平移：一移开，下面那张就露出一道硬边）；
   // 要切到的那首垫在下面、不透明（中途不会透出底色变暗），从微微放大落回原大。减少动效时只淡化
-  const curFace = useAnimatedStyle(() => {
-    const p = Math.min(1, Math.abs(swipeX.value) / W);
-    return { opacity: 1 - p, transform: [{ translateX: reducedMotion ? 0 : swipeX.value * swipe.coverFollow }] };
-  });
+  const curFace = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, Math.abs(swipeX.value) / W) }));
   const sideStyle = (k: -1 | 1) =>
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useAnimatedStyle(() => {
