@@ -10,7 +10,9 @@
  * I4 切歌：交叉淡化（2026-11-07 用户试过立方体后改的）：当前封面原地按拖动比例淡出，
  * 要切到的那首垫在下面，从微微放大落回原大；文字块 0.3 倍跟随并淡出。
  * 按钮切歌（上一首、下一首、队列里点）也一样淡过去。
-
+ *
+ * 沉浸式（2026-11-07 用户要的）：在封面上轻点一下，文字、按钮和状态栏都淡出，只剩铺满的封面在慢慢动；
+ * 再点一下回来。沉浸时照样能左右切歌、下拉收起；上拉歌词先退出沉浸。
  *
  * 封面按歌分层（Face，key 是歌曲 id），不是按位置分槽：切歌时只是各层换个角色，
  * 已经加载好的图片不会重新加载。以前是同一个槽换图片地址，expo-image 换地址时先清空再淡入，
@@ -20,7 +22,7 @@
  * 上拉歌词：封面淡出并放大 6%，背景换成模糊封面。
  */
 import { useEffect, useState, type ComponentRef, type RefObject } from 'react';
-import { StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { BackHandler, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   cancelAnimation,
@@ -36,6 +38,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
+import { setStatusBarHidden } from 'expo-status-bar';
 import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 
@@ -49,7 +52,7 @@ import { Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Spinner, Text } from
 import { clamp, lateFade, perMs, playerDragKind, progressVelocity, settleOpen, settleSwipe, tiltToward } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
-import { choreography, curve, fontFamily, hairline, layout, photo, radius, release, space, type } from '@/ui/tokens';
+import { choreography, curve, duration, fontFamily, hairline, layout, photo, radius, release, space, type } from '@/ui/tokens';
 
 import { Lyrics } from './Lyrics';
 
@@ -77,6 +80,9 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
   // 按住封面时的倾斜角（度）
   const tiltX = useSharedValue(0);
   const tiltY = useSharedValue(0);
+  // 沉浸式：1 = 只剩封面。immersive 是给状态栏和无障碍用的离散状态
+  const calm = useSharedValue(0);
+  const [immersive, setImmersive] = useState(false);
 
   // 相邻两首（和真正会切到的一致，随机模式下是预先抽好的那首）。没有时滑动切歌弹回原位
   const prevSong = useNeighbor(-1);
@@ -130,6 +136,27 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     });
   }, [prevSong, song, nextSong, leaving, reducedMotion, faces, fade, ids, canPrev, canNext, swipeX]);
 
+  // 收起播放页（包括返回键收起）时一并退出沉浸
+  const [wasExpanded, setWasExpanded] = useState(expanded);
+  if (wasExpanded !== expanded) {
+    setWasExpanded(expanded);
+    if (!expanded) setImmersive(false);
+  }
+  // 沉浸时藏起状态栏
+  useEffect(() => {
+    setStatusBarHidden(immersive, 'fade');
+    if (!immersive) calm.set(withTiming(0, { duration: duration.move }));
+  }, [immersive, calm]);
+  // 沉浸时返回键先退出沉浸。只在沉浸时注册：后注册的先收到，排在 AppShell 收起播放页的前面
+  useEffect(() => {
+    if (!immersive) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setImmersive(false);
+      return true;
+    });
+    return () => sub.remove();
+  }, [immersive]);
+
   // 淡完就不再画上一首
   useEffect(() => {
     if (!leaving) return;
@@ -169,7 +196,14 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     'worklet';
     springTo(lyricsOpen, 0, 0, reducedMotion);
     springTo(playerOpen, 0, v, reducedMotion);
+    // 沉浸式由 expanded 变 false 时自动退出（见上面），这里不用管
     scheduleOnRN(setExpanded, false);
+  };
+  // 进出沉浸式：文字按钮淡入淡出，只动 opacity
+  const setCalm = (on: boolean) => {
+    'worklet';
+    calm.set(withTiming(on ? 1 : 0, { duration: reducedMotion ? duration.press : duration.move, easing: Easing.bezier(...curve) }));
+    scheduleOnRN(setImmersive, on);
   };
 
   // 两个手势都要按状态开关，只靠子视图的 pointerEvents 拦不住：RNGH 在子视图不接触摸时
@@ -259,6 +293,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
         releaseTilt();
         drag.set(kind);
         if (kind === 'lyr') {
+          if (calm.value > 0) setCalm(false);
           start.set(lyricsOpen.value);
         } else if (kind === 'swipe') {
           cancelAnimation(swipeX);
@@ -294,9 +329,16 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       }
       drag.set('none');
     },
-    onFinalize: () => {
+    onFinalize: (e) => {
       'worklet';
       releaseTilt();
+      // 没拖动就松手是轻点：在封面上（不是按钮、歌词）就进出沉浸式。按钮自己接住了点击，
+      // 这个手势在按钮上也会走到这里，所以按位置排除：沉浸时整屏都是封面，哪里点都退出
+      const tap = drag.value === 'none' && !e.canceled && Math.abs(e.x - downX.value) < release.slop && Math.abs(e.y - downY.value) < release.slop;
+      if (tap && playerOpen.value > 0.98 && lyricsOpen.value < 0.5) {
+        if (calm.value > 0.5) setCalm(false);
+        else if (downY.value > tiltTop && downY.value < tiltBottom) setCalm(true);
+      }
     },
   });
 
@@ -306,11 +348,17 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
   }));
   const dim = useAnimatedStyle(() => ({ opacity: Math.min(1, playerOpen.value * 1.3) * photo.playerDim }));
   const blur = useAnimatedStyle(() => ({ opacity: lyricsOpen.value * playerOpen.value }));
-  const shade = useAnimatedStyle(() => ({ opacity: clamp((playerOpen.value - 0.3) / 0.7, 0, 1) }));
-  const ui = useDerivedValue(() => lateFade(playerOpen.value, expand.uiStart));
+  // 沉浸时上下两道压暗也去掉，封面完整露出来
+  const shade = useAnimatedStyle(() => ({ opacity: clamp((playerOpen.value - 0.3) / 0.7, 0, 1) * (1 - calm.value) }));
+  const ui = useDerivedValue(() => lateFade(playerOpen.value, expand.uiStart) * (1 - calm.value));
   const swipeFade = useDerivedValue(() => 1 - Math.min(1, (Math.abs(swipeX.value) / W) * 1.8));
 
-  const head = useAnimatedStyle(() => ({ opacity: ui.value, transform: [{ translateY: (1 - ui.value) * -12 }] }));
+  // ui 在沉浸时是 0：按钮这时看不见，也不能点（点哪里都是退出沉浸）
+  const head = useAnimatedStyle(() => ({
+    opacity: ui.value,
+    transform: [{ translateY: (1 - ui.value) * -12 }],
+    pointerEvents: calm.value > 0.01 ? 'none' : 'auto',
+  }));
   const kicker = useAnimatedStyle(() => ({ opacity: 1 - lyricsOpen.value }));
   const compact = useAnimatedStyle(() => ({
     opacity: lyricsOpen.value * ui.value,
@@ -323,7 +371,11 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       { translateY: (1 - ui.value) * 24 - lyricsOpen.value * 30 },
     ],
   }));
-  const lift = useAnimatedStyle(() => ({ opacity: ui.value, transform: [{ translateY: (1 - ui.value) * 30 }] }));
+  const lift = useAnimatedStyle(() => ({
+    opacity: ui.value,
+    transform: [{ translateY: (1 - ui.value) * 30 }],
+    pointerEvents: calm.value > 0.01 ? 'none' : 'auto',
+  }));
   const hint = useAnimatedStyle(() => ({ opacity: ui.value * (1 - lyricsOpen.value) * swipeFade.value }));
   const lyricsVisible = useDerivedValue(() => lyricsOpen.value * ui.value);
 
