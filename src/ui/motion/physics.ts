@@ -152,23 +152,6 @@ export function tiltToward(x: number, y: number, w: number, h: number, max: numb
 }
 
 /**
- * 立方体切歌：边长 W 的立方体绕竖直轴转，每个面平移 offset（当前面是 swipeX，下一首 W + swipeX，上一首 -W + swipeX）。
- *
- * Android 上 RN 把 transformOrigin 折进矩阵再拆成 View 的属性，深度方向的平移会丢（View 没有 z 平移），
- * 所以不能“绕公共边转”。改成每个面绕自己的中心转 angle，再把中心放到真立方体投影的位置 x，
- * 并按它离屏幕的远近缩放 scale 来代替推远。perspective 是视点距离（dp）。
- */
-export function cubeFace(offset: number, width: number, perspective: number): { angle: number; x: number; scale: number } {
-  'worklet';
-  if (width <= 0) return { angle: 0, x: 0, scale: 1 };
-  const a = (clamp(offset / width, -1, 1) * Math.PI) / 2;
-  const half = width / 2;
-  const z = half * (Math.cos(a) - 1); // <= 0，往屏幕里
-  const scale = perspective / (perspective - z);
-  return { angle: (a * 180) / Math.PI, x: half * Math.sin(a) * scale, scale };
-}
-
-/**
  * 歌词滚筒：离中心 d 像素的行在半径 r 的圆柱面上。返回绕 X 轴的角度（度，下面的行下沿往里倒为负）、
  * 把行拉回圆柱投影位置要补的 translateY、代替推远的缩放，和随角度变暗的系数。转过 90° 的行看不见。
  */

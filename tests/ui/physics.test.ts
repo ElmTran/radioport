@@ -1,7 +1,6 @@
 import { describe, expect, it } from '@jest/globals';
 
 import {
-  cubeFace,
   drumLine,
   lateFade,
   parallaxOffset,
@@ -156,26 +155,6 @@ describe('3D', () => {
     // 手指滑到框外不超过最大角度；没量到尺寸时不倾斜
     expect(tiltToward(300, -50, 100, 100, 8)).toEqual({ rx: 8, ry: 8 });
     expect(tiltToward(10, 10, 0, 0, 8)).toEqual({ rx: 0, ry: 0 });
-  });
-
-  it('立方体：转开的面绕自己的中心转，位置和大小按真立方体投影算', () => {
-    const W = 400;
-    const P = 1200;
-    expect(cubeFace(0, W, P)).toEqual({ angle: 0, x: 0, scale: 1 });
-    const cur = cubeFace(-200, W, P);
-    const next = cubeFace(W - 200, W, P);
-    expect(cur.angle).toBeCloseTo(-45);
-    expect(next.angle).toBeCloseTo(45);
-    // 两个面对称地分在两边，一样远
-    expect(cur.x).toBeCloseTo(-next.x);
-    expect(cur.scale).toBeCloseTo(next.scale);
-    expect(cur.scale).toBeLessThan(1);
-    // 转到侧面时贴着左边缘，被推得更远
-    const gone = cubeFace(-W, W, P);
-    expect(gone.angle).toBeCloseTo(-90);
-    expect(gone.scale).toBeCloseTo(P / (P + W / 2));
-    expect(gone.x).toBeCloseTo((-W / 2) * gone.scale);
-    expect(cubeFace(-3 * W, W, P).angle).toBeCloseTo(-90);
   });
 
   it('滚筒：中心的行不转，越远转得越多、越暗，超过 90° 就看不见', () => {

@@ -5,6 +5,8 @@
 import { create } from 'zustand';
 import { makeMutable } from 'react-native-reanimated';
 
+import { springTo } from '@/ui/motion/spring';
+
 import type { Board, SonglistItem, SonglistTag } from '@/core/sdk/types';
 import type { MusicInfo, OnlineSource } from '@/core/types/music';
 
@@ -88,3 +90,9 @@ export const useShell = create<ShellStore>((set) => ({
   playerExpanded: false,
   setPlayerExpanded: (playerExpanded) => set({ playerExpanded }),
 }));
+
+/** 展开播放页（点 mini 条、在列表里点歌之后）。reduced 来自 useTheme().reducedMotion */
+export function expandPlayer(reduced: boolean): void {
+  springTo(playerOpen, 1, 0, reduced);
+  useShell.getState().setPlayerExpanded(true);
+}

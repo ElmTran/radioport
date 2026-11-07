@@ -8,9 +8,9 @@ import type { OnlineSource } from '@/core/types/music';
 import { platformName, PlatformTabs } from '@/features/common/PlatformTabs';
 import { SongRow } from '@/features/common/SongRow';
 import { PagedStatus, Status } from '@/features/common/Status';
+import { usePlayFromList } from '@/features/common/play';
 import { TAB_SEARCH, useShell } from '@/features/shell/state';
 import { nearBottom, useAsync, usePaged } from '@/store/async';
-import { usePlayer } from '@/store/player';
 import { useSearchHistory } from '@/store/search-history';
 import { sdk } from '@/store/services';
 import { albumOf, remember } from '@/store/songs';
@@ -31,7 +31,7 @@ export function SearchPage({ bottomInset }: { bottomInset: number }) {
   const history = useSearchHistory((s) => s.list);
   const addHistory = useSearchHistory((s) => s.add);
   const clearHistory = useSearchHistory((s) => s.clear);
-  const playList = usePlayer((s) => s.playList);
+  const playFromList = usePlayFromList();
   const openSheet = useShell((s) => s.openSheet);
   const visited = useShell((s) => s.visited.includes(TAB_SEARCH));
   const platName = platformName(plat);
@@ -190,7 +190,7 @@ export function SearchPage({ bottomInset }: { bottomInset: number }) {
                 padded={false}
                 showQuality
                 last={i === results.items.length - 1}
-                onPress={() => playList(results.items, i, `搜索：${submitted}`)}
+                onPress={() => playFromList(results.items, i, `搜索：${submitted}`)}
                 onMore={() => openSheet({ kind: 'song', songId: s.id })}
               />
             );

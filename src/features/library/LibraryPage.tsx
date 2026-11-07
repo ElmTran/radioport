@@ -9,9 +9,9 @@ import Animated, { useAnimatedScrollHandler, useSharedValue, type SharedValue } 
 import type { Playlist } from '@/core/data/library';
 import { CardBack, FlipCover, flipCard, playFrom, unflipCards, useIsFlipped } from '@/features/common/FlipCard';
 import { SongRow } from '@/features/common/SongRow';
+import { usePlayFromList } from '@/features/common/play';
 import { useShell } from '@/features/shell/state';
 import { playlistSongs, useHistory, usePlaylists, usePlaylistSummary } from '@/store/library';
-import { usePlayer } from '@/store/player';
 import { albumOf } from '@/store/songs';
 import { Icon, Kicker, ParallaxCover, Pressable, Text, TiltPressable } from '@/ui/components';
 import { icon, layout, space } from '@/ui/tokens';
@@ -37,7 +37,7 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
   };
   const push = useShell((s) => s.push);
   const openSheet = useShell((s) => s.openSheet);
-  const playList = usePlayer((s) => s.playList);
+  const playFromList = usePlayFromList();
   const playlists = usePlaylists();
   const recent = useHistory(RECENT_SHOWN);
 
@@ -115,7 +115,7 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
                   sub={album ? `${s.singer} · ${album}` : s.singer}
                   padded={false}
                   last={i === recent.length - 1}
-                  onPress={() => playList(recent, i, '最近播放')}
+                  onPress={() => playFromList(recent, i, '最近播放')}
                   onMore={() => openSheet({ kind: 'song', songId: s.id })}
                 />
               );

@@ -21,6 +21,7 @@ import { platformName } from '@/features/common/PlatformTabs';
 import { SongRow } from '@/features/common/SongRow';
 import { SwipeRow } from '@/features/common/SwipeRow';
 import { PagedStatus, Status } from '@/features/common/Status';
+import { usePlayFromList } from '@/features/common/play';
 import { openLibraryDialog } from '@/features/library/actions';
 import { EMPTY_COVER_FROM, usePlaylistCover } from '@/features/library/util';
 import { usePaged, type PagedHandle } from '@/store/async';
@@ -156,7 +157,7 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
   const selectFrame = useGlassFrame({ radius: radius.panel });
   const pop = useShell((s) => s.pop);
   const openSheet = useShell((s) => s.openSheet);
-  const playList = usePlayer((s) => s.playList);
+  const playFromList = usePlayFromList();
   const [saving, setSaving] = useState(false);
   // 直接从原生滚动视图读偏移：FlashList 自己要用 onScroll，worklet 处理器传不进去
   const listRef = useAnimatedRef<FlashListRef<MusicInfo>>();
@@ -228,7 +229,7 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
               }
               // 搜索时键盘会挡住 mini 条，点歌就是搜完了
               Keyboard.dismiss();
-              playList(rows, index, model.title);
+              playFromList(rows, index, model.title);
             }}
             onMore={() => openSheet({ kind: 'song', songId: item.id, playlistId: localId })}
           />
@@ -267,7 +268,7 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
               ) : null}
               <View style={styles.actions}>
                 <Pressable
-                  onPress={() => songs.length && playList(songs, 0, model.title)}
+                  onPress={() => songs.length && playFromList(songs, 0, model.title)}
                   style={[styles.pill, { borderColor: colors.hairStrong }, !songs.length && styles.disabled]}
                   accessibilityState={{ disabled: !songs.length }}
                 >
