@@ -333,8 +333,9 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       'worklet';
       releaseTilt();
       // 没拖动就松手是轻点：在封面上（不是按钮、歌词）就进出沉浸式。按钮自己接住了点击，
-      // 这个手势在按钮上也会走到这里，所以按位置排除：沉浸时整屏都是封面，哪里点都退出
-      const tap = drag.value === 'none' && !e.canceled && Math.abs(e.x - downX.value) < release.slop && Math.abs(e.y - downY.value) < release.slop;
+      // 这个手势在按钮上也会走到这里，所以按位置排除：沉浸时整屏都是封面，哪里点都退出。
+      // 没拖起来的 pan 松手时是 FAILED，canceled 为 true，所以不能用 canceled 判断
+      const tap = drag.value === 'none' && Math.abs(e.x - downX.value) < release.slop && Math.abs(e.y - downY.value) < release.slop;
       if (tap && playerOpen.value > 0.98 && lyricsOpen.value < 0.5) {
         if (calm.value > 0.5) setCalm(false);
         else if (downY.value > tiltTop && downY.value < tiltBottom) setCalm(true);
