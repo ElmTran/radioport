@@ -23,9 +23,12 @@ const DIR = join(__dirname, '../../.local/sources');
 const scripts = existsSync(DIR) ? readdirSync(DIR).filter((f) => f.endsWith('.js')) : [];
 const E2E = process.env.RADIOPORT_E2E === '1';
 
+// 没有脚本（比如 CI 上）就整组跳过。不能只靠 describe.skip：里面一个用例都没有时 jest 会报错
 const d = scripts.length ? describe : describe.skip;
 
 d('真实音源脚本', () => {
+  if (!scripts.length) it('.local/sources 里没有脚本', () => {});
+
   beforeAll(() => {
     setPlatform(
       createNodePlatform(
