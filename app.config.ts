@@ -25,14 +25,14 @@ const config: ExpoConfig = {
   plugins: [
     // 曲库接口（比如酷我搜索）和音源返回的播放链接有不少是 http，release 包默认禁止明文流量
     ['expo-build-properties', { android: { usesCleartextTraffic: true } }],
-    // 启动图：唱片居中，底色跟随系统深浅色（和 tokens 的 bg 一致）
+    // 启动图：Android 12 起系统一定会画，关不掉。2026-11-07 用户觉得直接打开更好，
+    // 所以不放图标，只有和 App 一样的底色（tokens 的 bg），看起来就是直接打开。
+    // 深浅色按 App 自己的设置走：src/platform/night-mode.ts 把设置告诉系统
     [
       'expo-splash-screen',
       {
-        image: './assets/images/splash-icon.png',
-        imageWidth: 200,
         backgroundColor: '#f5f8fc',
-        dark: { image: './assets/images/splash-icon.png', backgroundColor: '#0b0b0c' },
+        dark: { backgroundColor: '#0b0b0c' },
       },
     ],
     'expo-router',
