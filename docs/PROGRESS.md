@@ -34,6 +34,8 @@
   - **子视图 `pointerEvents: none` 拦不住检测层自己的手势**（`GestureHandlerOrchestrator` 的 BOX_NONE 分支）。隐藏状态的手势必须用 `enabled` 关掉，否则全屏的 pan 激活后会取消下层所有滚动。
   - worklet 在创建时捕获外部变量，声明写在手势后面捕获到的是 `undefined`，ESLint 不报。
   - `git checkout` 还原临时代码会连未提交的改动一起丢，测量代码用 `git diff > patch`、`git apply -R`。
+  - `adb shell input motionevent DOWN/MOVE/UP` 能拖住不放、方便截中间状态，但几乎没有速度，按位置判定的手势（右滑返回要过半屏）会弹回。测“滑完会怎样”用 `input swipe`。
+  - `screenrecord` 会录到启动前的桌面，录完只留 Radioport 的帧，其余删掉（手机是用户自己的）。
 
 ### 0.3 接下来
 
