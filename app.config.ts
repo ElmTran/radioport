@@ -1,11 +1,18 @@
 import type { ExpoConfig } from 'expo/config';
 
+import pkg from './package.json';
+
+// 版本号只在 package.json 里改。versionCode 由它算出来（1.2.3 → 10203），每次发版都会变大，才能覆盖安装
+const version: string = pkg.version;
+const [major = 0, minor = 0, patch = 0] = version.split('.').map((n) => parseInt(n, 10));
+const versionCode = major * 10000 + minor * 100 + patch;
+
 // 只出 Android APK。原生配置都写在这里，不手改 android/（由 expo prebuild 生成）。
 const config: ExpoConfig = {
   name: 'Radioport',
   slug: 'radioport',
   scheme: 'radioport',
-  version: '0.1.0',
+  version,
   orientation: 'portrait',
   platforms: ['android'],
   icon: './assets/images/icon.png',
@@ -14,6 +21,7 @@ const config: ExpoConfig = {
   backgroundColor: '#0b0b0c',
   android: {
     package: 'com.elmtran.radioport',
+    versionCode,
     // 图标是一张唱片，源文件（SVG）在 assets/icon/
     adaptiveIcon: {
       backgroundColor: '#0b0b0c',
