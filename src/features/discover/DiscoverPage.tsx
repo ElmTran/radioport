@@ -2,7 +2,7 @@
  * S3 发现：平台切换、排行榜两列 3:2 卡片、歌单广场两列瀑布流（滚动到底加载下一页）。
  * 榜单没有封面图，用榜单名生成的渐变（Cover 的兜底）。
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { useAnimatedScrollHandler, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -62,11 +62,13 @@ export function DiscoverPage({ bottomInset }: { bottomInset: number }) {
   useEffect(() => {
     loadMoreRef.current = lists.loadMore;
   });
+  // 必须是在 JS 这边定义的函数：在 worklet 里现写一个箭头函数交给 scheduleOnRN，Worklets 会直接让 App 崩溃
+  const loadMore = useCallback(() => loadMoreRef.current(), []);
   const nearEnd = useSharedValue(false);
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.set(e.contentOffset.y);
     const near = e.contentOffset.y + e.layoutMeasurement.height * 2 >= e.contentSize.height;
-    if (near && !nearEnd.value) scheduleOnRN(() => loadMoreRef.current());
+    if (near && !nearEnd.value) scheduleOnRN(loadMore);
     nearEnd.set(near);
   });
 
