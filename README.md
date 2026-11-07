@@ -1,24 +1,61 @@
 # Radioport
 
-个人自用的 Android 音乐播放器。兼容 [LX Music](https://github.com/lyswhut/lx-music-mobile) 的自定义源，支持酷我、酷狗、QQ 音乐、网易云、咪咕五个平台。
+个人自用的 Android 音乐播放器。兼容 [LX Music](https://github.com/lyswhut/lx-music-mobile) 的自定义源，支持网易云、酷我、酷狗、QQ 音乐、咪咕五个平台。
 
 名字来自《赛博朋克2077》里的随身收音机。
 
-## 文档
+## 功能
 
-| 文档 | 内容 |
-|---|---|
-| [docs/PRD.md](docs/PRD.md) | 功能范围、音源兼容契约、取链流程、数据模型 |
-| [docs/DESIGN.md](docs/DESIGN.md) | 视觉基调、UI 与动效候选方案、设计示例的产出规范 |
-| [docs/TECH.md](docs/TECH.md) | 技术栈、目录结构、LX 代码复用清单、性能规则、开发与验证流程 |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | 里程碑与验收标准 |
-| [docs/PROGRESS.md](docs/PROGRESS.md) | 当前进度、未验证项、待办 |
-| [AGENTS.md](AGENTS.md) | 给 AI agent 的工作规则 |
+- 搜索、排行榜、歌单广场，用链接打开歌单
+- 导入 LX 自定义源，取不到链接时自动换到其他平台的同一首歌
+- 我喜欢、自建歌单、收藏在线歌单、最近播放，导入 LX 的备份
+- 逐字歌词、翻译、罗马音
+- 后台播放，通知栏和锁屏控制，听过的歌有缓存
 
-## 状态
+## 安装
 
-M0 进行中：工程骨架、字体和设计 token 已完成，还没在真机上验证。界面方向已选定 B 片 + M2 跟手。进度见 [docs/PROGRESS.md](docs/PROGRESS.md)。
+在 [Releases](../../releases) 下载 `radioport-v*.apk`，在手机上打开安装。只编了 arm64-v8a，近几年的手机都能装。
+
+## 开发
+
+需要 Node 24 以上、JDK 17、Android SDK（`ANDROID_HOME`）。
+
+```bash
+npm ci
+npx tsc --noEmit && npm run lint && npx jest
+CI=1 npx expo prebuild -p android --clean
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+```
+
+APK 在 `android/app/build/outputs/apk/release/`。代码规则见 [AGENTS.md](AGENTS.md)。
+
+## 发版
+
+1. 改 `package.json` 的 `version`（比如 `1.0.1`），提交。
+2. 打 tag 并推上去：
+
+   ```bash
+   git tag v1.0.1 && git push origin main v1.0.1
+   ```
+
+3. GitHub Actions（`.github/workflows/release.yml`）会跑检查、编 APK、用发布密钥签名，发到 Releases。tag 和 `package.json` 的版本对不上时会直接失败。
+
+### 签名
+
+发布包用自己的密钥签名，同一把密钥签的新版本才能覆盖安装。密钥和密码不进 git，放在：
+
+- 本机：`.local/release/radioport-release.jks` 和 `.local/release/keystore.properties`。本地打包时 `plugins/with-release-signing.js` 会自动用上；没有这两个文件时退回调试密钥。
+- GitHub：仓库的 Settings → Secrets and variables → Actions，四个 secret：
+
+  | 名字 | 内容 |
+  |---|---|
+  | `RADIOPORT_KEYSTORE_BASE64` | `.jks` 文件的 base64 |
+  | `RADIOPORT_STORE_PASSWORD` | 密钥库密码 |
+  | `RADIOPORT_KEY_ALIAS` | 密钥别名 |
+  | `RADIOPORT_KEY_PASSWORD` | 密钥密码 |
+
+**密钥丢了就没法再发能覆盖安装的新版本**，只能卸载重装（数据会丢）。请另外备份 `.jks` 和密码。
 
 ## 致谢
 
-曲库与自定义源逻辑移植自 LX Music Mobile（Apache-2.0）。
+曲库与自定义源的兼容参考了 LX Music Mobile（Apache-2.0）的实现。
