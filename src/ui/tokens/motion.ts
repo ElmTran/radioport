@@ -86,9 +86,10 @@ export const choreography = {
    */
   expand: { underScale: 0.05, uiStart: 0.55, thumbFade: 0.08 },
   /**
-   * I4 切歌（交叉淡化）：文字跟手的比例，要切到的那首从 1 + incomingZoom 落回原大
+   * I4 切歌（交叉淡化）：文字跟手的比例，要切到的那首从 1 + incomingZoom 落回原大；
+   * 按钮切歌时上一首淡出的时长（减少动效时 fadeReduced）
    */
-  swipe: { textFollow: 0.3, incomingZoom: 0.06 },
+  swipe: { textFollow: 0.3, incomingZoom: 0.06, fade: 420, fadeReduced: 160 },
   /** 上拉歌词：封面放大比例、上移距离 */
   lyrics: { coverZoom: 0.06, coverLift: 36, lyricRise: 60 },
   /** mini 条的唱片：转一圈的时长（真实黑胶 1.8 秒一圈，太快，看着晕） */

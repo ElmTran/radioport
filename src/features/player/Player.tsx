@@ -9,10 +9,17 @@
  * I3 展开：mini 的缩略图就是共享元素，连续长成整屏封面；文字在进度 55% 之后才淡入。
  * I4 切歌：交叉淡化（2026-11-07 用户试过立方体后改的）：当前封面原地按拖动比例淡出，
  * 要切到的那首垫在下面，从微微放大落回原大；文字块 0.3 倍跟随并淡出。
+ * 按钮切歌（上一首、下一首、队列里点）也一样淡过去。
+
+ *
+ * 封面按歌分层（Face，key 是歌曲 id），不是按位置分槽：切歌时只是各层换个角色，
+ * 已经加载好的图片不会重新加载。以前是同一个槽换图片地址，expo-image 换地址时先清空再淡入，
+ * 每次切歌都会闪一下。各层的角色放在 shared value 里（faces）。滑动切歌结束时位移停在一整屏，
+ * 画面已经是下一首；React 换歌后，角色和位移归零在 UI 线程的同一帧里改，画面一帧都不变。
  * 按住封面：图层朝手指那边倾斜几度，松手或开始拖动时回正。
  * 上拉歌词：封面淡出并放大 6%，背景换成模糊封面。
  */
-import { useEffect, type ComponentRef, type RefObject } from 'react';
+import { useEffect, useState, type ComponentRef, type RefObject } from 'react';
 import { StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
@@ -25,9 +32,10 @@ import Animated, {
   useSharedValue,
   withRepeat,
   withTiming,
+  type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { scheduleOnRN } from 'react-native-worklets';
+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
 import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 
@@ -36,7 +44,7 @@ import type { MusicInfo } from '@/core/types/music';
 import { toggleLove, useIsLoved } from '@/store/library';
 import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong, useNeighbor, type LoadPhase } from '@/store/player';
 import { durationMs, formatTime, positionMs, progressOf } from '@/store/progress';
-import { albumOf, useCoverUrl } from '@/store/songs';
+import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Spinner, Text } from '@/ui/components';
 import { clamp, lateFade, perMs, playerDragKind, progressVelocity, settleOpen, settleSwipe, tiltToward } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
@@ -75,23 +83,82 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
   const nextSong = useNeighbor(1);
   const canPrev = useSharedValue(false);
   const canNext = useSharedValue(false);
+
+  // ---------------------------------------------------------------- 封面分层
+  // 切歌时上一首当前歌要淡出（按钮切歌），记在 leaving 里，淡完再去掉。滑动切歌时它已经淡没了，不用再淡
+  const [shown, setShown] = useState<{ id: string | null; leaving: MusicInfo | null; swipedTo: string | null }>({
+    id: song?.id ?? null,
+    leaving: null,
+    swipedTo: null,
+  });
+  if (song && song.id !== shown.id) {
+    const before = shown.id ? getSong(shown.id) : undefined;
+    setShown({ id: song.id, leaving: shown.swipedTo === song.id || !before ? null : before, swipedTo: null });
+  }
+  const leaving = shown.leaving && shown.leaving.id !== song?.id ? shown.leaving : null;
+  // 各层的先后按第一次出现排，之后不变：React 调整 keyed 子元素的顺序会把原生 View 拆下来再插回去，
+  // 图片可能重新加载。谁盖在谁上面用 zIndex（Face 里按角色给）
+  const present = uniqueSongs([prevSong, song, nextSong, leaving]);
+  const [order, setOrder] = useState<string[]>([]);
+  const kept = order.filter((id) => present.some((s) => s.id === id));
+  const added = present.filter((s) => !order.includes(s.id)).map((s) => s.id);
+  if (added.length || kept.length !== order.length) setOrder([...kept, ...added]);
+  const faces = useSharedValue<FaceState>(faceState(prevSong, song, nextSong, null));
+  const fade = useSharedValue(1);
+  const ids = useSharedValue({ prev: prevSong?.id ?? null, next: nextSong?.id ?? null, cur: song?.id ?? null });
+
   useEffect(() => {
-    canPrev.set(!!prevSong);
-    canNext.set(!!nextSong);
-  }, [prevSong, nextSong, canPrev, canNext]);
-  const swipeTo = (dir: 1 | -1) => skip(dir, { restart: false });
+    const state = faceState(prevSong, song, nextSong, leaving);
+    const next = { prev: prevSong?.id ?? null, next: nextSong?.id ?? null, cur: song?.id ?? null };
+    const hasPrev = !!prevSong;
+    const hasNext = !!nextSong;
+    const startFade = !!leaving;
+    const fadeMs = reducedMotion ? choreography.swipe.fadeReduced : choreography.swipe.fade;
+    // 一次在 UI 线程改完：角色、淡出、滑动位移归零要在同一帧生效，不然会先闪回上一首
+    scheduleOnUI(() => {
+      'worklet';
+      const songChanged = ids.value.cur !== next.cur;
+      canPrev.set(hasPrev);
+      canNext.set(hasNext);
+      ids.set(next);
+      if (startFade) {
+        fade.set(0);
+        fade.set(withTiming(1, { duration: fadeMs }));
+      }
+      faces.set(state);
+      if (songChanged) swipeX.set(0);
+    });
+  }, [prevSong, song, nextSong, leaving, reducedMotion, faces, fade, ids, canPrev, canNext, swipeX]);
+
+  // 淡完就不再画上一首
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(
+      () => setShown((s) => (s.leaving?.id === leaving.id ? { ...s, leaving: null } : s)),
+      (reducedMotion ? choreography.swipe.fadeReduced : choreography.swipe.fade) + 80,
+    );
+    return () => clearTimeout(t);
+  }, [leaving, reducedMotion]);
+
+  // 滑动切歌到头：UI 线程这边画面已经是下一首了，记一下，React 换歌时不再淡一遍
+  const swipeTo = (dir: 1 | -1) => {
+    const s = usePlayer.getState();
+    const i = dir === 1 ? s.upNext : s.upPrev;
+    const target = i === null ? null : (s.queue[i] ?? null);
+    setShown((v) => ({ ...v, swipedTo: target }));
+    skip(dir, { restart: false });
+  };
 
   // mini 条出现（I2）
   useEffect(() => {
     springTo(miniShow, song ? 1 : 0, 0, reducedMotion);
   }, [song, miniShow, reducedMotion]);
 
-  // 切歌后封面位移归零（新歌已经在中间槽位）
+  // 切歌后 mini 条的位移归零（播放页的位移在上面和封面角色一起归零）
   const songId = song?.id;
   useEffect(() => {
-    swipeX.set(0);
     miniX.set(0);
-  }, [songId, swipeX, miniX]);
+  }, [songId, miniX]);
 
   const open = (v = 0) => {
     'worklet';
@@ -216,6 +283,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
         else
           springTo(swipeX, -dir * W, e.velocityX, reducedMotion, undefined, (done) => {
             'worklet';
+            // 位移停在一整屏（画面已经是下一首），等 React 换歌后再和角色一起归零
             if (done) scheduleOnRN(swipeTo, dir);
           });
       } else if (drag.value === 'close') {
@@ -231,64 +299,6 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       releaseTilt();
     },
   });
-
-  // ---------------------------------------------------------------- 共享元素：当前封面
-  const coverBox = useAnimatedStyle(() => {
-    const p = playerOpen.value;
-    const q = lyricsOpen.value;
-    const t = miniThumbRect.value;
-    const w = t.width + (W - t.width) * p;
-    const h = t.height + (H - t.height) * p;
-    const x = t.x + (0 - t.x) * p;
-    const y = t.y + (0 - t.y) * p;
-    const k = 1 + lyr.coverZoom * q;
-    return {
-      opacity: clamp(p / expand.thumbFade, 0, 1) * (1 - q),
-      width: W,
-      height: H,
-      transform: [
-        { translateX: x + (w / 2) * (1 - k) },
-        { translateY: y - lyr.coverLift * q + (h / 2) * (1 - k) },
-        { scaleX: (w / W) * k },
-        { scaleY: (h / H) * k },
-      ],
-      transformOrigin: 'top left',
-      borderRadius: interpolate(p, [0, 0.2], [radius.thumb, 0], 'clamp'),
-    };
-  });
-  // 内层正方形：反向缩放保持比例
-  const coverInner = useAnimatedStyle(() => {
-    const p = playerOpen.value;
-    const t = miniThumbRect.value;
-    const w = t.width + (W - t.width) * p;
-    const h = t.height + (H - t.height) * p;
-    const sx = w / W;
-    const sy = h / H;
-    const s = Math.max(w, h);
-    return { transform: [{ scaleX: s / (H * sx) }, { scaleY: s / (H * sy) }] };
-  });
-  // 按住时的倾斜：放大一点，盖住倾斜后露出来的边
-  const coverTilt = useAnimatedStyle(() => {
-    const { maxTilt, zoom, perspective } = depth.coverTilt;
-    const a = Math.max(Math.abs(tiltX.value), Math.abs(tiltY.value)) / maxTilt;
-    return {
-      transform: [{ perspective }, { rotateX: `${tiltX.value}deg` }, { rotateY: `${tiltY.value}deg` }, { scale: 1 + zoom * a }],
-    };
-  });
-
-  // 交叉淡化切歌。当前这首在上面，原地按拖动比例淡出（不跟手平移：一移开，下面那张就露出一道硬边）；
-  // 要切到的那首垫在下面、不透明（中途不会透出底色变暗），从微微放大落回原大。减少动效时只淡化
-  const curFace = useAnimatedStyle(() => ({ opacity: 1 - Math.min(1, Math.abs(swipeX.value) / W) }));
-  const sideStyle = (k: -1 | 1) =>
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    useAnimatedStyle(() => {
-      // 往左拖露出下一首，往右拖露出上一首
-      const show = playerOpen.value > 0.999 && swipeX.value * k < -0.5;
-      const p = Math.min(1, Math.abs(swipeX.value) / W);
-      return { opacity: show ? 1 : 0, transform: [{ scale: reducedMotion ? 1 : 1 + swipe.incomingZoom * (1 - p) }] };
-    });
-  const prevStyle = sideStyle(-1);
-  const nextStyle = sideStyle(1);
 
   // ---------------------------------------------------------------- 播放页其余层
   const playerLayer = useAnimatedStyle(() => ({
@@ -348,18 +358,17 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
       <GestureDetector gesture={playerPan}>
         <Animated.View style={[StyleSheet.absoluteFill, playerLayer]}>
           <BlurBackdrop song={song} style={blur} />
-          <Neighbor song={prevSong} style={prevStyle} W={W} H={H} />
-          <Neighbor song={nextSong} style={nextStyle} W={W} H={H} />
-          <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, curFace]}>
-            <Animated.View style={[styles.slot, { backgroundColor: colors.surface }, coverBox]}>
-              <Animated.View style={[styles.par, { left: (W - H) / 2, width: H, height: H }, coverInner]}>
-                <Animated.View style={[StyleSheet.absoluteFill, coverTilt]}>
-                  <KenBurns song={song} />
-                </Animated.View>
-              </Animated.View>
-              <PauseDim />
-            </Animated.View>
-          </Animated.View>
+          {/* 封面各层包在一个容器里，zIndex 只在容器内排：从下到上是相邻两首、当前这首、正在淡出的上一首 */}
+          <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+            {order.map((id) => {
+              const s = present.find((p) => p.id === id);
+              if (!s) return null;
+              const layer = s.id === leaving?.id ? 3 : s.id === song.id ? 2 : 1;
+              return (
+                <Face key={id} song={s} layer={layer} current={s.id === song.id} faces={faces} fade={fade} swipeX={swipeX} tiltX={tiltX} tiltY={tiltY} W={W} H={H} />
+              );
+            })}
+          </View>
           <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, shade]}>
             <PhotoFade edge="top" />
             <PhotoFade edge="bottom" />
@@ -529,21 +538,139 @@ function MiniDisc({ uri, seed, visible }: { uri: string | null | undefined; seed
   );
 }
 
-function Neighbor({ song, style, W, H }: { song: MusicInfo | null; style: object; W: number; H: number }) {
-  const { colors } = useTheme();
-  const cover = useCoverUrl(song);
-  if (!song) return null;
+type FaceState = {
+  /** 歌曲 id → 角色：0 当前，-1 上一首，1 下一首，2 上下都是它（队列只有两首时） */
+  roles: Record<string, number>;
+  /** 正在淡出的上一首（按钮切歌） */
+  leaving: string | null;
+};
+
+function faceState(prev: MusicInfo | null, cur: MusicInfo | null, next: MusicInfo | null, leaving: MusicInfo | null): FaceState {
+  const roles: Record<string, number> = {};
+  if (prev) roles[prev.id] = -1;
+  if (next) roles[next.id] = next.id === prev?.id ? 2 : 1;
+  if (cur) roles[cur.id] = 0;
+  return { roles, leaving: leaving && leaving.id !== cur?.id ? leaving.id : null };
+}
+
+/** 去掉空的和重复的（队列很短时上一首、下一首可能是同一首） */
+function uniqueSongs(list: (MusicInfo | null | undefined)[]): MusicInfo[] {
+  const out: MusicInfo[] = [];
+  for (const s of list) if (s && !out.some((o) => o.id === s.id)) out.push(s);
+  return out;
+}
+
+/**
+ * 一首歌的封面层。所有层结构相同（共享元素展开、倾斜、Ken Burns、暂停压暗），
+ * 角色变了也不会重新挂载，图片不会重新加载。显示与否只看 faces 里的角色和滑动位移。
+ */
+function Face({
+  song,
+  layer,
+  current,
+  faces,
+  fade,
+  swipeX,
+  tiltX,
+  tiltY,
+  W,
+  H,
+}: {
+  song: MusicInfo;
+  /** 叠放层级：1 相邻，2 当前，3 正在淡出 */
+  layer: number;
+  current: boolean;
+  faces: SharedValue<FaceState>;
+  fade: SharedValue<number>;
+  swipeX: SharedValue<number>;
+  tiltX: SharedValue<number>;
+  tiltY: SharedValue<number>;
+  W: number;
+  H: number;
+}) {
+  const { colors, reducedMotion } = useTheme();
+  const id = song.id;
+
+  const face = useAnimatedStyle(() => {
+    const { roles, leaving } = faces.value;
+    if (leaving === id) return { opacity: 1 - fade.value, transform: [{ scale: 1 }] };
+    const r = roles[id];
+    const p = Math.min(1, Math.abs(swipeX.value) / W);
+    const zoom = reducedMotion ? 0 : swipe.incomingZoom;
+    // 当前这首：滑动时按比例淡出；按钮切歌时垫在淡出的上一首下面，从微微放大落回
+    if (r === 0) return { opacity: 1 - p, transform: [{ scale: 1 + zoom * (leaving ? 1 - fade.value : 0) }] };
+    if (r === -1 || r === 1 || r === 2) {
+      // 往左拖露出下一首，往右拖露出上一首
+      const show = playerOpen.value > 0.999 && (r === 2 ? Math.abs(swipeX.value) > 0.5 : swipeX.value * r < -0.5);
+      return { opacity: show ? 1 : 0, transform: [{ scale: 1 + zoom * (1 - p) }] };
+    }
+    return { opacity: 0, transform: [{ scale: 1 }] };
+  });
+
+  // 共享元素：从 mini 唱片的位置长成整屏（相邻的层只在全屏时露出，这时是整屏）
+  const box = useAnimatedStyle(() => {
+    const p = playerOpen.value;
+    const q = lyricsOpen.value;
+    const t = miniThumbRect.value;
+    const w = t.width + (W - t.width) * p;
+    const h = t.height + (H - t.height) * p;
+    const x = t.x + (0 - t.x) * p;
+    const y = t.y + (0 - t.y) * p;
+    const k = 1 + lyr.coverZoom * q;
+    return {
+      opacity: clamp(p / expand.thumbFade, 0, 1) * (1 - q),
+      width: W,
+      height: H,
+      transform: [
+        { translateX: x + (w / 2) * (1 - k) },
+        { translateY: y - lyr.coverLift * q + (h / 2) * (1 - k) },
+        { scaleX: (w / W) * k },
+        { scaleY: (h / H) * k },
+      ],
+      transformOrigin: 'top left',
+      borderRadius: interpolate(p, [0, 0.2], [radius.thumb, 0], 'clamp'),
+    };
+  });
+  // 内层正方形：反向缩放保持比例
+  const inner = useAnimatedStyle(() => {
+    const p = playerOpen.value;
+    const t = miniThumbRect.value;
+    const w = t.width + (W - t.width) * p;
+    const h = t.height + (H - t.height) * p;
+    const sx = w / W;
+    const sy = h / H;
+    const s = Math.max(w, h);
+    return { transform: [{ scaleX: s / (H * sx) }, { scaleY: s / (H * sy) }] };
+  });
+  // 按住时的倾斜，只给当前这首：放大一点，盖住倾斜后露出来的边
+  const tilt = useAnimatedStyle(() => {
+    const { maxTilt, zoom, perspective } = depth.coverTilt;
+    const on = faces.value.roles[id] === 0 && faces.value.leaving !== id ? 1 : 0;
+    const rx = tiltX.value * on;
+    const ry = tiltY.value * on;
+    const a = Math.max(Math.abs(rx), Math.abs(ry)) / maxTilt;
+    return { transform: [{ perspective }, { rotateX: `${rx}deg` }, { rotateY: `${ry}deg` }, { scale: 1 + zoom * a }] };
+  });
+
   return (
-    <Animated.View style={[styles.side, { width: W, height: H, backgroundColor: colors.surface }, style]}>
-      <View style={[styles.par, { left: (W - H) / 2, width: H, height: H }]}>
-        <Cover uri={cover} seed={song.name} style={StyleSheet.absoluteFill} />
-      </View>
+    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { zIndex: layer }, face]}>
+      <Animated.View style={[styles.slot, { backgroundColor: colors.surface }, box]}>
+        <Animated.View style={[styles.par, { left: (W - H) / 2, width: H, height: H }, inner]}>
+          <Animated.View style={[StyleSheet.absoluteFill, tilt]}>
+            <KenBurns song={song} active={current} />
+          </Animated.View>
+        </Animated.View>
+        <PauseDim />
+      </Animated.View>
     </Animated.View>
   );
 }
 
-/** Ken Burns：scale 1 → 1.1 并平移 ±2.4%，26s 往返，暂停时停住；方向由封面 seed 决定 */
-function KenBurns({ song }: { song: MusicInfo }) {
+/**
+ * Ken Burns：scale 1 → 1.1 并平移 ±2.4%，26s 往返，暂停时停住；方向由封面 seed 决定。
+ * 只有当前这首在动；不是当前的层停在原地（每层是一首歌，换歌不用归零）
+ */
+function KenBurns({ song, active }: { song: MusicInfo; active: boolean }) {
   const { reducedMotion } = useTheme();
   const playing = usePlayer((s) => s.state === 'playing');
   const cover = useCoverUrl(song);
@@ -551,18 +678,14 @@ function KenBurns({ song }: { song: MusicInfo }) {
   const { dx, dy } = kbDirection(song.id);
 
   useEffect(() => {
-    t.set(0);
-  }, [song.id, t]);
-
-  useEffect(() => {
-    if (!playing || reducedMotion) {
+    if (!active || !playing || reducedMotion) {
       cancelAnimation(t);
       return;
     }
     const remaining = (1 - (t.value % 1)) * kenBurns.period;
     t.set(withRepeat(withTiming(1, { duration: remaining, easing: Easing.inOut(Easing.ease) }), -1, true));
     return () => cancelAnimation(t);
-  }, [playing, reducedMotion, t]);
+  }, [active, playing, reducedMotion, t]);
 
   const style = useAnimatedStyle(() => ({
     transform: [{ scale: 1 + kenBurns.zoom * t.value }, { translateX: `${dx * t.value}%` }, { translateY: `${dy * t.value}%` }],
@@ -869,7 +992,6 @@ const styles = StyleSheet.create({
   dim: { backgroundColor: '#000' },
   black: { backgroundColor: '#000' },
   slot: { position: 'absolute', left: 0, top: 0, overflow: 'hidden' },
-  side: { position: 'absolute', left: 0, top: 0, overflow: 'hidden' },
   par: { position: 'absolute', top: 0 },
   blurImg: { transform: [{ scale: 1.1 }] },
 
