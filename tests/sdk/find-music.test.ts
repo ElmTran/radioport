@@ -6,6 +6,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { toNewMusicInfo } from '@/core/music/convert';
 import { findMusic, rankCandidates, toMatchTarget, VERSION_MARKERS } from '@/core/sdk/find-music';
+import { allProviders } from '@/core/sdk/registry';
 import type { MusicPage, MusicProvider } from '@/core/sdk/types';
 import type { MusicInfo, MusicInfoOnline, OnlineSource } from '@/core/types/music';
 
@@ -88,6 +89,13 @@ describe('findMusic', () => {
     const original = toSong('kw', ['晴天', '周杰伦', '04:29', ''], 0);
     await findMusic(original, { providers });
     expect(searched).toEqual(['kg']);
+  });
+
+  it('默认平台网易云在前，同样匹配的候选先换到网易云', () => {
+    expect(allProviders().map((p) => p.source)).toEqual(['wy', 'kw', 'kg', 'tx', 'mg']);
+    const t = { name: '晴天', singer: '周杰伦', albumName: '', interval: '04:29' };
+    const [first] = rankCandidates(t, [[toSong('wy', ['晴天', '周杰伦', '04:29', ''], 0)], [toSong('kw', ['晴天', '周杰伦', '04:29', ''], 1)]]);
+    expect(first!.source).toBe('wy');
   });
 
   it('不修改搜索结果', () => {

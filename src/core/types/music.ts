@@ -9,7 +9,8 @@
  * 但 kg 是 `${songId}_${hash}`。
  */
 
-export const ONLINE_SOURCES = ['kw', 'kg', 'tx', 'wy', 'mg'] as const;
+/** 顺序就是优先级：平台切换按这个顺序排，换源时同样匹配程度的候选也按它先后（2026-11-07 用户决定网易云排第一） */
+export const ONLINE_SOURCES = ['wy', 'kw', 'kg', 'tx', 'mg'] as const;
 export type OnlineSource = (typeof ONLINE_SOURCES)[number];
 export type Source = OnlineSource | 'local';
 

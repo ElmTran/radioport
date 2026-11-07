@@ -6,11 +6,12 @@ import { Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { space } from '@/ui/tokens';
 
+/** 和 ONLINE_SOURCES 同序，网易云排第一 */
 export const PLATFORMS = [
+  ['wy', '网易云'],
   ['kw', '酷我'],
   ['kg', '酷狗'],
   ['tx', 'QQ音乐'],
-  ['wy', '网易云'],
   ['mg', '咪咕'],
 ] as const satisfies readonly (readonly [OnlineSource, string])[];
 
