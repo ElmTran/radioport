@@ -37,7 +37,7 @@ import { toggleLove, useIsLoved } from '@/store/library';
 import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong, useNeighbor, type LoadPhase } from '@/store/player';
 import { durationMs, formatTime, positionMs, progressOf } from '@/store/progress';
 import { albumOf, useCoverUrl } from '@/store/songs';
-import { Aperture, Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Text } from '@/ui/components';
+import { Cover, Icon, NowPlayingBars, PhotoFade, Pressable, Spinner, Text } from '@/ui/components';
 import { clamp, lateFade, perMs, playerDragKind, progressVelocity, settleOpen, settleSwipe, tiltToward } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
@@ -836,7 +836,7 @@ function PlayButton({ size, compact }: { size: number; compact?: boolean }) {
         <Icon name="pause" size={iconSize} />
       </Layer>
       <Layer on={state === 'loading'}>
-        <Aperture size={iconSize} spinning={state === 'loading'} />
+        <Spinner size={iconSize} spinning={state === 'loading'} />
       </Layer>
     </Pressable>
   );

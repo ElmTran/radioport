@@ -1,12 +1,12 @@
-export { Aperture } from './Aperture';
 export { Cover, seedHash } from './Cover';
 export { BlurTargetProvider, Card, GlassFill, RoundButton, useGlassFrame } from './Glass';
 export { Grain } from './Grain';
 export { Hairline } from './Hairline';
 export { Icon, type IconName } from './Icon';
 export { NowPlayingBars } from './NowPlayingBars';
-export { PhotoFade } from './PhotoFade';
 export { ParallaxCover } from './ParallaxCover';
+export { PhotoFade } from './PhotoFade';
 export { Pressable } from './Pressable';
+export { Spinner } from './Spinner';
 export { Kicker, Text, type TextProps } from './Text';
 export { TiltPressable } from './TiltPressable';

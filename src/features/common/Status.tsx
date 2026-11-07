@@ -1,13 +1,13 @@
 /** 列表里的状态行：加载中（光圈转动）、出错（可重试）、空、到底（I8） */
 import { StyleSheet, View } from 'react-native';
 
-import { Aperture, Pressable, Text } from '@/ui/components';
+import { Pressable, Spinner, Text } from '@/ui/components';
 import { space } from '@/ui/tokens';
 
 export function Status({ text, busy, onRetry }: { text: string; busy?: boolean; onRetry?: () => void }) {
   return (
     <View style={styles.status}>
-      {busy ? <Aperture size={15} /> : null}
+      {busy ? <Spinner size={15} /> : null}
       <Text variant="ui" ink="inkFaint" style={styles.flex} numberOfLines={2}>
         {text}
       </Text>

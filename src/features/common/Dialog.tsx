@@ -8,7 +8,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { Aperture, GlassFill, Kicker, Pressable, Text, useGlassFrame } from '@/ui/components';
+import { GlassFill, Kicker, Pressable, Spinner, Text, useGlassFrame } from '@/ui/components';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
 import { hairline, layout, radius, space, type } from '@/ui/tokens';
@@ -92,7 +92,7 @@ export function DialogButton({ label, onPress, primary, busy, disabled }: { labe
       accessibilityRole="button"
       style={[styles.button, primary && { borderColor: colors.hairStrong, borderWidth: hairline }]}
     >
-      {busy ? <Aperture size={space.l} /> : null}
+      {busy ? <Spinner size={space.l} /> : null}
       <Text variant="ui" ink={disabled ? 'inkFaint' : primary ? 'inkStrong' : 'inkMuted'}>
         {label}
       </Text>

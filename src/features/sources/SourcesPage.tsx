@@ -13,7 +13,7 @@ import type { SourceEntry, SourceState } from '@/core/source/manager';
 import { PLATFORMS } from '@/features/common/PlatformTabs';
 import { QUALITY_LABEL, usePlayer } from '@/store/player';
 import { errorText, retrySource, setActiveSource, setSourceUpdateAlert, startSources, useSources } from '@/store/sources';
-import { Aperture, Card, Icon, Kicker, Pressable, RoundButton, Text, type IconName } from '@/ui/components';
+import { Card, Icon, type IconName, Kicker, Pressable, RoundButton, Spinner, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, layout, radius, space } from '@/ui/tokens';
 
@@ -158,7 +158,7 @@ function SourceRow({ entry, state, active, onRemove }: { entry: SourceEntry; sta
               ) : null}
             </View>
             <View style={styles.srcMeta}>
-              {busy ? <Aperture size={15} /> : null}
+              {busy ? <Spinner size={15} /> : null}
               <Text variant="uiSmall" ink="inkMuted" numberOfLines={1} style={styles.shrink}>
                 {meta}
               </Text>
@@ -265,7 +265,7 @@ function ImportRow({ icon, label, hint, busy, onPress }: { icon: 'file' | 'link'
   return (
     <Pressable onPress={onPress} disabled={busy} accessibilityRole="button">
       <View style={styles.importRow}>
-        {busy ? <Aperture size={19} /> : <Icon name={icon} size={19} ink="inkMuted" />}
+        {busy ? <Spinner size={19} /> : <Icon name={icon} size={19} ink="inkMuted" />}
         <Text variant="body" ink="ink" style={styles.flex}>
           {label}
         </Text>

@@ -101,8 +101,8 @@ export const choreography = {
   push: { underParallax: 0.28 },
   /** 正在播放的三根竖条 */
   bars: { from: 0.25, to: 1, periods: [900, 760, 1040], offsets: [0, -300, -620] },
-  /** 取链中的光圈转一圈的时长、进度条光带扫一遍的时长 */
-  loading: { aperture: 1600, scan: 1100, scanWidth: 72 },
+  /** 加载中的小唱片转一圈的时长、进度条光带扫一遍的时长 */
+  loading: { spin: 1400, scan: 1100, scanWidth: 72 },
   /**
    * 3D（2026-11-07 用户要的“炫酷的 3D 效果”）。都只用 transform 的 perspective 和 rotate，不用 WebGL。
    * perspective 是视点到屏幕的距离（dp），越小透视越强。
