@@ -14,10 +14,10 @@ const config: ExpoConfig = {
   backgroundColor: '#0b0b0c',
   android: {
     package: 'com.elmtran.radioport',
+    // 图标是一张唱片（2026-11-07 用户选的 B），源文件在 design/icon/
     adaptiveIcon: {
       backgroundColor: '#0b0b0c',
       foregroundImage: './assets/images/android-icon-foreground.png',
-      backgroundImage: './assets/images/android-icon-background.png',
       monochromeImage: './assets/images/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
@@ -25,6 +25,16 @@ const config: ExpoConfig = {
   plugins: [
     // 曲库接口（比如酷我搜索）和音源返回的播放链接有不少是 http，release 包默认禁止明文流量
     ['expo-build-properties', { android: { usesCleartextTraffic: true } }],
+    // 启动图：唱片居中，底色跟随系统深浅色（和 tokens 的 bg 一致）
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/images/splash-icon.png',
+        imageWidth: 200,
+        backgroundColor: '#f5f8fc',
+        dark: { image: './assets/images/splash-icon.png', backgroundColor: '#0b0b0c' },
+      },
+    ],
     'expo-router',
     'expo-image',
     'expo-sqlite',
