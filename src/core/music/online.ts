@@ -1,5 +1,5 @@
 /**
- * 取链、歌词、封面，以及失败时的换源（PRD §5）。行为参考 lx `src/core/music/online.ts`、`utils.ts`。
+ * 取链、歌词、封面，以及失败时的换源。行为参考 lx `src/core/music/online.ts`、`utils.ts`。
  *
  * 依赖都从构造参数注入（音源、缓存、设置、曲库 SDK），这样能在 Node 里用假的依赖测试。
  *
@@ -32,7 +32,7 @@ export type CacheStore = {
 export type OnlineSettings = {
   /** 首选音质 */
   quality: Quality;
-  /** 是否允许自动换源（PRD F8） */
+  /** 是否允许自动换源 */
   allowFallback: boolean;
 };
 
@@ -65,7 +65,7 @@ export class FallbackFailedError extends Error {
   }
 }
 
-/** 音源说"请求过多"时不换源：换了也是同一个音源，只会更忙（PRD §5 第 4 步） */
+/** 音源说"请求过多"时不换源：换了也是同一个音源，只会更忙 */
 export function isTooManyRequests(err: unknown): boolean {
   const msg = err instanceof Error ? err.message : String(err);
   return /服务器繁忙|请求过多|too many requests|\b429\b/i.test(msg);
@@ -172,7 +172,7 @@ export class OnlineMusic {
   // ---------------------------------------------------------------- 播放链接
 
   /**
-   * PRD §5：选音质 → 查缓存 → 调音源 → 失败时换源 → 缓存。
+   * 选音质 → 查缓存 → 调音源 → 失败时换源 → 缓存。
    * quality 不给时按设置的首选音质和歌曲、音源支持的音质算。
    */
   async getMusicUrl(music: MusicInfoOnline, opts: FetchOptions & { quality?: Quality } = {}): Promise<UrlResult> {
@@ -228,7 +228,7 @@ export class OnlineMusic {
     return lyric;
   }
 
-  /** 取不到时抛错，界面显示"暂无歌词"（PRD F5） */
+  /** 取不到时抛错，界面显示"暂无歌词" */
   async getLyric(music: MusicInfoOnline, opts: FetchOptions = {}): Promise<LyricResult> {
     if (!opts.refresh) {
       const cached = this.cachedLyric(music);

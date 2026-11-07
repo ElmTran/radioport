@@ -1,4 +1,4 @@
-/** 搜索历史（PRD F2）：最近 20 条，存在本机（MMKV） */
+/** 搜索历史：最近 20 条，存在本机（MMKV） */
 import { create } from 'zustand';
 
 import { getPlatform } from '@/core/platform';

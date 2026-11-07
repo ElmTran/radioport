@@ -1,6 +1,6 @@
 /**
  * 封面。expo-image 负责磁盘缓存和切换时的交叉淡化。
- * 加载失败或没有地址时，用 seed 生成的低饱和渐变兜底（DESIGN.md §7.6）。
+ * 加载失败或没有地址时，用 seed 生成的低饱和渐变兜底。
  */
 import { Image, type ImageStyle } from 'expo-image';
 import { useState } from 'react';

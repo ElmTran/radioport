@@ -1,5 +1,5 @@
 /**
- * 跟手弹簧：松手后从当前位置和速度出发弹到目标（DESIGN.md §7.5 的主弹簧）。
+ * 跟手弹簧：松手后从当前位置和速度出发弹到目标。
  * 减少动效时直接到位。全部是 worklet，可以在手势回调里调用。
  */
 import { withSpring, withTiming, type SharedValue } from 'react-native-reanimated';

@@ -2,13 +2,13 @@
  * 播放状态（界面层）。
  *
  * 流程：选歌 → 记最近播放 → 播放器已经完整缓存这一首、又有缓存的链接时直接播 →
- * 否则取链（PRD §5，失败时换源）→ 交给原生播放器（src/player，契约见 types.ts）。歌词和封面同时取。
+ * 否则取链（失败时换源）→ 交给原生播放器（src/player，契约见 types.ts）。歌词和封面同时取。
  *
  * 原生只播"当前这一首"。队列、播放模式、取链都在这里；通知栏、锁屏、耳机的上一首 / 下一首
  * 以 remote 事件交回来，和界面上的按钮走同一条路（skip）。
  *
  * 规则：
- * - 进度不进 store，走 Reanimated shared value（TECH.md §5），见 progress.ts。
+ * - 进度不进 store，走 Reanimated shared value，见 progress.ts。
  * - 播放流程里不用 JS 定时器：Android 上 App 在后台时 JS 定时器不走。播完切歌靠播放器的 ended 事件，
  *   定期保存位置靠数 progress 事件。
  * - 切歌规则见 core/player/logic.ts 的 step。"上一首"在这首已经播了超过 3 秒时回到开头

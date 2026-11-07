@@ -25,7 +25,7 @@ import {
   type FailureState,
 } from '@/core/player/logic';
 
-describe('pickQuality（PRD §5 第 1 步）', () => {
+describe('pickQuality', () => {
   const song = { '128k': {}, '320k': {}, flac: {} };
 
   it('首选音质两边都有时直接用', () => {
@@ -207,7 +207,7 @@ describe('音频缓存', () => {
   });
 });
 
-describe('失败策略（PRD F4）', () => {
+describe('失败策略', () => {
   /** 一首歌连续失败，直到决定跳过或停止，返回经历的步骤 */
   const failSong = (s: FailureState, causes: FailureCause[]) => {
     const steps: string[] = [];

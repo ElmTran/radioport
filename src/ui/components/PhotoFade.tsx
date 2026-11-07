@@ -1,5 +1,5 @@
 /**
- * 照片到背景的渐变遮罩（DESIGN.md §7.1）。用 RN 原生的 CSS 渐变，不需要额外依赖。
+ * 照片到背景的渐变遮罩。用 RN 原生的 CSS 渐变，不需要额外依赖。
  */
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 

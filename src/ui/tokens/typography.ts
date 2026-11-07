@@ -1,5 +1,5 @@
 /**
- * 字体和字号 token。来源：DESIGN.md §2.2 + §7.2、§7.3。
+ * 字体和字号 token。
  *
  * 字体在构建时由 expo-font 配置插件内嵌（见 app.config.ts），
  * fontFamily 直接写插件里声明的 family 名。界面字体用系统默认（Roboto + Noto Sans SC），不内嵌。

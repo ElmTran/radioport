@@ -1,5 +1,5 @@
 /**
- * 底部面板：S6 队列、歌曲操作。下拉关闭，按速度决定（DESIGN.md §7.5）。
+ * 底部面板：S6 队列、歌曲操作。下拉关闭，按速度决定。
  */
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -357,7 +357,7 @@ function PickPlaylist({ songs, moveFrom, onDone }: { songs: MusicInfo[]; moveFro
   );
 }
 
-/** 歌单广场的分类（PRD F3）。热门在前，其余按平台给的分组 */
+/** 歌单广场的分类。热门在前，其余按平台给的分组 */
 function TagPicker({ source, current, onPick }: { source: OnlineSource; current: string | null; onPick: (tag: SonglistTag | null) => void }) {
   const openSheet = useShell((s) => s.openSheet);
   const { colors } = useTheme();

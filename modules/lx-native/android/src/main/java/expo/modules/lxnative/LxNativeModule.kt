@@ -9,7 +9,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * lx-native 本地模块（TECH.md §2）：
+ * lx-native 本地模块：
  * - 加密、压缩：曲库 SDK 用的同步函数，实现在 LxCrypto（语义见 src/core/platform.ts，期望值在 tests/fixtures/crypto.json）
  * - 音源沙箱：QuickJS，每个沙箱一条独立线程，见 SourceSandbox
  * - 后台可靠的定时器：RN 的 setTimeout 在 App 退到后台后不再触发（JavaTimerManager 在 onHostPause 时停掉了帧回调），

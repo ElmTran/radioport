@@ -1,5 +1,5 @@
 /**
- * lx 新旧两种歌曲格式的转换（PRD §4.3、§6）。行为和 lx `src/utils/index.ts` 的
+ * lx 新旧两种歌曲格式的转换。行为和 lx `src/utils/index.ts` 的
  * toNewMusicInfo / toOldMusicInfo 一致，由 tests/core/convert.test.ts 的 golden fixture 保证。
  *
  * - 旧格式：曲库接口返回的、音源脚本读取的格式（songmid、types、_types……）

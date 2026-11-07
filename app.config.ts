@@ -14,7 +14,7 @@ const config: ExpoConfig = {
   backgroundColor: '#0b0b0c',
   android: {
     package: 'com.elmtran.radioport',
-    // 图标是一张唱片（2026-11-07 用户选的 B），源文件在 design/icon/
+    // 图标是一张唱片，源文件（SVG）在 assets/icon/
     adaptiveIcon: {
       backgroundColor: '#0b0b0c',
       foregroundImage: './assets/images/android-icon-foreground.png',
@@ -25,8 +25,8 @@ const config: ExpoConfig = {
   plugins: [
     // 曲库接口（比如酷我搜索）和音源返回的播放链接有不少是 http，release 包默认禁止明文流量
     ['expo-build-properties', { android: { usesCleartextTraffic: true } }],
-    // 启动图：Android 12 起系统一定会画，关不掉。2026-11-07 用户觉得直接打开更好，
-    // 所以不放图标，只有和 App 一样的底色（tokens 的 bg），看起来就是直接打开。
+    // 启动图：Android 12 起系统一定会画，关不掉。不放图标，只有和 App 一样的底色（tokens 的 bg），
+    // 看起来就是直接打开。
     // 深浅色按 App 自己的设置走：src/platform/night-mode.ts 把设置告诉系统
     [
       'expo-splash-screen',

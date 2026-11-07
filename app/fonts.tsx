@@ -1,5 +1,5 @@
 /**
- * 字体样张：验收"文楷字体渲染正常"（ROADMAP M0）。入口在音源页底部，也可以用 radioport://fonts 打开。
+ * 字体样张：验收"文楷字体渲染正常"。入口在音源页底部，也可以用 radioport://fonts 打开。
  */
 import { Link } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';

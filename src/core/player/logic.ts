@@ -1,5 +1,5 @@
 /**
- * 播放核心的纯逻辑（PRD §4 F4、§5）：音质选择、队列、播放模式、切歌、失败策略、会话恢复。
+ * 播放核心的纯逻辑：音质选择、队列、播放模式、切歌、失败策略、会话恢复。
  * 不依赖任何平台，在 Node 里测试。store/player.ts 按这里算出的结果驱动原生播放器（src/player）。
  */
 
@@ -13,7 +13,7 @@ export const PLAY_MODES: readonly PlayMode[] = ['list-loop', 'single-loop', 'ran
 export const TRY_QUALITIES: readonly Quality[] = ['flac24bit', 'flac', '320k'];
 
 /**
- * PRD §5 第 1 步：从首选音质开始往下找，取第一个同时满足
+ * 从首选音质开始往下找，取第一个同时满足
  * "歌曲有这个音质"和"当前音源支持这个平台的这个音质"的；都不满足就用 128k。
  */
 export function pickQuality(
@@ -185,7 +185,7 @@ export function trackCacheKey(songId: string, quality: Quality): string {
 
 /**
  * 取链之前先看有没有已经缓存好的音质，有就直接播，不用等音源。
- * - 有音源时：只看按 PRD §5 第 1 步会选的那个音质（和取链选的一样）
+ * - 有音源时：只看 pickQuality 会选的那个音质（和取链选的一样）
  * - 没有音源时（没导入、还在初始化）：从首选音质往下，歌曲有的音质都看一遍
  */
 export function cachedQualities(
@@ -202,7 +202,7 @@ export function cachedQualities(
 // -------------------------------------------------------------------- 失败策略
 
 /**
- * PRD F4 失败处理。两种失败：
+ * 失败处理。两种失败：
  * - url：取链失败。core/music/online.ts 已经试过当前音源和换源，所以直接跳过；
  * - playback：播放器播不了（多半是链接过期，403/404）。先绕过链接缓存重新取一次
  *   （音源取不到时 online.ts 会自动换源），重新取到的还是播不了，再跳过。
@@ -247,7 +247,7 @@ export function onPlaying(): FailureState {
 // -------------------------------------------------------------------- 会话恢复
 
 /**
- * 重启 App 后恢复上次的队列、当前歌曲和进度（PRD F4），不自动播放。
+ * 重启 App 后恢复上次的队列、当前歌曲和进度，不自动播放。
  *
  * 队列和"播到哪"分开存：队列可能上千首，只在变化时写；位置每隔几秒写一次。
  * 队列里存完整的歌曲对象（界面的歌曲表只在内存里），交给音源时还要用到 meta 里的字段。

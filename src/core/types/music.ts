@@ -1,15 +1,15 @@
 /**
- * 歌曲数据模型：lx 新版 MusicInfo 的形状（PRD §6）。
+ * 歌曲数据模型：lx 新版 MusicInfo 的形状。
  *
  * 保持和 lx 完全一致的字段，原因有两个：
  * - 导入的 lx 备份（F7）就是这个形状；
- * - 交给音源脚本的旧格式 musicInfo 由 toOldMusicInfo 从这些字段转出来（PRD §4.3）。
+ * - 交给音源脚本的旧格式 musicInfo 由 toOldMusicInfo 从这些字段转出来。
  *
  * id 规则（和 lx 的 toNewMusicInfo 一致）：一般是 `${source}_${songId}`，
  * 但 kg 是 `${songId}_${hash}`。
  */
 
-/** 顺序就是优先级：平台切换按这个顺序排，换源时同样匹配程度的候选也按它先后（2026-11-07 用户决定网易云排第一） */
+/** 顺序就是优先级：平台切换按这个顺序排，换源时同样匹配程度的候选也按它先后（网易云排第一） */
 export const ONLINE_SOURCES = ['wy', 'kw', 'kg', 'tx', 'mg'] as const;
 export type OnlineSource = (typeof ONLINE_SOURCES)[number];
 export type Source = OnlineSource | 'local';

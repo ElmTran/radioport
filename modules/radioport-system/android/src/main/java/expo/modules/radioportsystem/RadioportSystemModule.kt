@@ -11,7 +11,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
  *
  * setNightMode：把 App 自己的深浅色告诉系统（Android 12+ 的 UiModeManager.setApplicationNightMode）。
  * 系统会记住它，下次冷启动画启动图时就按这个选背景色。不告诉的话启动图只看系统的深浅色，
- * App 里选了深色、系统是浅色时，会先闪一下白底（2026-11-07 用户在手机上看到的）。
+ * App 里选了深色、系统是浅色时，会先闪一下白底。
  * Android 12 以下没有这个接口，什么也不做。
  */
 class RadioportSystemModule : Module() {

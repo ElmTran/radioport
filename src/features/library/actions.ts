@@ -25,7 +25,7 @@ export type LibraryDialog =
    * name 是单首时的歌名，用在标题里
    */
   | { kind: 'remove-songs'; playlistId: string | null; songIds: string[]; name?: string; onDone?: () => void }
-  /** 导入 LX 数据时，备份里有些歌单已经存在：让用户选覆盖或合并（PRD F7） */
+  /** 导入 LX 数据时，备份里有些歌单已经存在：让用户选覆盖或合并 */
   | { kind: 'import-conflict'; result: ImportResult; names: string[] }
   /** 粘贴链接或 ID 打开歌单；识别不出平台时用 fallback */
   | { kind: 'open-list'; fallback: OnlineSource };
@@ -62,7 +62,7 @@ export function finishLxImport(result: ImportResult, mode: ConflictMode): void {
   }
 }
 
-/** PRD F7：选一个 LX 导出的文件（.lxmc、.json）导入 */
+/** 选一个 LX 导出的文件（.lxmc、.json）导入 */
 export async function importLxFile(): Promise<void> {
   const { showToast } = usePlayer.getState();
   let picked: DocumentPicker.DocumentPickerResult;
@@ -94,7 +94,7 @@ export async function importLxFile(): Promise<void> {
   }
 }
 
-/** 收藏的在线歌单从平台重新拉取（PRD F6），整体替换本地副本 */
+/** 收藏的在线歌单从平台重新拉取，整体替换本地副本 */
 export async function refetchSavedList(pl: Playlist): Promise<void> {
   const { showToast } = usePlayer.getState();
   if (!pl.source || !pl.sourceListId) return;

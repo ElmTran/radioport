@@ -1,5 +1,5 @@
 /**
- * 设置页用的两个控件：开关、单选。颜色只用强调色表示"打开 / 选中"（DESIGN.md §2.1），动画只动 transform 和 opacity。
+ * 设置页用的两个控件：开关、单选。颜色只用强调色表示"打开 / 选中"，动画只动 transform 和 opacity。
  */
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';

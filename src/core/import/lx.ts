@@ -1,5 +1,5 @@
 /**
- * PRD F7：导入 LX 数据（.lxmc 或 .json）。
+ * 导入 LX 数据（.lxmc 或 .json）。
  *
  * 只做解析和整理，不碰存储：返回要写入的歌单，冲突处理由调用方（数据层 + 界面）决定。
  * 解压走 platform.zip.gunzip（.lxmc 是 gzip 压缩的 JSON）。

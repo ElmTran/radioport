@@ -1,5 +1,5 @@
 /**
- * 开发页：原生播放器（modules/radioport-player）的真机验收（ROADMAP M0 的播放部分）。
+ * 开发页：原生播放器（modules/radioport-player）的真机验收。
  * 入口：radioport://dev-player。正式的播放页接上 store 之后可以删掉。
  *
  * 通知栏、锁屏、耳机的上一首 / 下一首只发 remote 事件；这里收到后在两首样例之间切换，

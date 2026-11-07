@@ -1,5 +1,5 @@
 /**
- * 隐藏的组件样张（ROADMAP M5 的 playground）。
+ * 隐藏的组件样张。
  * 现在只有静态组件；手势和动效原语等真机可以调手感时再加。
  */
 import { router } from 'expo-router';

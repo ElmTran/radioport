@@ -106,7 +106,7 @@ export function moveToPlaylist(from: string, to: string, songs: MusicInfo[]): vo
 
 export const isLove = (playlistId: string): boolean => playlistId === LOVE_ID;
 
-/** 新建歌单，返回 id。自建歌单的 id 随机生成（PRD §6） */
+/** 新建歌单，返回 id。自建歌单的 id 随机生成 */
 export function createPlaylist(name: string): string {
   const id = `user_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
   mutate('playlists', (lib) => lib.createPlaylist({ id, name }));
@@ -147,10 +147,10 @@ export function toggleLove(song: MusicInfo): boolean {
   });
 }
 
-/** PRD F7：备份里和已有歌单冲突的那些 */
+/** 备份里和已有歌单冲突的那些 */
 export const importConflicts = (r: ImportResult): ImportedList[] => findConflicts(r, library());
 
-/** PRD F7：把解析好的 LX 数据写进歌单库 */
+/** 把解析好的 LX 数据写进歌单库 */
 export function importLxLists(r: ImportResult, mode: ConflictMode): { lists: number; songs: number } {
   return mutate('playlists', (lib) => applyImport(lib, r, mode));
 }
@@ -165,7 +165,7 @@ export const boardListId = (bangid: string): string => `${BOARD_PREFIX}${bangid}
 export const boardIdOf = (listId: string): string | null => (listId.startsWith(BOARD_PREFIX) ? listId.slice(BOARD_PREFIX.length) : null);
 
 /**
- * 收藏在线歌单（PRD F6：保存为本地副本）。同一个歌单再收藏一次就是重新拉取，整体替换。
+ * 收藏在线歌单。同一个歌单再收藏一次就是重新拉取，整体替换。
  * 返回 'created' 或 'updated'。
  */
 export function saveOnlineList(source: OnlineSource, sourceListId: string, name: string, songs: MusicInfoOnline[]): 'created' | 'updated' {

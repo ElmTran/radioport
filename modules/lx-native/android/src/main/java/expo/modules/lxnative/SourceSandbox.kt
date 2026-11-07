@@ -16,7 +16,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicReference
 
 /**
- * 一个音源脚本的 QuickJS 沙箱（PRD §4.2）。行为对照 lx 的 userApi/QuickJS.java 和 JavaScriptThread.java，
+ * 一个音源脚本的 QuickJS 沙箱。行为对照 lx 的 userApi/QuickJS.java 和 JavaScriptThread.java，
  * JS 侧的接口见 src/core/source/sandbox.ts，Node 测试版是 tests/support/quickjs-sandbox.ts。
  *
  * - 每个沙箱一条独立线程（自带 Looper），所有 QuickJS 调用都在这条线程上：QuickJSContext 只认创建它的线程。
@@ -77,7 +77,7 @@ internal class SourceSandbox(
     handler = Handler(looper)
   }
 
-  /** 按 PRD §4.2 的顺序启动。done 只会被调用一次：错误信息，或成功时的空字符串 */
+  /** 按 lx 的顺序启动：跑 preload、调 lx_setup 传入脚本信息、最后跑脚本。done 只会被调用一次：错误信息，或成功时的空字符串 */
   fun start(params: Params, done: (String) -> Unit) {
     // 先存回调再看 destroyed：destroy() 先设 destroyed 再结算，两边不管怎么交错，回调都恰好被取走一次
     startCallback.set(done)

@@ -1,7 +1,7 @@
 /**
  * 音源沙箱接口：宿主（host.ts）只依赖这个，不关心底下是哪个 JS 引擎。
  *
- * 实现方负责 PRD §4.2 的启动顺序和原生函数：
+ * 实现方负责沙箱的启动顺序和原生函数：
  * 1. 新建 QuickJS 上下文，注册 __lx_native_call__ 和 __lx_native_call__* 原生函数（语义见 native-utils.ts）
  * 2. 执行 preload（user-api-preload.js，原样）
  * 3. 调用 lx_setup(key, id, name, description, version, author, homepage, rawScript)

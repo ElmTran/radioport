@@ -1,5 +1,5 @@
 /**
- * 换源匹配（PRD §5 第 4 步）：用"歌名 歌手"在其他平台搜索，挑出最像的那首，按匹配度排序。
+ * 换源匹配：用"歌名 歌手"在其他平台搜索，挑出最像的那首，按匹配度排序。
  * 规则和 lx `musicSdk/index.js` 的 findMusic 一致，由 tests/sdk/find-music.test.ts 对照 lx 算的结果。
  *
  * 和 lx 的区别：不修改搜索结果；搜索和排序分开，排序是纯函数（rankCandidates）。

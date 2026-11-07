@@ -1,5 +1,5 @@
 /**
- * 曲库 SDK 的统一接口（TECH.md §4）。五个平台各实现一份 MusicProvider，由 registry 按 source 取。
+ * 曲库 SDK 的统一接口。五个平台各实现一份 MusicProvider，由 registry 按 source 取。
  *
  * 字段和 lx 的对应关系见 tests/fixtures/sdk/normalize.mjs：
  * 差分测试把 lx 的输出按那里的规则转成这些类型，再和我们的实现比较。
@@ -88,7 +88,7 @@ export interface MusicProvider {
     getTags(): Promise<SonglistTags>;
     /** tagId 为 null 时取全部 */
     getList(sortId: string, tagId: string | null, page: number): Promise<SonglistPage>;
-    /** id 可以是列表返回的 id，也可以是用户粘贴的歌单链接（PRD F3） */
+    /** id 可以是列表返回的 id，也可以是用户粘贴的歌单链接 */
     getDetail(idOrLink: string, page: number): Promise<SonglistDetail>;
   };
 

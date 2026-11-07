@@ -1,6 +1,6 @@
 /**
  * store/player.ts 接上播放器之后的流程：取链 → load、进度、四种模式的切歌、通知栏切歌、
- * 失败策略（PRD F4）、会话恢复。原生播放器、取链服务、存储都是假的（tests/support/player-harness.ts）。
+ * 失败策略、会话恢复。原生播放器、取链服务、存储都是假的（tests/support/player-harness.ts）。
  */
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
@@ -371,7 +371,7 @@ describe('播放模式和切歌', () => {
   });
 });
 
-describe('失败策略（PRD F4）', () => {
+describe('失败策略', () => {
   const error = (id: string, httpStatus = 403) => h.engine.emit({ type: 'error', id, code: 'io', message: 'Response code: 403', httpStatus });
 
   it('播放失败：绕过链接缓存重新取一次，从出错的位置接着播', async () => {

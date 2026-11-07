@@ -1,5 +1,5 @@
 /**
- * tokens 的一致性检查：值和 DESIGN.md §7 对得上，弹簧不回弹，深浅两套键一致。
+ * tokens 的一致性检查：弹簧不回弹，深浅两套键一致。
  */
 import { describe, expect, it } from '@jest/globals';
 
@@ -10,7 +10,7 @@ describe('colors', () => {
     expect(Object.keys(palettes.light).sort()).toEqual(Object.keys(palettes.dark).sort());
   });
 
-  it('强调色符合 DESIGN.md §7.1', () => {
+  it('强调色：深色 ember、浅色蓝灰', () => {
     expect(palettes.dark.accent).toBe('#e0663a');
     expect(palettes.light.accent).toBe('#607a96');
   });
@@ -30,7 +30,7 @@ describe('colors', () => {
 });
 
 describe('motion', () => {
-  it('弹簧阻尼高，基本不回弹（DESIGN.md §2.4）', () => {
+  it('弹簧阻尼高，基本不回弹', () => {
     expect(dampingRatio(spring.main)).toBeGreaterThan(0.98);
     expect(dampingRatio(spring.lyric)).toBeGreaterThan(0.98);
   });

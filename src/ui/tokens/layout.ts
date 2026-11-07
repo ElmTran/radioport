@@ -1,5 +1,5 @@
 /**
- * 间距、尺寸、圆角 token。来源：DESIGN.md §7.4。
+ * 间距、尺寸、圆角 token。
  */
 
 export const space = {
@@ -36,7 +36,7 @@ export const layout = {
     discHole: 8,
     discGroove: 24,
     /**
-     * 模糊（DESIGN.md §7.4）。expo-blur 的 intensity 同时决定模糊半径和底色的透明度：
+     * 模糊。expo-blur 的 intensity 同时决定模糊半径和底色的透明度：
      * 半径 = intensity / reduction，这里约 18，和示例一致；intensity 压低，让底色基本只来自 floating。
      */
     blur: { intensity: 30, reduction: 1.6 },
@@ -69,7 +69,7 @@ export const layout = {
 } as const;
 
 /**
- * 圆角（2026-11-07 用户决定：全直角太硬，改成稍微圆角）。
+ * 圆角。
  * 整屏的封面和歌单详情顶部大图仍然是 0：它们贴着屏幕边。
  */
 export const radius = {

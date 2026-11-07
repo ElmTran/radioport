@@ -39,7 +39,7 @@ declare class LxNativeModule extends NativeModule<LxNativeEvents> {
   deflateRaw(dataB64: string): string;
   gunzip(dataB64: string): string;
 
-  /** 新建沙箱并按 PRD §4.2 的顺序启动。resolve 为脚本的错误信息，成功时为空字符串。同一个 id 已经存在时先销毁旧的 */
+  /** 新建沙箱并按 lx 的顺序启动。resolve 为脚本的错误信息，成功时为空字符串。同一个 id 已经存在时先销毁旧的 */
   sandboxStart(sandboxId: string, params: SandboxNativeParams): Promise<string>;
   /** 调用 __lx_native__(key, action, data)。投递到沙箱线程，立即返回；沙箱不存在时忽略 */
   sandboxSend(sandboxId: string, action: string, data: string | null): void;

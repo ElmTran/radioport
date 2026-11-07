@@ -1,5 +1,5 @@
 /**
- * 曲库 SDK 冒烟（TECH.md §6）：访问真实网络，RADIOPORT_E2E=1 才跑。
+ * 曲库 SDK 冒烟：访问真实网络，RADIOPORT_E2E=1 才跑。
  * 平台接口变动后先跑这个定位问题。单跑一个平台：
  *
  *   RADIOPORT_E2E=1 npx jest tests/e2e/sdk.test.ts -t kw

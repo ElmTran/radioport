@@ -1,5 +1,5 @@
 /**
- * 推入页（歌单详情、音源）：从右侧滑入，任意位置向右拖回，下层反向平移 0.28 倍并压暗（DESIGN.md §7.5）。
+ * 推入页（歌单详情、音源）：从右侧滑入，任意位置向右拖回，下层反向平移 0.28 倍并压暗。
  * 页面里能左右滑的列表行（SwipeRow）先认领手势：通过 PushGestureContext 拿到这里的 pan，挡住它。
  */
 import { createContext, useEffect, type ReactNode } from 'react';

@@ -1,5 +1,5 @@
 /**
- * 音源脚本信息解析（PRD §4.1）。行为和 lx `src/utils/data.ts` 的 matchInfo / addUserApi 一致。
+ * 音源脚本信息解析。行为和 lx `src/utils/data.ts` 的 matchInfo / addUserApi 一致。
  *
  * 脚本开头必须是 `/* *\/` 块注释，里面用 `@字段 值` 声明信息；超长截断并加 `...`。
  */

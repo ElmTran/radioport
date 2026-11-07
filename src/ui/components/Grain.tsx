@@ -1,6 +1,6 @@
 /**
  * 全局颗粒噪点：静态 Skia 分形噪声，铺满屏幕，不接收触摸。
- * 深色 3.5%、浅色 3% 并用 multiply 混合（DESIGN.md §2.3、§7.1）。
+ * 深色 3.5%、浅色 3% 并用 multiply 混合。
  * 只画一次，不做动画。
  */
 import { Canvas, FractalNoise, Rect } from '@shopify/react-native-skia';

@@ -1,5 +1,5 @@
 /**
- * 取链全流程冒烟（PRD §5）：曲库 SDK 搜歌 → 真实音源脚本取链 → 失败时换源。
+ * 取链全流程冒烟：曲库 SDK 搜歌 → 真实音源脚本取链 → 失败时换源。
  * 需要 RADIOPORT_E2E=1，并且 .local/sources/ 里有音源脚本（用第一个）。
  *
  *   RADIOPORT_E2E=1 npx jest tests/e2e/online.test.ts

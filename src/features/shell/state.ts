@@ -47,7 +47,7 @@ export const TAB_SEARCH = 2;
 
 type ShellStore = {
   tab: number;
-  /** 打开过的 tab。发现页和搜索页第一次打开时才请求网络（TECH.md §5 第 7 条：首屏只加载我的音乐） */
+  /** 打开过的 tab。发现页和搜索页第一次打开时才请求网络（首屏只加载我的音乐） */
   visited: number[];
   setTab(i: number): void;
   /** 推入页栈。pop() 只标记 closing，退出动画结束后由 remove() 真正移除 */

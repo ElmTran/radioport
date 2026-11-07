@@ -1,5 +1,5 @@
 /**
- * 播放进度：shared value，不进 React 状态（TECH.md §5）。
+ * 播放进度：shared value，不进 React 状态。
  *
  * 真实位置来自播放器的 progress 事件（约 250ms 一次），store/player.ts 收到后调 syncProgress；
  * 两次事件之间由 UI 线程按帧时间插值，下一次事件再校正。超过 MAX_EXTRAPOLATE_MS

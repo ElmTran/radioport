@@ -1,8 +1,8 @@
 /**
- * 设置（PRD F8），存在本机（MMKV）。改一项就写一次，读的时候每项单独校验：
+ * 设置，存在本机（MMKV）。改一项就写一次，读的时候每项单独校验：
  * 存的值坏了或者是旧版本留下的，只有那一项回到默认值。
  *
- * 中文字体（文楷 / 宋体）还没有：宋体没有内嵌（DESIGN.md §7.2），
+ * 中文字体（文楷 / 宋体）还没有：宋体没有内嵌，
  * 而且 tokens 里的字号层级把字体写死了，切换要先改 Text 和 tokens。
  */
 import { create } from 'zustand';
@@ -30,9 +30,9 @@ export type Settings = {
   theme: ThemePreference;
   /** App 内的减少动效。系统的"移除动画"另算，见 ui/theme.tsx */
   reduceMotion: boolean;
-  /** 歌词显示翻译（PRD F5） */
+  /** 歌词显示翻译 */
   lyricTranslation: boolean;
-  /** 歌词显示罗马音（PRD F5）。和翻译都打开、都有内容时显示翻译，一行放不下两个 */
+  /** 歌词显示罗马音。和翻译都打开、都有内容时显示翻译，一行放不下两个 */
   lyricRoman: boolean;
 };
 

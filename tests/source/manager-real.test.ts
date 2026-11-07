@@ -1,5 +1,5 @@
 /**
- * 用音源管理导入 .local/sources/*.js 里的真实脚本，确认能到"可用"（PRD F1 验收的 Node 部分）。
+ * 用音源管理导入 .local/sources/*.js 里的真实脚本，确认能到"可用"。
  * 没有脚本就跳过。默认不联网（脚本发的请求一律失败），和 real-scripts.test.ts 一样。
  *
  * 脚本只在 QuickJS 沙箱里执行。.local 不进 git。

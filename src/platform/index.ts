@@ -1,5 +1,5 @@
 /**
- * platform.ts 的 RN 实现（TECH.md §3）。启动时调用一次 setPlatform(createRnPlatform())。
+ * platform.ts 的 RN 实现。启动时调用一次 setPlatform(createRnPlatform())。
  *
  * - 网络：RN 的 fetch
  * - 加密、压缩：modules/lx-native（Kotlin），语义和 Node 版一致，期望值见 tests/fixtures/crypto.json

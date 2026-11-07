@@ -74,7 +74,7 @@ describe('movedPlaylistOrder', () => {
 });
 
 describe('歌曲', () => {
-  it('meta 原样保存（PRD §6）', () => {
+  it('meta 原样保存', () => {
     lib.addSongs(LOVE_ID, [song('kw_1')]);
     expect(lib.songs(LOVE_ID)[0]).toEqual(song('kw_1'));
   });

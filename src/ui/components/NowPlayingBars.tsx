@@ -1,5 +1,5 @@
 /**
- * 正在播放：三根 ember 竖条，只动 scaleY（DESIGN.md §7.5）。暂停或取链时停住。
+ * 正在播放：三根 ember 竖条，只动 scaleY。暂停或取链时停住。
  */
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';

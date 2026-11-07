@@ -1,11 +1,11 @@
 /**
- * 数据层（PRD §6、F6）：歌单、歌曲、最近播放、各类缓存。
+ * 数据层：歌单、歌曲、最近播放、各类缓存。
  *
  * SQL 和 DAO 写在 core 里，驱动通过 SqlDriver 注入：
  * - App：expo-sqlite 的同步 API（src/data/driver.ts）
  * - 测试：node:sqlite（tests/support/node-sqlite.ts）
  *
- * 歌曲以 lx 新版 MusicInfo 的 JSON 原样保存（meta 不裁剪，PRD §6），
+ * 歌曲以 lx 新版 MusicInfo 的 JSON 原样保存（meta 不裁剪），
  * 另外抽出几个列用于查询和排序。
  */
 
@@ -236,7 +236,7 @@ export class Library {
   }
 
   /**
-   * 添加歌曲。同一列表里 id 相同的只保留一首（PRD F6 去重）。
+   * 添加歌曲。同一列表里 id 相同的只保留一首。
    * at：'end' 追加到末尾，'start' 插到最前面。返回实际新增的数量。
    */
   addSongs(playlistId: string, songs: SongRecord[], at: 'end' | 'start' = 'end'): number {

@@ -1,5 +1,5 @@
 /**
- * 音源管理（PRD F1）：导入、持久化、切换、失败和重试、更新提示、删除。
+ * 音源管理：导入、持久化、切换、失败和重试、更新提示、删除。
  * 用真实 preload + QuickJS 跑假的音源脚本；网络走注入的假 http，不访问外网。
  */
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';

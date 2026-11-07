@@ -1,5 +1,5 @@
 /**
- * 音源沙箱里的原生函数（PRD §4.2 的表）。语义和 lx 的 QuickJS.java 一致：
+ * 音源沙箱里的原生函数。语义和 lx 的 QuickJS.java 一致：
  * 出错时返回空字符串而不是抛错（Java 版就是这样，脚本可能依赖这个行为）。
  *
  * Node 测试的沙箱直接用这里的实现；Android 的 lx-native 用 Kotlin 实现同样的语义，

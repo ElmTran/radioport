@@ -1,6 +1,6 @@
 /**
  * 图标：1.5px 细线、圆头，Lucide 风格（Lucide 为 ISC 许可）。
- * 路径和 design/demos/b-physical.html 的 ICONS 一致。能用文字的地方就不用图标。
+ * 能用文字的地方就不用图标。
  */
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 

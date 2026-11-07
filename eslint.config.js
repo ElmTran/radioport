@@ -3,7 +3,7 @@ const { defineConfig, globalIgnores } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
-  globalIgnores(['dist/*', 'android/*', 'design/*', '.local/*', '.expo/*']),
+  globalIgnores(['dist/*', 'android/*', '.local/*', '.expo/*']),
   expoConfig,
   {
     // fixture 生成脚本在 Node 里跑（npm run lint 不检查 .mjs，直接用 eslint 检查时才会用到）

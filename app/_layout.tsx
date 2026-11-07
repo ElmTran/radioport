@@ -1,6 +1,6 @@
 /**
  * 根布局：手势根、主题、全局噪点层。
- * 播放页是全局浮层（TECH.md §2），以后挂在这里，不做成路由页面。
+ * 播放页是全局浮层，以后挂在这里，不做成路由页面。
  */
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';

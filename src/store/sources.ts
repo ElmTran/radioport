@@ -1,7 +1,7 @@
 /**
- * 音源（PRD F1）在界面上的状态：包一层 core 的 SourceManager 单例，沙箱用 modules/lx-native 的 QuickJS。
+ * 音源在界面上的状态：包一层 core 的 SourceManager 单例，沙箱用 modules/lx-native 的 QuickJS。
  *
- * 懒启动（TECH.md §5 第 7 条）：首屏不碰音源。三个入口谁先到谁启动，之后都是空操作：
+ * 懒启动：首屏不碰音源。三个入口谁先到谁启动，之后都是空操作：
  * - App 挂载、首屏入场结束后（features/sources/SourcesLayer）
  * - 打开音源页
  * - 第一次取链（services.ts 的 currentUrlSource）

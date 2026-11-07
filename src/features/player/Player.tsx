@@ -1,5 +1,5 @@
 /**
- * S4 播放页 + S7 mini 播放条，一个组件、一组 shared value（DESIGN.md §7.4、§7.5）。
+ * S4 播放页 + S7 mini 播放条，一个组件、一组 shared value。
  *
  * 状态全部从三个数推出来：
  * - playerOpen：0 = mini 条，1 = 全屏
@@ -7,11 +7,11 @@
  * - swipeX：左右切歌的位移（px）
  *
  * I3 展开：mini 的缩略图就是共享元素，连续长成整屏封面；文字在进度 55% 之后才淡入。
- * I4 切歌：交叉淡化（2026-11-07 用户试过立方体后改的）：当前封面原地按拖动比例淡出，
+ * I4 切歌：交叉淡化。当前封面原地按拖动比例淡出，
  * 要切到的那首垫在下面，从微微放大落回原大；文字块 0.3 倍跟随并淡出。
  * 按钮切歌（上一首、下一首、队列里点）也一样淡过去。
  *
- * 沉浸式（2026-11-07 用户要的）：在封面上轻点一下，文字、按钮和状态栏都淡出，只剩铺满的封面在慢慢动；
+ * 沉浸式：在封面上轻点一下，文字、按钮和状态栏都淡出，只剩铺满的封面在慢慢动；
  * 再点一下回来。沉浸时照样能左右切歌、下拉收起；上拉歌词先退出沉浸。
  *
  * 封面按歌分层（Face，key 是歌曲 id），不是按位置分槽：切歌时只是各层换个角色，
@@ -499,7 +499,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
             miniStyle,
           ]}
         >
-          {/* Android 12 以下退回半透明（TECH.md §5）。floating 叠在模糊上面，底色仍然只听 token */}
+          {/* Android 12 以下退回半透明。floating 叠在模糊上面，底色仍然只听 token */}
           <BlurView
             blurTarget={blurTarget}
             blurMethod="dimezisBlurViewSdk31Plus"
@@ -773,7 +773,7 @@ function PauseDim() {
   return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.black, style]} />;
 }
 
-/** 上拉歌词后的背景：封面缩到很小再放大并模糊（TECH.md §5：一次性模糊，不对滚动内容做实时毛玻璃） */
+/** 上拉歌词后的背景：封面缩到很小再放大并模糊（一次性模糊，不对滚动内容做实时毛玻璃） */
 function BlurBackdrop({ song, style }: { song: MusicInfo; style: object }) {
   const { colors } = useTheme();
   const cover = useCoverUrl(song);

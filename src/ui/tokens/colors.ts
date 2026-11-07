@@ -1,6 +1,5 @@
 /**
- * 颜色 token。来源：DESIGN.md §2.1 + §7.1（B 片）。
- * 对照示例：design/demos/b-physical.html 里的 CSS 变量。
+ * 颜色 token。
  *
  * 规则：强调色只表示"当前 / 进行中"，不做装饰。
  */

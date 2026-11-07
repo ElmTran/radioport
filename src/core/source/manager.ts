@@ -1,5 +1,5 @@
 /**
- * 音源管理（PRD F1）：导入、删除、切换、状态、更新提示、持久化。
+ * 音源管理：导入、删除、切换、状态、更新提示、持久化。
  * 行为参考 lx `src/utils/data.ts`（addUserApi、removeUserApi）、`src/core/userApi.ts`、`src/core/apiSource.ts`。
  *
  * - 同一时间只运行当前音源。切换时先销毁旧的宿主（还没返回的取链请求全部失败），再启动新的。

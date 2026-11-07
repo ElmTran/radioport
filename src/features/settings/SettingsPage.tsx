@@ -1,8 +1,8 @@
 /**
- * 设置（PRD F8 最小集）：音源管理入口、首选音质、自动换源、音频缓存、显示、电池优化引导、关于。
+ * 设置：音源管理入口、首选音质、自动换源、音频缓存、显示、电池优化引导、关于。
  * 版式和音源页一致：推入页、左上角返回、kicker 分节、发丝线分隔。
  *
- * 没有"中文字体（文楷 / 宋体）"：宋体还没内嵌（DESIGN.md §7.2），见 store/settings.ts 顶部。
+ * 没有"中文字体（文楷 / 宋体）"：宋体还没内嵌，见 store/settings.ts 顶部。
  */
 import { Children, Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';

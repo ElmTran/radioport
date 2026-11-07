@@ -1,5 +1,5 @@
 /**
- * 取链、歌词、封面和换源（PRD §5）。依赖全部是假的：音源、曲库、换源搜索、缓存。
+ * 取链、歌词、封面和换源。依赖全部是假的：音源、曲库、换源搜索、缓存。
  */
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
@@ -115,7 +115,7 @@ describe('取链', () => {
     expect(calls).toEqual(['url kw 1 flac', 'url kw 1 flac']);
   });
 
-  it('refresh 时换源也跳过候选歌曲的缓存（播放失败后刷新链接，PRD F4）', async () => {
+  it('refresh 时换源也跳过候选歌曲的缓存（播放失败后刷新链接）', async () => {
     const { online, cache, calls } = setup({ urls: { kg: (q) => `http://kg/new/${q}` }, candidates: [song('kg', '4')] });
     cache.cacheSet('url', 'kw_1_flac', 'http://kw/expired');
     cache.cacheSet('url', '4_H4_320k', 'http://kg/expired');

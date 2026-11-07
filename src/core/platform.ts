@@ -1,5 +1,5 @@
 /**
- * 平台能力注入（TECH.md §3、AGENTS.md 规则 2）。
+ * 平台能力注入（AGENTS.md 规则 2）。
  *
  * src/core 里的代码只通过这里拿网络、加密、压缩、存储和定时器，
  * 这样同一份 core 能在 Node（测试）和 RN（App）里跑。

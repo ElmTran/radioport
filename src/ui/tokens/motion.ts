@@ -1,6 +1,5 @@
 /**
- * 动效 token。来源：DESIGN.md §2.4 + §7.5（M2 跟手）。
- * 对照示例：design/demos/b-physical.html 的 Spring 类和 gesture() 接线。
+ * 动效 token。
  *
  * 这里只放数据，不 import Reanimated，方便在 Node 里测试。
  * 使用处把 curve 交给 Easing.bezier(...curve)，把 spring 交给 withSpring。
@@ -105,7 +104,7 @@ export const choreography = {
   /** 加载中的小唱片转一圈的时长、进度条光带扫一遍的时长 */
   loading: { spin: 1400, scan: 1100, scanWidth: 72 },
   /**
-   * 3D（2026-11-07 用户要的“炫酷的 3D 效果”）。都只用 transform 的 perspective 和 rotate，不用 WebGL。
+   * 3D。都只用 transform 的 perspective 和 rotate，不用 WebGL。
    * perspective 是视点到屏幕的距离（dp），越小透视越强。
    */
   depth: {

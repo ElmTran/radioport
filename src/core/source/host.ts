@@ -1,5 +1,5 @@
 /**
- * 音源宿主（PRD §4.2–4.4）：管理一个音源脚本的生命周期，处理双向协议。
+ * 音源宿主：管理一个音源脚本的生命周期，处理双向协议。
  * 行为对照 lx `src/core/init/userApi/index.ts`，和 JS 引擎无关（引擎由 SourceSandbox 提供）。
  *
  * 同一时间只运行一个音源：切换时先 destroy() 旧的宿主，未完成的取链请求全部失败。
@@ -94,7 +94,7 @@ export class SourceHost {
   }
 
   /**
-   * 取链（PRD §4.3）。musicInfo 必须是旧格式（toOldMusicInfo 转出来的）。
+   * 取链。musicInfo 必须是旧格式（toOldMusicInfo 转出来的）。
    * 20 秒超时；音源切换或销毁时立即失败。
    */
   getMusicUrl(source: string, musicInfo: OldMusicInfo, quality: string): Promise<string> {

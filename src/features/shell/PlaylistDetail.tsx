@@ -3,9 +3,9 @@
  * 顶部 420 高的大图渐变到背景，压上大号文楷标题；向上滚时顶栏淡入。
  *
  * 四种来源：本地歌单（SQLite）、最近播放、在线歌单和榜单（曲库 SDK，滚动到底加载下一页）。
- * 在线的可以"收藏"，存成本地歌单（PRD F6）。
+ * 在线的可以"收藏"，存成本地歌单。
  *
- * 列表用 FlashList（TECH.md §5）：歌单可以有上千首，全部渲染出来打开就要卡一下。
+ * 列表用 FlashList：歌单可以有上千首，全部渲染出来打开就要卡一下。
  */
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useEffect, useMemo, useState } from 'react';
@@ -41,7 +41,7 @@ type Model = {
   title: string;
   kicker: string;
   meta: string;
-  /** 简介（PRD F3） */
+  /** 简介 */
   desc?: string | null;
   cover: string | null;
   songs: MusicInfo[];
@@ -169,10 +169,10 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
   const { songs, paged, localId } = model;
   const save = model.save;
 
-  // 列表内搜索（PRD F6）：本地的列表才有，在线的只加载了一部分，搜不全。null 表示没打开
+  // 列表内搜索：本地的列表才有，在线的只加载了一部分，搜不全。null 表示没打开
   const [query, setQuery] = useState<string | null>(null);
   const rows = useMemo(() => (query === null ? songs : filterSongs(songs, query)), [songs, query]);
-  // 多选（PRD F6）：null 表示不在多选状态
+  // 多选：null 表示不在多选状态
   const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
   const selecting = picked !== null;
   const searching = query !== null;

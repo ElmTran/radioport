@@ -1,5 +1,5 @@
 /**
- * 开发页：曲库 SDK 的真机验收（ROADMAP M1："在手机上能搜到歌，并显示歌词，简陋界面即可"）。
+ * 开发页：曲库 SDK 的真机验收（"在手机上能搜到歌，并显示歌词，简陋界面即可"）。
  * 入口：radioport://dev-sdk。正式的搜索页接入真实数据后可以删掉。
  * "加密自检"用 tests/fixtures/crypto.json 核对 lx-native 的 Kotlin 实现。
  * "音源自检"（M2）：下载一个音源脚本，在 lx-native 的 QuickJS 沙箱里启动，五个平台各搜一首歌取 320k 链接。

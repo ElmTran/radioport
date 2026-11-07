@@ -1,5 +1,5 @@
 /**
- * 音源脚本的 HTTP 代发（PRD §4.4）。行为对照 lx `src/core/init/userApi/request.js`：
+ * 音源脚本的 HTTP 代发。行为对照 lx `src/core/init/userApi/request.js`：
  * - timeout 默认 13 秒，上限 60 秒（preload 已经截断过一次，这里再兜底）
  * - 默认 Accept: application/json，默认带桌面浏览器 UA，脚本给的头可以覆盖
  * - POST 且没给 Content-Type 时：form → urlencoded；formData → multipart；否则按 JSON

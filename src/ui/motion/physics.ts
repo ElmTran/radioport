@@ -2,7 +2,7 @@
  * 跟手动效的纯计算：松手判定、橡皮筋、弹簧接力的速度换算。
  * 全部是 worklet，可以在 UI 线程的手势回调里直接调用，也能在 Node 里测试。
  *
- * 单位约定：位置用 px 或 0–1 进度；速度在这里一律是 px/ms（和 DESIGN.md §7.5、示例一致）。
+ * 单位约定：位置用 px 或 0–1 进度；速度在这里一律是 px/ms（和设计示例一致）。
  * RNGH 的 velocityX/Y 是 px/s，进来先用 perMs() 换算。
  */
 import { release, rubberBand } from '../tokens';
@@ -105,7 +105,7 @@ export function settlePage(value: number, vPagesPerSecond: number, from: number,
 }
 
 /**
- * 列表视差（DESIGN.md §7.5）：根据封面中心离视口中心的距离，算出图片在裁切框里的反向位移。
+ * 列表视差：根据封面中心离视口中心的距离，算出图片在裁切框里的反向位移。
  * 结果在 ±overscan × 高度之间，不会露边。
  */
 export function parallaxOffset(itemCenterY: number, viewportHeight: number, itemHeight: number, overscan: number): number {
@@ -137,7 +137,7 @@ export function lateFade(t: number, start: number): number {
   return clamp((t - start) / (1 - start), 0, 1);
 }
 
-// ---------------------------------------------------------------- 3D（DESIGN.md §7.8）
+// ---------------------------------------------------------------- 3D
 
 /**
  * 按住时朝手指倾斜：按在右边，右边往里压（rotateY 为正）；按在上边，上边往里压（rotateX 为正）。
