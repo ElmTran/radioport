@@ -26,6 +26,7 @@ Radioport 是一个个人自用的 Android 音乐播放器，只出 APK，用 Ex
 5. **动画只改 `transform` 和 `opacity`，在 UI 线程跑。** 播放进度和逐字歌词走 Reanimated shared value，不用 setState 驱动。长列表用 FlashList。不对滚动的内容做实时模糊，实时模糊只用在悬浮层（mini 条、面板、对话框、提示条）上。
 6. **依赖用 `npx expo install` 安装**，让 Expo 选兼容版本。不手改 `android/`，它由 `expo prebuild` 生成；原生改动通过 `plugins/` 下的 config plugin 或 `modules/` 下的本地模块完成。
 7. **界面文案只用简体中文。**
+8. **安装包不内置任何音源，文档里不写具体的音乐平台名。** 音源只能由用户自己导入；README、AGENTS.md 这类文档提到曲库时只说"平台"，不点名。
 
 ## 开发和验证
 
