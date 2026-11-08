@@ -429,15 +429,23 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
 
           {/* 顶部 */}
           <Animated.View style={[styles.head, { top: insets.top }, head]}>
-            <Pressable onPress={() => close(0)} style={styles.icon} accessibilityLabel="收起">
-              <Icon name="down" />
-            </Pressable>
+            {/* 左右两边一样宽，中间的"正在播放"才居中 */}
+            <View style={styles.side}>
+              <Pressable onPress={() => close(0)} style={styles.icon} accessibilityLabel="收起">
+                <Icon name="down" />
+              </Pressable>
+            </View>
             <Animated.View style={[styles.kicker, kicker]}>
               <Text variant="kicker" ink="inkMuted" numberOfLines={1}>
                 正在播放 · {usePlayer.getState().queueName}
               </Text>
             </Animated.View>
-            <LoveButton song={song} />
+            <View style={[styles.side, styles.sideEnd]}>
+              <LoveButton song={song} />
+              <Pressable onPress={() => openSheet({ kind: 'song', songId: song.id })} style={styles.icon} accessibilityLabel="更多操作">
+                <Icon name="more" />
+              </Pressable>
+            </View>
           </Animated.View>
           <Animated.View style={[styles.compact, { top: insets.top + 6 }, compact]} pointerEvents="none">
             <Cover uri={cover} seed={song.name} style={styles.compactCover} rounded />
@@ -1060,10 +1068,13 @@ const styles = StyleSheet.create({
   },
   kicker: { flex: 1, alignItems: 'center' },
   icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  /** 顶部左右两组按钮：右边是喜欢和更多，左边收起按钮占同样的宽度 */
+  side: { width: 88, flexDirection: 'row' },
+  sideEnd: { justifyContent: 'flex-end' },
   compact: {
     position: 'absolute',
     left: 58,
-    right: 58,
+    right: 102,
     height: 44,
     flexDirection: 'row',
     alignItems: 'center',
