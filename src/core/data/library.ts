@@ -302,6 +302,36 @@ export class Library {
     });
   }
 
+  /**
+   * 换源：所有歌单和最近播放里的 oldId 换成 next，位置和添加时间不变。
+   * 已经有 next 的歌单（最近播放）只删掉旧的那首。返回改动过的歌单 id，按歌单顺序。
+   */
+  swapSong(oldId: string, next: SongRecord): string[] {
+    if (oldId === next.id) return [];
+    let changed: string[] = [];
+    this.db.transaction(() => {
+      this.upsertSong(next);
+      changed = this.db
+        .all<{ id: string }>(
+          `SELECT p.id FROM playlist p JOIN playlist_song ps ON ps.playlist_id = p.id
+           WHERE ps.song_id = ? ORDER BY p.position`,
+          [oldId],
+        )
+        .map((r) => r.id);
+      for (const id of changed) {
+        if (this.hasSong(id, next.id)) this.db.run('DELETE FROM playlist_song WHERE playlist_id = ? AND song_id = ?', [id, oldId]);
+        else this.db.run('UPDATE playlist_song SET song_id = ? WHERE playlist_id = ? AND song_id = ?', [next.id, id, oldId]);
+        this.touch(id);
+      }
+      if (this.db.get<{ x: number }>('SELECT 1 AS x FROM history WHERE song_id = ?', [next.id])) {
+        this.db.run('DELETE FROM history WHERE song_id = ?', [oldId]);
+      } else {
+        this.db.run('UPDATE history SET song_id = ? WHERE song_id = ?', [next.id, oldId]);
+      }
+    });
+    return changed;
+  }
+
   private touch(playlistId: string): void {
     this.db.run('UPDATE playlist SET updated_at = ? WHERE id = ?', [this.now(), playlistId]);
   }

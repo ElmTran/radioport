@@ -122,6 +122,34 @@ describe('歌曲', () => {
     expect(lib.searchIn(LOVE_ID, '%').map((s) => s.id)).toEqual(['kw_3']);
   });
 
+  it('换源：各个歌单里原位替换，已经有新版本的歌单只删旧的', () => {
+    lib.createPlaylist({ id: 'a', name: 'A' });
+    lib.createPlaylist({ id: 'b', name: 'B' });
+    lib.addSongs(LOVE_ID, [song('kw_1'), song('kw_2'), song('kw_3')]);
+    lib.addSongs('a', [song('wy_9'), song('kw_2')]);
+    lib.addSongs('b', [song('kw_1')]);
+    const next = { ...song('wy_9', '新版本'), source: 'wy' };
+
+    expect(lib.swapSong('kw_2', next)).toEqual([LOVE_ID, 'a']);
+    expect(lib.songs(LOVE_ID).map((s) => s.id)).toEqual(['kw_1', 'wy_9', 'kw_3']);
+    expect(lib.songs(LOVE_ID)[1]).toEqual(next);
+    expect(lib.songs('a').map((s) => s.id)).toEqual(['wy_9']);
+    expect(lib.songs('b').map((s) => s.id)).toEqual(['kw_1']);
+    expect(lib.swapSong('kw_404', next)).toEqual([]);
+    expect(lib.swapSong('wy_9', next)).toEqual([]);
+  });
+
+  it('换源：最近播放里也换，位置不变', () => {
+    lib.recordPlay(song('kw_1'));
+    lib.recordPlay(song('kw_2'));
+    lib.recordPlay(song('kw_3'));
+    lib.swapSong('kw_2', song('wy_2'));
+    expect(lib.history().map((s) => s.id)).toEqual(['kw_3', 'wy_2', 'kw_1']);
+    // 新版本已经在最近播放里：只删掉旧的
+    lib.swapSong('kw_1', song('kw_3'));
+    expect(lib.history().map((s) => s.id)).toEqual(['kw_3', 'wy_2']);
+  });
+
   it('重新拉取在线歌单时整体替换', () => {
     lib.createPlaylist({ id: 'a', name: 'A', source: 'wy', sourceListId: '1' });
     lib.addSongs('a', [song('kw_1'), song('kw_2')]);
