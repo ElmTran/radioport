@@ -5,7 +5,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { toNewMusicInfo } from '@/core/music/convert';
-import { findMusic, rankCandidates, toMatchTarget, VERSION_MARKERS } from '@/core/sdk/find-music';
+import { findMusic, orderForSwap, rankCandidates, searchForSwap, toMatchTarget, VERSION_MARKERS } from '@/core/sdk/find-music';
 import { allProviders } from '@/core/sdk/registry';
 import type { MusicPage, MusicProvider } from '@/core/sdk/types';
 import type { MusicInfo, MusicInfoOnline, OnlineSource } from '@/core/types/music';
@@ -104,5 +104,38 @@ describe('findMusic', () => {
     const [found] = rankCandidates({ name: '晴天', singer: '周杰伦', albumName: '', interval: '04:29' }, [[song]]);
     expect(found!.name).toBe('晴天');
     expect(JSON.stringify(song)).toBe(before);
+  });
+});
+
+describe('手动换源的候选', () => {
+  const original = toSong('kw', ['晴天', '周杰伦', '04:29', '叶惠美'], 0);
+  const live = toSong('kg', ['晴天 (Live)', '周杰伦', '05:10', ''], 1);
+  const same = toSong('kg', ['晴天', '周杰伦', '04:30', '叶惠美'], 2);
+  const other = toSong('kg', ['晴天', '别人', '03:00', ''], 3);
+
+  it('最像的那首挪到第一，其余保持原来的顺序', () => {
+    expect(orderForSwap(original, [live, other, same])).toEqual({ list: [same, live, other], best: same.id });
+  });
+
+  it('没有像的时候 best 为 null，顺序不变', () => {
+    expect(orderForSwap(original, [live, other])).toEqual({ list: [live, other], best: null });
+  });
+
+  it('同平台搜索时去掉原歌曲本身', () => {
+    const again = toSong('kw', ['晴天', '周杰伦', '04:29', '叶惠美'], 9);
+    expect(orderForSwap(original, [original, again]).list.map((m) => m.id)).toEqual([again.id]);
+  });
+
+  it('按"歌名 歌手"搜一页', async () => {
+    const calls: string[] = [];
+    const provider = {
+      source: 'kg',
+      search: async (keyword: string, page: number, limit?: number): Promise<MusicPage> => {
+        calls.push(`${keyword}|${page}|${limit}`);
+        return { list: [live, same], total: 2, page, limit: limit ?? 0, source: 'kg' };
+      },
+    } as unknown as MusicProvider;
+    expect(await searchForSwap(original, provider)).toEqual({ list: [same, live], best: same.id });
+    expect(calls).toEqual(['晴天 周杰伦|1|20']);
   });
 });

@@ -144,9 +144,12 @@ export type FindMusicOptions = {
   limit?: number;
 };
 
+/** 找同一首歌用的搜索词："歌名 歌手" */
+const keywordOf = (music: MusicInfo): string => `${str(music.name)} ${music.singer || ''}`.trim();
+
 /** 在其他平台找同一首歌。某个平台搜索失败不影响其他平台 */
 export async function findMusic(music: MusicInfo, { providers = allProviders(), limit = 25 }: FindMusicOptions = {}): Promise<MusicInfoOnline[]> {
-  const keyword = `${str(music.name)} ${music.singer || ''}`.trim();
+  const keyword = keywordOf(music);
   const lists = await Promise.all(
     providers
       .filter((p) => p.source !== music.source)
@@ -161,4 +164,22 @@ export async function findMusic(music: MusicInfo, { providers = allProviders(), 
     toMatchTarget(music),
     lists.filter((l): l is MusicInfoOnline[] => l !== null),
   );
+}
+
+/** 手动换源时一个平台的候选。best 是按 findMusic 的规则挑出的最像的那首，没有像的为 null */
+export type SwapOptions = { list: MusicInfoOnline[]; best: string | null };
+
+/** 手动换源：去掉原歌曲本身，最像的那首挪到第一，其余保持平台给的顺序 */
+export function orderForSwap(music: MusicInfo, list: MusicInfoOnline[]): SwapOptions {
+  const rest = list.filter((m) => m.id !== music.id);
+  const best = rankCandidates(toMatchTarget(music), [rest])[0]?.id ?? null;
+  const i = best === null ? -1 : rest.findIndex((m) => m.id === best);
+  if (i <= 0) return { list: rest, best };
+  return { list: [rest[i] as MusicInfoOnline, ...rest.slice(0, i), ...rest.slice(i + 1)], best };
+}
+
+/** 手动换源：在一个平台上按"歌名 歌手"搜索。原平台也可以搜，可能有同一首的其他版本 */
+export async function searchForSwap(music: MusicInfo, provider: MusicProvider, limit = 20): Promise<SwapOptions> {
+  const page = await provider.search(keywordOf(music), 1, limit);
+  return orderForSwap(music, page.list);
 }
