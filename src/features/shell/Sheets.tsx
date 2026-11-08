@@ -9,12 +9,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { SonglistTag } from '@/core/sdk/types';
-import type { MusicInfo, OnlineSource } from '@/core/types/music';
+import { isOnline, type MusicInfo, type OnlineSource } from '@/core/types/music';
 import { Status } from '@/features/common/Status';
 import { openLibraryDialog, refetchSavedList } from '@/features/library/actions';
 import { addToPlaylist, isLove, movePlaylist, moveToPlaylist, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
 import { useAsync } from '@/store/async';
-import { MODE_LABEL, useCurrentSong, usePlayer } from '@/store/player';
+import { MODE_LABEL, SOURCE_NAME, useCurrentSong, usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
 import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, GlassFill, Hairline, Icon, Pressable, Text, useGlassFrame, type IconName } from '@/ui/components';
@@ -24,6 +24,7 @@ import { useTheme } from '@/ui/theme';
 import { hairline, layout, radius, release, space } from '@/ui/tokens';
 
 import { useShell } from './state';
+import { SwapSource } from './SwapSource';
 
 export function Sheets() {
   const sheet = useShell((s) => s.sheet);
@@ -36,7 +37,7 @@ export function Sheets() {
     <SheetFrame
       key={sheet.kind === 'song' ? `song-${sheet.songId}-${sheet.playlistId ?? ''}` : sheet.kind === 'playlist' ? `playlist-${sheet.id}` : sheet.kind}
       closing={closing}
-      tall={sheet.kind === 'queue' || sheet.kind === 'tags'}
+      tall={sheet.kind === 'queue' || sheet.kind === 'tags' || sheet.kind === 'swap'}
       onRequestClose={() => openSheet(null)}
       onClosed={clearSheet}
     >
@@ -44,6 +45,8 @@ export function Sheets() {
         <Queue />
       ) : sheet.kind === 'song' ? (
         <SongActions songId={sheet.songId} playlistId={sheet.playlistId} />
+      ) : sheet.kind === 'swap' ? (
+        <SwapSource songId={sheet.songId} />
       ) : sheet.kind === 'playlist' ? (
         <PlaylistActions id={sheet.id} />
       ) : sheet.kind === 'pick' ? (
@@ -219,6 +222,8 @@ function SongActions({ songId, playlistId }: { songId: string; playlistId?: stri
   const openSheet = useShell((st) => st.openSheet);
   const playlists = usePlaylists();
   const loved = useIsLoved(songId);
+  // 播放页的"更多"打开的就是正在放的这首，"下一首播放"对它没有意义
+  const isCurrent = usePlayer((st) => st.state !== 'idle' && st.queue[st.index] === songId);
   const { colors } = useTheme();
   if (!s) return null;
   const done = (fn: () => void) => () => {
@@ -247,7 +252,8 @@ function SongActions({ songId, playlistId }: { songId: string; playlistId?: stri
         </View>
       </View>
       <ScrollView style={styles.actList}>
-        <ActionRow icon="plus" label="下一首播放" onPress={done(() => playNext(s))} />
+        {isCurrent ? null : <ActionRow icon="plus" label="下一首播放" onPress={done(() => playNext(s))} />}
+        {isOnline(s) ? <ActionRow icon="swap" label="换源" hint={SOURCE_NAME[s.source] ?? s.source} onPress={() => openSheet({ kind: 'swap', songId: s.id })} /> : null}
         {love && playlistId !== love.id ? (
           <ActionRow
             icon="heart"

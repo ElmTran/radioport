@@ -60,7 +60,7 @@ export type PicResult = { url: string; music: MusicInfoOnline; fromCache: boolea
 
 export class FallbackFailedError extends Error {
   constructor() {
-    super('换源失败，可以在搜索页手动换个平台搜这首歌');
+    super('自动换源失败，可以长按这首歌手动换源');
     this.name = 'FallbackFailedError';
   }
 }

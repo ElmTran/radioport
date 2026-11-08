@@ -129,6 +129,14 @@ export function movePlaylist(id: string, delta: -1 | 1): void {
   });
 }
 
+/** 换源：所有歌单和最近播放里的这首换成另一个版本，位置不变。返回改动过的歌单数 */
+export function swapSong(oldId: string, next: MusicInfo): number {
+  remember([next]);
+  const changed = mutate('playlists', (lib) => lib.swapSong(oldId, next));
+  useVersion.getState().bump('history');
+  return changed.length;
+}
+
 /** 这首歌在不在"我喜欢"里 */
 export function useIsLoved(songId: string | undefined): boolean {
   const v = useVersion((s) => s.playlists);

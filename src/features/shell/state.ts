@@ -25,6 +25,8 @@ export const miniThumbRect = makeMutable({ x: 22, y: 764, width: 44, height: 44 
 export type Sheet =
   | { kind: 'queue' }
   | { kind: 'song'; songId: string; playlistId?: string }
+  /** 换源：在各个平台搜这首歌，选一个版本替换它 */
+  | { kind: 'swap'; songId: string }
   /** 歌单操作：重命名、排序、重新拉取、删除 */
   | { kind: 'playlist'; id: string }
   /** 选一个歌单放这些歌；带 moveFrom 就是从那个歌单移动过去 */

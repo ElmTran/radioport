@@ -108,6 +108,8 @@ type PlayerStore = {
   playNext(song: MusicInfo): void;
   remove(index: number): void;
   move(from: number, to: number): void;
+  /** 换源：队列里的这首换成另一个版本。换的是当前这一首时，从头播放新版本 */
+  swap(oldId: string, next: MusicInfo): void;
   cycleMode(): void;
   showToast(text: string, sub?: string): void;
 };
@@ -700,6 +702,18 @@ export const usePlayer = create<PlayerStore>(() => ({
     if (q.items === s.queue) return;
     set({ queue: q.items, index: q.index, played: q.played, ...neighborsAfterEdit(q, s.mode, s) });
     saveQueue();
+  },
+
+  swap(oldId, next) {
+    remember([next]);
+    const s = get();
+    if (!s.queue.includes(oldId)) return;
+    const queue = s.queue.map((id) => (id === oldId ? next.id : id));
+    set({ queue });
+    saveQueue();
+    if (s.state === 'idle' || s.queue[s.index] !== oldId) return;
+    failure = initialFailure();
+    start(s.index);
   },
 
   cycleMode() {
