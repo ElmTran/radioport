@@ -13,6 +13,7 @@ import { LibraryDialogs } from '@/features/library/LibraryDialogs';
 import { LibraryPage } from '@/features/library/LibraryPage';
 import { Player } from '@/features/player/Player';
 import { SearchPage } from '@/features/search/SearchPage';
+import { CloudPage } from '@/features/settings/CloudPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { SourcesPage } from '@/features/sources/SourcesPage';
 import { SourcesLayer } from '@/features/sources/SourcesLayer';
@@ -130,6 +131,8 @@ function StackLayer({ entry, bottomInset }: { entry: StackEntry; bottomInset: nu
           <SourcesPage bottomInset={bottomInset} />
         ) : page.kind === 'settings' ? (
           <SettingsPage bottomInset={bottomInset} />
+        ) : page.kind === 'cloud' ? (
+          <CloudPage bottomInset={bottomInset} />
         ) : (
           <PlaylistDetail page={page} bottomInset={bottomInset} />
         )}

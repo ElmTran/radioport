@@ -40,7 +40,8 @@ export type Pushed =
   | { kind: 'board'; source: OnlineSource; board: Board }
   | { kind: 'recent' }
   | { kind: 'sources' }
-  | { kind: 'settings' };
+  | { kind: 'settings' }
+  | { kind: 'cloud' };
 
 export type StackEntry = { key: number; page: Pushed; closing: boolean };
 

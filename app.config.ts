@@ -48,6 +48,8 @@ const config: ExpoConfig = {
     'expo-router',
     'expo-image',
     'expo-sqlite',
+    // 只用来扫 R2 配置二维码（设置 · 云端转存）。不录像，不要麦克风权限
+    ['expo-camera', { recordAudioAndroid: false, barcodeScannerEnabled: true }],
     [
       'expo-font',
       {

@@ -35,7 +35,7 @@ import { fontFamily, fontSize, hairline, icon, layout, radius, space } from '@/u
 
 import { useShell, type Pushed } from './state';
 
-export type DetailPage = Exclude<Pushed, { kind: 'sources' } | { kind: 'settings' }>;
+export type DetailPage = Exclude<Pushed, { kind: 'sources' } | { kind: 'settings' } | { kind: 'cloud' }>;
 
 type Model = {
   title: string;

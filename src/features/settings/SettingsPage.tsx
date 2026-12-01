@@ -14,6 +14,7 @@ import { QUALITIES } from '@/core/types/music';
 import { importLxFile } from '@/features/library/actions';
 import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
+import { useCloud } from '@/store/cloud';
 import { QUALITY_LABEL, usePlayer } from '@/store/player';
 import { CACHE_LIMITS, formatBytes, useSettings, type ThemePreference } from '@/store/settings';
 import { Card, Icon, Kicker, Pressable, RoundButton, Text } from '@/ui/components';
@@ -40,6 +41,8 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
   const push = useShell((s) => s.push);
   const showToast = usePlayer((s) => s.showToast);
   const settings = useSettings();
+  const cloudConfig = useCloud((s) => s.config);
+  const cloudStats = useCloud((s) => s.stats);
   const systemReduced = useReducedMotion();
   const version = appVersion();
 
@@ -136,6 +139,17 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
           <ChoiceRow label="缓存上限">
             <Choices options={LIMIT_OPTIONS} value={settings.cacheLimit} onChange={(cacheLimit) => settings.update({ cacheLimit })} mono />
           </ChoiceRow>
+          <Row
+            label="云端转存（Cloudflare R2）"
+            hint={
+              cloudConfig.enabled
+                ? `已开启 · 云端已存 ${cloudStats.objectCount} 首（${formatBytes(cloudStats.totalBytes)}）`
+                : '把播过的歌自动存到个人 R2 私有桶（最高 320K），提升播放稳定性'
+            }
+            onPress={() => push({ kind: 'cloud' })}
+          >
+            <Icon name="right" size={icon.small} ink="inkFaint" />
+          </Row>
         </Section>
 
         <Section title="显示">
