@@ -54,6 +54,20 @@ jest.mock('@/store/library', () => {
   return { recordPlay: (s: MusicInfo) => h().recorded.push(s.id) };
 });
 
+jest.mock('@/store/cloud', () => {
+  const { harness: h } = jest.requireActual<typeof import('../support/player-harness')>('../support/player-harness');
+  return {
+    initCloud: () => {},
+    onCloudForeground: () => void h().cloudForeground++,
+    lookupCloudTrack: (songId: string) => h().cloudLookup.get(songId) ?? null,
+    notifyCloudNotFound: (songId: string) => void h().cloudNotFound.push(songId),
+    considerCloudArchive: async (req: import('@/core/cloud').ArchiveRequest) => {
+      h().cloudArchiveCalls.push(req);
+      return h().cloudArchiveResult(req);
+    },
+  };
+});
+
 type PlayerModule = typeof import('@/store/player');
 type ProgressModule = typeof import('@/store/progress');
 
@@ -520,4 +534,80 @@ describe('会话恢复', () => {
 
 it('启动时把缓存上限交给播放器', () => {
   expect(harness().engine.cacheLimit).toBe(1024 * 1024 * 1024);
+});
+
+describe('本地缓存离线播与 R2 云端接入', () => {
+  it('本地完整缓存即使没有缓存 URL 也能用 radioport-cache:// 直接播放', async () => {
+    h.source = null;
+    h.engine.cached.add('kw_1_320k');
+    store().playList(songs, 0, '测试歌单');
+    await settle();
+    expect(h.urlCalls).toEqual([]);
+    expect(h.engine.loads[0]?.track).toMatchObject({ url: 'radioport-cache://kw_1_320k', cacheKey: 'kw_1_320k' });
+  });
+
+  it('L2 命中云端 R2 时绕过音源直接拉流，且标记 fromCloud', async () => {
+    h.source = null;
+    h.cloudLookup.set('kw_1', {
+      url: 'https://r2.example/audio/v1/kw_1?X-Amz-Signature=ok',
+      canonicalId: 'kw_1',
+      quality: '320k',
+      mime: 'audio/mpeg',
+      size: 8_000_000,
+      durationMs: 180_000,
+    });
+    store().playList(songs, 0, '测试歌单');
+    await settle();
+    expect(h.urlCalls).toEqual([]);
+    expect(store().fromCloud).toBe(true);
+    expect(h.engine.loads[0]?.track.url).toContain('r2.example/audio/v1/kw_1');
+  });
+
+  it('播放 R2 链接返回 404 时通知清理失效索引，并刷新降级回音源', async () => {
+    h.cloudLookup.set('kw_1', {
+      url: 'https://r2.example/audio/v1/kw_1?sig=1',
+      canonicalId: 'kw_1',
+      quality: '320k',
+      mime: 'audio/mpeg',
+      size: 8_000_000,
+      durationMs: 180_000,
+    });
+    store().playList(songs, 0, '测试歌单');
+    await settle();
+    h.engine.emit({ type: 'error', id: 'kw_1', code: 'io', message: '404', httpStatus: 404 });
+    await settle();
+    expect(h.cloudNotFound).toEqual(['kw_1']);
+    expect(h.urlCalls).toEqual([{ id: 'kw_1', refresh: true }]);
+    expect(store().fromCloud).toBe(false);
+  });
+
+  it('第三方音源播放且整首缓存后，收听满 20 秒自动触发转存；试听片段被拦截', async () => {
+    await playAt(0);
+    h.engine.emit({ type: 'cached', id: 'kw_1', cacheKey: 'kw_1_320k', size: 6_000_000, mime: 'audio/mpeg' });
+    await settle();
+    expect(h.cloudArchiveCalls).toHaveLength(1);
+    // 之前收听时长不够，不锁定 archiveSent；推进满 20 秒后再次评估并成功入队
+    for (let pos = 0; pos <= 22_000; pos += 1000) {
+      h.engine.emit({ type: 'progress', id: 'kw_1', positionMs: pos, durationMs: 180_000, bufferedMs: 180_000 });
+    }
+    await settle();
+    expect(h.cloudArchiveCalls).toHaveLength(2);
+    expect(h.cloudArchiveCalls[1]).toMatchObject({ songId: 'kw_1', canonicalId: 'kw_1', quality: '320k' });
+
+    // 另一首实际时长仅 30 秒（预期 3 分钟）→ 判定试听片段，绝不转存
+    h.cloudArchiveCalls.length = 0;
+    await playAt(1);
+    h.engine.emit({ type: 'progress', id: 'kw_2', positionMs: 1000, durationMs: 30_000, bufferedMs: 30_000 });
+    h.engine.emit({ type: 'cached', id: 'kw_2', cacheKey: 'kw_2_320k', size: 500_000, mime: 'audio/mpeg' });
+    h.engine.emit({ type: 'ended', id: 'kw_2' });
+    await settle();
+    expect(h.cloudArchiveCalls).toEqual([]);
+  });
+
+  it('切回前台时通知云端（同步其他手机的索引、唤醒上传队列），切到后台时不通知', () => {
+    for (const fn of h.appState) fn('background');
+    expect(h.cloudForeground).toBe(0);
+    for (const fn of h.appState) fn('active');
+    expect(h.cloudForeground).toBe(1);
+  });
 });

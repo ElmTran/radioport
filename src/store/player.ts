@@ -21,6 +21,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { create } from 'zustand';
 
+import { isTrialClip, MIN_LISTEN_MS } from '@/core/cloud/policy';
 import { buildLyric, type LyricLine } from '@/core/lyric/parse';
 import { isTooManyRequests, type UrlSource } from '@/core/music/online';
 import { getPlatform } from '@/core/platform';
@@ -51,6 +52,7 @@ import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
 import type { EngineEvent, EngineStatus, EngineTrack } from '@/player/types';
 
+import { considerCloudArchive, initCloud, lookupCloudTrack, notifyCloudNotFound, onCloudForeground } from './cloud';
 import { recordPlay } from './library';
 import { lastDuration, lastPosition, parseInterval, setDuration, setRunning, syncProgress, useProgressClock } from './progress';
 import { currentUrlSource, library, onlineMusic } from './services';
@@ -92,6 +94,8 @@ type PlayerStore = {
   quality: Quality | null;
   /** 换源成功时，链接实际来自哪个平台 */
   via: OnlineSource | null;
+  /** 本次播放是否直接命中 R2 云端音频 */
+  fromCloud: boolean;
   lyric: LyricState;
   toast: Toast;
 
@@ -137,8 +141,26 @@ let toastSeq = 0;
 /** 每次切歌（或重新取链）加一，晚到的取链、歌词、封面结果对不上就丢掉 */
 let loadSeq = 0;
 let failure = initialFailure();
+type LoadedTrack = {
+  id: string;
+  canonicalId: string;
+  cacheKey: string;
+  quality: Quality;
+  url: string;
+  fromCloud: boolean;
+  fromLocalCache: boolean;
+  expectedDurationMs: number;
+  actualDurationMs: number;
+  listenedMs: number;
+  lastProgressPosMs: number | null;
+  cachedFull: boolean;
+  archiveSent: boolean;
+  archiveInFlight: boolean;
+  trialDetected: boolean;
+};
+
 /** 交给播放器的那一首。只认这首的事件；null 表示播放器里没有可用的当前曲（还没加载、正在取链、出错了） */
-let loaded: { id: string; cacheKey: string } | null = null;
+let loaded: LoadedTrack | null = null;
 let lastSavedPos = 0;
 let started = false;
 /**
@@ -273,33 +295,60 @@ function loadExtras(song: MusicInfo): void {
 
 // ---------------------------------------------------------------- 取链、加载
 
-type Resolved = { url: string; quality: Quality; via: OnlineSource | null };
+type Resolved = {
+  url: string;
+  quality: Quality;
+  via: OnlineSource | null;
+  canonicalId: string;
+  fromCloud: boolean;
+  fromLocalCache: boolean;
+};
 
-/** 播放器已经完整缓存、又有缓存的链接时，不用等音源（音源可能还在初始化，或者根本没导入） */
+/** L1 本地缓存：播放器已经完整缓存这一首时直接播，不用等音源（没存旧链接时走 radioport-cache://） */
 async function cachedTrack(song: MusicInfoOnline, source: UrlSource | null): Promise<Resolved | null> {
   const qualities = cachedQualities(useSettings.getState().quality, song.meta._qualitys, source?.qualities(song.source));
   for (const quality of qualities) {
     const key = trackCacheKey(song.id, quality);
-    const url = library().cacheGet('url', key);
-    if (url && (await engine.isCached(key).catch(() => false))) return { url, quality, via: null };
+    if (await engine.isCached(key).catch(() => false)) {
+      const url = library().cacheGet('url', key) ?? `radioport-cache://${key}`;
+      return { url, quality, via: null, canonicalId: song.id, fromCloud: false, fromLocalCache: true };
+    }
   }
   return null;
 }
 
-/** 返回 null 表示没有可用的音源 */
+/** 三级解析（L1 本地缓存 → L2 R2 云端 → L3 第三方音源）。返回 null 表示没有可用的音源 */
 async function resolveUrl(song: MusicInfo, token: number, refresh: boolean): Promise<Resolved | null> {
   if (!isOnline(song)) throw new Error('本地歌曲还不能播放');
   const source = currentUrlSource();
   if (!refresh) {
-    const hit = await cachedTrack(song, source);
-    if (hit) return hit;
+    const localHit = await cachedTrack(song, source);
+    if (localHit) return localHit;
+    const cloudHit = lookupCloudTrack(song.id);
+    if (cloudHit) {
+      return {
+        url: cloudHit.url,
+        quality: cloudHit.quality,
+        via: null,
+        canonicalId: cloudHit.canonicalId,
+        fromCloud: true,
+        fromLocalCache: false,
+      };
+    }
   }
   if (!source) return null;
   const r = await onlineMusic().getMusicUrl(song, {
     refresh,
     onFallback: (candidate) => isCurrent(token) && set({ phase: { kind: 'fallback', from: song.source, to: candidate?.source } }),
   });
-  return { url: r.url, quality: r.quality, via: r.music.source === song.source ? null : r.music.source };
+  return {
+    url: r.url,
+    quality: r.quality,
+    via: r.music.source === song.source ? null : r.music.source,
+    canonicalId: r.music.id,
+    fromCloud: false,
+    fromLocalCache: false,
+  };
 }
 
 function trackOf(song: MusicInfo, url: string, cacheKey: string): EngineTrack {
@@ -332,9 +381,26 @@ async function fetchAndLoad(song: MusicInfo, token: number, refresh: boolean): P
   }
 
   const cacheKey = trackCacheKey(song.id, r.quality);
-  loaded = { id: song.id, cacheKey };
+  const expectedDurationMs = parseInterval(song.interval);
+  loaded = {
+    id: song.id,
+    canonicalId: r.canonicalId,
+    cacheKey,
+    quality: r.quality,
+    url: r.url,
+    fromCloud: r.fromCloud,
+    fromLocalCache: r.fromLocalCache,
+    expectedDurationMs,
+    actualDurationMs: expectedDurationMs,
+    listenedMs: 0,
+    lastProgressPosMs: null,
+    cachedFull: r.fromLocalCache,
+    archiveSent: false,
+    archiveInFlight: false,
+    trialDetected: false,
+  };
   seekGuard = null;
-  set({ quality: r.quality, via: r.via, phase: { kind: 'buffer' } });
+  set({ quality: r.quality, via: r.via, fromCloud: r.fromCloud, phase: { kind: 'buffer' } });
   if (r.via) {
     get().showToast(`已从${SOURCE_NAME[r.via] ?? r.via}获取`, `${SOURCE_NAME[song.source] ?? song.source}取链失败，已自动换源`);
   }
@@ -376,13 +442,13 @@ function start(index: number, { startMs = 0, refresh = false, resume = false, af
   if (refresh) {
     set({ state: 'loading', phase: { kind: 'refresh' } });
   } else if (resume && index === s.index) {
-    set({ state: 'loading', phase: { kind: 'fetch' }, quality: null, via: null });
+    set({ state: 'loading', phase: { kind: 'fetch' }, quality: null, via: null, fromCloud: false });
     if (!lastDuration()) setDuration(parseInterval(song.interval));
     syncProgress(startMs);
     recordPlay(song);
     if (get().lyric?.songId !== song.id) loadExtras(song);
   } else {
-    set({ index, ...neighbors(queueOf({ ...s, index }), s.mode), state: 'loading', phase: { kind: 'fetch' }, quality: null, via: null, lyric: null });
+    set({ index, ...neighbors(queueOf({ ...s, index }), s.mode), state: 'loading', phase: { kind: 'fetch' }, quality: null, via: null, fromCloud: false, lyric: null });
     setDuration(parseInterval(song.interval));
     syncProgress(startMs);
     recordPlay(song);
@@ -514,6 +580,29 @@ function staleAfterSeek(position: number): boolean {
   return true;
 }
 
+/** 满足完整缓存、非试听且未提交过时，通知云端转存服务评估入队 */
+function tryArchiveLoaded(completedNaturally: boolean): void {
+  const cur = loaded;
+  if (!cur || cur.fromCloud || cur.archiveSent || cur.archiveInFlight || cur.trialDetected) return;
+  if (!cur.cachedFull && !completedNaturally) return;
+  cur.archiveInFlight = true;
+  void considerCloudArchive({
+    songId: cur.id,
+    canonicalId: cur.canonicalId,
+    cacheKey: cur.cacheKey,
+    quality: cur.quality,
+    url: cur.url,
+    actualDurationMs: cur.actualDurationMs,
+    expectedIntervalMs: cur.expectedDurationMs,
+    listenedMs: cur.listenedMs,
+    completedNaturally,
+  }).then((res) => {
+    cur.archiveInFlight = false;
+    // 若仅因收听时长未满被拒，保留重试机会，等听到 20 秒或播完再触发
+    if (res.enqueued || res.reason !== 'insufficient-listen') cur.archiveSent = true;
+  });
+}
+
 function onEngineEvent(e: EngineEvent): void {
   if (e.type === 'remote') {
     get().skip(e.action === 'next' ? 1 : -1);
@@ -524,18 +613,41 @@ function onEngineEvent(e: EngineEvent): void {
     case 'progress':
       // seek 之前发出、还在路上的进度事件带着旧位置，会把进度条拽回去再跳回来
       if (staleAfterSeek(e.positionMs)) return;
+      if (e.durationMs > 0) loaded.actualDurationMs = e.durationMs;
+      if (loaded.lastProgressPosMs !== null) {
+        const delta = e.positionMs - loaded.lastProgressPosMs;
+        // 正常推进窗口内的增量才计入有效收听时长，过滤拖动进度条
+        if (delta > 0 && delta <= 2000) loaded.listenedMs += delta;
+      }
+      loaded.lastProgressPosMs = e.positionMs;
+      if (!loaded.fromCloud && !loaded.trialDetected && isTrialClip(loaded.actualDurationMs, loaded.expectedDurationMs)) {
+        loaded.trialDetected = true;
+      }
+      if (loaded.cachedFull && !loaded.archiveSent && !loaded.trialDetected && loaded.listenedMs >= MIN_LISTEN_MS) {
+        tryArchiveLoaded(false);
+      }
       syncProgress(e.positionMs, e.durationMs);
       if (Math.abs(e.positionMs - lastSavedPos) >= SAVE_EVERY_MS) saveState();
+      return;
+    case 'cached':
+      if (e.cacheKey === loaded.cacheKey) {
+        loaded.cachedFull = true;
+        tryArchiveLoaded(false);
+      }
       return;
     case 'state':
       onState(e.status, e.playing);
       return;
     case 'ended':
+      tryArchiveLoaded(true);
       setRunning(false);
       advance(1, true);
       return;
     case 'error': {
       const song = getSong(loaded.id);
+      if (loaded.fromCloud && e.httpStatus === 404) {
+        notifyCloudNotFound(loaded.id);
+      }
       loaded = null;
       setRunning(false);
       if (song) fail(song, 'playback', playbackReason(e), e.httpStatus === 429 || isTooManyRequests(e.message));
@@ -558,9 +670,11 @@ export function initPlayer(): void {
   };
   attempt('接播放器事件失败', () => engine.addListener(onEngineEvent));
   attempt('设置缓存上限失败', () => engine.setCacheLimit(useSettings.getState().cacheLimit));
+  attempt('初始化云端转存失败', initCloud);
   attempt('恢复播放会话失败', restore);
   AppState.addEventListener('change', (next) => {
     if (next !== 'active') saveState();
+    else onCloudForeground();
   });
 }
 
@@ -584,6 +698,7 @@ export const usePlayer = create<PlayerStore>(() => ({
   mode: 'list-loop',
   quality: null,
   via: null,
+  fromCloud: false,
   lyric: null,
   toast: null,
 
