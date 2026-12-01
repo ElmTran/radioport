@@ -28,6 +28,8 @@ export type EngineTrack = {
 
 export type EngineStatus = 'idle' | 'buffering' | 'ready' | 'ended' | 'error';
 
+export type EngineCachedInfo = { cached: boolean; size: number; mime?: string | null };
+
 export type EngineEvent =
   /** 状态变化。playing 为 true 表示正在出声（ready 且没暂停） */
   | { type: 'state'; id: string; status: EngineStatus; playing: boolean }
@@ -38,7 +40,9 @@ export type EngineEvent =
   /** 播放失败。httpStatus 有值时是请求音频返回的状态码（链接过期常见 403/404） */
   | { type: 'error'; id: string; code: string; message: string; httpStatus?: number }
   /** 通知栏、锁屏、耳机发来的切歌请求，由 JS 决定下一首是谁 */
-  | { type: 'remote'; action: 'next' | 'previous' };
+  | { type: 'remote'; action: 'next' | 'previous' }
+  /** 后台 CacheWriter 已将整首音频完整写入本地缓存 */
+  | { type: 'cached'; id: string; cacheKey: string; size: number; mime?: string | null };
 
 export interface Engine {
   /** 换成这一首。autoplay 为 false 时只准备不播放（启动时恢复会话用） */
@@ -52,6 +56,12 @@ export interface Engine {
   updateMetadata(id: string, meta: Partial<Pick<EngineTrack, 'title' | 'artist' | 'album' | 'artwork' | 'durationMs'>>): void;
   /** 这首是否已经完整缓存。完整缓存时可以不取链直接播 */
   isCached(cacheKey: string): Promise<boolean>;
+  /** 读取缓存详情（是否完整、字节数、容器 MIME） */
+  getCachedInfo(cacheKey: string): Promise<EngineCachedInfo>;
+  /** 原生零拷贝流式 PUT：从本地缓存直接上传到预签名 URL */
+  uploadCached(cacheKey: string, putUrl: string, headers: Record<string, string>): Promise<void>;
+  /** 当前是否在不计费网络（Wi-Fi）下 */
+  isUnmeteredNetwork(): Promise<boolean>;
   /** 音频缓存上限，字节。超出时按最近最少使用淘汰 */
   setCacheLimit(bytes: number): void;
   getCacheSize(): Promise<number>;

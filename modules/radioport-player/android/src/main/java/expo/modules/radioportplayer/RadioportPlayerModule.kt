@@ -59,6 +59,14 @@ class RadioportPlayerModule : Module() {
 
     AsyncFunction("isCached") { cacheKey: String -> AudioCache.isCached(context, cacheKey) }
 
+    AsyncFunction("getCachedInfo") { cacheKey: String -> AudioCache.getCachedInfo(context, cacheKey) }
+
+    AsyncFunction("uploadCached") { cacheKey: String, putUrl: String, headers: Map<String, String> ->
+      AudioCache.uploadCached(context, cacheKey, putUrl, headers)
+    }
+
+    AsyncFunction("isUnmeteredNetwork") { -> AudioCache.isUnmeteredNetwork(context) }
+
     AsyncFunction("setCacheLimit") { bytes: Double -> AudioCache.setLimit(context, bytes.toLong()) }
 
     AsyncFunction("getCacheSize") { -> AudioCache.size(context).toDouble() }

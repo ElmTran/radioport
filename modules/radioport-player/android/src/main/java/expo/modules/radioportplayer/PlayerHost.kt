@@ -23,11 +23,13 @@ import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.datasource.TransferListener
 import androidx.media3.datasource.cache.CacheDataSource
 import androidx.media3.datasource.cache.CacheKeyFactory
+import androidx.media3.datasource.cache.CacheWriter
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** 一首歌。字段含义见 src/player/types.ts 的 EngineTrack */
 internal data class Track(
@@ -79,6 +81,9 @@ internal object PlayerHost {
 
   /** 当前这一首。事件都用它的 id */
   private var current: Track? = null
+
+  /** 当前这一首的整首后台缓存任务（CacheWriter），切歌或 stop 时取消 */
+  @Volatile private var prefetchJob: PrefetchJob? = null
 
   /** 当前这一首请求音频时带的头（含 UA），loader 线程读 */
   @Volatile private var requestHeaders: Map<String, String> = mapOf(USER_AGENT to DEFAULT_USER_AGENT)
@@ -143,7 +148,12 @@ internal object PlayerHost {
       .setCacheKeyFactory(CacheKeyFactory { spec -> checkNotNull(spec.key) { "缓存请求必须带 cacheKey" } })
       .setUpstreamDataSourceFactory(upstream)
       .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
-    return DataSource.Factory { CacheKeyRouting(cached.createDataSource(), upstream.createDataSource()) }
+    val cacheOnly = CacheDataSource.Factory()
+      .setCache(AudioCache.get(context))
+      .setCacheKeyFactory(CacheKeyFactory { spec -> checkNotNull(spec.key) { "缓存请求必须带 cacheKey" } })
+      .setCacheWriteDataSinkFactory(null)
+      .setUpstreamDataSourceFactory(null)
+    return DataSource.Factory { CacheKeyRouting(cached.createDataSource(), cacheOnly.createDataSource(), upstream.createDataSource()) }
   }
 
   /**
@@ -189,6 +199,33 @@ internal object PlayerHost {
     player.setMediaItem(item, startMs.coerceAtLeast(0))
     player.playWhenReady = autoplay
     player.prepare()
+    startPrefetch(context.applicationContext, track, headers)
+  }
+
+  /**
+   * 播放 HTTP(S) 歌曲且带 cacheKey 时，并行启动 Media3 CacheWriter 把整首拉进 SimpleCache：
+   * 既避免播放中途链接过期，也让 R2 后台转存拿到完整音频文件。
+   */
+  private fun startPrefetch(app: Context, track: Track, headers: Map<String, String>) {
+    prefetchJob?.cancel()
+    prefetchJob = null
+    val key = track.cacheKey?.takeIf { it.isNotEmpty() } ?: return
+    val uri = Uri.parse(track.url)
+    val scheme = uri.scheme?.lowercase()
+    if (scheme != "http" && scheme != "https") return
+
+    val job = PrefetchJob(app, track.id, uri, key, HashMap(headers)) { id, cacheKey, size, mime ->
+      val body = mutableListOf<Pair<String, Any?>>(
+        "type" to "cached",
+        "id" to id,
+        "cacheKey" to cacheKey,
+        "size" to size.toDouble(),
+      )
+      if (!mime.isNullOrEmpty()) body += "mime" to mime
+      emit(*body.toTypedArray())
+    }
+    prefetchJob = job
+    job.start()
   }
 
   fun play() {
@@ -211,6 +248,8 @@ internal object PlayerHost {
 
   fun stop() {
     val player = exo ?: return
+    prefetchJob?.cancel()
+    prefetchJob = null
     main.removeCallbacks(progressTick)
     player.stop()
     // 播放列表清空后 Media3 会撤掉通知、退出前台
@@ -255,7 +294,11 @@ internal object PlayerHost {
       when (playbackState) {
         Player.STATE_ENDED -> current?.let { emit("type" to "ended", "id" to it.id) }
         // 准备好但没在播（恢复会话、暂停中 seek 完）：发一次进度，让界面显示位置和时长
-        Player.STATE_READY -> if (exo?.isPlaying != true) emitProgress()
+        Player.STATE_READY -> {
+          val mime = exo?.audioFormat?.containerMimeType ?: exo?.audioFormat?.sampleMimeType
+          AudioCache.rememberMime(current?.cacheKey, mime)
+          if (exo?.isPlaying != true) emitProgress()
+        }
       }
     }
 
@@ -342,23 +385,31 @@ internal object PlayerHost {
 }
 
 /**
- * 按 DataSpec.key 分流：有 key（即 EngineTrack.cacheKey）的走缓存，没有的直接请求。
- * key 由 MediaItem.customCacheKey 带进来，见 ProgressiveMediaPeriod。
+ * 按 DataSpec 分流：
+ * - radioport-cache:// 强制只读本地缓存（离线或链接已过期仍可直接播）
+ * - 带 key（EngineTrack.cacheKey）的走缓存 + 上游
+ * - 没有 key 的直接请求
  */
 @OptIn(UnstableApi::class)
 private class CacheKeyRouting(
   private val cached: DataSource,
+  private val cacheOnly: DataSource,
   private val direct: DataSource,
 ) : DataSource {
   private var active: DataSource? = null
 
   override fun addTransferListener(transferListener: TransferListener) {
     cached.addTransferListener(transferListener)
+    cacheOnly.addTransferListener(transferListener)
     direct.addTransferListener(transferListener)
   }
 
   override fun open(dataSpec: DataSpec): Long {
-    val source = if (dataSpec.key != null) cached else direct
+    val source = when {
+      dataSpec.uri.scheme == AudioCache.LOCAL_CACHE_SCHEME -> cacheOnly
+      dataSpec.key != null -> cached
+      else -> direct
+    }
     active = source
     return source.open(dataSpec)
   }
@@ -374,5 +425,66 @@ private class CacheKeyRouting(
     val source = active ?: return
     active = null
     source.close()
+  }
+}
+
+/** 单首音频的后台整首缓存任务（Media3 CacheWriter） */
+@OptIn(UnstableApi::class)
+private class PrefetchJob(
+  private val app: Context,
+  private val trackId: String,
+  private val uri: Uri,
+  private val cacheKey: String,
+  private val headers: Map<String, String>,
+  private val onCached: (id: String, cacheKey: String, size: Long, mime: String?) -> Unit,
+) {
+  private val cancelled = AtomicBoolean(false)
+  @Volatile private var writer: CacheWriter? = null
+
+  fun start() {
+    Thread({
+      try {
+        if (cancelled.get()) return@Thread
+        if (AudioCache.isCached(app, cacheKey)) {
+          val info = AudioCache.getCachedInfo(app, cacheKey)
+          val size = (info["size"] as? Double)?.toLong() ?: 0L
+          if (size > 0 && !cancelled.get()) onCached(trackId, cacheKey, size, info["mime"] as? String)
+          return@Thread
+        }
+        val http = DefaultHttpDataSource.Factory()
+          .setAllowCrossProtocolRedirects(true)
+          .setDefaultRequestProperties(headers)
+        val ds = CacheDataSource.Factory()
+          .setCache(AudioCache.get(app))
+          .setCacheKeyFactory(CacheKeyFactory { spec -> checkNotNull(spec.key) { "缓存请求必须带 cacheKey" } })
+          .setUpstreamDataSourceFactory(http)
+          .createDataSource()
+        val spec = DataSpec.Builder().setUri(uri).setKey(cacheKey).build()
+        val w = CacheWriter(ds, spec, null, null)
+        writer = w
+        if (cancelled.get()) {
+          w.cancel()
+          return@Thread
+        }
+        w.cache()
+        if (!cancelled.get() && AudioCache.isCached(app, cacheKey)) {
+          val respMime = ds.responseHeaders.entries
+            .firstOrNull { it.key.equals("Content-Type", ignoreCase = true) }
+            ?.value
+            ?.firstOrNull()
+          AudioCache.rememberMime(cacheKey, respMime)
+          val info = AudioCache.getCachedInfo(app, cacheKey)
+          val size = (info["size"] as? Double)?.toLong() ?: 0L
+          if (size > 0) onCached(trackId, cacheKey, size, info["mime"] as? String)
+        }
+      } catch (e: Exception) {
+        if (!cancelled.get()) Log.w("RadioportPlayer", "后台整首缓存未完成：$cacheKey", e)
+      }
+    }, "radioport-prefetch-$cacheKey").apply { isDaemon = true }.start()
+  }
+
+  fun cancel() {
+    cancelled.set(true)
+    writer?.cancel()
   }
 }

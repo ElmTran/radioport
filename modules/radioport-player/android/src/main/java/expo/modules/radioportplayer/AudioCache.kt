@@ -1,17 +1,27 @@
 package expo.modules.radioportplayer
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.Uri
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.database.StandaloneDatabaseProvider
+import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.cache.Cache
+import androidx.media3.datasource.cache.CacheDataSource
 import androidx.media3.datasource.cache.CacheEvictor
+import androidx.media3.datasource.cache.CacheKeyFactory
 import androidx.media3.datasource.cache.CacheSpan
 import androidx.media3.datasource.cache.ContentMetadata
 import androidx.media3.datasource.cache.SimpleCache
 import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.TreeSet
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * 音频缓存：App 缓存目录下的一个 SimpleCache，按最近最少使用淘汰，上限可以随时改。
@@ -26,9 +36,13 @@ internal object AudioCache {
   /** 默认上限 1 GB，JS 启动时用 setCacheLimit 改成设置里的值 */
   const val DEFAULT_LIMIT_BYTES = 1L shl 30
 
+  const val LOCAL_CACHE_SCHEME = "radioport-cache"
+
   private const val DIR_NAME = "radioport-audio"
+  private const val UPLOAD_CHUNK_BYTES = 64 * 1024
 
   private val evictor = ResizableLruEvictor(DEFAULT_LIMIT_BYTES)
+  private val mimeByKey = ConcurrentHashMap<String, String>()
 
   @Volatile private var cache: SimpleCache? = null
 
@@ -55,10 +69,96 @@ internal object AudioCache {
     return length != C.LENGTH_UNSET.toLong() && c.isCached(key, 0, length)
   }
 
+  fun rememberMime(key: String?, mime: String?) {
+    if (key.isNullOrEmpty() || mime.isNullOrEmpty()) return
+    mimeByKey[key] = mime
+  }
+
+  fun getCachedInfo(context: Context, key: String): Map<String, Any?> {
+    val c = get(context)
+    val length = ContentMetadata.getContentLength(c.getContentMetadata(key))
+    val cached = length != C.LENGTH_UNSET.toLong() && c.isCached(key, 0, length)
+    return mapOf(
+      "cached" to cached,
+      "size" to if (cached) length.toDouble() else 0.0,
+      "mime" to mimeByKey[key],
+    )
+  }
+
+  /**
+   * 零拷贝流式上传：从 SimpleCache 分块顺序读出，直接写入 HttpURLConnection 的固定长度输出流，
+   * 音频字节不经过 JS 内存。必须在后台线程调用（由 AsyncFunction 保证）。
+   */
+  fun uploadCached(context: Context, key: String, putUrl: String, headers: Map<String, String>) {
+    val c = get(context)
+    val length = ContentMetadata.getContentLength(c.getContentMetadata(key))
+    if (length == C.LENGTH_UNSET.toLong() || length <= 0L || !c.isCached(key, 0, length)) {
+      throw IOException("本地缓存不完整或已被淘汰：$key")
+    }
+
+    val ds = CacheDataSource.Factory()
+      .setCache(c)
+      .setCacheKeyFactory(CacheKeyFactory { spec -> checkNotNull(spec.key) { "缓存请求必须带 cacheKey" } })
+      .setCacheWriteDataSinkFactory(null)
+      .setUpstreamDataSourceFactory(null)
+      .createDataSource()
+
+    val conn = (URL(putUrl).openConnection() as HttpURLConnection).apply {
+      requestMethod = "PUT"
+      doOutput = true
+      useCaches = false
+      connectTimeout = 15_000
+      readTimeout = 60_000
+      setFixedLengthStreamingMode(length)
+      for ((k, v) in headers) setRequestProperty(k, v)
+    }
+
+    val spec = DataSpec.Builder()
+      .setUri(Uri.parse("$LOCAL_CACHE_SCHEME://$key"))
+      .setKey(key)
+      .build()
+
+    try {
+      ds.open(spec)
+      try {
+        val buf = ByteArray(UPLOAD_CHUNK_BYTES)
+        conn.outputStream.use { out ->
+          while (true) {
+            val n = ds.read(buf, 0, buf.size)
+            if (n == C.RESULT_END_OF_INPUT || n < 0) break
+            if (n > 0) out.write(buf, 0, n)
+          }
+          out.flush()
+        }
+      } finally {
+        ds.close()
+      }
+
+      val code = conn.responseCode
+      if (code !in 200..299) {
+        val detail = runCatching {
+          conn.errorStream?.bufferedReader()?.use { it.readText().take(300) }
+        }.getOrNull().orEmpty()
+        throw IOException(if (detail.isNotEmpty()) "R2 上传失败（HTTP $code）：$detail" else "R2 上传失败（HTTP $code）")
+      }
+    } finally {
+      conn.disconnect()
+    }
+  }
+
+  /** 当前网络是否不计费（如 Wi-Fi）。取不到时保守返回 false */
+  fun isUnmeteredNetwork(context: Context): Boolean {
+    val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
+    val network = cm.activeNetwork ?: return false
+    val caps = cm.getNetworkCapabilities(network) ?: return false
+    return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+  }
+
   fun clear(context: Context) {
     val c = get(context)
     // getKeys 返回的是副本，边遍历边删没问题。正在写入的那一段由 SimpleCache 自己保留
     for (key in c.keys) c.removeResource(key)
+    mimeByKey.clear()
   }
 }
 

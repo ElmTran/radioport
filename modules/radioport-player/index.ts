@@ -28,12 +28,15 @@ export type NativeLoadOptions = { autoplay: boolean; startMs: number };
 
 export type NativeMetadata = Partial<Pick<NativeTrack, 'title' | 'artist' | 'album' | 'artwork' | 'durationMs'>>;
 
+export type NativeCachedInfo = { cached: boolean; size: number; mime?: string | null };
+
 export type NativeEvent =
   | { type: 'state'; id: string; status: 'idle' | 'buffering' | 'ready' | 'ended' | 'error'; playing: boolean }
   | { type: 'progress'; id: string; positionMs: number; durationMs: number; bufferedMs: number }
   | { type: 'ended'; id: string }
   | { type: 'error'; id: string; code: string; message: string; httpStatus?: number }
-  | { type: 'remote'; action: 'next' | 'previous' };
+  | { type: 'remote'; action: 'next' | 'previous' }
+  | { type: 'cached'; id: string; cacheKey: string; size: number; mime?: string | null };
 
 type Events = {
   onEvent: (event: NativeEvent) => void;
@@ -47,6 +50,9 @@ declare class RadioportPlayerModule extends NativeModule<Events> {
   stop(): void;
   updateMetadata(id: string, meta: NativeMetadata): void;
   isCached(cacheKey: string): Promise<boolean>;
+  getCachedInfo(cacheKey: string): Promise<NativeCachedInfo>;
+  uploadCached(cacheKey: string, putUrl: string, headers: Record<string, string>): Promise<void>;
+  isUnmeteredNetwork(): Promise<boolean>;
   setCacheLimit(bytes: number): Promise<void>;
   getCacheSize(): Promise<number>;
   clearCache(): Promise<void>;

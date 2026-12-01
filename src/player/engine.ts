@@ -40,6 +40,9 @@ export const engine: Engine = {
   stop: () => Native.stop(),
   updateMetadata: (id, meta) => Native.updateMetadata(id, meta),
   isCached: (cacheKey) => Native.isCached(cacheKey),
+  getCachedInfo: (cacheKey) => Native.getCachedInfo(cacheKey),
+  uploadCached: (cacheKey, putUrl, headers) => Native.uploadCached(cacheKey, putUrl, headers),
+  isUnmeteredNetwork: () => Native.isUnmeteredNetwork(),
   setCacheLimit(bytes) {
     Native.setCacheLimit(bytes).catch((err: unknown) => console.error('设置缓存上限失败', err));
   },

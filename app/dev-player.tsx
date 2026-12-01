@@ -77,6 +77,8 @@ const describe = (e: EngineEvent): string => {
       return `出错 ${e.code}${e.httpStatus ? ` · HTTP ${e.httpStatus}` : ''} · ${e.message}`;
     case 'remote':
       return e.action === 'next' ? '遥控：下一首' : '遥控：上一首';
+    case 'cached':
+      return `已完整缓存 · ${e.cacheKey} · ${Math.round(e.size / 1024)} KB`;
   }
 };
 
