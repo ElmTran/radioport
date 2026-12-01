@@ -9,6 +9,9 @@
  * 另外抽出几个列用于查询和排序。
  */
 
+import type { CatalogDoc, CloudObjectEntry, CloudQuality } from '../cloud/catalog';
+import { CATALOG_VERSION } from '../cloud/catalog';
+
 export type SqlValue = string | number | null;
 
 export type SqlDriver = {
@@ -62,6 +65,45 @@ export const MIGRATIONS: readonly string[] = [
   );
   INSERT INTO playlist (id, name, position, updated_at) VALUES ('love', '我喜欢', 0, 0);
   `,
+  // v2：R2 云端音频索引镜像与持久化上传队列
+  `
+  CREATE TABLE cloud_object (
+    canonical_id TEXT PRIMARY KEY,
+    quality TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    size INTEGER NOT NULL,
+    duration_ms INTEGER NOT NULL,
+    uploaded_at INTEGER NOT NULL
+  );
+  CREATE TABLE cloud_alias (
+    song_id TEXT PRIMARY KEY,
+    canonical_id TEXT NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE TABLE cloud_tombstone (
+    id TEXT PRIMARY KEY,
+    deleted_at INTEGER NOT NULL
+  );
+  CREATE TABLE upload_queue (
+    canonical_id TEXT PRIMARY KEY,
+    song_id TEXT NOT NULL,
+    cache_key TEXT NOT NULL,
+    quality TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    size INTEGER NOT NULL,
+    duration_ms INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    attempts INTEGER NOT NULL,
+    next_retry_at INTEGER NOT NULL,
+    last_error TEXT,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX upload_queue_due ON upload_queue(status, next_retry_at, created_at);
+  CREATE TABLE cloud_meta (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
+  `,
 ];
 
 export function migrate(db: SqlDriver): number {
@@ -109,6 +151,33 @@ export type Playlist = {
 
 export const LOVE_ID = 'love';
 export const HISTORY_LIMIT = 500;
+
+export type UploadStatus = 'pending' | 'uploading' | 'failed';
+
+export type UploadTaskInput = {
+  canonicalId: string;
+  songId: string;
+  cacheKey: string;
+  quality: CloudQuality;
+  mime: string;
+  size: number;
+  durationMs: number;
+};
+
+export type UploadTask = UploadTaskInput & {
+  status: UploadStatus;
+  attempts: number;
+  nextRetryAt: number;
+  lastError: string | null;
+  createdAt: number;
+};
+
+export type CloudStats = {
+  objectCount: number;
+  totalBytes: number;
+  pendingCount: number;
+  failedCount: number;
+};
 
 // -------------------------------------------------------------------- DAO
 
@@ -391,4 +460,290 @@ export class Library {
     if (kind) this.db.run('DELETE FROM cache WHERE kind = ?', [kind]);
     else this.db.run('DELETE FROM cache');
   }
+
+  // ---- 云端索引与转存队列（R2）
+
+  isSongInAnyPlaylist(songId: string): boolean {
+    return !!this.db.get<{ x: number }>('SELECT 1 AS x FROM playlist_song WHERE song_id = ? LIMIT 1', [songId]);
+  }
+
+  cloudGetObject(canonicalId: string): CloudObjectEntry | null {
+    const r = this.db.get<{
+      quality: CloudQuality;
+      mime: string;
+      size: number;
+      duration_ms: number;
+      uploaded_at: number;
+    }>('SELECT quality, mime, size, duration_ms, uploaded_at FROM cloud_object WHERE canonical_id = ?', [canonicalId]);
+    if (!r) return null;
+    return { quality: r.quality, mime: r.mime, size: r.size, durationMs: r.duration_ms, uploadedAt: r.uploaded_at };
+  }
+
+  /** 先按原 songId 查，再查换源别名映射 */
+  cloudResolve(songId: string): { canonicalId: string; entry: CloudObjectEntry } | null {
+    const direct = this.cloudGetObject(songId);
+    if (direct) return { canonicalId: songId, entry: direct };
+    const alias = this.db.get<{ canonical_id: string }>('SELECT canonical_id FROM cloud_alias WHERE song_id = ?', [songId]);
+    if (!alias) return null;
+    const entry = this.cloudGetObject(alias.canonical_id);
+    if (!entry) return null;
+    return { canonicalId: alias.canonical_id, entry };
+  }
+
+  cloudPutObject(canonicalId: string, entry: CloudObjectEntry): void {
+    this.db.transaction(() => {
+      this.db.run(
+        `INSERT INTO cloud_object (canonical_id, quality, mime, size, duration_ms, uploaded_at)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT(canonical_id) DO UPDATE SET
+           quality = excluded.quality,
+           mime = excluded.mime,
+           size = excluded.size,
+           duration_ms = excluded.duration_ms,
+           uploaded_at = excluded.uploaded_at`,
+        [canonicalId, entry.quality, entry.mime, entry.size, entry.durationMs, entry.uploadedAt],
+      );
+      this.db.run('DELETE FROM cloud_tombstone WHERE id = ?', [canonicalId]);
+      this.cloudMetaSet('catalog_dirty', '1');
+    });
+  }
+
+  cloudPutAlias(songId: string, canonicalId: string, updatedAt = this.now()): void {
+    if (songId === canonicalId) return;
+    this.db.transaction(() => {
+      this.db.run(
+        `INSERT INTO cloud_alias (song_id, canonical_id, updated_at)
+         VALUES (?, ?, ?)
+         ON CONFLICT(song_id) DO UPDATE SET canonical_id = excluded.canonical_id, updated_at = excluded.updated_at`,
+        [songId, canonicalId, updatedAt],
+      );
+      this.db.run('DELETE FROM cloud_tombstone WHERE id = ?', [songId]);
+      this.cloudMetaSet('catalog_dirty', '1');
+    });
+  }
+
+  cloudRemoveObject(canonicalId: string, deletedAt = this.now()): void {
+    this.db.transaction(() => {
+      this.db.run('DELETE FROM cloud_object WHERE canonical_id = ?', [canonicalId]);
+      this.db.run('DELETE FROM cloud_alias WHERE canonical_id = ?', [canonicalId]);
+      this.db.run(
+        `INSERT INTO cloud_tombstone (id, deleted_at) VALUES (?, ?)
+         ON CONFLICT(id) DO UPDATE SET deleted_at = MAX(deleted_at, excluded.deleted_at)`,
+        [canonicalId, deletedAt],
+      );
+      this.cloudMetaSet('catalog_dirty', '1');
+    });
+  }
+
+  cloudExportCatalog(): CatalogDoc {
+    const objects: CatalogDoc['objects'] = {};
+    let updatedAt = 0;
+    for (const r of this.db.all<{
+      canonical_id: string;
+      quality: CloudQuality;
+      mime: string;
+      size: number;
+      duration_ms: number;
+      uploaded_at: number;
+    }>('SELECT canonical_id, quality, mime, size, duration_ms, uploaded_at FROM cloud_object')) {
+      objects[r.canonical_id] = {
+        quality: r.quality,
+        mime: r.mime,
+        size: r.size,
+        durationMs: r.duration_ms,
+        uploadedAt: r.uploaded_at,
+      };
+      if (r.uploaded_at > updatedAt) updatedAt = r.uploaded_at;
+    }
+
+    const alias: CatalogDoc['alias'] = {};
+    for (const r of this.db.all<{ song_id: string; canonical_id: string; updated_at: number }>(
+      'SELECT song_id, canonical_id, updated_at FROM cloud_alias',
+    )) {
+      alias[r.song_id] = { target: r.canonical_id, updatedAt: r.updated_at };
+      if (r.updated_at > updatedAt) updatedAt = r.updated_at;
+    }
+
+    const tombstones: CatalogDoc['tombstones'] = {};
+    for (const r of this.db.all<{ id: string; deleted_at: number }>('SELECT id, deleted_at FROM cloud_tombstone')) {
+      tombstones[r.id] = r.deleted_at;
+      if (r.deleted_at > updatedAt) updatedAt = r.deleted_at;
+    }
+
+    return { version: CATALOG_VERSION, updatedAt, objects, alias, tombstones };
+  }
+
+  cloudApplyCatalog(doc: CatalogDoc): void {
+    this.db.transaction(() => {
+      this.db.run('DELETE FROM cloud_object');
+      this.db.run('DELETE FROM cloud_alias');
+      this.db.run('DELETE FROM cloud_tombstone');
+      for (const [id, o] of Object.entries(doc.objects)) {
+        this.db.run(
+          'INSERT INTO cloud_object (canonical_id, quality, mime, size, duration_ms, uploaded_at) VALUES (?, ?, ?, ?, ?, ?)',
+          [id, o.quality, o.mime, o.size, o.durationMs, o.uploadedAt],
+        );
+      }
+      for (const [songId, a] of Object.entries(doc.alias)) {
+        this.db.run('INSERT INTO cloud_alias (song_id, canonical_id, updated_at) VALUES (?, ?, ?)', [songId, a.target, a.updatedAt]);
+      }
+      for (const [id, ts] of Object.entries(doc.tombstones)) {
+        this.db.run('INSERT INTO cloud_tombstone (id, deleted_at) VALUES (?, ?)', [id, ts]);
+      }
+    });
+  }
+
+  cloudMetaGet(key: string): string | null {
+    return this.db.get<{ value: string }>('SELECT value FROM cloud_meta WHERE key = ?', [key])?.value ?? null;
+  }
+
+  cloudMetaSet(key: string, value: string | null): void {
+    if (value === null) {
+      this.db.run('DELETE FROM cloud_meta WHERE key = ?', [key]);
+      return;
+    }
+    this.db.run(
+      `INSERT INTO cloud_meta (key, value) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+      [key, value],
+    );
+  }
+
+  cloudStats(): CloudStats {
+    const obj = this.db.get<{ c: number; s: number }>('SELECT COUNT(*) AS c, COALESCE(SUM(size), 0) AS s FROM cloud_object');
+    const pending = this.db.get<{ c: number }>("SELECT COUNT(*) AS c FROM upload_queue WHERE status IN ('pending', 'uploading')");
+    const failed = this.db.get<{ c: number }>("SELECT COUNT(*) AS c FROM upload_queue WHERE status = 'failed'");
+    return {
+      objectCount: obj?.c ?? 0,
+      totalBytes: obj?.s ?? 0,
+      pendingCount: pending?.c ?? 0,
+      failedCount: failed?.c ?? 0,
+    };
+  }
+
+  uploadEnqueue(task: UploadTaskInput): void {
+    const t = this.now();
+    this.db.run(
+      `INSERT INTO upload_queue (
+         canonical_id, song_id, cache_key, quality, mime, size, duration_ms,
+         status, attempts, next_retry_at, last_error, created_at
+       ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', 0, 0, NULL, ?)
+       ON CONFLICT(canonical_id) DO UPDATE SET
+         song_id = excluded.song_id,
+         cache_key = excluded.cache_key,
+         quality = excluded.quality,
+         mime = excluded.mime,
+         size = excluded.size,
+         duration_ms = excluded.duration_ms,
+         status = 'pending',
+         attempts = 0,
+         next_retry_at = 0,
+         last_error = NULL`,
+      [task.canonicalId, task.songId, task.cacheKey, task.quality, task.mime, task.size, task.durationMs, t],
+    );
+  }
+
+  uploadNextDue(nowMs = this.now()): UploadTask | null {
+    const r = this.db.get<{
+      canonical_id: string;
+      song_id: string;
+      cache_key: string;
+      quality: CloudQuality;
+      mime: string;
+      size: number;
+      duration_ms: number;
+      status: UploadStatus;
+      attempts: number;
+      next_retry_at: number;
+      last_error: string | null;
+      created_at: number;
+    }>(
+      `SELECT * FROM upload_queue
+       WHERE status = 'pending' AND next_retry_at <= ?
+       ORDER BY created_at ASC LIMIT 1`,
+      [nowMs],
+    );
+    return r ? mapUploadRow(r) : null;
+  }
+
+  uploadNextRetryTime(): number | null {
+    const r = this.db.get<{ t: number | null }>("SELECT MIN(next_retry_at) AS t FROM upload_queue WHERE status = 'pending' AND next_retry_at > 0");
+    return r?.t ?? null;
+  }
+
+  uploadMarkUploading(canonicalId: string): void {
+    this.db.run("UPDATE upload_queue SET status = 'uploading' WHERE canonical_id = ?", [canonicalId]);
+  }
+
+  uploadMarkRetry(canonicalId: string, attempts: number, nextRetryAt: number, error: string): void {
+    this.db.run(
+      "UPDATE upload_queue SET status = 'pending', attempts = ?, next_retry_at = ?, last_error = ? WHERE canonical_id = ?",
+      [attempts, nextRetryAt, error, canonicalId],
+    );
+  }
+
+  uploadMarkFailed(canonicalId: string, attempts: number, error: string): void {
+    this.db.run("UPDATE upload_queue SET status = 'failed', attempts = ?, last_error = ? WHERE canonical_id = ?", [attempts, error, canonicalId]);
+  }
+
+  uploadDelete(canonicalId: string): void {
+    this.db.run('DELETE FROM upload_queue WHERE canonical_id = ?', [canonicalId]);
+  }
+
+  uploadResetUploading(): void {
+    this.db.run("UPDATE upload_queue SET status = 'pending' WHERE status = 'uploading'");
+  }
+
+  uploadRetryAllFailed(): number {
+    return this.db.run("UPDATE upload_queue SET status = 'pending', attempts = 0, next_retry_at = 0, last_error = NULL WHERE status = 'failed'").changes;
+  }
+
+  uploadList(limit = 50): UploadTask[] {
+    return this.db
+      .all<{
+        canonical_id: string;
+        song_id: string;
+        cache_key: string;
+        quality: CloudQuality;
+        mime: string;
+        size: number;
+        duration_ms: number;
+        status: UploadStatus;
+        attempts: number;
+        next_retry_at: number;
+        last_error: string | null;
+        created_at: number;
+      }>('SELECT * FROM upload_queue ORDER BY created_at ASC LIMIT ?', [limit])
+      .map(mapUploadRow);
+  }
+}
+
+function mapUploadRow(r: {
+  canonical_id: string;
+  song_id: string;
+  cache_key: string;
+  quality: CloudQuality;
+  mime: string;
+  size: number;
+  duration_ms: number;
+  status: UploadStatus;
+  attempts: number;
+  next_retry_at: number;
+  last_error: string | null;
+  created_at: number;
+}): UploadTask {
+  return {
+    canonicalId: r.canonical_id,
+    songId: r.song_id,
+    cacheKey: r.cache_key,
+    quality: r.quality,
+    mime: r.mime,
+    size: r.size,
+    durationMs: r.duration_ms,
+    status: r.status,
+    attempts: r.attempts,
+    nextRetryAt: r.next_retry_at,
+    lastError: r.last_error,
+    createdAt: r.created_at,
+  };
 }
