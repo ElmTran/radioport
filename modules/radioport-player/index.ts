@@ -28,7 +28,7 @@ export type NativeLoadOptions = { autoplay: boolean; startMs: number };
 
 export type NativeMetadata = Partial<Pick<NativeTrack, 'title' | 'artist' | 'album' | 'artwork' | 'durationMs'>>;
 
-export type NativeCachedInfo = { cached: boolean; size: number; mime?: string | null };
+export type NativeCachedInfo = { cached: boolean; size: number; mime?: string | null; durationMs?: number };
 
 export type NativeEvent =
   | { type: 'state'; id: string; status: 'idle' | 'buffering' | 'ready' | 'ended' | 'error'; playing: boolean }
@@ -51,6 +51,7 @@ declare class RadioportPlayerModule extends NativeModule<Events> {
   updateMetadata(id: string, meta: NativeMetadata): void;
   isCached(cacheKey: string): Promise<boolean>;
   getCachedInfo(cacheKey: string): Promise<NativeCachedInfo>;
+  removeCached(cacheKey: string): Promise<void>;
   uploadCached(cacheKey: string, putUrl: string, headers: Record<string, string>): Promise<void>;
   isUnmeteredNetwork(): Promise<boolean>;
   setCacheLimit(bytes: number): Promise<void>;

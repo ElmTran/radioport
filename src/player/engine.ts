@@ -41,6 +41,7 @@ export const engine: Engine = {
   updateMetadata: (id, meta) => Native.updateMetadata(id, meta),
   isCached: (cacheKey) => Native.isCached(cacheKey),
   getCachedInfo: (cacheKey) => Native.getCachedInfo(cacheKey),
+  removeCached: (cacheKey) => Native.removeCached(cacheKey),
   uploadCached: (cacheKey, putUrl, headers) => Native.uploadCached(cacheKey, putUrl, headers),
   isUnmeteredNetwork: () => Native.isUnmeteredNetwork(),
   setCacheLimit(bytes) {

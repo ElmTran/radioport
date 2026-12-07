@@ -1,9 +1,11 @@
 package expo.modules.radioportplayer
 
 import android.content.Context
+import android.media.MediaMetadataRetriever
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
+import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
@@ -82,7 +84,62 @@ internal object AudioCache {
       "cached" to cached,
       "size" to if (cached) length.toDouble() else 0.0,
       "mime" to mimeByKey[key],
+      "durationMs" to if (cached) (readDurationMs(context, key) ?: 0L).toDouble() else 0.0,
     )
+  }
+
+  /**
+   * 已完整缓存的音频时长（毫秒）。JS 用它识别平台塞进来的试听片段、广告：
+   * 这种片段会被完整缓存，光看 isCached 分不出来。读不到时返回 null。
+   *
+   * MediaMetadataRetriever 只认文件或它自己的 MediaDataSource，所以把缓存那段导出到临时文件再读，
+   * 读完立刻删掉。缓存大小按整首算，一般是几 MB，只在命中 L1 时做一次。
+   */
+  fun readDurationMs(context: Context, key: String): Long? {
+    val tmp = File.createTempFile("radioport-dur-", ".audio", context.cacheDir)
+    val ds = cacheOnlyDataSource(context)
+    val spec = DataSpec.Builder()
+      .setUri(Uri.parse("$LOCAL_CACHE_SCHEME://$key"))
+      .setKey(key)
+      .build()
+    val retriever = MediaMetadataRetriever()
+    return try {
+      ds.open(spec)
+      tmp.outputStream().use { out ->
+        val buf = ByteArray(UPLOAD_CHUNK_BYTES)
+        while (true) {
+          val n = ds.read(buf, 0, buf.size)
+          if (n == C.RESULT_END_OF_INPUT || n < 0) break
+          if (n > 0) out.write(buf, 0, n)
+        }
+      }
+      retriever.setDataSource(tmp.absolutePath)
+      retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+    } catch (e: Exception) {
+      Log.w("RadioportPlayer", "读取缓存时长失败：$key", e)
+      null
+    } finally {
+      runCatching { retriever.release() }
+      runCatching { ds.close() }
+      tmp.delete()
+    }
+  }
+
+  /** 删除某个 key 的完整缓存。删掉后 isCached 变 false，下次播放会重新走 L2 / L3 */
+  fun removeCached(context: Context, key: String) {
+    val c = get(context)
+    c.removeResource(key)
+    mimeByKey.remove(key)
+  }
+
+  /** 只读本地缓存、不走上游的 DataSource，用来分析已缓存的文件 */
+  private fun cacheOnlyDataSource(context: Context): CacheDataSource {
+    return CacheDataSource.Factory()
+      .setCache(get(context))
+      .setCacheKeyFactory(CacheKeyFactory { spec -> checkNotNull(spec.key) { "缓存请求必须带 cacheKey" } })
+      .setCacheWriteDataSinkFactory(null)
+      .setUpstreamDataSourceFactory(null)
+      .createDataSource() as CacheDataSource
   }
 
   /**

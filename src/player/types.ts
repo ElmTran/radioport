@@ -28,7 +28,7 @@ export type EngineTrack = {
 
 export type EngineStatus = 'idle' | 'buffering' | 'ready' | 'ended' | 'error';
 
-export type EngineCachedInfo = { cached: boolean; size: number; mime?: string | null };
+export type EngineCachedInfo = { cached: boolean; size: number; mime?: string | null; durationMs?: number };
 
 export type EngineEvent =
   /** 状态变化。playing 为 true 表示正在出声（ready 且没暂停） */
@@ -58,6 +58,8 @@ export interface Engine {
   isCached(cacheKey: string): Promise<boolean>;
   /** 读取缓存详情（是否完整、字节数、容器 MIME） */
   getCachedInfo(cacheKey: string): Promise<EngineCachedInfo>;
+  /** 删除某个 key 的本地缓存。命中脏缓存（试听片段、广告）后用它清掉，下次重新取链 */
+  removeCached(cacheKey: string): Promise<void>;
   /** 原生零拷贝流式 PUT：从本地缓存直接上传到预签名 URL */
   uploadCached(cacheKey: string, putUrl: string, headers: Record<string, string>): Promise<void>;
   /** 当前是否在不计费网络（Wi-Fi）下 */

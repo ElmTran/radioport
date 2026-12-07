@@ -461,6 +461,11 @@ export class Library {
     else this.db.run('DELETE FROM cache');
   }
 
+  /** 删掉一条缓存。本地音频缓存判定为脏（试听片段、广告）时，连它存的链接一起删 */
+  cacheDelete(kind: string, key: string): void {
+    this.db.run('DELETE FROM cache WHERE kind = ? AND key = ?', [kind, key]);
+  }
+
   // ---- 云端索引与转存队列（R2）
 
   isSongInAnyPlaylist(songId: string): boolean {

@@ -61,6 +61,8 @@ class RadioportPlayerModule : Module() {
 
     AsyncFunction("getCachedInfo") { cacheKey: String -> AudioCache.getCachedInfo(context, cacheKey) }
 
+    AsyncFunction("removeCached") { cacheKey: String -> AudioCache.removeCached(context, cacheKey) }
+
     AsyncFunction("uploadCached") { cacheKey: String, putUrl: String, headers: Map<String, String> ->
       AudioCache.uploadCached(context, cacheKey, putUrl, headers)
     }
