@@ -146,7 +146,7 @@ class MockR2Server {
   }
 }
 
-describe('策略校验（试听识别、320K 上限与入队门槛）', () => {
+describe('策略校验（试听识别、可转存音质与入队门槛）', () => {
   it('准确识别 30s / 60s 试听片段，不误伤本身就短的纯音乐间奏', () => {
     expect(isTrialClip(30_000, 220_000)).toBe(true);
     expect(isTrialClip(60_000, 240_000)).toBe(true);
@@ -156,7 +156,7 @@ describe('策略校验（试听识别、320K 上限与入队门槛）', () => {
     expect(isTrialClip(30_000, 0)).toBe(false); // 无预期时长不误判
   });
 
-  it('拒绝超过 320K 的无损文件、过小文件、试听片段和未听满 20 秒的临时曲目', () => {
+  it('能拿到的音质都转存，拒绝过小文件、试听片段和未听满 20 秒的临时曲目', () => {
     const base = {
       enabled: true,
       quality: '320k' as const,
@@ -169,15 +169,21 @@ describe('策略校验（试听识别、320K 上限与入队门槛）', () => {
       inPlaylist: false,
     };
     expect(evaluateArchiveCandidate(base)).toEqual({ ok: true, upgrade: false });
-    expect(evaluateArchiveCandidate({ ...base, quality: 'flac' })).toEqual({ ok: false, reason: 'quality-exceeds-cap' });
+    // 无损、空间音频、Hi-Res 也能存
+    expect(evaluateArchiveCandidate({ ...base, quality: 'flac' })).toEqual({ ok: true, upgrade: false });
+    expect(evaluateArchiveCandidate({ ...base, quality: 'flac24bit' })).toEqual({ ok: true, upgrade: false });
+    expect(evaluateArchiveCandidate({ ...base, quality: 'spatial' })).toEqual({ ok: true, upgrade: false });
+    expect(evaluateArchiveCandidate({ ...base, quality: 'hires' })).toEqual({ ok: true, upgrade: false });
     expect(evaluateArchiveCandidate({ ...base, sizeBytes: 50_000 })).toEqual({ ok: false, reason: 'too-small' });
     expect(evaluateArchiveCandidate({ ...base, actualDurationMs: 30_000 })).toEqual({ ok: false, reason: 'trial-clip' });
     expect(evaluateArchiveCandidate({ ...base, listenedMs: 5_000 })).toEqual({ ok: false, reason: 'insufficient-listen' });
     // 在歌单里或自然播完，不受 20 秒限制
     expect(evaluateArchiveCandidate({ ...base, listenedMs: 3_000, inPlaylist: true })).toEqual({ ok: true, upgrade: false });
     expect(evaluateArchiveCandidate({ ...base, listenedMs: 3_000, completedNaturally: true })).toEqual({ ok: true, upgrade: false });
-    // 128k -> 320k 允许升级，320k -> 320k 跳过
+    // 音质变高才升级：128k → 320k、320k → flac 允许；同级、更低跳过
     expect(evaluateArchiveCandidate({ ...base, existingQuality: '128k', quality: '320k' })).toEqual({ ok: true, upgrade: true });
+    expect(evaluateArchiveCandidate({ ...base, existingQuality: '320k', quality: 'flac' })).toEqual({ ok: true, upgrade: true });
+    expect(evaluateArchiveCandidate({ ...base, existingQuality: 'flac', quality: '320k' })).toEqual({ ok: false, reason: 'already-archived' });
     expect(evaluateArchiveCandidate({ ...base, existingQuality: '320k', quality: '320k' })).toEqual({ ok: false, reason: 'already-archived' });
   });
 });
@@ -218,12 +224,13 @@ describe('catalog LWW 合并与墓碑', () => {
       updatedAt: 500,
       objects: {
         good: { quality: '320k', mime: 'audio/mpeg', size: 1_000_000, durationMs: 100_000, uploadedAt: 500 },
-        badQuality: { quality: 'flac', mime: 'audio/flac', size: 1_000_000, durationMs: 100_000, uploadedAt: 500 },
+        lossless: { quality: 'flac', mime: 'audio/flac', size: 30_000_000, durationMs: 100_000, uploadedAt: 500 },
+        badQuality: { quality: '999k', mime: 'audio/mpeg', size: 1_000_000, durationMs: 100_000, uploadedAt: 500 },
         badSize: { quality: '320k', mime: 'audio/mpeg', size: -1, durationMs: 100_000, uploadedAt: 500 },
       },
       alias: { a1: 'good', bad: 123 },
     });
-    expect(Object.keys(doc.objects)).toEqual(['good']);
+    expect(Object.keys(doc.objects)).toEqual(['good', 'lossless']);
     expect(doc.alias.a1).toEqual({ target: 'good', updatedAt: 500 });
   });
 });

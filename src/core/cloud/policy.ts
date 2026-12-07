@@ -1,13 +1,10 @@
 /**
- * R2 音频转存的纯业务策略：试听片段识别、音质上限（320K）、入队门槛、MIME 推断与重试退避。
+ * R2 音频转存的纯业务策略：试听片段识别、可转存音质、入队门槛、MIME 推断与重试退避。
  *
  * 规则见 docs/cloud-r2.md。纯函数，不依赖外部状态。
  */
 import type { Quality } from '../types/music';
 import type { CloudQuality } from './catalog';
-
-/** 云端转存最高音质 */
-export const CLOUD_MAX_QUALITY: CloudQuality = '320k';
 
 /** 最小有效音频文件体积（200 KB），避免误把错误 HTML 页面上传 */
 export const MIN_AUDIO_BYTES = 200 * 1024;
@@ -21,12 +18,22 @@ export const MAX_UPLOAD_ATTEMPTS = 3;
 /** 指数退避间隔：30s → 2m → 10m */
 const RETRY_DELAYS_MS = [30_000, 120_000, 600_000] as const;
 
+/**
+ * 能拿到的音质都可以转存。个人自用、量不大，无损文件大一些也接受；
+ * 之前限制在 320K 是为了省空间，现在按「存下来比重新取链更值」来取舍。
+ */
+export const ARCHIVABLE_QUALITIES: readonly CloudQuality[] = ['128k', '320k', 'flac', 'flac24bit', 'spatial', 'hires'];
+
+/** 音质高低顺序，和 core/player/logic.ts 的 TRY_QUALITIES 一致 */
+export const QUALITY_RANK: readonly CloudQuality[] = ['128k', '320k', 'flac', 'spatial', 'flac24bit', 'hires'];
+
 export function isArchivableQuality(quality: Quality): quality is CloudQuality {
-  return quality === '128k' || quality === '320k';
+  return (ARCHIVABLE_QUALITIES as readonly string[]).includes(quality);
 }
 
+/** 新音质比云端已有的高才覆盖升级 */
 export function shouldUpgradeQuality(existing: CloudQuality, incoming: CloudQuality): boolean {
-  return existing === '128k' && incoming === '320k';
+  return QUALITY_RANK.indexOf(incoming) > QUALITY_RANK.indexOf(existing);
 }
 
 /**

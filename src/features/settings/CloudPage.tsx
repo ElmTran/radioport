@@ -120,7 +120,7 @@ export function CloudPage({ bottomInset }: { bottomInset: number }) {
             Cloudflare R2
           </Text>
           <Text variant="ui" ink="inkMuted" style={styles.lede}>
-            听过且校验完整的歌曲自动转存到你的私有 R2 存储桶（最高 320K），后续播放优先从云端拉流，不依赖不稳定音源。
+            听过且校验完整的歌曲自动转存到你的私有 R2 存储桶（能取到的音质都存），后续播放优先从云端拉流，不依赖不稳定音源。
           </Text>
         </View>
 
