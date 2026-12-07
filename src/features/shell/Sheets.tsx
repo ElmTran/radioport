@@ -9,13 +9,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { SonglistTag } from '@/core/sdk/types';
-import { isOnline, type MusicInfo, type OnlineSource } from '@/core/types/music';
+import { isOnline, type MusicInfo, type OnlineSource, type Quality } from '@/core/types/music';
 import { Status } from '@/features/common/Status';
 import { openLibraryDialog, refetchSavedList } from '@/features/library/actions';
 import { addToPlaylist, isLove, movePlaylist, moveToPlaylist, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
 import { useAsync } from '@/store/async';
-import { MODE_LABEL, SOURCE_NAME, useCurrentSong, usePlayer } from '@/store/player';
+import { MODE_LABEL, QUALITY_LABEL, SOURCE_NAME, useCurrentSong, usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
+import { useSources } from '@/store/sources';
 import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, GlassFill, Hairline, Icon, Pressable, Text, useGlassFrame, type IconName } from '@/ui/components';
 import { clamp, perMs, progressVelocity, settleOpen } from '@/ui/motion/physics';
@@ -25,6 +26,9 @@ import { hairline, layout, radius, release, space } from '@/ui/tokens';
 
 import { useShell } from './state';
 import { SwapSource } from './SwapSource';
+
+/** 音质从高到低，面板按这个顺序排 */
+const QUALITY_ORDER: readonly Quality[] = ['hires', 'flac24bit', 'spatial', 'flac', '320k', '128k'];
 
 export function Sheets() {
   const sheet = useShell((s) => s.sheet);
@@ -47,6 +51,8 @@ export function Sheets() {
         <SongActions songId={sheet.songId} playlistId={sheet.playlistId} />
       ) : sheet.kind === 'swap' ? (
         <SwapSource songId={sheet.songId} />
+      ) : sheet.kind === 'quality' ? (
+        <QualityPicker songId={sheet.songId} />
       ) : sheet.kind === 'playlist' ? (
         <PlaylistActions id={sheet.id} />
       ) : sheet.kind === 'pick' ? (
@@ -399,6 +405,59 @@ function TagPicker({ source, current, onPick }: { source: OnlineSource; current:
             </View>
           </View>
         ))}
+      </ScrollView>
+    </View>
+  );
+}
+
+/** 播放页切音质：列出当前音源在这个平台上能取到的音质，选一个就从当前位置重新取链 */
+function QualityPicker({ songId }: { songId: string }) {
+  const openSheet = useShell((s) => s.openSheet);
+  const { colors } = useTheme();
+  const song = getSong(songId);
+  const current = usePlayer((s) => s.quality);
+  const setQuality = usePlayer((s) => s.setQuality);
+  const sourceStatus = useSources((s) => (s.activeId ? s.status[s.activeId] : undefined));
+
+  const online = song && isOnline(song);
+  const supported = online && sourceStatus?.state === 'ready' ? sourceStatus.sources[song.source]?.qualitys : undefined;
+  const meta = online ? (song.meta._qualitys as Partial<Record<string, unknown>>) : {};
+  // 音源支持的、这首歌也有的音质，按高到低列
+  const options = QUALITY_ORDER.filter((q) => (supported ? supported.includes(q) : true) && meta[q]);
+
+  const pick = (quality: Quality) => () => {
+    setQuality(quality);
+    openSheet(null);
+  };
+
+  return (
+    <View style={styles.flex}>
+      <View style={[styles.qHead, { borderBottomColor: colors.hair }]}>
+        <Text variant="sheetTitle" ink="inkStrong">
+          选择音质
+        </Text>
+      </View>
+      <ScrollView contentContainerStyle={styles.qList}>
+        <View style={styles.tagSection}>
+          {!online ? (
+            <Text variant="uiSmall" ink="inkFaint">
+              本地歌曲没有音质可选
+            </Text>
+          ) : options.length ? (
+            <View style={styles.tagGroup}>
+              {options.map((q) => (
+                <TagChip key={q} label={QUALITY_LABEL[q] ?? q} on={q === current} onPress={pick(q)} />
+              ))}
+            </View>
+          ) : (
+            <Text variant="uiSmall" ink="inkFaint">
+              当前音源取不到这首歌的音质信息
+            </Text>
+          )}
+        </View>
+        <Text variant="uiSmall" ink="inkFaint" style={styles.qTip}>
+          切音质会从当前位置重新取链接；取不到时自动落到更低的音质。
+        </Text>
       </ScrollView>
     </View>
   );

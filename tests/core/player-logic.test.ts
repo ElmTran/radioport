@@ -5,6 +5,7 @@ import {
   createQueue,
   initialFailure,
   insertNext,
+  isSuspiciousCache,
   MAX_CONSECUTIVE_FAILURES,
   move,
   moveTo,
@@ -47,6 +48,17 @@ describe('pickQuality', () => {
 
   it('首选就是 128k 时不往上找', () => {
     expect(pickQuality('128k', song, ['128k', '320k', 'flac'])).toBe('128k');
+  });
+
+  it('空间音频、Hi-Res 按高低顺序参与选择', () => {
+    const rich = { '128k': {}, '320k': {}, flac: {}, flac24bit: {}, spatial: {}, hires: {} };
+    expect(pickQuality('hires', rich, ['128k', '320k', 'flac', 'flac24bit', 'hires'])).toBe('hires');
+    // 音源不支持 hires 时先落到 24bit FLAC
+    expect(pickQuality('hires', rich, ['128k', '320k', 'flac', 'flac24bit'])).toBe('flac24bit');
+    // 只要空间音频时能选到
+    expect(pickQuality('spatial', rich, ['128k', '320k', 'flac', 'spatial'])).toBe('spatial');
+    // 从空间音频往下会到 320k
+    expect(pickQuality('spatial', rich, ['128k', '320k', 'flac'])).toBe('flac');
   });
 });
 
@@ -204,6 +216,20 @@ describe('音频缓存', () => {
     expect(cachedQualities('flac24bit', song, undefined)).toEqual(['flac', '320k', '128k']);
     expect(cachedQualities('320k', song, undefined)).toEqual(['320k', '128k']);
     expect(cachedQualities('128k', song, undefined)).toEqual(['128k']);
+  });
+
+  it('缓存的音频明显比预期短时判定为脏（广告、试听片段）', () => {
+    // 5 秒广告 vs 4 分 21 秒的歌
+    expect(isSuspiciousCache(5000, 261_000)).toBe(true);
+    // 30 秒试听 vs 3 分钟
+    expect(isSuspiciousCache(30_000, 200_000)).toBe(true);
+    // 正常整首
+    expect(isSuspiciousCache(260_000, 261_000)).toBe(false);
+    // 预期时长未知、实际时长未知都不判断
+    expect(isSuspiciousCache(0, 261_000)).toBe(false);
+    expect(isSuspiciousCache(5000, 0)).toBe(false);
+    // 本身就是 50 秒的短曲，不因为预期短而误判
+    expect(isSuspiciousCache(45_000, 50_000)).toBe(false);
   });
 });
 

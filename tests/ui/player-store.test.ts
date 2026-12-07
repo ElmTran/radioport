@@ -45,7 +45,10 @@ jest.mock('@/store/services', () => {
   return {
     currentUrlSource: () => h().source,
     onlineMusic: () => h().online,
-    library: () => ({ cacheGet: (kind: string, key: string) => h().cache.get(`${kind}:${key}`) }),
+    library: () => ({
+      cacheGet: (kind: string, key: string) => h().cache.get(`${kind}:${key}`),
+      cacheDelete: (kind: string, key: string) => void h().cache.delete(`${kind}:${key}`),
+    }),
   };
 });
 
@@ -544,6 +547,18 @@ describe('本地缓存离线播与 R2 云端接入', () => {
     await settle();
     expect(h.urlCalls).toEqual([]);
     expect(h.engine.loads[0]?.track).toMatchObject({ url: 'radioport-cache://kw_1_320k', cacheKey: 'kw_1_320k' });
+  });
+
+  it('L1 命中的缓存音频明显比预期短（广告、试听片段）时删掉，重新走音源', async () => {
+    h.engine.cached.add('kw_1_320k');
+    h.engine.cachedDuration.set('kw_1_320k', 5_000);
+    h.cache.set('url:kw_1_320k', 'http://stale-link');
+    store().playList(songs, 0, '测试歌单');
+    await settle();
+    expect(h.engine.cached.has('kw_1_320k')).toBe(false);
+    expect(h.cache.has('url:kw_1_320k')).toBe(false);
+    expect(h.urlCalls).toHaveLength(1);
+    expect(h.engine.loads.at(-1)?.track.cacheKey).toBe('kw_1_320k');
   });
 
   it('L2 命中云端 R2 时绕过音源直接拉流，且标记 fromCloud', async () => {

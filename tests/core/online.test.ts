@@ -86,7 +86,7 @@ function setup(s: Setup = {}) {
   const deps: OnlineDeps = {
     source: () => source,
     cache,
-    settings: () => ({ quality: s.quality ?? 'flac', allowFallback: s.allowFallback ?? true }),
+    settings: () => ({ quality: () => s.quality ?? 'flac', allowFallback: s.allowFallback ?? true }),
     getProvider: provider,
     findMusic,
   };
@@ -230,7 +230,7 @@ describe('换源候选', () => {
     const online = new OnlineMusic({
       source: () => null,
       cache,
-      settings: () => ({ quality: '320k', allowFallback: true }),
+      settings: () => ({ quality: () => '320k', allowFallback: true }),
       findMusic: () => new Promise(() => {}),
     });
     const p = online.getOtherSources(ORIGINAL);

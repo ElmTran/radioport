@@ -43,7 +43,7 @@ import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 
 import { expandPlayer, lyricsOpen, miniThumbRect, playerOpen, useShell } from '@/features/shell/state';
-import type { MusicInfo } from '@/core/types/music';
+import { isOnline, type MusicInfo } from '@/core/types/music';
 import { toggleLove, useIsLoved } from '@/store/library';
 import { QUALITY_LABEL, SOURCE_NAME, usePlayer, useCurrentSong, useNeighbor, type LoadPhase } from '@/store/player';
 import { durationMs, formatTime, positionMs, progressOf } from '@/store/progress';
@@ -836,6 +836,7 @@ function Meta({ song }: { song: MusicInfo }) {
   const phase = usePlayer((s) => s.phase);
   const quality = usePlayer((s) => s.quality);
   const via = usePlayer((s) => s.via);
+  const openSheet = useShell((s) => s.openSheet);
   if (state === 'loading' && phase) {
     const text = phaseText(phase);
     return (
@@ -847,16 +848,20 @@ function Meta({ song }: { song: MusicInfo }) {
       </View>
     );
   }
+  const line = [
+    quality ? (QUALITY_LABEL[quality] ?? quality) : null,
+    SOURCE_NAME[song.source] ?? song.source,
+    via ? `换源自${SOURCE_NAME[via] ?? via}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  const canPick = isOnline(song);
   return (
-    <Text variant="meta" ink="inkFaint" style={styles.meta}>
-      {[
-        quality ? (QUALITY_LABEL[quality] ?? quality) : null,
-        SOURCE_NAME[song.source] ?? song.source,
-        via ? `换源自${SOURCE_NAME[via] ?? via}` : null,
-      ]
-        .filter(Boolean)
-        .join(' · ')}
-    </Text>
+    <Pressable onPress={canPick ? () => openSheet({ kind: 'quality', songId: song.id }) : undefined} accessibilityLabel={canPick ? '切换音质' : undefined}>
+      <Text variant="meta" ink={canPick ? 'inkMuted' : 'inkFaint'} style={styles.meta}>
+        {line}
+      </Text>
+    </Pressable>
   );
 }
 

@@ -29,6 +29,7 @@ import {
   cachedQualities,
   initialFailure,
   insertNext,
+  isSuspiciousCache,
   MAX_CONSECUTIVE_FAILURES,
   move as moveItem,
   moveTo,
@@ -56,7 +57,7 @@ import { considerCloudArchive, initCloud, lookupCloudTrack, notifyCloudNotFound,
 import { recordPlay } from './library';
 import { lastDuration, lastPosition, parseInterval, setDuration, setRunning, syncProgress, useProgressClock } from './progress';
 import { currentUrlSource, library, onlineMusic } from './services';
-import { useSettings } from './settings';
+import { useSettings, qualityOf } from './settings';
 import { albumOf, coverOf, getSong, isMusicInfo, remember, useCovers } from './songs';
 
 export type { PlayMode };
@@ -114,6 +115,11 @@ type PlayerStore = {
   move(from: number, to: number): void;
   /** 换源：队列里的这首换成另一个版本。换的是当前这一首时，从头播放新版本 */
   swap(oldId: string, next: MusicInfo): void;
+  /**
+   * 播放页手动切音质：按这个音质重新取链，从当前位置接着播。
+   * 取不到时不报错，直接落到音源支持的低一档音质（和自动选择一致）。
+   */
+  setQuality(quality: Quality): void;
   cycleMode(): void;
   showToast(text: string, sub?: string): void;
 };
@@ -130,6 +136,8 @@ export const QUALITY_LABEL: Record<string, string> = {
   '320k': '320K',
   flac: 'FLAC',
   flac24bit: 'FLAC 24BIT',
+  spatial: '空间音频',
+  hires: 'Hi-Res',
 };
 
 const QUEUE_KEY = 'player.queue';
@@ -304,41 +312,66 @@ type Resolved = {
   fromLocalCache: boolean;
 };
 
-/** L1 本地缓存：播放器已经完整缓存这一首时直接播，不用等音源（没存旧链接时走 radioport-cache://） */
-async function cachedTrack(song: MusicInfoOnline, source: UrlSource | null): Promise<Resolved | null> {
-  const qualities = cachedQualities(useSettings.getState().quality, song.meta._qualitys, source?.qualities(song.source));
+/**
+ * L1 本地缓存：播放器已经完整缓存这一首时直接播，不用等音源（没存旧链接时走 radioport-cache://）。
+ *
+ * 命中时再核对一下缓存音频的时长：平台有时会先塞一段试听片段或广告，播放器照样把它完整缓存，
+ * 这条脏缓存会一直命中，换什么源都播的是它。发现时长明显不对就删掉，当作没缓存，继续走 L2 / L3。
+ */
+async function cachedTrack(song: MusicInfoOnline, source: UrlSource | null, forcedQuality?: Quality): Promise<Resolved | null> {
+  const expectedDurationMs = parseInterval(song.interval);
+  const qualities = forcedQuality
+    ? [forcedQuality]
+    : cachedQualities(qualityOf(useSettings.getState().quality, song.source), song.meta._qualitys, source?.qualities(song.source));
   for (const quality of qualities) {
     const key = trackCacheKey(song.id, quality);
-    if (await engine.isCached(key).catch(() => false)) {
-      const url = library().cacheGet('url', key) ?? `radioport-cache://${key}`;
-      return { url, quality, via: null, canonicalId: song.id, fromCloud: false, fromLocalCache: true };
+    if (!(await engine.isCached(key).catch(() => false))) continue;
+    const actualDurationMs = await engine
+      .getCachedInfo(key)
+      .then((info) => info.durationMs ?? 0)
+      .catch(() => 0);
+    if (isSuspiciousCache(actualDurationMs, expectedDurationMs)) {
+      getPlatform().log('warn', '本地缓存时长不对，删掉重新取链', song.id, quality, actualDurationMs, expectedDurationMs);
+      await engine.removeCached(key).catch(() => {});
+      library().cacheDelete('url', key);
+      continue;
     }
+    const url = library().cacheGet('url', key) ?? `radioport-cache://${key}`;
+    return { url, quality, via: null, canonicalId: song.id, fromCloud: false, fromLocalCache: true };
   }
   return null;
 }
 
-/** 三级解析（L1 本地缓存 → L2 R2 云端 → L3 第三方音源）。返回 null 表示没有可用的音源 */
-async function resolveUrl(song: MusicInfo, token: number, refresh: boolean): Promise<Resolved | null> {
+/**
+ * 三级解析（L1 本地缓存 → L2 R2 云端 → L3 第三方音源）。返回 null 表示没有可用的音源。
+ *
+ * forcedQuality：用户在播放页手动指定了音质。这时跳过 L2（云端只有固定音质的一份），
+ * L1 也只看这个音质，取链直接按这个音质要；自动往下落仍会发生（音源不支持时）。
+ */
+async function resolveUrl(song: MusicInfo, token: number, refresh: boolean, forcedQuality?: Quality): Promise<Resolved | null> {
   if (!isOnline(song)) throw new Error('本地歌曲还不能播放');
   const source = currentUrlSource();
   if (!refresh) {
-    const localHit = await cachedTrack(song, source);
+    const localHit = await cachedTrack(song, source, forcedQuality);
     if (localHit) return localHit;
-    const cloudHit = lookupCloudTrack(song.id);
-    if (cloudHit) {
-      return {
-        url: cloudHit.url,
-        quality: cloudHit.quality,
-        via: null,
-        canonicalId: cloudHit.canonicalId,
-        fromCloud: true,
-        fromLocalCache: false,
-      };
+    if (!forcedQuality) {
+      const cloudHit = lookupCloudTrack(song.id);
+      if (cloudHit) {
+        return {
+          url: cloudHit.url,
+          quality: cloudHit.quality,
+          via: null,
+          canonicalId: cloudHit.canonicalId,
+          fromCloud: true,
+          fromLocalCache: false,
+        };
+      }
     }
   }
   if (!source) return null;
   const r = await onlineMusic().getMusicUrl(song, {
     refresh,
+    quality: forcedQuality,
     onFallback: (candidate) => isCurrent(token) && set({ phase: { kind: 'fallback', from: song.source, to: candidate?.source } }),
   });
   return {
@@ -365,10 +398,10 @@ function trackOf(song: MusicInfo, url: string, cacheKey: string): EngineTrack {
   };
 }
 
-async function fetchAndLoad(song: MusicInfo, token: number, refresh: boolean): Promise<void> {
+async function fetchAndLoad(song: MusicInfo, token: number, refresh: boolean, forcedQuality?: Quality): Promise<void> {
   let r: Resolved | null;
   try {
-    r = await resolveUrl(song, token, refresh);
+    r = await resolveUrl(song, token, refresh, forcedQuality);
   } catch (e) {
     if (isCurrent(token)) fail(song, 'url', message(e), isTooManyRequests(e));
     return;
@@ -428,7 +461,10 @@ async function fetchAndLoad(song: MusicInfo, token: number, refresh: boolean): P
  * - resume：界面上已经是这一首（恢复的会话第一次播放、停下后再按播放），保留歌词、时长和相邻的歌
  * - afterEnded：上一首是自然播完的，不用再暂停它
  */
-function start(index: number, { startMs = 0, refresh = false, resume = false, afterEnded = false } = {}): void {
+function start(
+  index: number,
+  { startMs = 0, refresh = false, resume = false, afterEnded = false, quality }: { startMs?: number; refresh?: boolean; resume?: boolean; afterEnded?: boolean; quality?: Quality } = {},
+): void {
   const token = ++loadSeq;
   pendingLoad = null;
   const s = get();
@@ -455,7 +491,7 @@ function start(index: number, { startMs = 0, refresh = false, resume = false, af
     loadExtras(song);
   }
   saveState();
-  void fetchAndLoad(song, token, refresh);
+  void fetchAndLoad(song, token, refresh, quality);
 }
 
 // ---------------------------------------------------------------- 失败、切歌
@@ -631,6 +667,14 @@ function onEngineEvent(e: EngineEvent): void {
       return;
     case 'cached':
       if (e.cacheKey === loaded.cacheKey) {
+        // 试听片段、广告也会被完整缓存；标记出来，不当作"整首已缓存"，也不转存
+        if (isSuspiciousCache(loaded.actualDurationMs, loaded.expectedDurationMs)) {
+          loaded.trialDetected = true;
+          getPlatform().log('warn', '整首缓存下来却是个片段，删掉', loaded.id, loaded.actualDurationMs, loaded.expectedDurationMs);
+          void engine.removeCached(loaded.cacheKey).catch(() => {});
+          library().cacheDelete('url', loaded.cacheKey);
+          return;
+        }
         loaded.cachedFull = true;
         tryArchiveLoaded(false);
       }
@@ -829,6 +873,21 @@ export const usePlayer = create<PlayerStore>(() => ({
     if (s.state === 'idle' || s.queue[s.index] !== oldId) return;
     failure = initialFailure();
     start(s.index);
+  },
+
+  setQuality(quality) {
+    const s = get();
+    if (s.state === 'idle' || !currentId()) return;
+    const from = lastPosition();
+    failure = initialFailure();
+    // 把手动选的音质也记成这个平台的首选，下次播这个平台的歌默认就用它
+    const song = getSong(s.queue[s.index]);
+    if (song && isOnline(song)) {
+      const settings = useSettings.getState();
+      settings.update({ quality: { ...settings.quality, [song.source]: quality } });
+    }
+    // resume：界面上还是这一首，不清歌词和时长；从当前位置接着播
+    start(s.index, { resume: true, startMs: from, quality });
   },
 
   cycleMode() {

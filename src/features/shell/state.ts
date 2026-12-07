@@ -27,6 +27,8 @@ export type Sheet =
   | { kind: 'song'; songId: string; playlistId?: string }
   /** 换源：在各个平台搜这首歌，选一个版本替换它 */
   | { kind: 'swap'; songId: string }
+  /** 播放页切音质：列出当前音源在这个平台上能取到的音质 */
+  | { kind: 'quality'; songId: string }
   /** 歌单操作：重命名、排序、重新拉取、删除 */
   | { kind: 'playlist'; id: string }
   /** 选一个歌单放这些歌；带 moveFrom 就是从那个歌单移动过去 */

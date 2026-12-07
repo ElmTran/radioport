@@ -14,7 +14,11 @@ export const ONLINE_SOURCES = ['wy', 'kw', 'kg', 'tx', 'mg'] as const;
 export type OnlineSource = (typeof ONLINE_SOURCES)[number];
 export type Source = OnlineSource | 'local';
 
-export const QUALITIES = ['128k', '320k', 'flac', 'flac24bit'] as const;
+/**
+ * 音质。前四个是各平台通用的；spatial（空间音频）和 hires（高解析度）只有部分音源在个别平台上提供，
+ * 具体某个平台支持哪些由音源脚本 reportStatus 里的 qualitys 决定，见 QUALITY_LABEL。
+ */
+export const QUALITIES = ['128k', '320k', 'flac', 'flac24bit', 'spatial', 'hires'] as const;
 export type Quality = (typeof QUALITIES)[number];
 
 export type QualityItem = { type: Quality; size: string | null };

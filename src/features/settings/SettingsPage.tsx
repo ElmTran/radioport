@@ -10,13 +10,15 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getPlatform } from '@/core/platform';
-import { QUALITIES } from '@/core/types/music';
+import { QUALITIES, type OnlineSource, type Quality } from '@/core/types/music';
 import { importLxFile } from '@/features/library/actions';
+import { PLATFORMS } from '@/features/common/PlatformTabs';
 import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
 import { useCloud } from '@/store/cloud';
 import { QUALITY_LABEL, usePlayer } from '@/store/player';
-import { CACHE_LIMITS, formatBytes, useSettings, type ThemePreference } from '@/store/settings';
+import { CACHE_LIMITS, formatBytes, qualityOf, useSettings, type ThemePreference } from '@/store/settings';
+import { useSources } from '@/store/sources';
 import { Card, Icon, Kicker, Pressable, RoundButton, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, icon, layout, radius, space } from '@/ui/tokens';
@@ -24,7 +26,20 @@ import { hairline, icon, layout, radius, space } from '@/ui/tokens';
 import { useShell } from '../shell/state';
 import { Choices, Toggle, type Choice } from './controls';
 
-const QUALITY_OPTIONS: Choice<(typeof QUALITIES)[number]>[] = QUALITIES.map((q) => ({ value: q, label: QUALITY_LABEL[q] ?? q }));
+/** 音质优先级从高到低，用来给选项排序（和 core/player/logic.ts 的 TRY_QUALITIES 一致） */
+const QUALITY_ORDER: readonly Quality[] = ['hires', 'flac24bit', 'spatial', 'flac', '320k', '128k'];
+
+/**
+ * 这个平台在「当前音源」下能选的音质。
+ * 音源脚本会 reportStatus 出每个平台支持的 qualitys，设置页照它列；
+ * 没有音源时回落到四个通用音质。已经选中的音质一定保留，换源后不会出现"选中的按钮消失"。
+ */
+function qualityChoices(supported: readonly string[] | undefined, selected: Quality): Choice<Quality>[] {
+  const list = supported?.filter((q): q is Quality => (QUALITIES as readonly string[]).includes(q)) ?? [...QUALITIES];
+  const set = new Set<Quality>(list);
+  set.add(selected);
+  return QUALITY_ORDER.filter((q) => set.has(q)).map((q) => ({ value: q, label: QUALITY_LABEL[q] ?? q }));
+}
 const LIMIT_OPTIONS: Choice<number>[] = CACHE_LIMITS.map((b) => ({ value: b, label: formatBytes(b) }));
 const THEME_OPTIONS: Choice<ThemePreference>[] = [
   { value: 'system', label: '跟随系统' },
@@ -43,6 +58,8 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
   const settings = useSettings();
   const cloudConfig = useCloud((s) => s.config);
   const cloudStats = useCloud((s) => s.stats);
+  const sourceStatus = useSources((s) => (s.activeId ? s.status[s.activeId] : undefined));
+  const supportedByPlatform = sourceStatus?.state === 'ready' ? sourceStatus.sources : undefined;
   const systemReduced = useReducedMotion();
   const version = appVersion();
 
@@ -110,8 +127,31 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         </Section>
 
         <Section title="播放">
-          <ChoiceRow label="首选音质" hint="歌曲或音源没有这个音质时，自动往下选">
-            <Choices options={QUALITY_OPTIONS} value={settings.quality} onChange={(quality) => settings.update({ quality })} mono />
+          <ChoiceRow
+            label="首选音质"
+            hint={
+              supportedByPlatform
+                ? '每个平台分开设置，选项是当前音源实际支持的，取不到时自动往下选'
+                : '歌曲或音源没有这个音质时，自动往下选；导入音源后这里会按音源支持的音质列出'
+            }
+          >
+            {PLATFORMS.map(([key, name]) => {
+              const selected = qualityOf(settings.quality, key as OnlineSource);
+              const options = qualityChoices(supportedByPlatform?.[key]?.qualitys, selected);
+              return (
+                <View key={key} style={styles.qualityGroup}>
+                  <Text variant="uiSmall" ink="inkFaint" style={styles.qualityLabel}>
+                    {name}
+                  </Text>
+                  <Choices
+                    options={options}
+                    value={selected}
+                    onChange={(quality) => settings.update({ quality: { ...settings.quality, [key]: quality } })}
+                    mono
+                  />
+                </View>
+              );
+            })}
           </ChoiceRow>
           <Row
             label="自动换源"
@@ -144,7 +184,7 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
             hint={
               cloudConfig.enabled
                 ? `已开启 · 云端已存 ${cloudStats.objectCount} 首（${formatBytes(cloudStats.totalBytes)}）`
-                : '把播过的歌自动存到个人 R2 私有桶（最高 320K），提升播放稳定性'
+                : '把播过的歌自动存到个人 R2 私有桶（能取到的音质都存），提升播放稳定性'
             }
             onPress={() => push({ kind: 'cloud' })}
           >
@@ -315,6 +355,8 @@ const styles = StyleSheet.create({
   sectionBody: { paddingHorizontal: space.l },
   sep: { height: hairline },
   row: { minHeight: layout.rowHeight, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
+  qualityGroup: { marginTop: space.m },
+  qualityLabel: { marginBottom: -space.xs },
   hint: { marginTop: space.xs },
   block: { paddingVertical: space.l },
   pill: {

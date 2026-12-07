@@ -20,6 +20,8 @@ export class FakeEngine implements Engine {
   cached = new Set<string>();
   cachedSize = new Map<string, number>();
   cachedMime = new Map<string, string>();
+  /** 缓存音频的时长，L1 校验用；不设时为 0（视为读不到，不做判断） */
+  cachedDuration = new Map<string, number>();
   uploads: { cacheKey: string; putUrl: string; headers: Record<string, string> }[] = [];
   unmetered = true;
   cacheLimit: number | null = null;
@@ -42,7 +44,15 @@ export class FakeEngine implements Engine {
     cached: this.cached.has(key),
     size: this.cachedSize.get(key) ?? (this.cached.has(key) ? 5_000_000 : 0),
     mime: this.cachedMime.get(key) ?? 'audio/mpeg',
+    durationMs: this.cachedDuration.get(key) ?? 0,
   });
+  removeCached = async (key: string) => {
+    this.cached.delete(key);
+    this.cachedSize.delete(key);
+    this.cachedMime.delete(key);
+    this.cachedDuration.delete(key);
+    this.calls.push(`removeCached ${key}`);
+  };
   uploadCached = async (cacheKey: string, putUrl: string, headers: Record<string, string>) => {
     this.uploads.push({ cacheKey, putUrl, headers });
   };

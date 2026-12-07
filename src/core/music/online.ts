@@ -30,8 +30,8 @@ export type CacheStore = {
 };
 
 export type OnlineSettings = {
-  /** 首选音质 */
-  quality: Quality;
+  /** 某个平台的首选音质。各平台支持的音质不同，所以按平台取 */
+  quality: (source: OnlineSource) => Quality;
   /** 是否允许自动换源 */
   allowFallback: boolean;
 };
@@ -178,7 +178,8 @@ export class OnlineMusic {
   async getMusicUrl(music: MusicInfoOnline, opts: FetchOptions & { quality?: Quality } = {}): Promise<UrlResult> {
     const source = this.deps.source();
     if (!source) throw new Error('还没有可用的音源');
-    const qualityFor = (m: MusicInfoOnline): Quality => opts.quality ?? pickQuality(this.deps.settings().quality, m.meta._qualitys, source.qualities(m.source));
+    const qualityFor = (m: MusicInfoOnline): Quality =>
+      opts.quality ?? pickQuality(this.deps.settings().quality(m.source), m.meta._qualitys, source.qualities(m.source));
 
     const quality = qualityFor(music);
     const cached = this.deps.cache.cacheGet('url', urlKey(music, quality));

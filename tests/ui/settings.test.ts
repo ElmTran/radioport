@@ -31,13 +31,25 @@ describe('parseSettings', () => {
   });
 
   it('原样读回', () => {
-    const s = { quality: 'flac', allowFallback: false, cacheLimit: CACHE_LIMITS[0], theme: 'dark', reduceMotion: true, lyricTranslation: false, lyricRoman: false };
+    const s = {
+      quality: { wy: 'flac', kw: '320k' },
+      allowFallback: false,
+      cacheLimit: CACHE_LIMITS[0],
+      theme: 'dark',
+      reduceMotion: true,
+      lyricTranslation: false,
+      lyricRoman: false,
+    };
     expect(parseSettings(JSON.stringify(s))).toEqual(s);
   });
 
+  it('旧版本的全局音质字符串展开成五个平台', () => {
+    expect(parseSettings(JSON.stringify({ quality: 'flac' })).quality).toEqual({ wy: 'flac', kw: 'flac', kg: 'flac', tx: 'flac', mg: 'flac' });
+  });
+
   it('某一项不认识时只有这一项回到默认值', () => {
-    const raw = JSON.stringify({ quality: '999k', allowFallback: 'yes', cacheLimit: 123, theme: 'sepia', reduceMotion: true, lyricTranslation: 'no', lyricRoman: 1 });
-    expect(parseSettings(raw)).toEqual({ ...DEFAULT_SETTINGS, reduceMotion: true });
+    const raw = JSON.stringify({ quality: { wy: '999k', kw: 'hires' }, allowFallback: 'yes', cacheLimit: 123, theme: 'sepia', reduceMotion: true, lyricTranslation: 'no', lyricRoman: 1 });
+    expect(parseSettings(raw)).toEqual({ ...DEFAULT_SETTINGS, quality: { kw: 'hires' }, reduceMotion: true });
   });
 
   it('比默认值少字段时补上', () => {
@@ -51,15 +63,18 @@ describe('useSettings', () => {
   });
 
   it('改一项就写进存储，重新读回来一样', () => {
-    useSettings.getState().update({ theme: 'light', quality: 'flac' });
-    expect(useSettings.getState()).toMatchObject({ theme: 'light', quality: 'flac' });
-    expect(parseSettings(getPlatform().storage.get('settings'))).toEqual({ ...DEFAULT_SETTINGS, theme: 'light', quality: 'flac' });
+    useSettings.getState().update({ theme: 'light', quality: { wy: 'flac' } });
+    expect(useSettings.getState()).toMatchObject({ theme: 'light', quality: { wy: 'flac' } });
+    expect(parseSettings(getPlatform().storage.get('settings'))).toEqual({ ...DEFAULT_SETTINGS, theme: 'light', quality: { wy: 'flac' } });
   });
 
-  it('取链读到的是最新设置', () => {
+  it('取链读到的是最新设置，音质按平台取', () => {
     const seen = playbackSettings;
-    useSettings.getState().update({ quality: '128k', allowFallback: false });
-    expect(seen.quality).toBe('128k');
+    useSettings.getState().update({ quality: { wy: '128k', kw: 'flac' }, allowFallback: false });
+    expect(seen.quality('wy')).toBe('128k');
+    expect(seen.quality('kw')).toBe('flac');
+    // 没单独设置过的平台用默认值
+    expect(seen.quality('tx')).toBe('320k');
     expect(seen.allowFallback).toBe(false);
   });
 

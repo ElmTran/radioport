@@ -22,11 +22,13 @@ export function eapiRequest(path: string, data: unknown): Promise<TypedResponse<
 type Qualities = Pick<RawSong, 'types' | '_types'>;
 type SizeOf = (item: any, type: Quality) => string | null;
 
-const SIZE_FIELD: Record<Quality, string> = { flac24bit: 'hr', flac: 'sq', '320k': 'h', '128k': 'l' };
+/** 网易云的接口只有这四种音质，spatial / hires 不在它的能力里（取不到时为 undefined） */
+const SIZE_FIELD: Partial<Record<Quality, string>> = { flac24bit: 'hr', flac: 'sq', '320k': 'h', '128k': 'l' };
 
 /** 文件大小从歌曲的 hr / sq / h / l 字段里取，没有就是 null */
 export const sizeFromSong: SizeOf = (item, type) => {
-  const file = item[SIZE_FIELD[type]];
+  const field = SIZE_FIELD[type];
+  const file = field ? item[field] : null;
   return file ? sizeFormate(file.size) : null;
 };
 

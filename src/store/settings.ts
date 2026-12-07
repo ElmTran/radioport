@@ -9,7 +9,7 @@ import { create } from 'zustand';
 
 import type { OnlineSettings } from '@/core/music/online';
 import { getPlatform } from '@/core/platform';
-import { QUALITIES, type Quality } from '@/core/types/music';
+import { ONLINE_SOURCES, QUALITIES, type OnlineSource, type Quality } from '@/core/types/music';
 import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
 
@@ -21,8 +21,11 @@ const MB = 1024 * 1024;
 export const CACHE_LIMITS = [256 * MB, 512 * MB, 1024 * MB, 2048 * MB, 4096 * MB] as const;
 
 export type Settings = {
-  /** 首选音质 */
-  quality: Quality;
+  /**
+   * 每个平台各自的首选音质。不同音源对同一平台支持的音质不一样（比如星海的网易云没有 24bit），
+   * 分开存，换源、切平台时各用各的。没存的平台用 DEFAULT_QUALITY。
+   */
+  quality: Partial<Record<OnlineSource, Quality>>;
   /** 取不到链接时自动换源 */
   allowFallback: boolean;
   /** 音频缓存上限，字节 */
@@ -36,8 +39,16 @@ export type Settings = {
   lyricRoman: boolean;
 };
 
+/** 没有单独设置过的平台用的音质 */
+export const DEFAULT_QUALITY: Quality = '320k';
+
+/** 这个平台的首选音质 */
+export function qualityOf(quality: Settings['quality'], source: OnlineSource): Quality {
+  return quality[source] ?? DEFAULT_QUALITY;
+}
+
 export const DEFAULT_SETTINGS: Settings = {
-  quality: '320k',
+  quality: {},
   allowFallback: true,
   cacheLimit: 1024 * MB,
   theme: 'system',
@@ -60,7 +71,7 @@ export function parseSettings(raw: string | undefined): Settings {
   }
   const d = DEFAULT_SETTINGS;
   return {
-    quality: QUALITIES.includes(v.quality as Quality) ? (v.quality as Quality) : d.quality,
+    quality: parseQuality(v.quality),
     allowFallback: typeof v.allowFallback === 'boolean' ? v.allowFallback : d.allowFallback,
     cacheLimit: CACHE_LIMITS.includes(v.cacheLimit as (typeof CACHE_LIMITS)[number]) ? (v.cacheLimit as number) : d.cacheLimit,
     theme: THEMES.includes(v.theme as ThemePreference) ? (v.theme as ThemePreference) : d.theme,
@@ -68,6 +79,23 @@ export function parseSettings(raw: string | undefined): Settings {
     lyricTranslation: typeof v.lyricTranslation === 'boolean' ? v.lyricTranslation : d.lyricTranslation,
     lyricRoman: typeof v.lyricRoman === 'boolean' ? v.lyricRoman : d.lyricRoman,
   };
+}
+
+/**
+ * 音质设置。现在按平台分开存；旧版本是一个全局字符串，读到时展开成五个平台都是这个音质，
+ * 这样升级后行为不变，用户重新调过的值优先。
+ */
+function parseQuality(raw: unknown): Partial<Record<OnlineSource, Quality>> {
+  if (typeof raw === 'string' && QUALITIES.includes(raw as Quality)) {
+    return Object.fromEntries(ONLINE_SOURCES.map((s) => [s, raw as Quality]));
+  }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out: Partial<Record<OnlineSource, Quality>> = {};
+  for (const source of ONLINE_SOURCES) {
+    const q = (raw as Record<string, unknown>)[source];
+    if (typeof q === 'string' && QUALITIES.includes(q as Quality)) out[source] = q as Quality;
+  }
+  return out;
 }
 
 function read(): Settings {
@@ -95,9 +123,7 @@ export const useSettings = create<SettingsStore>((set, get) => ({
 
 /** 取链用的设置（core/music/online.ts）。每次取链时读最新值 */
 export const playbackSettings: OnlineSettings = {
-  get quality() {
-    return useSettings.getState().quality;
-  },
+  quality: (source) => qualityOf(useSettings.getState().quality, source),
   get allowFallback() {
     return useSettings.getState().allowFallback;
   },

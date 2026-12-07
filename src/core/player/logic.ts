@@ -3,14 +3,20 @@
  * 不依赖任何平台，在 Node 里测试。store/player.ts 按这里算出的结果驱动原生播放器（src/player）。
  */
 
-export type Quality = '128k' | '320k' | 'flac' | 'flac24bit';
+import type { Quality } from '../types/music';
+
+export type { Quality };
 export type PlayMode = 'list-loop' | 'single-loop' | 'random' | 'sequence';
 
 /** 播放模式按这个顺序切换 */
 export const PLAY_MODES: readonly PlayMode[] = ['list-loop', 'single-loop', 'random', 'sequence'];
 
-/** 从高到低尝试的音质（lx 的 TRY_QUALITYS_LIST） */
-export const TRY_QUALITIES: readonly Quality[] = ['flac24bit', 'flac', '320k'];
+/**
+ * 从高到低尝试的音质（lx 的 TRY_QUALITYS_LIST 加上 hires、spatial）。
+ * hires 是母带级，比 24bit FLAC 还高；spatial 是空间音频，混在 flac 前后都可以，
+ * 但只在酷狗、汽水这类平台出现，取不到时自然往下落。
+ */
+export const TRY_QUALITIES: readonly Quality[] = ['hires', 'flac24bit', 'spatial', 'flac', '320k', '128k'];
 
 /**
  * 从首选音质开始往下找，取第一个同时满足
@@ -196,7 +202,24 @@ export function cachedQualities(
   if (sourceQualities) return [pickQuality(preferred, songQualities, sourceQualities)];
   const start = TRY_QUALITIES.indexOf(preferred);
   const higher = start < 0 ? [] : TRY_QUALITIES.slice(start).filter((q) => songQualities[q]);
-  return [...higher, '128k'];
+  // TRY_QUALITIES 末尾已经是 128k，歌曲有 128k 时这里会重复，去重
+  return [...new Set<Quality>([...higher, '128k'])];
+}
+
+/**
+ * 命中的本地缓存是不是脏的（平台塞进来的试听片段、广告，或者被截断的音频）。
+ *
+ * L1 只看「整首都在缓存里」，不看时长，所以这种片段会一直命中、切源也不生效。
+ * 判断标准和云端转存的试听过滤一致：预期时长明显长于实际时长就算脏。
+ * - 预期 < 60 秒（短曲、试听版歌曲本身）不判断，避免误删正常缓存
+ * - 实际不到预期的 75%，或者预期 >= 120 秒且实际不到 60% → 脏
+ */
+export function isSuspiciousCache(actualDurationMs: number, expectedDurationMs: number): boolean {
+  if (!Number.isFinite(actualDurationMs) || actualDurationMs <= 0) return false;
+  if (!Number.isFinite(expectedDurationMs) || expectedDurationMs < 60_000) return false;
+  if (actualDurationMs < expectedDurationMs * 0.75) return true;
+  if (expectedDurationMs >= 120_000 && actualDurationMs < expectedDurationMs * 0.6) return true;
+  return false;
 }
 
 // -------------------------------------------------------------------- 失败策略
