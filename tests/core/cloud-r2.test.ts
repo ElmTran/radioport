@@ -174,15 +174,20 @@ describe('策略校验（试听识别、可转存音质与入队门槛）', () =
     expect(evaluateArchiveCandidate({ ...base, quality: 'flac24bit' })).toEqual({ ok: true, upgrade: false });
     expect(evaluateArchiveCandidate({ ...base, quality: 'spatial' })).toEqual({ ok: true, upgrade: false });
     expect(evaluateArchiveCandidate({ ...base, quality: 'hires' })).toEqual({ ok: true, upgrade: false });
+    expect(evaluateArchiveCandidate({ ...base, quality: 'master' })).toEqual({ ok: true, upgrade: false });
+    expect(evaluateArchiveCandidate({ ...base, quality: 'atmos' })).toEqual({ ok: true, upgrade: false });
+    expect(evaluateArchiveCandidate({ ...base, quality: '192k' })).toEqual({ ok: true, upgrade: false });
     expect(evaluateArchiveCandidate({ ...base, sizeBytes: 50_000 })).toEqual({ ok: false, reason: 'too-small' });
     expect(evaluateArchiveCandidate({ ...base, actualDurationMs: 30_000 })).toEqual({ ok: false, reason: 'trial-clip' });
     expect(evaluateArchiveCandidate({ ...base, listenedMs: 5_000 })).toEqual({ ok: false, reason: 'insufficient-listen' });
     // 在歌单里或自然播完，不受 20 秒限制
     expect(evaluateArchiveCandidate({ ...base, listenedMs: 3_000, inPlaylist: true })).toEqual({ ok: true, upgrade: false });
     expect(evaluateArchiveCandidate({ ...base, listenedMs: 3_000, completedNaturally: true })).toEqual({ ok: true, upgrade: false });
-    // 音质变高才升级：128k → 320k、320k → flac 允许；同级、更低跳过
+    // 音质变高才升级：128k → 320k、320k → flac、flac → master 允许；同级、更低跳过
     expect(evaluateArchiveCandidate({ ...base, existingQuality: '128k', quality: '320k' })).toEqual({ ok: true, upgrade: true });
     expect(evaluateArchiveCandidate({ ...base, existingQuality: '320k', quality: 'flac' })).toEqual({ ok: true, upgrade: true });
+    expect(evaluateArchiveCandidate({ ...base, existingQuality: 'flac', quality: 'master' })).toEqual({ ok: true, upgrade: true });
+    expect(evaluateArchiveCandidate({ ...base, existingQuality: 'master', quality: 'flac' })).toEqual({ ok: false, reason: 'already-archived' });
     expect(evaluateArchiveCandidate({ ...base, existingQuality: 'flac', quality: '320k' })).toEqual({ ok: false, reason: 'already-archived' });
     expect(evaluateArchiveCandidate({ ...base, existingQuality: '320k', quality: '320k' })).toEqual({ ok: false, reason: 'already-archived' });
   });

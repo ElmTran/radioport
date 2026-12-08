@@ -15,11 +15,16 @@ export type OnlineSource = (typeof ONLINE_SOURCES)[number];
 export type Source = OnlineSource | 'local';
 
 /**
- * 音质。前四个是各平台通用的；spatial（空间音频）和 hires（高解析度）只有部分音源在个别平台上提供，
- * 具体某个平台支持哪些由音源脚本 reportStatus 里的 qualitys 决定，见 QUALITY_LABEL。
+ * 音质。128k / 192k / 320k / flac / flac24bit 是各平台常见的；
+ * spatial（空间音频）、atmos（杜比全景声）、atmos_plus（杜比全景声＋）、hires（Hi-Res）、master（母带）
+ * 只有部分音源在个别平台上提供，具体某个平台支持哪些由音源脚本 reportStatus 里的 qualitys 决定。
+ * 这个数组按从低到高排，bestQuality 靠顺序取最高。
  */
-export const QUALITIES = ['128k', '320k', 'flac', 'flac24bit', 'spatial', 'hires'] as const;
+export const QUALITIES = ['128k', '192k', '320k', 'flac', 'spatial', 'atmos', 'flac24bit', 'atmos_plus', 'hires', 'master'] as const;
 export type Quality = (typeof QUALITIES)[number];
+
+/** 从高到低：取链降级、云端覆盖升级、界面排序统一用这个顺序 */
+export const QUALITY_ORDER: readonly Quality[] = ['master', 'hires', 'atmos_plus', 'flac24bit', 'atmos', 'spatial', 'flac', '320k', '192k', '128k'];
 
 export type QualityItem = { type: Quality; size: string | null };
 export type QualityItemKg = QualityItem & { hash: string };

@@ -10,15 +10,14 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getPlatform } from '@/core/platform';
-import { QUALITIES, type OnlineSource, type Quality } from '@/core/types/music';
+import { QUALITY_ORDER, isOnline, type OnlineSource, type Quality } from '@/core/types/music';
 import { importLxFile } from '@/features/library/actions';
 import { PLATFORMS } from '@/features/common/PlatformTabs';
 import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
 import { useCloud } from '@/store/cloud';
-import { QUALITY_LABEL, usePlayer } from '@/store/player';
+import { QUALITY_LABEL, useCurrentSong, usePlayer } from '@/store/player';
 import { CACHE_LIMITS, formatBytes, qualityOf, useSettings, type ThemePreference } from '@/store/settings';
-import { useSources } from '@/store/sources';
 import { Card, Icon, Kicker, Pressable, RoundButton, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, icon, layout, radius, space } from '@/ui/tokens';
@@ -26,19 +25,15 @@ import { hairline, icon, layout, radius, space } from '@/ui/tokens';
 import { useShell } from '../shell/state';
 import { Choices, Toggle, type Choice } from './controls';
 
-/** 音质优先级从高到低，用来给选项排序（和 core/player/logic.ts 的 TRY_QUALITIES 一致） */
-const QUALITY_ORDER: readonly Quality[] = ['hires', 'flac24bit', 'spatial', 'flac', '320k', '128k'];
-
 /**
- * 这个平台在「当前音源」下能选的音质。
- * 音源脚本会 reportStatus 出每个平台支持的 qualitys，设置页照它列；
- * 没有音源时回落到四个通用音质。已经选中的音质一定保留，换源后不会出现"选中的按钮消失"。
+ * 这个平台能选的音质。全部列出来，按高到低排。
+ *
+ * 不按音源上报的 qualitys 过滤：`user-api-preload.js`（LX 兼容基准，不能改）只放行
+ * 128k / 320k / flac / flac24bit 这四种，音源脚本里更丰富的音质（Hi-Res、杜比全景声、母带、192k）
+ * 在状态里根本传不过来。脚本自己会把取不到的音质映射到能给的档位，所以这里可以放心全列。
  */
-function qualityChoices(supported: readonly string[] | undefined, selected: Quality): Choice<Quality>[] {
-  const list = supported?.filter((q): q is Quality => (QUALITIES as readonly string[]).includes(q)) ?? [...QUALITIES];
-  const set = new Set<Quality>(list);
-  set.add(selected);
-  return QUALITY_ORDER.filter((q) => set.has(q)).map((q) => ({ value: q, label: QUALITY_LABEL[q] ?? q }));
+function qualityChoices(): Choice<Quality>[] {
+  return QUALITY_ORDER.map((q) => ({ value: q, label: QUALITY_LABEL[q] ?? q }));
 }
 const LIMIT_OPTIONS: Choice<number>[] = CACHE_LIMITS.map((b) => ({ value: b, label: formatBytes(b) }));
 const THEME_OPTIONS: Choice<ThemePreference>[] = [
@@ -58,8 +53,9 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
   const settings = useSettings();
   const cloudConfig = useCloud((s) => s.config);
   const cloudStats = useCloud((s) => s.stats);
-  const sourceStatus = useSources((s) => (s.activeId ? s.status[s.activeId] : undefined));
-  const supportedByPlatform = sourceStatus?.state === 'ready' ? sourceStatus.sources : undefined;
+  const currentSong = useCurrentSong();
+  // 音质设置先选平台：默认跟着正在播放的歌走，没在播就是网易云
+  const [qualityPlatform, setQualityPlatform] = useState<OnlineSource>(() => (currentSong && isOnline(currentSong) ? currentSong.source : 'wy'));
   const systemReduced = useReducedMotion();
   const version = appVersion();
 
@@ -129,29 +125,19 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         <Section title="播放">
           <ChoiceRow
             label="首选音质"
-            hint={
-              supportedByPlatform
-                ? '每个平台分开设置，选项是当前音源实际支持的，取不到时自动往下选'
-                : '歌曲或音源没有这个音质时，自动往下选；导入音源后这里会按音源支持的音质列出'
-            }
+            hint="先选平台，再选这个平台的首选音质。音源取不到这个音质时会自动落到更低的档位"
           >
-            {PLATFORMS.map(([key, name]) => {
-              const selected = qualityOf(settings.quality, key as OnlineSource);
-              const options = qualityChoices(supportedByPlatform?.[key]?.qualitys, selected);
-              return (
-                <View key={key} style={styles.qualityGroup}>
-                  <Text variant="uiSmall" ink="inkFaint" style={styles.qualityLabel}>
-                    {name}
-                  </Text>
-                  <Choices
-                    options={options}
-                    value={selected}
-                    onChange={(quality) => settings.update({ quality: { ...settings.quality, [key]: quality } })}
-                    mono
-                  />
-                </View>
-              );
-            })}
+            <Choices
+              options={PLATFORMS.map(([key, name]) => ({ value: key as OnlineSource, label: name }))}
+              value={qualityPlatform}
+              onChange={setQualityPlatform}
+            />
+            <Choices
+              options={qualityChoices()}
+              value={qualityOf(settings.quality, qualityPlatform)}
+              onChange={(quality) => settings.update({ quality: { ...settings.quality, [qualityPlatform]: quality } })}
+              mono
+            />
           </ChoiceRow>
           <Row
             label="自动换源"
@@ -355,8 +341,6 @@ const styles = StyleSheet.create({
   sectionBody: { paddingHorizontal: space.l },
   sep: { height: hairline },
   row: { minHeight: layout.rowHeight, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
-  qualityGroup: { marginTop: space.m },
-  qualityLabel: { marginBottom: -space.xs },
   hint: { marginTop: space.xs },
   block: { paddingVertical: space.l },
   pill: {

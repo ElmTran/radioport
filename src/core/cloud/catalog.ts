@@ -3,6 +3,7 @@
  *
  * 协议见 docs/cloud-r2.md。纯 TS，可在 Node、RN 和桌面端复用。
  */
+import { QUALITIES, QUALITY_ORDER, type Quality } from '../types/music';
 import type { R2Client } from './r2-client';
 
 export const CATALOG_VERSION = 1;
@@ -10,11 +11,11 @@ export const CATALOG_KEY = 'meta/v1/catalog.json';
 export const AUDIO_PREFIX = 'audio/v1/';
 
 /**
- * 云端对象记录的音频音质。以前只有 128k / 320k，现在能拿到的都存（无损、空间音频、Hi-Res），
- * 旧索引里的值照样能读，新加的值旧客户端解析时会当作坏条目跳过，不影响其他条目。
+ * 云端对象记录的音频音质。和本地音质集合一致，能拿到的都存。
+ * 旧索引里的值照样能读；新加的值旧客户端解析时会当作坏条目跳过，不影响其他条目。
  */
-export const CLOUD_QUALITIES = ['128k', '320k', 'flac', 'flac24bit', 'spatial', 'hires'] as const;
-export type CloudQuality = (typeof CLOUD_QUALITIES)[number];
+export const CLOUD_QUALITIES = QUALITIES;
+export type CloudQuality = Quality;
 
 export type CloudObjectEntry = {
   quality: CloudQuality;
@@ -66,11 +67,10 @@ function isCloudQuality(v: unknown): v is CloudQuality {
   return typeof v === 'string' && (CLOUD_QUALITIES as readonly string[]).includes(v);
 }
 
-/** 合并冲突时同时间戳取更高的音质；顺序和 core/player/logic.ts 的 TRY_QUALITIES 一致 */
-const QUALITY_ORDER: readonly CloudQuality[] = ['128k', '320k', 'flac', 'spatial', 'flac24bit', 'hires'];
-
+/** 合并冲突时同时间戳取更高的音质；数字越大音质越高 */
 function qualityRank(q: CloudQuality): number {
-  return QUALITY_ORDER.indexOf(q) + 1;
+  const i = QUALITY_ORDER.indexOf(q);
+  return i < 0 ? 0 : QUALITY_ORDER.length - i;
 }
 
 /** 宽容解析云端索引：过滤掉坏字段或损坏条目，不让单个脏记录破坏整个曲库 */

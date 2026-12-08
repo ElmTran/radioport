@@ -3,7 +3,7 @@
  *
  * 规则见 docs/cloud-r2.md。纯函数，不依赖外部状态。
  */
-import type { Quality } from '../types/music';
+import { QUALITIES, QUALITY_ORDER, type Quality } from '../types/music';
 import type { CloudQuality } from './catalog';
 
 /** 最小有效音频文件体积（200 KB），避免误把错误 HTML 页面上传 */
@@ -22,10 +22,10 @@ const RETRY_DELAYS_MS = [30_000, 120_000, 600_000] as const;
  * 能拿到的音质都可以转存。个人自用、量不大，无损文件大一些也接受；
  * 之前限制在 320K 是为了省空间，现在按「存下来比重新取链更值」来取舍。
  */
-export const ARCHIVABLE_QUALITIES: readonly CloudQuality[] = ['128k', '320k', 'flac', 'flac24bit', 'spatial', 'hires'];
+export const ARCHIVABLE_QUALITIES: readonly CloudQuality[] = QUALITIES;
 
-/** 音质高低顺序，和 core/player/logic.ts 的 TRY_QUALITIES 一致 */
-export const QUALITY_RANK: readonly CloudQuality[] = ['128k', '320k', 'flac', 'spatial', 'flac24bit', 'hires'];
+/** 音质从低到高，下标越大音质越高；升级判断用它 */
+export const QUALITY_RANK: readonly CloudQuality[] = [...QUALITY_ORDER].reverse();
 
 export function isArchivableQuality(quality: Quality): quality is CloudQuality {
   return (ARCHIVABLE_QUALITIES as readonly string[]).includes(quality);

@@ -60,6 +60,20 @@ describe('pickQuality', () => {
     // 从空间音频往下会到 320k
     expect(pickQuality('spatial', rich, ['128k', '320k', 'flac'])).toBe('flac');
   });
+
+  it('母带、杜比全景声、192k 这些音源专有的音质也能选', () => {
+    const rich = { '128k': {}, '192k': {}, '320k': {}, flac: {}, spatial: {}, atmos: {}, flac24bit: {}, atmos_plus: {}, hires: {}, master: {} };
+    const all = ['128k', '192k', '320k', 'flac', 'spatial', 'atmos', 'flac24bit', 'atmos_plus', 'hires', 'master'];
+    expect(pickQuality('master', rich, all)).toBe('master');
+    expect(pickQuality('atmos_plus', rich, all)).toBe('atmos_plus');
+    expect(pickQuality('atmos', rich, all)).toBe('atmos');
+    expect(pickQuality('192k', rich, all)).toBe('192k');
+    // 音源没有母带时落到 Hi-Res
+    expect(pickQuality('master', rich, all.filter((q) => q !== 'master'))).toBe('hires');
+    // 192k 往下只剩 128k
+    expect(pickQuality('192k', rich, ['128k', '192k'])).toBe('192k');
+    expect(pickQuality('192k', rich, ['128k'])).toBe('128k');
+  });
 });
 
 describe('nextIndex', () => {

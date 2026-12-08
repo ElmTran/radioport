@@ -9,14 +9,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { SonglistTag } from '@/core/sdk/types';
-import { isOnline, type MusicInfo, type OnlineSource, type Quality } from '@/core/types/music';
+import { isOnline, QUALITY_ORDER, type MusicInfo, type OnlineSource, type Quality } from '@/core/types/music';
 import { Status } from '@/features/common/Status';
 import { openLibraryDialog, refetchSavedList } from '@/features/library/actions';
 import { addToPlaylist, isLove, movePlaylist, moveToPlaylist, removeFromPlaylist, toggleLove, useIsLoved, usePlaylists } from '@/store/library';
 import { useAsync } from '@/store/async';
 import { MODE_LABEL, QUALITY_LABEL, SOURCE_NAME, useCurrentSong, usePlayer } from '@/store/player';
 import { sdk } from '@/store/services';
-import { useSources } from '@/store/sources';
 import { albumOf, getSong, useCoverUrl } from '@/store/songs';
 import { Cover, GlassFill, Hairline, Icon, Pressable, Text, useGlassFrame, type IconName } from '@/ui/components';
 import { clamp, perMs, progressVelocity, settleOpen } from '@/ui/motion/physics';
@@ -26,9 +25,6 @@ import { hairline, layout, radius, release, space } from '@/ui/tokens';
 
 import { useShell } from './state';
 import { SwapSource } from './SwapSource';
-
-/** 音质从高到低，面板按这个顺序排 */
-const QUALITY_ORDER: readonly Quality[] = ['hires', 'flac24bit', 'spatial', 'flac', '320k', '128k'];
 
 export function Sheets() {
   const sheet = useShell((s) => s.sheet);
@@ -120,22 +116,26 @@ function SheetFrame({
           <View />
         </Pressable>
       </Animated.View>
-      <GestureDetector gesture={pan}>
-        <Animated.View
-          onLayout={(e) => setH(e.nativeEvent.layout.height)}
-          style={[
-            styles.sheet,
-            frame,
-            { paddingBottom: insets.bottom },
-            tall && { height: Math.min(612, H * 0.75) + insets.bottom },
-            panel,
-          ]}
-        >
+      <Animated.View
+        onLayout={(e) => setH(e.nativeEvent.layout.height)}
+        style={[
+          styles.sheet,
+          frame,
+          { paddingBottom: insets.bottom },
+          tall && { height: Math.min(612, H * 0.75) + insets.bottom },
+          panel,
+        ]}
+      >
           <GlassFill top backdrop={overPlayer ? (cover ?? null) : undefined} />
-          <View style={[styles.grab, { backgroundColor: colors.hairStrong }]} />
+          {/* 只有顶部这条把手带接收下拉手势：手势绑在整块面板上会和里面的 ScrollView 抢，
+              列表往下滑时直接把抽屉拖掉了。内容区滚动不受影响 */}
+          <GestureDetector gesture={pan}>
+            <View style={styles.grabZone} accessibilityLabel="下拉关闭">
+              <View style={[styles.grab, { backgroundColor: colors.hairStrong }]} />
+            </View>
+          </GestureDetector>
           {children}
         </Animated.View>
-      </GestureDetector>
     </>
   );
 }
@@ -417,13 +417,11 @@ function QualityPicker({ songId }: { songId: string }) {
   const song = getSong(songId);
   const current = usePlayer((s) => s.quality);
   const setQuality = usePlayer((s) => s.setQuality);
-  const sourceStatus = useSources((s) => (s.activeId ? s.status[s.activeId] : undefined));
 
   const online = song && isOnline(song);
-  const supported = online && sourceStatus?.state === 'ready' ? sourceStatus.sources[song.source]?.qualitys : undefined;
-  const meta = online ? (song.meta._qualitys as Partial<Record<string, unknown>>) : {};
-  // 音源支持的、这首歌也有的音质，按高到低列
-  const options = QUALITY_ORDER.filter((q) => (supported ? supported.includes(q) : true) && meta[q]);
+  // 全列出来：preload 只放行四种音质，音源脚本里更丰富的档位（Hi-Res、杜比全景声、母带、192k）
+  // 在状态里传不过来；脚本自己会把取不到的音质映射到能给的档位
+  const options = online ? QUALITY_ORDER : [];
 
   const pick = (quality: Quality) => () => {
     setQuality(quality);
@@ -495,6 +493,7 @@ function ActionRow({ icon, filled, label, hint, zh, onPress }: { icon: IconName;
 const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  grabZone: { position: 'absolute', top: 0, left: 0, right: 0, height: space.xl + space.xs },
   grab: { position: 'absolute', alignSelf: 'center', top: 9, width: 36, height: 4, borderRadius: radius.pill },
   qHead: {
     flexDirection: 'row',

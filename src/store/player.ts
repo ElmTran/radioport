@@ -133,11 +133,15 @@ export const MODE_LABEL: Record<PlayMode, string> = {
 export const SOURCE_NAME: Record<string, string> = { kw: '酷我', kg: '酷狗', tx: 'QQ音乐', wy: '网易云', mg: '咪咕', local: '本地' };
 export const QUALITY_LABEL: Record<string, string> = {
   '128k': '128K',
+  '192k': '192K',
   '320k': '320K',
   flac: 'FLAC',
   flac24bit: 'FLAC 24BIT',
   spatial: '空间音频',
+  atmos: '杜比全景声',
+  atmos_plus: '杜比全景声＋',
   hires: 'Hi-Res',
+  master: '母带',
 };
 
 const QUEUE_KEY = 'player.queue';

@@ -3,7 +3,7 @@
  * 不依赖任何平台，在 Node 里测试。store/player.ts 按这里算出的结果驱动原生播放器（src/player）。
  */
 
-import type { Quality } from '../types/music';
+import { QUALITY_ORDER, type Quality } from '../types/music';
 
 export type { Quality };
 export type PlayMode = 'list-loop' | 'single-loop' | 'random' | 'sequence';
@@ -11,12 +11,8 @@ export type PlayMode = 'list-loop' | 'single-loop' | 'random' | 'sequence';
 /** 播放模式按这个顺序切换 */
 export const PLAY_MODES: readonly PlayMode[] = ['list-loop', 'single-loop', 'random', 'sequence'];
 
-/**
- * 从高到低尝试的音质（lx 的 TRY_QUALITYS_LIST 加上 hires、spatial）。
- * hires 是母带级，比 24bit FLAC 还高；spatial 是空间音频，混在 flac 前后都可以，
- * 但只在酷狗、汽水这类平台出现，取不到时自然往下落。
- */
-export const TRY_QUALITIES: readonly Quality[] = ['hires', 'flac24bit', 'spatial', 'flac', '320k', '128k'];
+/** 从高到低尝试的音质。顺序和 QUALITY_ORDER 一致，取不到就往下落 */
+export const TRY_QUALITIES: readonly Quality[] = QUALITY_ORDER;
 
 /**
  * 从首选音质开始往下找，取第一个同时满足
