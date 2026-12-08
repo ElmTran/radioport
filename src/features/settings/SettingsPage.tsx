@@ -12,13 +12,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getPlatform } from '@/core/platform';
 import { QUALITY_ORDER, isOnline, type OnlineSource, type Quality } from '@/core/types/music';
 import { importLxFile } from '@/features/library/actions';
-import { PLATFORMS } from '@/features/common/PlatformTabs';
+import { PLATFORMS, platformName } from '@/features/common/PlatformTabs';
 import { ensurePlatform } from '@/platform';
 import { engine } from '@/player/engine';
 import { useCloud } from '@/store/cloud';
 import { QUALITY_LABEL, useCurrentSong, usePlayer } from '@/store/player';
 import { CACHE_LIMITS, formatBytes, qualityOf, useSettings, type ThemePreference } from '@/store/settings';
-import { Card, Icon, Kicker, Pressable, RoundButton, Text } from '@/ui/components';
+import { Icon, Kicker, Pressable, RoundButton, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, icon, layout, radius, space } from '@/ui/tokens';
 
@@ -49,6 +49,7 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
   const { colors } = useTheme();
   const pop = useShell((s) => s.pop);
   const push = useShell((s) => s.push);
+  const openSheet = useShell((s) => s.openSheet);
   const showToast = usePlayer((s) => s.showToast);
   const settings = useSettings();
   const cloudConfig = useCloud((s) => s.config);
@@ -123,22 +124,36 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         </Section>
 
         <Section title="播放">
-          <ChoiceRow
-            label="首选音质"
-            hint="先选平台，再选这个平台的首选音质。音源取不到这个音质时会自动落到更低的档位"
+          <Row
+            label="首选平台"
+            hint="每个平台单独保存首选音质"
+            onPress={() =>
+              openSheet({
+                kind: 'choose',
+                title: '首选平台',
+                options: PLATFORMS.map(([key, name]) => ({ value: key, label: name })),
+                value: qualityPlatform,
+                onPick: (v) => setQualityPlatform(v as OnlineSource),
+              })
+            }
           >
-            <Choices
-              options={PLATFORMS.map(([key, name]) => ({ value: key as OnlineSource, label: name }))}
-              value={qualityPlatform}
-              onChange={setQualityPlatform}
-            />
-            <Choices
-              options={qualityChoices()}
-              value={qualityOf(settings.quality, qualityPlatform)}
-              onChange={(quality) => settings.update({ quality: { ...settings.quality, [qualityPlatform]: quality } })}
-              mono
-            />
-          </ChoiceRow>
+            <Value text={platformName(qualityPlatform)} />
+          </Row>
+          <Row
+            label="首选音质"
+            hint="音源取不到这个音质时会自动落到更低的档位"
+            onPress={() =>
+              openSheet({
+                kind: 'choose',
+                title: '首选音质',
+                options: qualityChoices().map((c) => ({ value: c.value, label: c.label })),
+                value: qualityOf(settings.quality, qualityPlatform),
+                onPick: (v) => settings.update({ quality: { ...settings.quality, [qualityPlatform]: v as Quality } }),
+              })
+            }
+          >
+            <Value text={QUALITY_LABEL[qualityOf(settings.quality, qualityPlatform)] ?? ''} />
+          </Row>
           <Row
             label="自动换源"
             hint="当前平台取不到链接时，去其他平台找同一首歌"
@@ -252,21 +267,33 @@ function appVersion(): string {
   return getPlatform().appVersion;
 }
 
-/** 一组设置：一张卡片，组内各行之间用发丝线隔开 */
+/** 一组设置：kicker 分节，行与行之间用发丝线隔开，没有卡片底色 */
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const { colors } = useTheme();
   const items = Children.toArray(children);
   return (
     <View style={styles.section}>
       <Kicker style={styles.sectionTitle}>{title}</Kicker>
-      <Card style={styles.sectionBody}>
+      <View>
         {items.map((c, i) => (
           <Fragment key={i}>
             {i > 0 ? <View style={[styles.sep, { backgroundColor: colors.hair }]} /> : null}
             {c}
           </Fragment>
         ))}
-      </Card>
+      </View>
+    </View>
+  );
+}
+
+/** 右侧的当前值 + 指示箭头，点整行打开选择面板 */
+function Value({ text }: { text: string }) {
+  return (
+    <View style={styles.value}>
+      <Text variant="body" ink="inkMuted">
+        {text}
+      </Text>
+      <Icon name="right" size={icon.small} ink="inkFaint" />
     </View>
   );
 }
@@ -338,8 +365,8 @@ const styles = StyleSheet.create({
   lede: { marginTop: space.s },
   section: { marginTop: space.xxl, marginHorizontal: layout.pagePad },
   sectionTitle: { marginBottom: space.s },
-  sectionBody: { paddingHorizontal: space.l },
   sep: { height: hairline },
+  value: { flexDirection: 'row', alignItems: 'center', gap: space.s },
   row: { minHeight: layout.rowHeight, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
   hint: { marginTop: space.xs },
   block: { paddingVertical: space.l },

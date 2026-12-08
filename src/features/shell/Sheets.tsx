@@ -21,7 +21,7 @@ import { Cover, GlassFill, Hairline, Icon, Pressable, Text, useGlassFrame, type 
 import { clamp, perMs, progressVelocity, settleOpen } from '@/ui/motion/physics';
 import { springTo } from '@/ui/motion/spring';
 import { useTheme } from '@/ui/theme';
-import { hairline, layout, radius, release, space } from '@/ui/tokens';
+import { hairline, icon, layout, radius, release, space } from '@/ui/tokens';
 
 import { useShell } from './state';
 import { SwapSource } from './SwapSource';
@@ -37,7 +37,7 @@ export function Sheets() {
     <SheetFrame
       key={sheet.kind === 'song' ? `song-${sheet.songId}-${sheet.playlistId ?? ''}` : sheet.kind === 'playlist' ? `playlist-${sheet.id}` : sheet.kind}
       closing={closing}
-      tall={sheet.kind === 'queue' || sheet.kind === 'tags' || sheet.kind === 'swap'}
+      tall={sheet.kind === 'queue' || sheet.kind === 'tags' || sheet.kind === 'swap' || sheet.kind === 'choose'}
       onRequestClose={() => openSheet(null)}
       onClosed={clearSheet}
     >
@@ -49,6 +49,8 @@ export function Sheets() {
         <SwapSource songId={sheet.songId} />
       ) : sheet.kind === 'quality' ? (
         <QualityPicker songId={sheet.songId} />
+      ) : sheet.kind === 'choose' ? (
+        <ChooseSheet title={sheet.title} options={sheet.options} value={sheet.value} onPick={sheet.onPick} />
       ) : sheet.kind === 'playlist' ? (
         <PlaylistActions id={sheet.id} />
       ) : sheet.kind === 'pick' ? (
@@ -410,6 +412,50 @@ function TagPicker({ source, current, onPick }: { source: OnlineSource; current:
   );
 }
 
+/** 设置页的通用单选：一列选项，当前值打勾，点一下选中并关闭 */
+function ChooseSheet({
+  title,
+  options,
+  value,
+  onPick,
+}: {
+  title: string;
+  options: { value: string; label: string }[];
+  value: string;
+  onPick: (v: string) => void;
+}) {
+  const openSheet = useShell((s) => s.openSheet);
+  const { colors } = useTheme();
+  const pick = (v: string) => () => {
+    onPick(v);
+    openSheet(null);
+  };
+  return (
+    <View style={styles.flex}>
+      <View style={[styles.qHead, { borderBottomColor: colors.hair }]}>
+        <Text variant="sheetTitle" ink="inkStrong">
+          {title}
+        </Text>
+      </View>
+      <ScrollView contentContainerStyle={styles.qList}>
+        {options.map((o) => {
+          const on = o.value === value;
+          return (
+            <Pressable key={o.value} onPress={pick(o.value)} accessibilityRole="radio" accessibilityState={{ selected: on }}>
+              <View style={[styles.chooseRow, { borderBottomColor: colors.hair }]}>
+                <Text variant="body" ink={on ? 'accent' : 'ink'} style={styles.flex}>
+                  {o.label}
+                </Text>
+                {on ? <Icon name="check" size={icon.small} ink="accent" /> : null}
+              </View>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+    </View>
+  );
+}
+
 /** 播放页切音质：列出当前音源在这个平台上能取到的音质，选一个就从当前位置重新取链 */
 function QualityPicker({ songId }: { songId: string }) {
   const openSheet = useShell((s) => s.openSheet);
@@ -514,11 +560,19 @@ const styles = StyleSheet.create({
   qBtn: { width: 40, height: 48, alignItems: 'center', justifyContent: 'center' },
   qLine: { marginLeft: layout.pagePad + 86, marginRight: layout.pagePad },
   qTip: { marginTop: space.l, marginHorizontal: layout.pagePad },
+  chooseRow: {
+    height: layout.rowHeight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.m,
+    paddingHorizontal: layout.pagePad,
+    borderBottomWidth: hairline,
+  },
   act: { paddingTop: 26, paddingBottom: 30 },
   actList: { maxHeight: 360 },
   actTitle: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad, paddingBottom: 14, borderBottomWidth: 1 },
   tagSection: { gap: space.s, paddingHorizontal: layout.pagePad, marginTop: space.l },
   tagGroup: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s },
-  chip: { height: space.xxl + space.xs, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: hairline, borderRadius: radius.pill },
   actRow: { height: 54, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: layout.pagePad },
+  chip: { height: space.xxl + space.xs, justifyContent: 'center', paddingHorizontal: space.m, borderWidth: hairline, borderRadius: radius.pill },
 });

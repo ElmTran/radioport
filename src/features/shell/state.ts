@@ -29,6 +29,8 @@ export type Sheet =
   | { kind: 'swap'; songId: string }
   /** 播放页切音质：列出当前音源在这个平台上能取到的音质 */
   | { kind: 'quality'; songId: string }
+  /** 设置页的通用单选：标题 + 选项列表，选中即关闭 */
+  | { kind: 'choose'; title: string; options: { value: string; label: string }[]; value: string; onPick: (v: string) => void }
   /** 歌单操作：重命名、排序、重新拉取、删除 */
   | { kind: 'playlist'; id: string }
   /** 选一个歌单放这些歌；带 moveFrom 就是从那个歌单移动过去 */
