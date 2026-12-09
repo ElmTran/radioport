@@ -174,16 +174,16 @@ function Tile({
 }
 
 const styles = StyleSheet.create({
-  inner: { paddingHorizontal: layout.pagePad, paddingTop: 6 },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, marginBottom: 14 },
+  inner: { paddingHorizontal: layout.pagePad, paddingTop: space.xs },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: space.xs, marginBottom: space.m },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     columnGap: layout.wall.columnGap,
     rowGap: layout.wall.rowGap,
-    marginTop: 30,
+    marginTop: space.xl,
   },
-  cap: { gap: 3, paddingTop: 10, paddingHorizontal: 1 },
-  section: { marginTop: space.xxxl },
-  secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.s },
+  cap: { gap: space.xxs, paddingTop: space.s, paddingHorizontal: space.hair },
+  section: { marginTop: space.xl },
+  secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.xs },
 });

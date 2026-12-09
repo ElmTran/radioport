@@ -1049,10 +1049,10 @@ const styles = StyleSheet.create({
 
   lyrics: { position: 'absolute', left: 0, right: 0 },
   info: { position: 'absolute', left: layout.pagePad, right: layout.pagePad },
-  infoInner: { gap: 6 },
-  title: { marginTop: 2 },
-  meta: { marginTop: space.s },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.s },
+  infoInner: { gap: space.xs },
+  title: {},
+  meta: { marginTop: space.xs },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: space.s, marginTop: space.xs },
   dot: { width: 5, height: 5, borderRadius: radius.pill },
 
   seek: { position: 'absolute', left: layout.pagePad, right: layout.pagePad, height: 40 },

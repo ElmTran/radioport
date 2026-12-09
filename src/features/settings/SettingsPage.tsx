@@ -95,7 +95,7 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
   return (
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={{ paddingBottom: bottomInset }}>
-        <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.l }]}>
+        <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.xs }]}>
           <Text variant="detailTitle" ink="inkStrong">
             设置
           </Text>
@@ -332,14 +332,14 @@ function ChoiceRow({ label, hint, children }: { label: string; hint?: string; ch
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1, minWidth: 0 },
-  head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
-  section: { marginTop: space.xxl, marginHorizontal: layout.pagePad },
-  sectionTitle: { marginBottom: space.s },
+  head: { paddingHorizontal: layout.pagePad },
+  section: { marginTop: space.xl, marginHorizontal: layout.pagePad },
+  sectionTitle: { marginBottom: space.xs },
   sep: { height: hairline },
   value: { flexDirection: 'row', alignItems: 'center', gap: space.s },
-  row: { minHeight: layout.rowHeight, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
-  hint: { marginTop: space.xs },
-  block: { paddingVertical: space.l },
+  row: { minHeight: space.xxxl + space.m, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
+  hint: { marginTop: space.xxs },
+  block: { paddingVertical: space.m },
   pill: {
     height: space.xxl + space.xs,
     paddingHorizontal: space.l,

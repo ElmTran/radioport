@@ -46,7 +46,7 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
   return (
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={{ paddingBottom: bottomInset }}>
-        <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.l }]}>
+        <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.xs }]}>
           <Text variant="detailTitle" ink="inkStrong">
             音源管理
           </Text>
@@ -278,8 +278,8 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1, minWidth: 0 },
   shrink: { flexShrink: 1 },
-  head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
-  list: { marginTop: space.xl, marginHorizontal: layout.pagePad },
+  head: { paddingHorizontal: layout.pagePad },
+  list: { marginTop: space.l, marginHorizontal: layout.pagePad },
   sep: { height: hairline },
   empty: { paddingVertical: 18, lineHeight: 21 },
   src: { flexDirection: 'row', gap: space.l, paddingTop: 18, paddingBottom: space.m },
@@ -307,9 +307,9 @@ const styles = StyleSheet.create({
   },
   tools: { flexDirection: 'row', alignItems: 'center', marginTop: space.xs, marginBottom: space.s },
   tool: { flexDirection: 'row', alignItems: 'center', gap: space.xs, paddingVertical: space.m, paddingRight: space.l },
-  imports: { marginTop: 34, marginHorizontal: layout.pagePad },
+  imports: { marginTop: space.xl, marginHorizontal: layout.pagePad },
   importsTitle: { marginBottom: space.xs },
-  importRow: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  importRow: { height: space.xxxl + space.m, flexDirection: 'row', alignItems: 'center', gap: space.m },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
   bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
   back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },

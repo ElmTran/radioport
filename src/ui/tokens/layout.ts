@@ -46,11 +46,11 @@ export const layout = {
    * backdropRadius 是盖在播放页上时，一次性模糊封面用的半径。
    */
   glass: { intensity: 48, reduction: 1.6, backdropRadius: 40 },
-  /** 播放页里各块到屏幕底部的距离 */
+  /** 播放页里各块到屏幕底部的距离（去掉底部"上滑看歌词"后整体下移） */
   player: {
-    infoBottom: 196,
-    seekBottom: 142,
-    controlsBottom: 60,
+    infoBottom: 172,
+    seekBottom: 118,
+    controlsBottom: 36,
     playButton: 68,
     skipButton: 64,
     /** 低清封面装裱尺寸 */

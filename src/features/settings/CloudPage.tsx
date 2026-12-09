@@ -114,7 +114,7 @@ export function CloudPage({ bottomInset }: { bottomInset: number }) {
   return (
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={{ paddingBottom: bottomInset }} keyboardShouldPersistTaps="handled">
-        <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.l }]}>
+        <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.xs }]}>
           <Text variant="detailTitle" ink="inkStrong">
             Cloudflare R2
           </Text>
@@ -322,12 +322,12 @@ function ActionPill({
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1, minWidth: 0 },
-  head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
-  section: { marginTop: space.xxl, marginHorizontal: layout.pagePad },
-  sectionTitle: { marginBottom: space.s },
+  head: { paddingHorizontal: layout.pagePad },
+  section: { marginTop: space.xl, marginHorizontal: layout.pagePad },
+  sectionTitle: { marginBottom: space.xs },
   sep: { height: hairline },
-  row: { minHeight: layout.rowHeight, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
-  hint: { marginTop: space.xs },
+  row: { minHeight: space.xxxl + space.m, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
+  hint: { marginTop: space.xxs },
   field: { paddingVertical: space.m },
   input: { ...type.body, marginTop: space.xs, paddingHorizontal: 0, paddingVertical: space.xs },
   actionsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s, paddingVertical: space.m },

@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
   },
   qTitle: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
   qMode: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingVertical: 6, paddingLeft: 10 },
-  qList: { paddingBottom: 48 },
+  qList: { paddingBottom: space.xl },
   qRow: { height: layout.queueRowHeight, flexDirection: 'row', alignItems: 'center', gap: space.m, paddingLeft: layout.pagePad, paddingRight: space.m },
   qNo: { width: 22, justifyContent: 'center' },
   qDot: { width: 6, height: 6, borderRadius: radius.pill, marginLeft: 4 },
@@ -554,7 +554,7 @@ const styles = StyleSheet.create({
   qBtn: { width: 40, height: 48, alignItems: 'center', justifyContent: 'center' },
   qLine: { marginLeft: layout.pagePad + 86, marginRight: layout.pagePad },
   chooseRow: {
-    height: layout.rowHeight,
+    height: space.xxxl + space.m,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.m,
