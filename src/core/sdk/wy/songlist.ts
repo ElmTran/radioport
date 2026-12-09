@@ -124,15 +124,28 @@ async function parseListId(raw: string): Promise<string> {
   return resolveLink(id);
 }
 
+async function fetchDetailBody(id: string): Promise<{ statusCode: number; body: any }> {
+  const resp = await requestText('https://music.163.com/api/linux/forward', {
+    headers: { 'User-Agent': UA, Cookie: cookie },
+    form: linuxapi({ method: 'POST', url: 'https://music.163.com/api/v3/playlist/detail', params: { id, n: LIMIT_SONG, s: 8 } }),
+  });
+  try {
+    return { statusCode: resp.statusCode, body: JSON.parse(resp.body) };
+  } catch {
+    // 网易云 linux/forward 502 返回 HTML 时回退到 weapi/v3/playlist/detail（和排行榜同一接口）
+    return requestJson('https://music.163.com/weapi/v3/playlist/detail', {
+      headers: { 'User-Agent': UA, Cookie: cookie },
+      form: weapi({ id, n: LIMIT_SONG, s: 8 }),
+    });
+  }
+}
+
 export function getDetail(idOrLink: string, page: number): Promise<SonglistDetail> {
   let id = idOrLink;
   return retry(async () => {
     // lx 每次重试都重新解析一遍 id（对已经解析好的数字 id 没有影响）
     id = await parseListId(id);
-    const { statusCode, body } = await requestJson('https://music.163.com/api/linux/forward', {
-      headers: { 'User-Agent': UA, Cookie: cookie },
-      form: linuxapi({ method: 'POST', url: 'https://music.163.com/api/v3/playlist/detail', params: { id, n: LIMIT_SONG, s: 8 } }),
-    });
+    const { statusCode, body } = await fetchDetailBody(id);
     if (statusCode !== 200 || body.code !== 200) throw new BadResponseError('获取歌单详情失败');
 
     const { playlist, privileges } = body;
