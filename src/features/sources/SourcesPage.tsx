@@ -5,7 +5,7 @@
  * - 每行：名称、版本、作者、状态；可用时列出支持的平台和音质；主页、更新提醒开关、删除
  * - 对话框（从链接导入、删除确认、更新提示）在全局的 SourcesLayer 里
  */
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -13,7 +13,7 @@ import type { SourceEntry, SourceState } from '@/core/source/manager';
 import { PLATFORMS } from '@/features/common/PlatformTabs';
 import { QUALITY_LABEL, usePlayer } from '@/store/player';
 import { errorText, retrySource, setActiveSource, setSourceUpdateAlert, startSources, useSources } from '@/store/sources';
-import { Card, Icon, type IconName, Kicker, Pressable, RoundButton, Spinner, Text } from '@/ui/components';
+import { Icon, type IconName, Kicker, Pressable, Spinner, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, layout, radius, space } from '@/ui/tokens';
 
@@ -67,18 +67,21 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
               还没有导入音源。没有音源时可以搜索、看歌词，但取不到播放链接。
             </Text>
           ) : null}
-          {list.map((e) => (
-            <SourceRow key={e.id} entry={e} state={status[e.id] ?? IDLE} active={e.id === activeId} onRemove={() => openDialog({ kind: 'remove', id: e.id })} />
+          {list.map((e, i) => (
+            <Fragment key={e.id}>
+              {i > 0 ? <View style={[styles.sep, { backgroundColor: colors.hair }]} /> : null}
+              <SourceRow entry={e} state={status[e.id] ?? IDLE} active={e.id === activeId} onRemove={() => openDialog({ kind: 'remove', id: e.id })} />
+            </Fragment>
           ))}
         </View>
 
         <View style={styles.imports}>
           <Kicker style={styles.importsTitle}>导入</Kicker>
-          <Card style={styles.card}>
+          <View>
             <ImportRow icon="file" label="从本地文件导入" hint=".js" busy={picking} onPress={pickFile} />
             <View style={[styles.sep, { backgroundColor: colors.hair }]} />
             <ImportRow icon="link" label="从链接导入" hint="URL" onPress={() => openDialog({ kind: 'url' })} />
-          </Card>
+          </View>
         </View>
         <Text variant="uiSmall" ink="inkFaint" style={styles.foot}>
           兼容 LX Music 自定义源（API 2.0.0）。脚本开头需要带 @name、@version 等信息注释；导入后在独立的沙箱里初始化，切换音源时旧的会被停止，失败时会在这里写明原因。
@@ -88,7 +91,9 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
       {/* 内容滚上去时不能和状态栏、返回键叠在一起 */}
       <View pointerEvents="none" style={[styles.topFill, { height: insets.top + layout.headerHeight, backgroundColor: colors.bg }]} />
       <View style={[styles.bar, { top: insets.top }]}>
-        <RoundButton icon="left" onPress={pop} label="返回" />
+        <Pressable onPress={pop} style={styles.back} accessibilityRole="button" accessibilityLabel="返回">
+          <Icon name="left" />
+        </Pressable>
       </View>
     </View>
   );
@@ -140,7 +145,7 @@ function SourceRow({ entry, state, active, onRemove }: { entry: SourceEntry; sta
   const meta = [info.author || '未知作者', stateLabel(state, active)].join(' · ');
 
   return (
-    <Card style={styles.card}>
+    <View>
       <Pressable onPress={select} accessibilityRole="radio" accessibilityState={{ selected: active }} accessibilityLabel={`${info.name}，${stateLabel(state, active)}`}>
         <View style={styles.src}>
           <View style={[styles.radio, { borderColor: active ? colors.accent : colors.hairStrong }]}>
@@ -196,7 +201,7 @@ function SourceRow({ entry, state, active, onRemove }: { entry: SourceEntry; sta
         <View style={styles.flex} />
         <Tool icon="trash" label="删除" onPress={onRemove} />
       </View>
-    </Card>
+    </View>
   );
 }
 
@@ -288,8 +293,7 @@ const styles = StyleSheet.create({
   head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
   titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginVertical: 10 },
   lede: { lineHeight: 23 },
-  list: { marginTop: 26, marginHorizontal: layout.pagePad, gap: space.m },
-  card: { paddingHorizontal: space.l },
+  list: { marginTop: space.xl, marginHorizontal: layout.pagePad },
   sep: { height: hairline },
   empty: { paddingVertical: 18, lineHeight: 21 },
   src: { flexDirection: 'row', gap: space.l, paddingTop: 18, paddingBottom: space.m },
@@ -322,5 +326,6 @@ const styles = StyleSheet.create({
   importRow: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 14 },
   foot: { marginTop: 18, marginHorizontal: layout.pagePad, lineHeight: 20 },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
-  bar: { position: 'absolute', left: 14, height: layout.headerHeight, justifyContent: 'center' },
+  bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
+  back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },
 });

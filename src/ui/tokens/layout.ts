@@ -37,9 +37,9 @@ export const layout = {
     discGroove: 24,
     /**
      * 模糊。expo-blur 的 intensity 同时决定模糊半径和底色的透明度：
-     * 半径 = intensity / reduction，这里约 18，和示例一致；intensity 压低，让底色基本只来自 floating。
+     * 半径 = intensity / reduction，约 27，配合通透的 miniGlass 做出磨砂玻璃质感。
      */
-    blur: { intensity: 30, reduction: 1.6 },
+    blur: { intensity: 44, reduction: 1.6 },
   },
   /**
    * 磨砂玻璃（面板、对话框、提示条）：模糊半径 = intensity / reduction，约 30，比 mini 条更“磨”。

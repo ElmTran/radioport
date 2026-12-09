@@ -18,7 +18,7 @@ import { engine } from '@/player/engine';
 import { useCloud } from '@/store/cloud';
 import { QUALITY_LABEL, useCurrentSong, usePlayer } from '@/store/player';
 import { CACHE_LIMITS, formatBytes, qualityOf, useSettings, type ThemePreference } from '@/store/settings';
-import { Icon, Kicker, Pressable, RoundButton, Text } from '@/ui/components';
+import { Icon, Kicker, Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, icon, layout, radius, space } from '@/ui/tokens';
 
@@ -256,7 +256,9 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
       {/* 内容滚上去时不能和状态栏、返回键叠在一起 */}
       <View pointerEvents="none" style={[styles.topFill, { height: insets.top + layout.headerHeight, backgroundColor: colors.bg }]} />
       <View style={[styles.bar, { top: insets.top }]}>
-        <RoundButton icon="left" onPress={pop} label="返回" />
+        <Pressable onPress={pop} style={styles.back} accessibilityRole="button" accessibilityLabel="返回">
+          <Icon name="left" />
+        </Pressable>
       </View>
     </View>
   );
@@ -380,5 +382,6 @@ const styles = StyleSheet.create({
   },
   pillBelow: { alignSelf: 'flex-start', marginTop: space.m },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
-  bar: { position: 'absolute', left: space.m, height: layout.headerHeight, justifyContent: 'center' },
+  bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
+  back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },
 });

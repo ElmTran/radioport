@@ -475,16 +475,16 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
         </Animated.View>
       </GestureDetector>
 
-      {/* mini 播放条 */}
+      {/* mini 播放条：保持胶囊形状，无边框、轻阴影、更通透的毛玻璃 */}
       <GestureDetector gesture={miniPan}>
         <Animated.View
           style={[
             styles.mini,
-            { bottom: miniBottom, borderColor: colors.hairStrong, boxShadow: colors.shadowFloat },
+            { bottom: miniBottom, boxShadow: colors.shadowMini },
             miniStyle,
           ]}
         >
-          {/* Android 12 以下退回半透明。floating 叠在模糊上面，底色仍然只听 token */}
+          {/* Android 12 以下退回半透明。实时模糊下层内容，再叠一层极淡的模糊封面给毛玻璃带出主题色 */}
           <BlurView
             blurTarget={blurTarget}
             blurMethod="dimezisBlurViewSdk31Plus"
@@ -495,7 +495,15 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
             pointerEvents="none"
             style={[StyleSheet.absoluteFill, styles.miniBlur]}
           >
-            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.floating }]} />
+            {cover ? (
+              <Image
+                source={{ uri: cover }}
+                style={[StyleSheet.absoluteFill, { opacity: colors.miniCoverTint }]}
+                blurRadius={layout.glass.backdropRadius}
+                contentFit="cover"
+              />
+            ) : null}
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.miniGlass }]} />
           </BlurView>
           {/* 垫在最下面：缩略图和文字不接触摸，点到它们就是点到这里；按钮在上面，互不干扰 */}
           <Pressable style={StyleSheet.absoluteFill} onPress={expandFromTap} accessibilityRole="button" accessibilityLabel="展开播放页">
@@ -507,7 +515,7 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
             onLayout={(e) => {
               // mini 条是绝对定位的，缩略图在屏幕上的位置可以直接算出来
               const { x, y, width, height } = e.nativeEvent.layout;
-              miniThumbRect.set({ x: MINI.inset + 1 + x, y: H - miniBottom - MINI.height + 1 + y, width, height });
+              miniThumbRect.set({ x: MINI.inset + x, y: H - miniBottom - MINI.height + y, width, height });
             }}
           >
             <MiniDisc uri={cover} seed={song.name} visible={!expanded} />
@@ -971,27 +979,14 @@ function MiniProgress() {
 
 /** I5 播放 / 暂停 / 取链中：三层叠放，只切 opacity + scale */
 function PlayButton({ size, compact }: { size: number; compact?: boolean }) {
-  const { colors } = useTheme();
   const state = usePlayer((s) => s.state);
   const toggle = usePlayer((s) => s.toggle);
-  const iconSize = compact ? 20 : 26;
+  const iconSize = compact ? 20 : 30;
   return (
     <Pressable
       onPress={toggle}
       accessibilityLabel={state === 'playing' ? '暂停' : '播放'}
-      style={[
-        styles.play,
-        { width: size, height: size },
-        // 播放页的大播放键：微微凸起的一枚圆片（卡片底 + 顶部反光 + 阴影），mini 条上的不加
-        !compact && {
-          borderWidth: hairline,
-          borderColor: colors.hairStrong,
-          borderRadius: radius.pill,
-          backgroundColor: colors.card,
-          experimental_backgroundImage: `linear-gradient(180deg, ${colors.sheen}, transparent 55%)`,
-          boxShadow: colors.shadowCard,
-        },
-      ]}
+      style={[styles.play, { width: size, height: size }]}
     >
       <Layer on={state === 'paused'}>
         <View style={{ marginLeft: compact ? 2 : 3 }}>
@@ -1102,11 +1097,10 @@ const styles = StyleSheet.create({
     right: MINI.inset,
     height: MINI.height,
     borderRadius: radius.pill,
-    borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.m,
-    paddingLeft: 9,
+    paddingLeft: 10,
     paddingRight: space.s,
   },
   miniBlur: { borderRadius: radius.pill, overflow: 'hidden' },

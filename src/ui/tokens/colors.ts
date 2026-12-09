@@ -34,12 +34,18 @@ export type Palette = {
   cardEdge: string;
   /** 磨砂玻璃（面板、对话框、提示条）叠在模糊上面的底色 */
   glass: string;
+  /** mini 播放条叠在模糊上的通透毛玻璃底色（比 glass 更透，不靠边框显形） */
+  miniGlass: string;
+  /** mini 播放条里模糊封面透色层的透明度（让毛玻璃随封面带出一点主题色，又不抢文字对比度） */
+  miniCoverTint: number;
   /** 玻璃和卡片顶部的一道反光，从这个颜色渐变到透明 */
   sheen: string;
   /** 卡片阴影（boxShadow 写法） */
   shadowCard: string;
-  /** 悬浮层阴影：mini 条、面板、对话框 */
+  /** 悬浮层阴影：面板、对话框 */
   shadowFloat: string;
+  /** mini 播放条的轻投影，比 shadowFloat 更克制 */
+  shadowMini: string;
 };
 
 export const palettes: Record<ColorScheme, Palette> = {
@@ -63,9 +69,12 @@ export const palettes: Record<ColorScheme, Palette> = {
     card: 'rgba(236, 232, 225, 0.045)',
     cardEdge: 'rgba(236, 232, 225, 0.08)',
     glass: 'rgba(24, 23, 22, 0.62)',
+    miniGlass: 'rgba(34, 33, 32, 0.38)',
+    miniCoverTint: 0.34,
     sheen: 'rgba(255, 255, 255, 0.07)',
     shadowCard: '0px 10px 28px -8px rgba(0, 0, 0, 0.7)',
     shadowFloat: '0px 18px 44px -10px rgba(0, 0, 0, 0.75)',
+    shadowMini: '0px 8px 22px -12px rgba(0, 0, 0, 0.38)',
   },
   light: {
     bg: '#f5f8fc',
@@ -87,9 +96,12 @@ export const palettes: Record<ColorScheme, Palette> = {
     card: 'rgba(255, 255, 255, 0.74)',
     cardEdge: 'rgba(18, 18, 18, 0.06)',
     glass: 'rgba(255, 255, 255, 0.66)',
+    miniGlass: 'rgba(255, 255, 255, 0.50)',
+    miniCoverTint: 0.22,
     sheen: 'rgba(255, 255, 255, 0.7)',
     shadowCard: '0px 10px 26px -10px rgba(40, 52, 70, 0.22)',
     shadowFloat: '0px 18px 44px -12px rgba(40, 52, 70, 0.3)',
+    shadowMini: '0px 8px 20px -12px rgba(40, 52, 70, 0.14)',
   },
 };
 

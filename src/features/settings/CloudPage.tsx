@@ -10,7 +10,7 @@ import { isValidR2Config, type R2Config } from '@/core/cloud';
 import { useCloud } from '@/store/cloud';
 import { usePlayer } from '@/store/player';
 import { formatBytes } from '@/store/settings';
-import { Card, Icon, Kicker, Pressable, RoundButton, Spinner, Text } from '@/ui/components';
+import { Icon, Kicker, Pressable, Spinner, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, icon, layout, radius, space, type } from '@/ui/tokens';
 
@@ -204,7 +204,9 @@ export function CloudPage({ bottomInset }: { bottomInset: number }) {
 
       <View pointerEvents="none" style={[styles.topFill, { height: insets.top + layout.headerHeight, backgroundColor: colors.bg }]} />
       <View style={[styles.bar, { top: insets.top }]}>
-        <RoundButton icon="left" onPress={pop} label="返回" />
+        <Pressable onPress={pop} style={styles.back} accessibilityRole="button" accessibilityLabel="返回">
+          <Icon name="left" />
+        </Pressable>
       </View>
 
       {qr === 'scan' ? <ScanQrOverlay onScanned={onScanned} onClose={closeQr} /> : null}
@@ -219,14 +221,14 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <View style={styles.section}>
       <Kicker style={styles.sectionTitle}>{title}</Kicker>
-      <Card style={styles.sectionBody}>
+      <View>
         {items.map((c, i) => (
           <Fragment key={i}>
             {i > 0 ? <View style={[styles.sep, { backgroundColor: colors.hair }]} /> : null}
             {c}
           </Fragment>
         ))}
-      </Card>
+      </View>
     </View>
   );
 }
@@ -344,7 +346,6 @@ const styles = StyleSheet.create({
   lede: { marginTop: space.s },
   section: { marginTop: space.xxl, marginHorizontal: layout.pagePad },
   sectionTitle: { marginBottom: space.s },
-  sectionBody: { paddingHorizontal: space.l },
   sep: { height: hairline },
   row: { minHeight: layout.rowHeight, flexDirection: 'row', alignItems: 'center', gap: space.l, paddingVertical: space.m },
   hint: { marginTop: space.xs },
@@ -364,5 +365,6 @@ const styles = StyleSheet.create({
   errorText: { paddingBottom: space.m },
   foot: { marginTop: space.xl, marginHorizontal: layout.pagePad },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
-  bar: { position: 'absolute', left: space.m, height: layout.headerHeight, justifyContent: 'center' },
+  bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
+  back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },
 });

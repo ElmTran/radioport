@@ -11,7 +11,7 @@ import QRCode from 'qrcode';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { decodeR2Share, encodeR2Share, type R2Config } from '@/core/cloud';
-import { Kicker, Pressable, RoundButton, Text } from '@/ui/components';
+import { Icon, Kicker, Pressable, Text } from '@/ui/components';
 import { useTheme } from '@/ui/theme';
 import { hairline, layout, radius, space } from '@/ui/tokens';
 
@@ -91,7 +91,9 @@ function Overlay({ kicker, title, onClose, children }: { kicker: string; title: 
       </View>
       {children}
       <View style={[styles.bar, { top: insets.top }]}>
-        <RoundButton icon="x" onPress={onClose} label="关闭" />
+        <Pressable onPress={onClose} style={styles.back} accessibilityRole="button" accessibilityLabel="关闭">
+          <Icon name="x" />
+        </Pressable>
       </View>
     </View>
   );
@@ -189,7 +191,8 @@ export function ScanQrOverlay({ onScanned, onClose }: { onScanned: (config: R2Co
 const styles = StyleSheet.create({
   head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
   title: { marginTop: space.s },
-  bar: { position: 'absolute', left: space.m, height: layout.headerHeight, justifyContent: 'center' },
+  bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
+  back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },
   center: { alignItems: 'center', paddingHorizontal: layout.pagePad, paddingTop: space.xxl, gap: space.l },
   note: { textAlign: 'center' },
   frame: { overflow: 'hidden', borderWidth: hairline, borderRadius: radius.card },
