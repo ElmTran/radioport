@@ -47,24 +47,15 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={{ paddingBottom: bottomInset }}>
         <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.l }]}>
-          <Kicker>设置 · 音源</Kicker>
-          <View style={styles.titleRow}>
-            <Text variant="display" ink="inkStrong">
-              Sources
-            </Text>
-            <Text variant="sheetTitle" ink="inkMuted">
-              音源
-            </Text>
-          </View>
-          <Text variant="ui" ink="inkMuted" style={styles.lede}>
-            音源只负责把一首歌换成可播放的链接。同一时间只启用一个，点一下切换；搜索、歌词和封面不经过音源。
+          <Text variant="detailTitle" ink="inkStrong">
+            音源管理
           </Text>
         </View>
 
         <View style={styles.list}>
           {loaded && !list.length ? (
             <Text variant="ui" ink="inkFaint" style={styles.empty}>
-              还没有导入音源。没有音源时可以搜索、看歌词，但取不到播放链接。
+              还没有导入音源
             </Text>
           ) : null}
           {list.map((e, i) => (
@@ -83,9 +74,6 @@ export function SourcesPage({ bottomInset }: { bottomInset: number }) {
             <ImportRow icon="link" label="从链接导入" hint="URL" onPress={() => openDialog({ kind: 'url' })} />
           </View>
         </View>
-        <Text variant="uiSmall" ink="inkFaint" style={styles.foot}>
-          兼容 LX Music 自定义源（API 2.0.0）。脚本开头需要带 @name、@version 等信息注释；导入后在独立的沙箱里初始化，切换音源时旧的会被停止，失败时会在这里写明原因。
-        </Text>
       </ScrollView>
 
       {/* 内容滚上去时不能和状态栏、返回键叠在一起 */}
@@ -291,8 +279,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   shrink: { flexShrink: 1 },
   head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
-  titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 10, marginVertical: 10 },
-  lede: { lineHeight: 23 },
   list: { marginTop: space.xl, marginHorizontal: layout.pagePad },
   sep: { height: hairline },
   empty: { paddingVertical: 18, lineHeight: 21 },
@@ -324,7 +310,6 @@ const styles = StyleSheet.create({
   imports: { marginTop: 34, marginHorizontal: layout.pagePad },
   importsTitle: { marginBottom: space.xs },
   importRow: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 14 },
-  foot: { marginTop: 18, marginHorizontal: layout.pagePad, lineHeight: 20 },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
   bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
   back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },

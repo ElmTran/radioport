@@ -6,7 +6,6 @@
  */
 import { Children, Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getPlatform } from '@/core/platform';
@@ -57,7 +56,6 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
   const currentSong = useCurrentSong();
   // 音质设置先选平台：默认跟着正在播放的歌走，没在播就是网易云
   const [qualityPlatform, setQualityPlatform] = useState<OnlineSource>(() => (currentSong && isOnline(currentSong) ? currentSong.source : 'wy'));
-  const systemReduced = useReducedMotion();
   const version = appVersion();
 
   const [cacheSize, setCacheSize] = useState<number | null>(null);
@@ -98,27 +96,19 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={{ paddingBottom: bottomInset }}>
         <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.l }]}>
-          <Kicker>播放 · 缓存 · 显示</Kicker>
-          <Text variant="detailTitle" ink="inkStrong" style={styles.title}>
+          <Text variant="detailTitle" ink="inkStrong">
             设置
-          </Text>
-          <Text variant="ui" ink="inkMuted" style={styles.lede}>
-            改动立即生效，只存在这台手机上。
           </Text>
         </View>
 
         <Section title="音源">
-          <Row label="音源管理" hint="导入、切换音源，查看支持的平台和音质" onPress={() => push({ kind: 'sources' })}>
+          <Row label="音源管理" onPress={() => push({ kind: 'sources' })}>
             <Icon name="right" size={icon.small} ink="inkFaint" />
           </Row>
         </Section>
 
         <Section title="数据">
-          <Row
-            label="导入 LX 数据"
-            hint="选 LX 导出的 .lxmc 或 .json 文件。「我的收藏」并入我喜欢，试听列表变成普通歌单"
-            onPress={() => void importLxFile()}
-          >
+          <Row label="导入 LX 数据" onPress={() => void importLxFile()}>
             <Icon name="right" size={icon.small} ink="inkFaint" />
           </Row>
         </Section>
@@ -126,7 +116,6 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         <Section title="播放">
           <Row
             label="首选平台"
-            hint="每个平台单独保存首选音质"
             onPress={() =>
               openSheet({
                 kind: 'choose',
@@ -141,7 +130,6 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
           </Row>
           <Row
             label="首选音质"
-            hint="音源取不到这个音质时会自动落到更低的档位"
             onPress={() =>
               openSheet({
                 kind: 'choose',
@@ -156,7 +144,6 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
           </Row>
           <Row
             label="自动换源"
-            hint="当前平台取不到链接时，去其他平台找同一首歌"
             onPress={() => settings.update({ allowFallback: !settings.allowFallback })}
             switchOn={settings.allowFallback}
           >
@@ -165,7 +152,7 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         </Section>
 
         <Section title="缓存">
-          <Row label="音频缓存" hint={cacheSize === null ? '正在读取…' : `已用 ${formatBytes(cacheSize)}，边听边存，超出上限时先删最久没听的`}>
+          <Row label="音频缓存" hint={cacheSize === null ? undefined : `已用 ${formatBytes(cacheSize)}`}>
             <Pressable
               onPress={clearCache}
               style={[styles.pill, { borderColor: colors.hairStrong }]}
@@ -181,12 +168,8 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
             <Choices options={LIMIT_OPTIONS} value={settings.cacheLimit} onChange={(cacheLimit) => settings.update({ cacheLimit })} mono />
           </ChoiceRow>
           <Row
-            label="云端转存（Cloudflare R2）"
-            hint={
-              cloudConfig.enabled
-                ? `已开启 · 云端已存 ${cloudStats.objectCount} 首（${formatBytes(cloudStats.totalBytes)}）`
-                : '把播过的歌自动存到个人 R2 私有桶（能取到的音质都存），提升播放稳定性'
-            }
+            label="云端转存"
+            hint={cloudConfig.enabled ? `${cloudStats.objectCount} 首 · ${formatBytes(cloudStats.totalBytes)}` : undefined}
             onPress={() => push({ kind: 'cloud' })}
           >
             <Icon name="right" size={icon.small} ink="inkFaint" />
@@ -199,11 +182,6 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
           </ChoiceRow>
           <Row
             label="减少动效"
-            hint={
-              systemReduced
-                ? '系统已经打开"移除动画"，App 会跟着减少动效'
-                : '手势仍然跟手，松手直接到位；关掉入场、Ken Burns 和视差'
-            }
             onPress={() => settings.update({ reduceMotion: !settings.reduceMotion })}
             switchOn={settings.reduceMotion}
           >
@@ -211,7 +189,6 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
           </Row>
           <Row
             label="歌词翻译"
-            hint="歌曲有翻译时，显示在每行歌词下面"
             onPress={() => settings.update({ lyricTranslation: !settings.lyricTranslation })}
             switchOn={settings.lyricTranslation}
           >
@@ -219,7 +196,6 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
           </Row>
           <Row
             label="歌词罗马音"
-            hint="歌曲有罗马音时显示。和翻译都有时，优先显示翻译"
             onPress={() => settings.update({ lyricRoman: !settings.lyricRoman })}
             switchOn={settings.lyricRoman}
           >
@@ -228,16 +204,9 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         </Section>
 
         <Section title="后台播放">
-          <ChoiceRow
-            label="电池优化"
-            hint={'有些系统为了省电，会在后台把播放器停掉，听着听着就没声音了。在系统设置里把 Radioport 设为"不优化"或"无限制"，后台播放会更稳。'}
-          >
-            <Pressable onPress={openBatterySettings} style={[styles.pill, styles.pillBelow, { borderColor: colors.hairStrong }]}>
-              <Text variant="ui" ink="inkStrong">
-                打开电池优化设置
-              </Text>
-            </Pressable>
-          </ChoiceRow>
+          <Row label="电池优化" onPress={openBatterySettings}>
+            <Icon name="right" size={icon.small} ink="inkFaint" />
+          </Row>
         </Section>
 
         <Section title="关于">
@@ -246,10 +215,11 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
               v{version}
             </Text>
           </Row>
-          <ChoiceRow
-            label="致谢"
-            hint="曲库接口和自定义音源的兼容，参考了 LX Music（lx-music-mobile，Apache-2.0）的实现。感谢 LX Music 的作者和贡献者。"
-          />
+          <Row label="致谢">
+            <Text variant="uiSmall" ink="inkFaint">
+              LX Music
+            </Text>
+          </Row>
         </Section>
       </ScrollView>
 
@@ -363,8 +333,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1, minWidth: 0 },
   head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
-  title: { marginTop: space.s },
-  lede: { marginTop: space.s },
   section: { marginTop: space.xxl, marginHorizontal: layout.pagePad },
   sectionTitle: { marginBottom: space.s },
   sep: { height: hairline },
@@ -380,7 +348,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pillBelow: { alignSelf: 'flex-start', marginTop: space.m },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
   bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
   back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },

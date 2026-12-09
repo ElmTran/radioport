@@ -42,28 +42,21 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
   const recent = useHistory(RECENT_SHOWN);
 
   const [love, ...rest] = playlists;
-  const count = playlists.reduce((t, p) => t + p.count, 0);
 
   return (
     <Animated.ScrollView onScroll={onScroll} onScrollBeginDrag={unflipCards} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: bottomInset }}>
       <View style={styles.inner}>
         <View style={styles.top}>
-          <Kicker>歌单 · {playlists.length}</Kicker>
-          <View style={styles.topEnd}>
-            <Text variant="meta" ink="inkFaint">
-              {count} 首
-            </Text>
-            <Pressable onPress={() => openLibraryDialog({ kind: 'create' })} hitSlop={space.m} accessibilityRole="button" accessibilityLabel="新建歌单">
-              <Icon name="plus" size={icon.small} ink="inkMuted" />
-            </Pressable>
-          </View>
+          <Kicker>歌单</Kicker>
+          <Pressable onPress={() => openLibraryDialog({ kind: 'create' })} hitSlop={space.m} accessibilityRole="button" accessibilityLabel="新建歌单">
+            <Icon name="plus" size={icon.small} ink="inkMuted" />
+          </Pressable>
         </View>
 
         {love ? (
           <View onLayout={at(love.id)}>
             <Tile
               playlist={love}
-              no={1}
               hero
               scrollY={scrollY}
               viewportHeight={height}
@@ -75,11 +68,10 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
 
         {rest.length ? (
           <View style={styles.grid} onLayout={at('grid')}>
-            {rest.map((p, i) => (
+            {rest.map((p) => (
               <View key={p.id} style={{ width: cellWidth }} onLayout={at(p.id)}>
                 <Tile
                   playlist={p}
-                  no={i + 2}
                   scrollY={scrollY}
                   viewportHeight={height}
                   contentY={(ys.grid ?? 0) + (ys[p.id] ?? 0)}
@@ -88,25 +80,19 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
               </View>
             ))}
           </View>
-        ) : (
-          <Text variant="ui" ink="inkFaint" style={styles.hint}>
-            点右上角的 + 新建歌单；在发现页打开一个歌单点「收藏」，也会出现在这里。
-          </Text>
-        )}
+        ) : null}
 
-        <View style={styles.section}>
-          <View style={styles.secHead}>
-            <Kicker>最近播放</Kicker>
-            {recent.length ? (
+        {recent.length ? (
+          <View style={styles.section}>
+            <View style={styles.secHead}>
+              <Kicker>最近播放</Kicker>
               <Pressable onPress={() => push({ kind: 'recent' })} hitSlop={space.m} accessibilityRole="button" accessibilityLabel="全部最近播放">
                 <Text variant="uiSmall" ink="inkMuted">
                   全部
                 </Text>
               </Pressable>
-            ) : null}
-          </View>
-          {recent.length ? (
-            recent.map((s, i) => {
+            </View>
+            {recent.map((s, i) => {
               const album = albumOf(s);
               return (
                 <SongRow
@@ -119,13 +105,9 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
                   onMore={() => openSheet({ kind: 'song', songId: s.id })}
                 />
               );
-            })
-          ) : (
-            <Text variant="ui" ink="inkFaint">
-              还没有播放记录
-            </Text>
-          )}
-        </View>
+            })}
+          </View>
+        ) : null}
       </View>
     </Animated.ScrollView>
   );
@@ -133,13 +115,11 @@ export function LibraryPage({ bottomInset }: { bottomInset: number }) {
 
 function Tile({
   playlist,
-  no,
   hero,
   onPress,
   ...parallax
 }: {
   playlist: Playlist;
-  no: number;
   hero?: boolean;
   onPress: () => void;
   scrollY: SharedValue<number>;
@@ -182,9 +162,6 @@ function Tile({
         )}
       />
       <View style={styles.cap}>
-        <Text variant="number" ink="inkFaint">
-          No. {String(no).padStart(2, '0')}
-        </Text>
         <Text variant={hero ? 'hero' : 'song'} ink="inkStrong" numberOfLines={1}>
           {playlist.name}
         </Text>
@@ -199,7 +176,6 @@ function Tile({
 const styles = StyleSheet.create({
   inner: { paddingHorizontal: layout.pagePad, paddingTop: 6 },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, marginBottom: 14 },
-  topEnd: { flexDirection: 'row', alignItems: 'center', gap: space.m },
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -208,7 +184,6 @@ const styles = StyleSheet.create({
     marginTop: 30,
   },
   cap: { gap: 3, paddingTop: 10, paddingHorizontal: 1 },
-  hint: { marginTop: space.xl },
   section: { marginTop: space.xxxl },
   secHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.s },
 });

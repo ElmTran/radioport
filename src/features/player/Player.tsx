@@ -340,7 +340,6 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
     opacity: ui.value,
     transform: [{ translateY: (1 - ui.value) * 30 }],
   }));
-  const hint = useAnimatedStyle(() => ({ opacity: ui.value * (1 - lyricsOpen.value) * swipeFade.value }));
   const lyricsVisible = useDerivedValue(() => lyricsOpen.value * ui.value);
 
   // mini 条
@@ -464,13 +463,6 @@ export function Player({ blurTarget }: { blurTarget: RefObject<ComponentRef<type
             <Pressable onPress={() => openSheet({ kind: 'queue' })} style={styles.icon} accessibilityLabel="播放队列">
               <Icon name="queue" size={20} ink="inkMuted" />
             </Pressable>
-          </Animated.View>
-
-          <Animated.View style={[styles.hint, { bottom: 26 + insets.bottom }, hint]} pointerEvents="none">
-            <Icon name="up" size={13} ink="inkFaint" />
-            <Text variant="kicker" ink="inkFaint">
-              上滑看歌词
-            </Text>
           </Animated.View>
         </Animated.View>
       </GestureDetector>
@@ -779,13 +771,8 @@ function BlurBackdrop({ song, style }: { song: MusicInfo; style: object }) {
 }
 
 function SongInfo({ song }: { song: MusicInfo }) {
-  const index = usePlayer((s) => s.index);
-  const total = usePlayer((s) => s.queue.length);
   return (
     <View style={styles.infoInner}>
-      <Text variant="number" ink="inkFaint">
-        No. {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-      </Text>
       <Text variant="playerTitle" ink="inkStrong" numberOfLines={2} style={styles.title}>
         {song.name}
       </Text>
@@ -1089,7 +1076,6 @@ const styles = StyleSheet.create({
   skip: { width: P.skipButton, height: P.skipButton, alignItems: 'center', justifyContent: 'center' },
   play: { alignItems: 'center', justifyContent: 'center' },
   layer: { position: 'absolute' },
-  hint: { position: 'absolute', left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6 },
 
   mini: {
     position: 'absolute',

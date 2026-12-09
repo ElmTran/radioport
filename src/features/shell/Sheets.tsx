@@ -210,9 +210,6 @@ function Queue() {
             </View>
           );
         })}
-        <Text variant="uiSmall" ink="inkFaint" style={styles.qTip}>
-          长按一首往上挪一位。拖拽排序会在真机上调好手感后加上。
-        </Text>
       </ScrollView>
     </View>
   );
@@ -499,9 +496,6 @@ function QualityPicker({ songId }: { songId: string }) {
             </Text>
           )}
         </View>
-        <Text variant="uiSmall" ink="inkFaint" style={styles.qTip}>
-          切音质会从当前位置重新取链接；取不到时自动落到更低的音质。
-        </Text>
       </ScrollView>
     </View>
   );
@@ -559,7 +553,6 @@ const styles = StyleSheet.create({
   qCover: { width: 40, height: 40 },
   qBtn: { width: 40, height: 48, alignItems: 'center', justifyContent: 'center' },
   qLine: { marginLeft: layout.pagePad + 86, marginRight: layout.pagePad },
-  qTip: { marginTop: space.l, marginHorizontal: layout.pagePad },
   chooseRow: {
     height: layout.rowHeight,
     flexDirection: 'row',

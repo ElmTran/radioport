@@ -115,41 +115,27 @@ export function CloudPage({ bottomInset }: { bottomInset: number }) {
     <View style={styles.fill}>
       <ScrollView contentContainerStyle={{ paddingBottom: bottomInset }} keyboardShouldPersistTaps="handled">
         <View style={[styles.head, { paddingTop: insets.top + layout.headerHeight + space.l }]}>
-          <Kicker>设置 · 云端转存</Kicker>
-          <Text variant="detailTitle" ink="inkStrong" style={styles.title}>
+          <Text variant="detailTitle" ink="inkStrong">
             Cloudflare R2
-          </Text>
-          <Text variant="ui" ink="inkMuted" style={styles.lede}>
-            听过且校验完整的歌曲自动转存到你的私有 R2 存储桶（能取到的音质都存），后续播放优先从云端拉流，不依赖不稳定音源。
           </Text>
         </View>
 
         <Section title="状态">
-          <Row
-            label="启用云端转存"
-            hint="播完或收听满 20 秒且整首缓存完成后自动入队，过滤试听片段"
-            onPress={handleToggleEnabled}
-            switchOn={config.enabled}
-          >
+          <Row label="启用云端转存" onPress={handleToggleEnabled} switchOn={config.enabled}>
             <Toggle on={config.enabled} />
           </Row>
-          <Row
-            label="允许移动网络上传"
-            hint="关闭时仅在 Wi-Fi 等不计费网络下自动上传，移动网络下仅排队等待"
-            onPress={() => updateConfig({ allowCellular: !config.allowCellular })}
-            switchOn={config.allowCellular}
-          >
+          <Row label="允许移动网络上传" onPress={() => updateConfig({ allowCellular: !config.allowCellular })} switchOn={config.allowCellular}>
             <Toggle on={config.allowCellular} />
           </Row>
         </Section>
 
         <Section title="概览">
-          <Row label="云端已存" hint={`共占用 ${formatBytes(stats.totalBytes)}（R2 免费额度 10 GB）`}>
+          <Row label="云端已存" hint={formatBytes(stats.totalBytes)}>
             <Text variant="meta" ink="inkStrong">
               {stats.objectCount} 首
             </Text>
           </Row>
-          <Row label="上传队列" hint={stats.failedCount > 0 ? `失败 ${stats.failedCount} 首，可点下方重试` : '后台串行上传，不影响当前播放'}>
+          <Row label="上传队列" hint={stats.failedCount > 0 ? `失败 ${stats.failedCount} 首` : undefined}>
             <Text variant="meta" ink={stats.failedCount > 0 ? 'accent' : 'inkMuted'}>
               待传 {stats.pendingCount}
             </Text>
@@ -168,7 +154,6 @@ export function CloudPage({ bottomInset }: { bottomInset: number }) {
         <Section title="存储桶与密钥">
           <Row
             label="扫码导入"
-            hint="扫另一台手机「分享配置」的二维码，或电脑上用 scripts/r2-qr.mjs 生成的二维码"
             onPress={() => {
               Keyboard.dismiss();
               setQr('scan');
@@ -177,18 +162,18 @@ export function CloudPage({ bottomInset }: { bottomInset: number }) {
             <Icon name="right" size={icon.small} ink="inkFaint" />
           </Row>
           {isValidR2Config(config) ? (
-            <Row label="分享配置" hint="显示二维码给另一台手机扫，两台共用这个存储桶" onPress={() => setQr('share')}>
+            <Row label="分享配置" onPress={() => setQr('share')}>
               <Icon name="right" size={icon.small} ink="inkFaint" />
             </Row>
           ) : null}
-          <Field label="Account ID" value={accountId} onChangeText={setAccountId} placeholder="32 位 Cloudflare 账户 ID" />
-          <Field label="Bucket 名称" value={bucket} onChangeText={setBucket} placeholder="例如 radioport-audio" />
-          <Field label="Access Key ID" value={accessKeyId} onChangeText={setAccessKeyId} placeholder="仅限此桶的 R2 API Token" />
+          <Field label="Account ID" value={accountId} onChangeText={setAccountId} placeholder="Account ID" />
+          <Field label="Bucket 名称" value={bucket} onChangeText={setBucket} placeholder="Bucket" />
+          <Field label="Access Key ID" value={accessKeyId} onChangeText={setAccessKeyId} placeholder="Access Key ID" />
           <Field
             label="Secret Access Key"
             value={secretAccessKey}
             onChangeText={setSecretAccessKey}
-            placeholder="仅保存在本机，不会上传到第三方"
+            placeholder="Secret Access Key"
             secureTextEntry
           />
           <View style={styles.actionsRow}>
@@ -196,10 +181,6 @@ export function CloudPage({ bottomInset }: { bottomInset: number }) {
             <ActionPill label={testing ? '正在测试' : '测试连接'} busy={testing} disabled={!draftValid} onPress={handleTest} />
           </View>
         </Section>
-
-        <Text variant="uiSmall" ink="inkFaint" style={styles.foot}>
-          在 Cloudflare 控制台新建私有 R2 存储桶，并在 Manage R2 API Tokens 里签发仅限该桶的 Object Read & Write 密钥即可，无需部署 Worker。
-        </Text>
       </ScrollView>
 
       <View pointerEvents="none" style={[styles.topFill, { height: insets.top + layout.headerHeight, backgroundColor: colors.bg }]} />
@@ -342,8 +323,6 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   flex: { flex: 1, minWidth: 0 },
   head: { paddingHorizontal: layout.pagePad, paddingBottom: space.s },
-  title: { marginTop: space.s },
-  lede: { marginTop: space.s },
   section: { marginTop: space.xxl, marginHorizontal: layout.pagePad },
   sectionTitle: { marginBottom: space.s },
   sep: { height: hairline },
@@ -363,7 +342,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
   },
   errorText: { paddingBottom: space.m },
-  foot: { marginTop: space.xl, marginHorizontal: layout.pagePad },
   topFill: { position: 'absolute', left: 0, right: 0, top: 0 },
   bar: { position: 'absolute', left: space.s, height: layout.headerHeight, justifyContent: 'center' },
   back: { width: space.xxxl + space.xs, height: space.xxxl + space.xs, alignItems: 'center', justifyContent: 'center' },
