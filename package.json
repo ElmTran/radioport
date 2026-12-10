@@ -62,5 +62,10 @@
     "pako": "^2.2.0",
     "quickjs-emscripten": "^0.32.0",
     "typescript": "~6.0.3"
+  },
+  "reanimated": {
+    "staticFeatureFlags": {
+      "ANDROID_SYNCHRONOUSLY_UPDATE_UI_PROPS": true
+    }
   }
 }
