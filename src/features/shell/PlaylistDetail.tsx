@@ -8,7 +8,7 @@
  * 列表用 FlashList：歌单可以有上千首，全部渲染出来打开就要卡一下。
  */
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
-import { useEffect, useMemo, useState } from 'react';
+import { use, useEffect, useMemo, useState } from 'react';
 import { BackHandler, Keyboard, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { interpolate, useAnimatedRef, useAnimatedStyle, useScrollOffset } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -33,6 +33,7 @@ import { GlassFill, Hairline, Icon, Kicker, ParallaxCover, PhotoFade, Pressable,
 import { useTheme } from '@/ui/theme';
 import { fontFamily, fontSize, hairline, icon, layout, radius, space } from '@/ui/tokens';
 
+import { PushReadyContext } from './PushPage';
 import { useShell, type Pushed } from './state';
 
 export type DetailPage = Exclude<Pushed, { kind: 'sources' } | { kind: 'settings' } | { kind: 'cloud' }>;
@@ -158,6 +159,7 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
   const pop = useShell((s) => s.pop);
   const openSheet = useShell((s) => s.openSheet);
   const playFromList = usePlayFromList();
+  const markReady = use(PushReadyContext);
   const [saving, setSaving] = useState(false);
   // 直接从原生滚动视图读偏移：FlashList 自己要用 onScroll，worklet 处理器传不进去
   const listRef = useAnimatedRef<FlashListRef<MusicInfo>>();
@@ -234,6 +236,8 @@ export function PlaylistDetail({ page, bottomInset }: { page: DetailPage; bottom
             onMore={() => openSheet({ kind: 'song', songId: item.id, playlistId: localId })}
           />
         )}
+        // 第一屏画好再让推入页滑入
+        onLoad={markReady}
         onEndReached={() => paged?.loadMore()}
         onEndReachedThreshold={1}
         contentContainerStyle={{ paddingBottom: bottomInset }}

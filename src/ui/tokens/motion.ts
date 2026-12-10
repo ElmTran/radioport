@@ -97,8 +97,12 @@ export const choreography = {
   kenBurns: { zoom: 0.1, pan: 0.024, period: 26000 },
   /** 列表视差：裁切框上下各留 overscan，按离视口中心的比例反向平移 */
   listParallax: { overscan: 0.07 },
-  /** 推入页：下层反向平移比例 */
-  push: { underParallax: 0.28 },
+  /**
+   * 推入页：下层反向平移比例；
+   * readyWait：等新页第一屏画好再滑入，最多等这么久（ms）。挂载几百个原生 View 要一两百毫秒，
+   * 边挂载边滑的话，第一帧卡住、页面直接跳进来一截
+   */
+  push: { underParallax: 0.28, readyWait: 260 },
   /** 正在播放的三根竖条 */
   bars: { from: 0.25, to: 1, periods: [900, 760, 1040], offsets: [0, -300, -620] },
   /** 加载中的小唱片转一圈的时长、进度条光带扫一遍的时长 */
