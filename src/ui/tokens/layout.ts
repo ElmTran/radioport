@@ -64,6 +64,11 @@ export const layout = {
   },
   /** 歌单详情顶部大图 */
   detailHero: 420,
+  /**
+   * 上拉歌词：行高固定（UI 线程按它算滚动位置）；anchor 是当前行停在歌词区高度的几成处，
+   * 0.5 就是上下各留一半，不会显得挤在上面
+   */
+  lyrics: { lineHeight: 68, anchor: 0.5 },
   /** 封面低于这个像素时按低清处理（装裱显示） */
   lowResCover: 400,
 } as const;

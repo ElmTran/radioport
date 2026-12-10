@@ -32,7 +32,9 @@ import { useTheme } from '@/ui/theme';
 import { choreography, curve, duration, layout, spring } from '@/ui/tokens';
 
 /** 每行高度固定，方便在 UI 线程直接算滚动位置。太长的行会被截断，要在真机上看效果再定 */
-const LINE_H = 68;
+const LINE_H = layout.lyrics.lineHeight;
+/** 当前行停在歌词区高度的几成处 */
+const ANCHOR = layout.lyrics.anchor;
 /** 最后一行没有"下一行"，逐字均分时按这个时长算 */
 const LAST_LINE_MS = 5000;
 const ease = Easing.bezier(...curve);
@@ -52,7 +54,7 @@ export function Lyrics({ visible, height }: { visible: SharedValue<number>; heig
       {lyric?.status === 'ready' ? (
         <Column key={lyric.songId} lines={lyric.lines} height={height} />
       ) : (
-        <View style={[styles.empty, { paddingTop: height * 0.32 }]}>
+        <View style={[styles.empty, { paddingTop: height * ANCHOR }]}>
           <Text variant="body" ink="inkMuted">
             {lyric?.status === 'none' ? '暂无歌词' : '正在加载歌词…'}
           </Text>
@@ -69,7 +71,7 @@ function Column({ lines, height }: { lines: LyricLine[]; height: number }) {
   const [current, setCurrent] = useState(-1);
 
   const scroll = useSharedValue(0);
-  const anchor = height * 0.32;
+  const anchor = height * ANCHOR;
   useAnimatedReaction(
     () => index.value,
     (i, prev) => {
