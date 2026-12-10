@@ -8,10 +8,11 @@
  * - 没有“移除”的列表（在线歌单、榜单）行只认左滑，往右一动行的手势就失败，推入页接着返回。
  *
  * 行跟手平移，拖过阈值后橡皮筋并轻震一下；松手时行弹回原位，再执行动作。
- * 底下的图标只动 opacity 和 scale。
+ * 底下的图标只动 opacity 和 scale。图标在第一次真的横滑时才挂载：歌单页一屏十几行，
+ * 每行省十来个原生 View，打开页面时挂载快不少。图标本来就跟着拖动距离淡入，晚一两帧看不出来。
  */
 import * as Haptics from 'expo-haptics';
-import { use, type ReactNode } from 'react';
+import { use, useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -49,6 +50,8 @@ export function SwipeRow({ loved, onLike, onRemove, enabled = true, children }: 
   const armed = useSharedValue(0);
   const canRemove = !!onRemove;
   const remove = onRemove ?? (() => {});
+  const [swiped, setSwiped] = useState(false);
+  const showActions = () => setSwiped(true);
 
   const pan = usePanGesture({
     enabled,
@@ -57,6 +60,10 @@ export function SwipeRow({ loved, onLike, onRemove, enabled = true, children }: 
     failOffsetY: [-release.slop, release.slop],
     hitSlop: { left: -edge },
     block: pushPan ?? undefined,
+    onActivate: () => {
+      'worklet';
+      if (!swiped) scheduleOnRN(showActions);
+    },
     onUpdate: (e) => {
       'worklet';
       const dx = rubber(e.translationX, -distance, canRemove ? distance : 0);
@@ -101,26 +108,28 @@ export function SwipeRow({ loved, onLike, onRemove, enabled = true, children }: 
   return (
     <GestureDetector gesture={pan}>
       <View>
-        <View style={StyleSheet.absoluteFill} pointerEvents="none">
-          {canRemove ? (
-            <Animated.View style={[styles.act, styles.left, removeStyle]}>
-              <Animated.View style={[styles.actInner, removeArmed]}>
-                <Icon name="trash" size={20} ink="inkStrong" />
+        {swiped ? (
+          <View style={StyleSheet.absoluteFill} pointerEvents="none">
+            {canRemove ? (
+              <Animated.View style={[styles.act, styles.left, removeStyle]}>
+                <Animated.View style={[styles.actInner, removeArmed]}>
+                  <Icon name="trash" size={20} ink="inkStrong" />
+                  <Text variant="uiSmall" ink="inkMuted">
+                    移除
+                  </Text>
+                </Animated.View>
+              </Animated.View>
+            ) : null}
+            <Animated.View style={[styles.act, styles.right, likeStyle]}>
+              <Animated.View style={[styles.actInner, likeArmed]}>
                 <Text variant="uiSmall" ink="inkMuted">
-                  移除
+                  {loved ? '取消喜欢' : '喜欢'}
                 </Text>
+                <Icon name="heart" size={20} ink={loved ? 'inkStrong' : 'accent'} filled={!loved} />
               </Animated.View>
             </Animated.View>
-          ) : null}
-          <Animated.View style={[styles.act, styles.right, likeStyle]}>
-            <Animated.View style={[styles.actInner, likeArmed]}>
-              <Text variant="uiSmall" ink="inkMuted">
-                {loved ? '取消喜欢' : '喜欢'}
-              </Text>
-              <Icon name="heart" size={20} ink={loved ? 'inkStrong' : 'accent'} filled={!loved} />
-            </Animated.View>
-          </Animated.View>
-        </View>
+          </View>
+        ) : null}
         {/* 行要有底色，不然没滑开时就能看见底下的图标 */}
         <Animated.View style={[{ backgroundColor: colors.bg }, row]}>{children}</Animated.View>
       </View>
