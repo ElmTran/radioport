@@ -22,6 +22,7 @@ import { useTheme } from '@/ui/theme';
 import { hairline, icon, layout, radius, space } from '@/ui/tokens';
 
 import { useShell } from '../shell/state';
+import { checkForUpdates, useUpdate } from './AppUpdateLayer';
 import { Choices, Toggle, type Choice } from './controls';
 
 /**
@@ -57,6 +58,7 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
   // 音质设置先选平台：默认跟着正在播放的歌走，没在播就是网易云
   const [qualityPlatform, setQualityPlatform] = useState<OnlineSource>(() => (currentSong && isOnline(currentSong) ? currentSong.source : 'wy'));
   const version = appVersion();
+  const checking = useUpdate((s) => s.checking);
 
   const [cacheSize, setCacheSize] = useState<number | null>(null);
   const [clearing, setClearing] = useState(false);
@@ -210,10 +212,8 @@ export function SettingsPage({ bottomInset }: { bottomInset: number }) {
         </Section>
 
         <Section title="关于">
-          <Row label="版本">
-            <Text variant="meta" ink="inkFaint">
-              v{version}
-            </Text>
+          <Row label={checking ? '正在检查更新' : '检查更新'} onPress={() => void checkForUpdates(true)}>
+            <Value text={`v${version}`} />
           </Row>
           <Row label="致谢">
             <Text variant="uiSmall" ink="inkFaint">

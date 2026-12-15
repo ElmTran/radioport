@@ -18,6 +18,7 @@ import { LibraryDialogs } from '@/features/library/LibraryDialogs';
 import { LibraryPage } from '@/features/library/LibraryPage';
 import { Player } from '@/features/player/Player';
 import { SearchPage } from '@/features/search/SearchPage';
+import { AppUpdateLayer } from '@/features/settings/AppUpdateLayer';
 import { CloudPage } from '@/features/settings/CloudPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { SourcesPage } from '@/features/sources/SourcesPage';
@@ -110,6 +111,7 @@ export function AppShell() {
         </BlurTargetView>
         <Player blurTarget={blurTarget} />
         <Sheets />
+        <AppUpdateLayer />
         <SourcesLayer />
         <LibraryDialogs />
         <Toast />
