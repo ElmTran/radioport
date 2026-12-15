@@ -8,10 +8,10 @@ import { getLyric } from './lyric';
 import * as songlist from './songlist';
 import { eapiRequest, joinSingers, parseQualities, sizeFromSong, UA } from './util';
 
-const DEFAULT_LIMIT = 30;
+const SEARCH_LIMIT = 20;
 
 function parseSearchSong(raw: any): RawSong {
-  const item = raw.baseInfo.simpleSongData;
+  const item = raw.baseInfo;
   return {
     singer: joinSingers(item.ar),
     name: item.name,
@@ -25,10 +25,11 @@ function parseSearchSong(raw: any): RawSong {
   };
 }
 
-/** lx 返回的 limit 总是 30（不管传进来多少），这里返回实际用的 limit */
-async function search(keyword: string, page: number, limit: number = DEFAULT_LIMIT): Promise<MusicPage> {
+async function search(keyword: string, page: number, pageSize = SEARCH_LIMIT): Promise<MusicPage> {
+  // 接口每页最多返回 20 首，偏移量也要按实际页长算，否则翻页会漏歌。
+  const limit = Math.min(pageSize, SEARCH_LIMIT);
   const body = await retry(async () => {
-    const { body } = await eapiRequest('/api/search/song/list/page', {
+    const { body } = await eapiRequest('/api/search/song/page', {
       keyword,
       needCorrect: '1',
       channel: 'typing',

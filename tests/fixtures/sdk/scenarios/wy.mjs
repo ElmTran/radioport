@@ -90,7 +90,14 @@ export default ({ toNew }) => {
   const searchNormalize = (o, args) => ({ ...norm.search(o, args), limit: args[2] });
   return [
     { name: 'search', op: 'search', args: ['富士山下 陈奕迅', 1, 3], normalize: searchNormalize },
-    { name: 'search-page2', op: 'search', args: ['周杰伦', 2, 2], normalize: searchNormalize },
+    {
+      name: 'search-page2',
+      op: 'search',
+      args: ['周杰伦', 2, 30],
+      // 界面请求 30 首，按接口上限 20 首向 lx 取第二页，验证不会跳过第 21–30 首。
+      run: (s, [keyword, page]) => s.musicSearch.search(keyword, page, 20),
+      normalize: (o, [keyword, page]) => searchNormalize(o, [keyword, page, 20]),
+    },
     { name: 'search-fail', op: 'search', args: ['周杰伦', 1, 3], mock: fail({ code: 400 }), rejects: true },
     { name: 'pic', op: 'getPic', args: (r) => [r.search.list[0]] },
     { name: 'pic-fail', op: 'getPic', args: [SONG], mock: fail({ code: 200, songs: [] }), rejects: true },
